@@ -258,15 +258,14 @@ func _apply(part_id: String) -> void:
 	for tex in _parts[part_id]["textures"]:
 		if not bool(_texture_state.get(tex, true)):
 			visible = false
-	_parts[part_id]["target"].visible = visible
-	# 动画轨道拥有 Sprite2D.visible（逐帧"这一帧画不画"），逻辑不能去抢它，
-	# 否则会被下一帧动画覆盖。这里用 self_modulate.a 作为逻辑否决通道：
-	# 最终显示 = 动画 visible AND self_modulate.a > 0
-	# 二者相乘即 AND，且不需要额外的父节点包装。
+	# 动画轨道拥有 Sprite2D.visible（逐帧"这一帧画不画"）。逻辑绝不写它，
+	# 否则双方会互相覆盖：动画会把游戏隐藏的部件重新显示出来。
+	# 逻辑改用 self_modulate.a 作为否决通道：
+	#   最终显示 = 动画 visible  AND  self_modulate.a > 0
+	# 两者相乘即 AND，不需要额外的父节点包装。
 	var target: Node = _parts[part_id]["target"]
 	if target is CanvasItem:
 		(target as CanvasItem).self_modulate = Color(1, 1, 1, 1.0 if visible else 0.0)
-
 
 func _apply_all() -> void:
 	for pid in _parts.keys():

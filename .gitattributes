@@ -1,2 +1,9 @@
-# Normalize EOL for all files that Git considers text files.
+# 走文本行尾归一化的文件
 * text=auto eol=lf
+
+# 哈希被清单校验、必须逐字节稳定的文件：禁止 Git 改写
+*.tscn -text
+*.tres -text
+*.import -text
+*.png binary
+*.parts_identity.json -text
