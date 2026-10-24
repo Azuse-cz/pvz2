@@ -17,11 +17,8 @@ import hashlib
 import json
 from pathlib import Path
 
+# C20.4 后正式场景/清单已按用户要求移出工程；工具保留，需要时手工重建 PAIRS。
 PAIRS = [
-    ("scenes/plant/peashooter.tscn", "assets/art/peashooter/metadata/parts_identity.json"),
-    ("scenes/zombie/zombie_tutorial.tscn", "assets/art/zombie_tutorial/metadata/parts_identity.json"),
-    ("scenes/zombie/tutorial_gargantuar.tscn", "assets/art/tutorial_gargantuar/metadata/parts_identity.json"),
-    ("scenes/plant/bloomerang.tscn", "assets/art/bloomerang/metadata/parts_identity.json"),
 ]
 
 
