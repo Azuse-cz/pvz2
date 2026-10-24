@@ -233,12 +233,32 @@ func clear_brick_stage() -> void:
 
 
 
-## 按源 label 查稳定 part_id；找不到返回 &""。
+## 按源 label 查稳定 part_id。
+## 契约：label 唯一时返回该 part_id；**同名多个部件时返回 &"" 并报错**，不静默挑一个。
+## 需要处理同名部件时，调用方必须改用 part_id，或先自己消歧（例如按 target_path 后缀）。
 func part_id_for_label(label: String) -> StringName:
+	var found: Array[String] = []
 	for pid in _parts.keys():
 		if str(_parts[pid].get("label", "")) == label:
-			return StringName(pid)
-	return &""
+			found.append(str(pid))
+	if found.is_empty():
+		return &""
+	if found.size() > 1:
+		found.sort()
+		push_error("PartsComponent: label '%s' 对应 %d 个部件（%s），无法唯一确定；请改用 part_id"
+			% [label, found.size(), ", ".join(found)])
+		return &""
+	return StringName(found[0])
+
+
+## 同名 label 的全部 part_id（按 id 排序），用于诊断或批量处理；不报错。
+func part_ids_for_label(label: String) -> PackedStringArray:
+	var found: Array[String] = []
+	for pid in _parts.keys():
+		if str(_parts[pid].get("label", "")) == label:
+			found.append(str(pid))
+	found.sort()
+	return PackedStringArray(found)
 
 
 func part_count() -> int:
