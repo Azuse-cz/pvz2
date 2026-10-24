@@ -1,0 +1,2027 @@
+[gd_resource type="Animation" load_steps=30 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_46x35.png" id="Texture10"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_47x41.png" id="Texture09"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_64x39.png" id="Texture08"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_49x38.png" id="Texture07"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_94x71.png" id="Texture11"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_102x80.png" id="Texture12"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_99x88.png" id="Texture13"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_93x68.png" id="Texture06"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_21x27.png" id="Texture34"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_23x21.png" id="Texture28"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_22x27.png" id="Texture35"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_21x24.png" id="Texture36"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_101x76.png" id="Texture33"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_81x36.png" id="Texture27"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_99x74.png" id="Texture31"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_8x8.png" id="Texture17"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_18x30.png" id="Texture30"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_60x44.png" id="Texture29"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_55x38.png" id="Texture32"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_33x35.png" id="Texture22"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_24x19.png" id="Texture02"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_69x63.png" id="Texture05"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_38x24.png" id="Texture00"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_26x36.png" id="Texture16"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_11x11.png" id="Texture21"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_8x16.png" id="Texture19"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_36x45.png" id="Texture15"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_23x43.png" id="Texture01"]
+[ext_resource type="Texture2D" path="res://assets/art/peashooter/textures/peashooter_23x23.png" id="Texture18"]
+
+[resource]
+resource_name = "plantfood"
+length = 0.433333333
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("anim/gate_skin_custom_01/custom_01:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10")]}
+
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("anim/gate_skin_custom_01/custom_01:transform")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 165.938534326, 113.264970724), Transform2D(0.745779412, -0.103698252, 0.075716657, 0.793180201, 160.772503458, 111.478537452), Transform2D(0.717557873, -0.106030199, 0.045132995, 0.811017092, 156.001963427, 109.711959401), Transform2D(0.72442534, -0.105444508, 0.058630279, 0.806537183, 156.902934755, 110.191702994), Transform2D(0.731463881, -0.104849545, 0.070635108, 0.801986353, 157.997012721, 110.623500575), Transform2D(0.738201538, -0.104242219, 0.0851253, 0.79734096, 158.819228213, 111.058036807), Transform2D(0.745297718, -0.103605531, 0.096873173, 0.79247098, 159.920864586, 111.549077335), Transform2D(0.752750875, -0.102947207, 0.105890548, 0.787435516, 161.251579507, 111.994910503), Transform2D(0.759879508, -0.10227034, 0.117390194, 0.782258207, 162.360404838, 112.544851647), Transform2D(0.766686705, -0.101573383, 0.13134847, 0.776927235, 163.248025242, 113.049243099), Transform2D(0.769340135, -0.101483752, 0.121259951, 0.776241655, 166.346673813, 112.469098319), Transform2D(0.771993022, -0.10138794, 0.11126754, 0.775508794, 169.49259729, 111.840322864), Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 172.688534326, 111.264970724)]}
+
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("anim/gate_skin_custom_01/custom_01:modulate")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("anim/gate_skin_custom_01/custom_01:animation_visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("anim/gate_skin_custom_01/custom_01:z_index")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [11, 10]}
+
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("anim/gate_skin_custom_02/custom_02:texture")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09")]}
+
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("anim/gate_skin_custom_02/custom_02:transform")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 162.784291428, 111.509051666), Transform2D(0.745779412, -0.103698252, 0.075716657, 0.793180201, 157.79579804, 109.680633452), Transform2D(0.717557873, -0.106030199, 0.045132995, 0.811017092, 153.214182598, 107.873624464), Transform2D(0.72442534, -0.105444508, 0.058630279, 0.806537183, 154.052517367, 108.363522679), Transform2D(0.731463881, -0.104849545, 0.070635108, 0.801986353, 155.087430976, 108.805635642), Transform2D(0.738201538, -0.104242219, 0.0851253, 0.79734096, 155.84475928, 109.250701601), Transform2D(0.745297718, -0.103605531, 0.096873173, 0.79247098, 156.887724486, 109.752780927), Transform2D(0.752750875, -0.102947207, 0.105890548, 0.787435516, 158.16595747, 110.210027997), Transform2D(0.759879508, -0.10227034, 0.117390194, 0.782258207, 159.216674292, 110.771704562), Transform2D(0.766686705, -0.101573383, 0.13134847, 0.776927235, 160.040613202, 111.288179747), Transform2D(0.769340135, -0.101483752, 0.121259951, 0.776241655, 163.157175847, 110.709588972), Transform2D(0.771993022, -0.10138794, 0.11126754, 0.775508794, 166.320750923, 110.082474696), Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 169.534291428, 109.509051666)]}
+
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("anim/gate_skin_custom_02/custom_02:modulate")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("anim/gate_skin_custom_02/custom_02:animation_visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("anim/gate_skin_custom_02/custom_02:z_index")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [10, 9]}
+
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("anim/gate_skin_custom_03/custom_03:texture")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08")]}
+
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("anim/gate_skin_custom_03/custom_03:transform")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.761557896, -0.174301845, 0.174301845, 0.761557896, 156.581921427, 116.125300238), Transform2D(0.735234345, -0.178469494, 0.146117766, 0.779767143, 151.719430682, 114.407258939), Transform2D(0.71004114, -0.182482883, 0.112994994, 0.797302404, 147.233881579, 112.706541441), Transform2D(0.715597326, -0.181474881, 0.127082845, 0.792898253, 148.078083761, 113.169743517), Transform2D(0.721465386, -0.180450922, 0.1397012, 0.78842438, 149.110178832, 113.584737709), Transform2D(0.726798163, -0.179405685, 0.154765169, 0.783857542, 149.879291372, 114.002121392), Transform2D(0.732747975, -0.178309915, 0.167133193, 0.779069916, 150.917699115, 114.475180112), Transform2D(0.739312163, -0.177176911, 0.176816893, 0.774119604, 152.175103373, 114.90242044), Transform2D(0.745317828, -0.176011991, 0.188940887, 0.769029846, 153.219783525, 115.433245002), Transform2D(0.750770289, -0.174812495, 0.203481936, 0.763789023, 154.052336946, 115.917952484), Transform2D(0.754368722, -0.174658237, 0.193690604, 0.763115037, 157.097253979, 115.335276285), Transform2D(0.757957499, -0.174493339, 0.183994895, 0.762394569, 160.189652309, 114.70379483), Transform2D(0.761557896, -0.174301845, 0.174301845, 0.761557896, 163.331921427, 114.125300238)]}
+
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("anim/gate_skin_custom_03/custom_03:modulate")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("anim/gate_skin_custom_03/custom_03:animation_visible")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("anim/gate_skin_custom_03/custom_03:z_index")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [9, 8]}
+
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("anim/gate_skin_custom_04/custom_04:texture")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07")]}
+
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("anim/gate_skin_custom_04/custom_04:transform")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 163.071072144, 111.774111698), Transform2D(0.745779412, -0.103698252, 0.075716657, 0.793180201, 158.063522648, 109.952031209), Transform2D(0.717557873, -0.106030199, 0.045132995, 0.811017092, 153.461132188, 108.151125364), Transform2D(0.72442534, -0.105444508, 0.058630279, 0.806537183, 154.306847502, 108.639490715), Transform2D(0.731463881, -0.104849545, 0.070635108, 0.801986353, 155.348623299, 109.080046547), Transform2D(0.738201538, -0.104242219, 0.0851253, 0.79734096, 156.113671887, 109.523523019), Transform2D(0.745297718, -0.103605531, 0.096873173, 0.79247098, 157.163419054, 110.023936014), Transform2D(0.752750875, -0.102947207, 0.105890548, 0.787435516, 158.44749972, 110.479460129), Transform2D(0.759879508, -0.10227034, 0.117390194, 0.782258207, 159.504913569, 111.039365205), Transform2D(0.766686705, -0.101573383, 0.13134847, 0.776927235, 160.33639076, 111.554016322), Transform2D(0.769340135, -0.101483752, 0.121259951, 0.776241655, 163.449928511, 110.975190967), Transform2D(0.771993022, -0.10138794, 0.11126754, 0.775508794, 166.610515425, 110.347825932), Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 169.821072144, 109.774111698)]}
+
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("anim/gate_skin_custom_04/custom_04:modulate")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("anim/gate_skin_custom_04/custom_04:animation_visible")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("anim/gate_skin_custom_04/custom_04:z_index")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [8, 7]}
+
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("anim/gate_skin_custom_halloween/custom_halloween:texture")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11")]}
+
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("anim/gate_skin_custom_halloween/custom_halloween:transform")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 132.574407185, 116.870524788), Transform2D(0.745779412, -0.103698252, 0.075716657, 0.793180201, 128.673064378, 115.170302198), Transform2D(0.717557873, -0.106030199, 0.045132995, 0.811017092, 125.143830443, 113.486743878), Transform2D(0.72442534, -0.105444508, 0.058630279, 0.806537183, 125.73692789, 113.945636259), Transform2D(0.731463881, -0.104849545, 0.070635108, 0.801986353, 126.517218103, 114.35625253), Transform2D(0.738201538, -0.104242219, 0.0851253, 0.79734096, 127.036181092, 114.769167322), Transform2D(0.745297718, -0.103605531, 0.096873173, 0.79247098, 127.821801158, 115.237541098), Transform2D(0.752750875, -0.102947207, 0.105890548, 0.787435516, 128.823790987, 115.659937284), Transform2D(0.759879508, -0.10227034, 0.117390194, 0.782258207, 129.615444669, 116.185781249), Transform2D(0.766686705, -0.101573383, 0.13134847, 0.776927235, 130.197336832, 116.66536031), Transform2D(0.769340135, -0.101483752, 0.121259951, 0.776241655, 133.191721501, 116.082024579), Transform2D(0.771993022, -0.10138794, 0.11126754, 0.775508794, 136.233312112, 115.449838109), Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 139.324407185, 114.870524788)]}
+
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("anim/gate_skin_custom_halloween/custom_halloween:modulate")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("anim/gate_skin_custom_halloween/custom_halloween:animation_visible")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("anim/gate_skin_custom_halloween/custom_halloween:z_index")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [12, 11]}
+
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("anim/gate_skin_custom_holiday/custom_holiday:texture")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12")]}
+
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("anim/gate_skin_custom_holiday/custom_holiday:transform")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.619716727, -0.081020103, 0.081020103, 0.619716727, 145.134699738, 123.841589234), Transform2D(0.596614426, -0.082957336, 0.060572401, 0.634534478, 140.526979477, 122.308048437), Transform2D(0.574037539, -0.084822865, 0.036105845, 0.648803773, 136.246160837, 120.785002449), Transform2D(0.579531429, -0.084354319, 0.046903507, 0.645219901, 137.088342232, 121.2035806), Transform2D(0.585162176, -0.083878356, 0.056507224, 0.641579293, 138.103930463, 121.573244421), Transform2D(0.590552219, -0.083392502, 0.068099201, 0.637863035, 138.880912479, 121.944355801), Transform2D(0.596229076, -0.08288316, 0.077497356, 0.63396711, 139.899873733, 122.368905136), Transform2D(0.602191511, -0.082356509, 0.084711146, 0.6299388, 141.110633279, 122.745987701), Transform2D(0.60789433, -0.081815024, 0.093910722, 0.625797017, 142.133394378, 123.225241606), Transform2D(0.613340005, -0.081257466, 0.105077173, 0.621532304, 142.968518918, 123.656847796), Transform2D(0.615462717, -0.081185763, 0.097006481, 0.620983848, 145.891848115, 123.067342605), Transform2D(0.617584994, -0.081109114, 0.089012674, 0.620397568, 148.863425868, 122.428561195), Transform2D(0.619716727, -0.081020103, 0.081020103, 0.619716727, 151.884699738, 121.841589234)]}
+
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("anim/gate_skin_custom_holiday/custom_holiday:modulate")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("anim/gate_skin_custom_holiday/custom_holiday:animation_visible")
+tracks/28/interp = 0
+tracks/28/loop_wrap = true
+tracks/28/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("anim/gate_skin_custom_holiday/custom_holiday:z_index")
+tracks/29/interp = 0
+tracks/29/loop_wrap = true
+tracks/29/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [13, 12]}
+
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("anim/gate_skin_custom_thingsandstuff/custom_thingsandstuff:texture")
+tracks/30/interp = 0
+tracks/30/loop_wrap = true
+tracks/30/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13")]}
+
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("anim/gate_skin_custom_thingsandstuff/custom_thingsandstuff:transform")
+tracks/31/interp = 0
+tracks/31/loop_wrap = true
+tracks/31/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 130.892062468, 120.973233193), Transform2D(0.745779412, -0.103698252, 0.075716657, 0.793180201, 126.946081237, 119.371108504), Transform2D(0.717557873, -0.106030199, 0.045132995, 0.811017092, 123.345602873, 117.782017148), Transform2D(0.72442534, -0.105444508, 0.058630279, 0.806537183, 123.985876146, 118.217183234), Transform2D(0.731463881, -0.104849545, 0.070635108, 0.801986353, 124.805505628, 118.603697596), Transform2D(0.738201538, -0.104242219, 0.0851253, 0.79734096, 125.37690304, 118.992009659), Transform2D(0.745297718, -0.103605531, 0.096873173, 0.79247098, 126.200433783, 119.434591262), Transform2D(0.752750875, -0.102947207, 0.105890548, 0.787435516, 127.225873142, 119.830318842), Transform2D(0.759879508, -0.10227034, 0.117390194, 0.782258207, 128.05412285, 120.328742973), Transform2D(0.766686705, -0.101573383, 0.13134847, 0.776927235, 128.68563233, 120.780088368), Transform2D(0.769340135, -0.101483752, 0.121259951, 0.776241655, 131.622828719, 120.193121701), Transform2D(0.771993022, -0.10138794, 0.11126754, 0.775508794, 134.607706198, 119.557053884), Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 137.642062468, 118.973233193)]}
+
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("anim/gate_skin_custom_thingsandstuff/custom_thingsandstuff:modulate")
+tracks/32/interp = 0
+tracks/32/loop_wrap = true
+tracks/32/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("anim/gate_skin_custom_thingsandstuff/custom_thingsandstuff:animation_visible")
+tracks/33/interp = 0
+tracks/33/loop_wrap = true
+tracks/33/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("anim/gate_skin_custom_thingsandstuff/custom_thingsandstuff:z_index")
+tracks/34/interp = 0
+tracks/34/loop_wrap = true
+tracks/34/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [14, 13]}
+
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("anim/gate_skin_custom_valentines/custom_valentines:texture")
+tracks/35/interp = 0
+tracks/35/loop_wrap = true
+tracks/35/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06")]}
+
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("anim/gate_skin_custom_valentines/custom_valentines:transform")
+tracks/36/interp = 0
+tracks/36/loop_wrap = true
+tracks/36/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 141.060534368, 107.340013499), Transform2D(0.745779412, -0.103698252, 0.075716657, 0.793180201, 137.075672055, 105.411911405), Transform2D(0.717557873, -0.106030199, 0.045132995, 0.811017092, 133.524723839, 103.508908176), Transform2D(0.72442534, -0.105444508, 0.058630279, 0.806537183, 134.058389272, 104.022916277), Transform2D(0.731463881, -0.104849545, 0.070635108, 0.801986353, 134.797311926, 104.489520812), Transform2D(0.738201538, -0.104242219, 0.0851253, 0.79734096, 135.244627279, 104.959587259), Transform2D(0.745297718, -0.103605531, 0.096873173, 0.79247098, 135.992338091, 105.487875748), Transform2D(0.752750875, -0.102947207, 0.105890548, 0.787435516, 136.990011625, 105.972222584), Transform2D(0.759879508, -0.10227034, 0.117390194, 0.782258207, 137.746809958, 106.561762289), Transform2D(0.766686705, -0.101573383, 0.13134847, 0.776927235, 138.263598568, 107.106927601), Transform2D(0.769340135, -0.101483752, 0.121259951, 0.776241655, 141.398584493, 106.532026466), Transform2D(0.771993022, -0.10138794, 0.11126754, 0.775508794, 144.579742456, 105.908856288), Transform2D(0.774657729, -0.101276674, 0.101276674, 0.774657729, 147.810534368, 105.340013499)]}
+
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("anim/gate_skin_custom_valentines/custom_valentines:modulate")
+tracks/37/interp = 0
+tracks/37/loop_wrap = true
+tracks/37/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("anim/gate_skin_custom_valentines/custom_valentines:animation_visible")
+tracks/38/interp = 0
+tracks/38/loop_wrap = true
+tracks/38/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("anim/gate_skin_custom_valentines/custom_valentines:z_index")
+tracks/39/interp = 0
+tracks/39/loop_wrap = true
+tracks/39/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [7, 6]}
+
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("anim/gatlingpea_eye:texture")
+tracks/40/interp = 0
+tracks/40/loop_wrap = true
+tracks/40/keys = {"times": PackedFloat32Array(0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture34"), ExtResource("Texture34"), ExtResource("Texture34"), ExtResource("Texture34"), ExtResource("Texture34"), ExtResource("Texture34"), ExtResource("Texture34")]}
+
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("anim/gatlingpea_eye:transform")
+tracks/41/interp = 0
+tracks/41/loop_wrap = true
+tracks/41/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.711286068, 0, -0.110280514, 0.78125, 175.458397675, 141.65), Transform2D(0.720655918, 0, -0.089454651, 0.782585144, 177.47299118, 142.050512695), Transform2D(0.730013847, 0, -0.068974495, 0.783705711, 179.537443542, 142.500942993), Transform2D(0.739395618, 0, -0.048482418, 0.784289837, 181.551917267, 143.001167297), Transform2D(0.748753548, 0, -0.028026104, 0.784337521, 183.566360474, 143.501185608), Transform2D(0.758123398, 0, -0.007605553, 0.783848763, 185.63079834, 143.900997925), Transform2D(0.767481327, 0, 0.007653236, 0.782835484, 187.743245697, 144.450608826), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("anim/gatlingpea_eye:modulate")
+tracks/42/interp = 0
+tracks/42/loop_wrap = true
+tracks/42/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("anim/gatlingpea_eye:animation_visible")
+tracks/43/interp = 0
+tracks/43/loop_wrap = true
+tracks/43/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.3), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [false, true, false]}
+
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("anim/gatlingpea_eye:z_index")
+tracks/44/interp = 0
+tracks/44/loop_wrap = true
+tracks/44/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.266666667, 0.3), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [-4088, 15, 14, -4088]}
+
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("anim/gatlingpea_eye_2:texture")
+tracks/45/interp = 0
+tracks/45/loop_wrap = true
+tracks/45/keys = {"times": PackedFloat32Array(0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture34"), ExtResource("Texture34"), ExtResource("Texture34"), ExtResource("Texture34"), ExtResource("Texture34"), ExtResource("Texture34"), ExtResource("Texture34")]}
+
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("anim/gatlingpea_eye_2:transform")
+tracks/46/interp = 0
+tracks/46/loop_wrap = true
+tracks/46/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.46210289, 0, -0.058853626, 0.552272797, 191.302720642, 140.562072754), Transform2D(0.468182564, 0, -0.043880939, 0.553286076, 193.512750244, 140.962461853), Transform2D(0.474274158, 0, -0.029492378, 0.554037094, 195.772563934, 141.462750244), Transform2D(0.480365753, 0, -0.015103817, 0.554418564, 197.982377625, 141.912896729), Transform2D(0.486445427, 0, -0.002503395, 0.554418564, 200.141496277, 142.462896729), Transform2D(0.492537022, 0, 0.010061264, 0.554072857, 202.400609589, 142.862763977), Transform2D(0.498628616, 0, 0.024425983, 0.553321838, 204.660414124, 143.362475586), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("anim/gatlingpea_eye_2:modulate")
+tracks/47/interp = 0
+tracks/47/loop_wrap = true
+tracks/47/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("anim/gatlingpea_eye_2:animation_visible")
+tracks/48/interp = 0
+tracks/48/loop_wrap = true
+tracks/48/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.3), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [false, true, false]}
+
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("anim/gatlingpea_eye_2:z_index")
+tracks/49/interp = 0
+tracks/49/loop_wrap = true
+tracks/49/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.266666667, 0.3), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [-4087, 16, 15, -4087]}
+
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("anim/gatlingpea_eye_closed:texture")
+tracks/50/interp = 0
+tracks/50/loop_wrap = true
+tracks/50/keys = {"times": PackedFloat32Array(0, 0.033333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [ExtResource("Texture28"), ExtResource("Texture28")]}
+
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("anim/gatlingpea_eye_closed:transform")
+tracks/51/interp = 0
+tracks/51/loop_wrap = true
+tracks/51/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 188.65, 142.85), Transform2D(0.746273994, 0, -0.054836273, 0.783026218, 180.977680969, 141.045452881), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("anim/gatlingpea_eye_closed:modulate")
+tracks/52/interp = 0
+tracks/52/loop_wrap = true
+tracks/52/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("anim/gatlingpea_eye_closed:animation_visible")
+tracks/53/interp = 0
+tracks/53/loop_wrap = true
+tracks/53/keys = {"times": PackedFloat32Array(0, 0.066666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [true, false]}
+
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("anim/gatlingpea_eye_closed:z_index")
+tracks/54/interp = 0
+tracks/54/loop_wrap = true
+tracks/54/keys = {"times": PackedFloat32Array(0, 0.066666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [15, -4086]}
+
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("anim/gatlingpea_eye_closed_2:texture")
+tracks/55/interp = 0
+tracks/55/loop_wrap = true
+tracks/55/keys = {"times": PackedFloat32Array(0, 0.033333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [ExtResource("Texture28"), ExtResource("Texture28")]}
+
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("anim/gatlingpea_eye_closed_2:transform")
+tracks/56/interp = 0
+tracks/56/loop_wrap = true
+tracks/56/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.507545471, 0, 0.020980835, 0.552272797, 206.829455566, 142.436181641), Transform2D(0.484824181, 0, -0.017416477, 0.553715229, 198.384465027, 140.682489014), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/57/type = "value"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("anim/gatlingpea_eye_closed_2:modulate")
+tracks/57/interp = 0
+tracks/57/loop_wrap = true
+tracks/57/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/58/type = "value"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("anim/gatlingpea_eye_closed_2:animation_visible")
+tracks/58/interp = 0
+tracks/58/loop_wrap = true
+tracks/58/keys = {"times": PackedFloat32Array(0, 0.066666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [true, false]}
+
+tracks/59/type = "value"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("anim/gatlingpea_eye_closed_2:z_index")
+tracks/59/interp = 0
+tracks/59/loop_wrap = true
+tracks/59/keys = {"times": PackedFloat32Array(0, 0.066666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [16, -4085]}
+
+tracks/60/type = "value"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("anim/gatlingpea_eye_lid:texture")
+tracks/60/interp = 0
+tracks/60/loop_wrap = true
+tracks/60/keys = {"times": PackedFloat32Array(0.3), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [ExtResource("Texture35")]}
+
+tracks/61/type = "value"
+tracks/61/imported = false
+tracks/61/enabled = true
+tracks/61/path = NodePath("anim/gatlingpea_eye_lid:transform")
+tracks/61/interp = 0
+tracks/61/loop_wrap = true
+tracks/61/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.776863098, 0, 0.030112267, 0.781297684, 188.395941162, 144.449987793), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/62/type = "value"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("anim/gatlingpea_eye_lid:modulate")
+tracks/62/interp = 0
+tracks/62/loop_wrap = true
+tracks/62/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/63/type = "value"
+tracks/63/imported = false
+tracks/63/enabled = true
+tracks/63/path = NodePath("anim/gatlingpea_eye_lid:animation_visible")
+tracks/63/interp = 0
+tracks/63/loop_wrap = true
+tracks/63/keys = {"times": PackedFloat32Array(0, 0.3, 0.333333333), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [false, true, false]}
+
+tracks/64/type = "value"
+tracks/64/imported = false
+tracks/64/enabled = true
+tracks/64/path = NodePath("anim/gatlingpea_eye_lid:z_index")
+tracks/64/interp = 0
+tracks/64/loop_wrap = true
+tracks/64/keys = {"times": PackedFloat32Array(0, 0.3, 0.333333333), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [-4084, 14, -4084]}
+
+tracks/65/type = "value"
+tracks/65/imported = false
+tracks/65/enabled = true
+tracks/65/path = NodePath("anim/gatlingpea_eye_lid_2:texture")
+tracks/65/interp = 0
+tracks/65/loop_wrap = true
+tracks/65/keys = {"times": PackedFloat32Array(0.3), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [ExtResource("Texture35")]}
+
+tracks/66/type = "value"
+tracks/66/imported = false
+tracks/66/enabled = true
+tracks/66/path = NodePath("anim/gatlingpea_eye_lid_2:transform")
+tracks/66/interp = 0
+tracks/66/loop_wrap = true
+tracks/66/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.504720211, 0, 0.039148331, 0.55232048, 206.120050812, 143.508605957), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/67/type = "value"
+tracks/67/imported = false
+tracks/67/enabled = true
+tracks/67/path = NodePath("anim/gatlingpea_eye_lid_2:modulate")
+tracks/67/interp = 0
+tracks/67/loop_wrap = true
+tracks/67/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/68/type = "value"
+tracks/68/imported = false
+tracks/68/enabled = true
+tracks/68/path = NodePath("anim/gatlingpea_eye_lid_2:animation_visible")
+tracks/68/interp = 0
+tracks/68/loop_wrap = true
+tracks/68/keys = {"times": PackedFloat32Array(0, 0.3, 0.333333333), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [false, true, false]}
+
+tracks/69/type = "value"
+tracks/69/imported = false
+tracks/69/enabled = true
+tracks/69/path = NodePath("anim/gatlingpea_eye_lid_2:z_index")
+tracks/69/interp = 0
+tracks/69/loop_wrap = true
+tracks/69/keys = {"times": PackedFloat32Array(0, 0.3, 0.333333333), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [-4083, 15, -4083]}
+
+tracks/70/type = "value"
+tracks/70/imported = false
+tracks/70/enabled = true
+tracks/70/path = NodePath("anim/gatlingpea_eye_lid_low:texture")
+tracks/70/interp = 0
+tracks/70/loop_wrap = true
+tracks/70/keys = {"times": PackedFloat32Array(0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture36"), ExtResource("Texture36"), ExtResource("Texture36")]}
+
+tracks/71/type = "value"
+tracks/71/imported = false
+tracks/71/enabled = true
+tracks/71/path = NodePath("anim/gatlingpea_eye_lid_low:transform")
+tracks/71/interp = 0
+tracks/71/loop_wrap = true
+tracks/71/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.778627396, 0, 0.01732111, 0.781393051, 193.000269318, 144.300009155), Transform2D(0.779938698, 0, 0.007271767, 0.781369209, 195.450045776, 143.600007629), Transform2D(0.78125, 0, 0, 0.78125, 197.6, 142.9)]}
+
+tracks/72/type = "value"
+tracks/72/imported = false
+tracks/72/enabled = true
+tracks/72/path = NodePath("anim/gatlingpea_eye_lid_low:modulate")
+tracks/72/interp = 0
+tracks/72/loop_wrap = true
+tracks/72/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/73/type = "value"
+tracks/73/imported = false
+tracks/73/enabled = true
+tracks/73/path = NodePath("anim/gatlingpea_eye_lid_low:animation_visible")
+tracks/73/interp = 0
+tracks/73/loop_wrap = true
+tracks/73/keys = {"times": PackedFloat32Array(0, 0.333333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [false, true]}
+
+tracks/74/type = "value"
+tracks/74/imported = false
+tracks/74/enabled = true
+tracks/74/path = NodePath("anim/gatlingpea_eye_lid_low:z_index")
+tracks/74/interp = 0
+tracks/74/loop_wrap = true
+tracks/74/keys = {"times": PackedFloat32Array(0, 0.333333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [-4082, 14]}
+
+tracks/75/type = "value"
+tracks/75/imported = false
+tracks/75/enabled = true
+tracks/75/path = NodePath("anim/gatlingpea_eye_lid_low_2:texture")
+tracks/75/interp = 0
+tracks/75/loop_wrap = true
+tracks/75/keys = {"times": PackedFloat32Array(0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture36"), ExtResource("Texture36"), ExtResource("Texture36")]}
+
+tracks/76/type = "value"
+tracks/76/imported = false
+tracks/76/enabled = true
+tracks/76/path = NodePath("anim/gatlingpea_eye_lid_low_2:transform")
+tracks/76/interp = 0
+tracks/76/loop_wrap = true
+tracks/76/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.505852699, 0, 0.031507015, 0.552308559, 210.313889313, 143.235347748), Transform2D(0.506699085, 0, 0.02464056, 0.55232048, 212.763720703, 142.585348511), Transform2D(0.507545471, 0, 0.020980835, 0.552272797, 215.063757324, 141.885345459)]}
+
+tracks/77/type = "value"
+tracks/77/imported = false
+tracks/77/enabled = true
+tracks/77/path = NodePath("anim/gatlingpea_eye_lid_low_2:modulate")
+tracks/77/interp = 0
+tracks/77/loop_wrap = true
+tracks/77/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/78/type = "value"
+tracks/78/imported = false
+tracks/78/enabled = true
+tracks/78/path = NodePath("anim/gatlingpea_eye_lid_low_2:animation_visible")
+tracks/78/interp = 0
+tracks/78/loop_wrap = true
+tracks/78/keys = {"times": PackedFloat32Array(0, 0.333333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [false, true]}
+
+tracks/79/type = "value"
+tracks/79/imported = false
+tracks/79/enabled = true
+tracks/79/path = NodePath("anim/gatlingpea_eye_lid_low_2:z_index")
+tracks/79/interp = 0
+tracks/79/loop_wrap = true
+tracks/79/keys = {"times": PackedFloat32Array(0, 0.333333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [-4081, 15]}
+
+tracks/80/type = "value"
+tracks/80/imported = false
+tracks/80/enabled = true
+tracks/80/path = NodePath("anim/gatlingpea_helemt_front_blast:texture")
+tracks/80/interp = 0
+tracks/80/loop_wrap = true
+tracks/80/keys = {"times": PackedFloat32Array(0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture33"), ExtResource("Texture33"), ExtResource("Texture33"), ExtResource("Texture33"), ExtResource("Texture33")]}
+
+tracks/81/type = "value"
+tracks/81/imported = false
+tracks/81/enabled = true
+tracks/81/path = NodePath("anim/gatlingpea_helemt_front_blast:transform")
+tracks/81/interp = 0
+tracks/81/loop_wrap = true
+tracks/81/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.775995355, -0.013702827, 0.01231236, 0.787445855, 137.73971869, 104.179549395), Transform2D(0.780062334, -0.03407855, 0.035741089, 0.789893803, 131.453379919, 104.513466539), Transform2D(0.784081433, -0.054721863, 0.054188401, 0.791800392, 125.342008935, 104.994941331), Transform2D(0.783691149, -0.054618467, 0.054161428, 0.790304302, 125.84228668, 105.187298498), Transform2D(0.783300864, -0.054515071, 0.054134455, 0.788808211, 126.392564426, 105.179655666), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/82/type = "value"
+tracks/82/imported = false
+tracks/82/enabled = true
+tracks/82/path = NodePath("anim/gatlingpea_helemt_front_blast:modulate")
+tracks/82/interp = 0
+tracks/82/loop_wrap = true
+tracks/82/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.501960784), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/83/type = "value"
+tracks/83/imported = false
+tracks/83/enabled = true
+tracks/83/path = NodePath("anim/gatlingpea_helemt_front_blast:animation_visible")
+tracks/83/interp = 0
+tracks/83/loop_wrap = true
+tracks/83/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.2), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [false, true, false]}
+
+tracks/84/type = "value"
+tracks/84/imported = false
+tracks/84/enabled = true
+tracks/84/path = NodePath("anim/gatlingpea_helemt_front_blast:z_index")
+tracks/84/interp = 0
+tracks/84/loop_wrap = true
+tracks/84/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.133333333, 0.166666667, 0.2), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [-4080, 28, 27, 28, 27, -4080]}
+
+tracks/85/type = "value"
+tracks/85/imported = false
+tracks/85/enabled = true
+tracks/85/path = NodePath("anim/gatlingpea_helmet_back:texture")
+tracks/85/interp = 0
+tracks/85/loop_wrap = true
+tracks/85/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture27"), ExtResource("Texture27"), ExtResource("Texture27"), ExtResource("Texture27"), ExtResource("Texture27"), ExtResource("Texture27"), ExtResource("Texture27"), ExtResource("Texture27"), ExtResource("Texture27"), ExtResource("Texture27"), ExtResource("Texture27"), ExtResource("Texture27"), ExtResource("Texture27")]}
+
+tracks/86/type = "value"
+tracks/86/imported = false
+tracks/86/enabled = true
+tracks/86/path = NodePath("anim/gatlingpea_helmet_back:transform")
+tracks/86/interp = 0
+tracks/86/loop_wrap = true
+tracks/86/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 156.65, 142.95), Transform2D(0.781060945, -0.017186114, 0.017186114, 0.781060945, 151.938055227, 142.718884171), Transform2D(0.780493872, -0.034363909, 0.034363909, 0.780493872, 147.227640774, 142.439114347), Transform2D(0.779390972, -0.053863486, 0.053863486, 0.779390972, 142.710882627, 142.420512044), Transform2D(0.77960019, -0.050745499, 0.050745499, 0.77960019, 143.121426864, 142.407376646), Transform2D(0.779796935, -0.047626701, 0.047626701, 0.779796935, 144.032023558, 142.494283529), Transform2D(0.780350173, -0.037485602, 0.037485602, 0.780350173, 145.66682304, 142.652025437), Transform2D(0.780771533, -0.027338168, 0.027338168, 0.780771533, 147.802168921, 142.810223296), Transform2D(0.781123441, -0.014061741, 0.014061741, 0.781123441, 150.699204957, 143.156258674), Transform2D(0.78125, 0, 0, 0.78125, 153.9, 143.7), Transform2D(0.78125, 0, 0, 0.78125, 158.5, 142.85), Transform2D(0.78125, 0, 0, 0.78125, 163.05, 142.05), Transform2D(0.78125, 0, 0, 0.78125, 167.65, 141.2)]}
+
+tracks/87/type = "value"
+tracks/87/imported = false
+tracks/87/enabled = true
+tracks/87/path = NodePath("anim/gatlingpea_helmet_back:modulate")
+tracks/87/interp = 0
+tracks/87/loop_wrap = true
+tracks/87/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/88/type = "value"
+tracks/88/imported = false
+tracks/88/enabled = true
+tracks/88/path = NodePath("anim/gatlingpea_helmet_back:animation_visible")
+tracks/88/interp = 0
+tracks/88/loop_wrap = true
+tracks/88/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/89/type = "value"
+tracks/89/imported = false
+tracks/89/enabled = true
+tracks/89/path = NodePath("anim/gatlingpea_helmet_back:z_index")
+tracks/89/interp = 0
+tracks/89/loop_wrap = true
+tracks/89/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [5, 4]}
+
+tracks/90/type = "value"
+tracks/90/imported = false
+tracks/90/enabled = true
+tracks/90/path = NodePath("anim/gatlingpea_helmet_front:texture")
+tracks/90/interp = 0
+tracks/90/loop_wrap = true
+tracks/90/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture31"), ExtResource("Texture31"), ExtResource("Texture31"), ExtResource("Texture31"), ExtResource("Texture31"), ExtResource("Texture31"), ExtResource("Texture31"), ExtResource("Texture31"), ExtResource("Texture31"), ExtResource("Texture31"), ExtResource("Texture31"), ExtResource("Texture31"), ExtResource("Texture31")]}
+
+tracks/91/type = "value"
+tracks/91/imported = false
+tracks/91/enabled = true
+tracks/91/path = NodePath("anim/gatlingpea_helmet_front:transform")
+tracks/91/interp = 0
+tracks/91/loop_wrap = true
+tracks/91/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 143, 106.05), Transform2D(0.781060945, -0.017186114, 0.017186114, 0.781060945, 137.488079426, 106.171083993), Transform2D(0.780493872, -0.034363909, 0.034363909, 0.780493872, 131.927737559, 106.243512928), Transform2D(0.779390972, -0.053863486, 0.053863486, 0.779390972, 126.311120583, 106.577406571), Transform2D(0.77960019, -0.050745499, 0.050745499, 0.77960019, 126.72163804, 106.56387207), Transform2D(0.779796935, -0.047626701, 0.047626701, 0.779796935, 127.88220955, 106.600379747), Transform2D(0.780350173, -0.037485602, 0.037485602, 0.780350173, 129.816938217, 106.506823594), Transform2D(0.780771533, -0.027338168, 0.027338168, 0.780771533, 132.552230164, 106.513722582), Transform2D(0.781123441, -0.014061741, 0.014061741, 0.781123441, 135.949221156, 106.608058577), Transform2D(0.78125, 0, 0, 0.78125, 140.25, 106.8), Transform2D(0.78125, 0, 0, 0.78125, 144.85, 105.95), Transform2D(0.78125, 0, 0, 0.78125, 149.4, 105.15), Transform2D(0.78125, 0, 0, 0.78125, 154, 104.3)]}
+
+tracks/92/type = "value"
+tracks/92/imported = false
+tracks/92/enabled = true
+tracks/92/path = NodePath("anim/gatlingpea_helmet_front:modulate")
+tracks/92/interp = 0
+tracks/92/loop_wrap = true
+tracks/92/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/93/type = "value"
+tracks/93/imported = false
+tracks/93/enabled = true
+tracks/93/path = NodePath("anim/gatlingpea_helmet_front:animation_visible")
+tracks/93/interp = 0
+tracks/93/loop_wrap = true
+tracks/93/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/94/type = "value"
+tracks/94/imported = false
+tracks/94/enabled = true
+tracks/94/path = NodePath("anim/gatlingpea_helmet_front:z_index")
+tracks/94/interp = 0
+tracks/94/loop_wrap = true
+tracks/94/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.133333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [20, 19, 20, 19]}
+
+tracks/95/type = "value"
+tracks/95/imported = false
+tracks/95/enabled = true
+tracks/95/path = NodePath("anim/gatlingpea_helmet_screw:texture")
+tracks/95/interp = 0
+tracks/95/loop_wrap = true
+tracks/95/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [ExtResource("Texture17")]}
+
+tracks/96/type = "value"
+tracks/96/imported = false
+tracks/96/enabled = true
+tracks/96/path = NodePath("anim/gatlingpea_helmet_screw:transform")
+tracks/96/interp = 0
+tracks/96/loop_wrap = true
+tracks/96/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 230, 207.65), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/97/type = "value"
+tracks/97/imported = false
+tracks/97/enabled = true
+tracks/97/path = NodePath("anim/gatlingpea_helmet_screw:modulate")
+tracks/97/interp = 0
+tracks/97/loop_wrap = true
+tracks/97/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/98/type = "value"
+tracks/98/imported = false
+tracks/98/enabled = true
+tracks/98/path = NodePath("anim/gatlingpea_helmet_screw:animation_visible")
+tracks/98/interp = 0
+tracks/98/loop_wrap = true
+tracks/98/keys = {"times": PackedFloat32Array(0, 0.033333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [true, false]}
+
+tracks/99/type = "value"
+tracks/99/imported = false
+tracks/99/enabled = true
+tracks/99/path = NodePath("anim/gatlingpea_helmet_screw:z_index")
+tracks/99/interp = 0
+tracks/99/loop_wrap = true
+tracks/99/keys = {"times": PackedFloat32Array(0, 0.033333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [28, -4077]}
+
+tracks/100/type = "value"
+tracks/100/imported = false
+tracks/100/enabled = true
+tracks/100/path = NodePath("anim/gatlingpea_helmet_screw_2:texture")
+tracks/100/interp = 0
+tracks/100/loop_wrap = true
+tracks/100/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [ExtResource("Texture17")]}
+
+tracks/101/type = "value"
+tracks/101/imported = false
+tracks/101/enabled = true
+tracks/101/path = NodePath("anim/gatlingpea_helmet_screw_2:transform")
+tracks/101/interp = 0
+tracks/101/loop_wrap = true
+tracks/101/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 225.5, 201.15), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/102/type = "value"
+tracks/102/imported = false
+tracks/102/enabled = true
+tracks/102/path = NodePath("anim/gatlingpea_helmet_screw_2:modulate")
+tracks/102/interp = 0
+tracks/102/loop_wrap = true
+tracks/102/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/103/type = "value"
+tracks/103/imported = false
+tracks/103/enabled = true
+tracks/103/path = NodePath("anim/gatlingpea_helmet_screw_2:animation_visible")
+tracks/103/interp = 0
+tracks/103/loop_wrap = true
+tracks/103/keys = {"times": PackedFloat32Array(0, 0.033333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [true, false]}
+
+tracks/104/type = "value"
+tracks/104/imported = false
+tracks/104/enabled = true
+tracks/104/path = NodePath("anim/gatlingpea_helmet_screw_2:z_index")
+tracks/104/interp = 0
+tracks/104/loop_wrap = true
+tracks/104/keys = {"times": PackedFloat32Array(0, 0.033333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [27, -4076]}
+
+tracks/105/type = "value"
+tracks/105/imported = false
+tracks/105/enabled = true
+tracks/105/path = NodePath("anim/gatlingpea_helmet_screw_3:texture")
+tracks/105/interp = 0
+tracks/105/loop_wrap = true
+tracks/105/keys = {"times": PackedFloat32Array(0, 0.033333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [ExtResource("Texture17"), ExtResource("Texture17")]}
+
+tracks/106/type = "value"
+tracks/106/imported = false
+tracks/106/enabled = true
+tracks/106/path = NodePath("anim/gatlingpea_helmet_screw_3:transform")
+tracks/106/interp = 0
+tracks/106/loop_wrap = true
+tracks/106/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 230.75, 198.15), Transform2D(0.78125, 0, 0, 0.78125, 230.75, 198.15), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/107/type = "value"
+tracks/107/imported = false
+tracks/107/enabled = true
+tracks/107/path = NodePath("anim/gatlingpea_helmet_screw_3:modulate")
+tracks/107/interp = 0
+tracks/107/loop_wrap = true
+tracks/107/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/108/type = "value"
+tracks/108/imported = false
+tracks/108/enabled = true
+tracks/108/path = NodePath("anim/gatlingpea_helmet_screw_3:animation_visible")
+tracks/108/interp = 0
+tracks/108/loop_wrap = true
+tracks/108/keys = {"times": PackedFloat32Array(0, 0.066666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [true, false]}
+
+tracks/109/type = "value"
+tracks/109/imported = false
+tracks/109/enabled = true
+tracks/109/path = NodePath("anim/gatlingpea_helmet_screw_3:z_index")
+tracks/109/interp = 0
+tracks/109/loop_wrap = true
+tracks/109/keys = {"times": PackedFloat32Array(0, 0.066666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [3, -4075]}
+
+tracks/110/type = "value"
+tracks/110/imported = false
+tracks/110/enabled = true
+tracks/110/path = NodePath("anim/gatlingpea_helmet_screw_4:texture")
+tracks/110/interp = 0
+tracks/110/loop_wrap = true
+tracks/110/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture17"), ExtResource("Texture17"), ExtResource("Texture17"), ExtResource("Texture17"), ExtResource("Texture17"), ExtResource("Texture17"), ExtResource("Texture17")]}
+
+tracks/111/type = "value"
+tracks/111/imported = false
+tracks/111/enabled = true
+tracks/111/path = NodePath("anim/gatlingpea_helmet_screw_4:transform")
+tracks/111/interp = 0
+tracks/111/loop_wrap = true
+tracks/111/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 229.3, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 229.3, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 229.3, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 229.3, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 229.3, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 229.3, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 229.3, 205.15), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/112/type = "value"
+tracks/112/imported = false
+tracks/112/enabled = true
+tracks/112/path = NodePath("anim/gatlingpea_helmet_screw_4:modulate")
+tracks/112/interp = 0
+tracks/112/loop_wrap = true
+tracks/112/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/113/type = "value"
+tracks/113/imported = false
+tracks/113/enabled = true
+tracks/113/path = NodePath("anim/gatlingpea_helmet_screw_4:animation_visible")
+tracks/113/interp = 0
+tracks/113/loop_wrap = true
+tracks/113/keys = {"times": PackedFloat32Array(0, 0.233333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [true, false]}
+
+tracks/114/type = "value"
+tracks/114/imported = false
+tracks/114/enabled = true
+tracks/114/path = NodePath("anim/gatlingpea_helmet_screw_4:z_index")
+tracks/114/interp = 0
+tracks/114/loop_wrap = true
+tracks/114/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.133333333, 0.233333333), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [24, 23, 24, -4074]}
+
+tracks/115/type = "value"
+tracks/115/imported = false
+tracks/115/enabled = true
+tracks/115/path = NodePath("anim/gatlingpea_helmet_screw_5:texture")
+tracks/115/interp = 0
+tracks/115/loop_wrap = true
+tracks/115/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture17"), ExtResource("Texture17"), ExtResource("Texture17"), ExtResource("Texture17"), ExtResource("Texture17"), ExtResource("Texture17"), ExtResource("Texture17"), ExtResource("Texture17")]}
+
+tracks/116/type = "value"
+tracks/116/imported = false
+tracks/116/enabled = true
+tracks/116/path = NodePath("anim/gatlingpea_helmet_screw_5:transform")
+tracks/116/interp = 0
+tracks/116/loop_wrap = true
+tracks/116/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 228.05, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 228.05, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 228.05, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 228.05, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 228.05, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 228.05, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 228.05, 205.15), Transform2D(0.78125, 0, 0, 0.78125, 228.05, 205.15), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/117/type = "value"
+tracks/117/imported = false
+tracks/117/enabled = true
+tracks/117/path = NodePath("anim/gatlingpea_helmet_screw_5:modulate")
+tracks/117/interp = 0
+tracks/117/loop_wrap = true
+tracks/117/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/118/type = "value"
+tracks/118/imported = false
+tracks/118/enabled = true
+tracks/118/path = NodePath("anim/gatlingpea_helmet_screw_5:animation_visible")
+tracks/118/interp = 0
+tracks/118/loop_wrap = true
+tracks/118/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [true, false]}
+
+tracks/119/type = "value"
+tracks/119/imported = false
+tracks/119/enabled = true
+tracks/119/path = NodePath("anim/gatlingpea_helmet_screw_5:z_index")
+tracks/119/interp = 0
+tracks/119/loop_wrap = true
+tracks/119/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.133333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [23, 22, 23, -4073]}
+
+tracks/120/type = "value"
+tracks/120/imported = false
+tracks/120/enabled = true
+tracks/120/path = NodePath("anim/gatlingpea_helmet_strap:texture")
+tracks/120/interp = 0
+tracks/120/loop_wrap = true
+tracks/120/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture30"), ExtResource("Texture30"), ExtResource("Texture30"), ExtResource("Texture30"), ExtResource("Texture30"), ExtResource("Texture30"), ExtResource("Texture30"), ExtResource("Texture30"), ExtResource("Texture30"), ExtResource("Texture30"), ExtResource("Texture30"), ExtResource("Texture30"), ExtResource("Texture30")]}
+
+tracks/121/type = "value"
+tracks/121/imported = false
+tracks/121/enabled = true
+tracks/121/path = NodePath("anim/gatlingpea_helmet_strap:transform")
+tracks/121/interp = 0
+tracks/121/loop_wrap = true
+tracks/121/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 168.5, 171.4), Transform2D(0.782287121, 0.013709068, 0.127875805, 0.762677193, 159.855870056, 171.875808716), Transform2D(0.783145428, 0.02771616, 0.250768661, 0.724029541, 151.383474731, 172.235269165), Transform2D(0.782930851, 0.0213027, 0.190150738, 0.747740269, 153.840348816, 172.159742737), Transform2D(0.782692432, 0.017750263, 0.125741959, 0.767421722, 156.363327026, 171.990249634), Transform2D(0.782430172, 0.014209747, 0.061905384, 0.781333447, 158.883979797, 171.845082092), Transform2D(0.782155991, 0.01065731, -0.000715256, 0.789892673, 161.299542236, 171.722569275), Transform2D(0.781857967, 0.007092953, -0.069487095, 0.792562962, 163.891178894, 171.624977112), Transform2D(0.781571865, 0.003552437, -0.136172771, 0.789654255, 166.273957825, 171.50085907), Transform2D(0.78125, 0, -0.204920769, 0.78125, 168.515585327, 171.4), Transform2D(0.78125, 0, -0.16245842, 0.780308247, 171.186224365, 171.053977966), Transform2D(0.78125, 0, -0.120031834, 0.777864456, 173.907014465, 170.764300537), Transform2D(0.78125, 0, -0.079715252, 0.773227215, 176.736717224, 170.383888245)]}
+
+tracks/122/type = "value"
+tracks/122/imported = false
+tracks/122/enabled = true
+tracks/122/path = NodePath("anim/gatlingpea_helmet_strap:modulate")
+tracks/122/interp = 0
+tracks/122/loop_wrap = true
+tracks/122/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/123/type = "value"
+tracks/123/imported = false
+tracks/123/enabled = true
+tracks/123/path = NodePath("anim/gatlingpea_helmet_strap:animation_visible")
+tracks/123/interp = 0
+tracks/123/loop_wrap = true
+tracks/123/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/124/type = "value"
+tracks/124/imported = false
+tracks/124/enabled = true
+tracks/124/path = NodePath("anim/gatlingpea_helmet_strap:z_index")
+tracks/124/interp = 0
+tracks/124/loop_wrap = true
+tracks/124/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.133333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [19, 18, 19, 18]}
+
+tracks/125/type = "value"
+tracks/125/imported = false
+tracks/125/enabled = true
+tracks/125/path = NodePath("anim/gatlingpea_helmet_strap_chin:texture")
+tracks/125/interp = 0
+tracks/125/loop_wrap = true
+tracks/125/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture29"), ExtResource("Texture29"), ExtResource("Texture29"), ExtResource("Texture29"), ExtResource("Texture29"), ExtResource("Texture29"), ExtResource("Texture29"), ExtResource("Texture29"), ExtResource("Texture29"), ExtResource("Texture29"), ExtResource("Texture29"), ExtResource("Texture29"), ExtResource("Texture29")]}
+
+tracks/126/type = "value"
+tracks/126/imported = false
+tracks/126/enabled = true
+tracks/126/path = NodePath("anim/gatlingpea_helmet_strap_chin:transform")
+tracks/126/interp = 0
+tracks/126/loop_wrap = true
+tracks/126/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 160.75, 153.85), Transform2D(0.78125, 0, -0.055396557, 0.7833004, 153.766268158, 153.741995239), Transform2D(0.78125, 0, -0.11472702, 0.78125, 146.947894287, 153.85), Transform2D(0.78125, 0, -0.09663105, 0.782167912, 148.77724762, 153.796416473), Transform2D(0.78125, 0, -0.079619884, 0.782942772, 150.760836029, 153.743391418), Transform2D(0.78125, 0, -0.065171719, 0.783121586, 152.804430389, 153.742693329), Transform2D(0.78125, 0, -0.048196316, 0.783205032, 154.788158417, 153.792367554), Transform2D(0.78125, 0, -0.031232834, 0.78291893, 156.771932983, 153.793484497), Transform2D(0.78125, 0, -0.014317036, 0.7822752, 158.705893707, 153.74599762), Transform2D(0.78125, 0, 0, 0.78125, 160.75, 153.85), Transform2D(0.766253471, 0, 0, 0.78125, 163.712385559, 153.5), Transform2D(0.751256943, 0, 0, 0.78125, 166.624771118, 153.2), Transform2D(0.736260414, 0, 0, 0.78125, 169.487156677, 152.85)]}
+
+tracks/127/type = "value"
+tracks/127/imported = false
+tracks/127/enabled = true
+tracks/127/path = NodePath("anim/gatlingpea_helmet_strap_chin:modulate")
+tracks/127/interp = 0
+tracks/127/loop_wrap = true
+tracks/127/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/128/type = "value"
+tracks/128/imported = false
+tracks/128/enabled = true
+tracks/128/path = NodePath("anim/gatlingpea_helmet_strap_chin:animation_visible")
+tracks/128/interp = 0
+tracks/128/loop_wrap = true
+tracks/128/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/129/type = "value"
+tracks/129/imported = false
+tracks/129/enabled = true
+tracks/129/path = NodePath("anim/gatlingpea_helmet_strap_chin:z_index")
+tracks/129/interp = 0
+tracks/129/loop_wrap = true
+tracks/129/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.133333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [18, 17, 18, 17]}
+
+tracks/130/type = "value"
+tracks/130/imported = false
+tracks/130/enabled = true
+tracks/130/path = NodePath("anim/gatlingpea_muzzle_blast:texture")
+tracks/130/interp = 0
+tracks/130/loop_wrap = true
+tracks/130/keys = {"times": PackedFloat32Array(0.033333333, 0.066666667, 0.1, 0.133333333), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture32"), ExtResource("Texture32"), ExtResource("Texture32"), ExtResource("Texture32")]}
+
+tracks/131/type = "value"
+tracks/131/imported = false
+tracks/131/enabled = true
+tracks/131/path = NodePath("anim/gatlingpea_muzzle_blast:transform")
+tracks/131/interp = 0
+tracks/131/loop_wrap = true
+tracks/131/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.546477105, 0, 0, 0.960242258, 211.453314209, 143.420025635), Transform2D(1.497488022, 0, 0, 1.497488022, 189.7, 130.1), Transform2D(1.184764922, 0, 0, 0.908738688, 199.601565552, 145.470448303), Transform2D(0.872018972, 0, 0, 0.319989353, 209.50330658, 160.790896606), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/132/type = "value"
+tracks/132/imported = false
+tracks/132/enabled = true
+tracks/132/path = NodePath("anim/gatlingpea_muzzle_blast:modulate")
+tracks/132/interp = 0
+tracks/132/loop_wrap = true
+tracks/132/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/133/type = "value"
+tracks/133/imported = false
+tracks/133/enabled = true
+tracks/133/path = NodePath("anim/gatlingpea_muzzle_blast:animation_visible")
+tracks/133/interp = 0
+tracks/133/loop_wrap = true
+tracks/133/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.166666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [false, true, false]}
+
+tracks/134/type = "value"
+tracks/134/imported = false
+tracks/134/enabled = true
+tracks/134/path = NodePath("anim/gatlingpea_muzzle_blast:z_index")
+tracks/134/interp = 0
+tracks/134/loop_wrap = true
+tracks/134/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.133333333, 0.166666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [-4070, 27, 26, 27, -4070]}
+
+tracks/135/type = "value"
+tracks/135/imported = false
+tracks/135/enabled = true
+tracks/135/path = NodePath("anim/peashooter_cheek:texture")
+tracks/135/interp = 0
+tracks/135/loop_wrap = true
+tracks/135/keys = {"times": PackedFloat32Array(0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture22"), ExtResource("Texture22"), ExtResource("Texture22"), ExtResource("Texture22"), ExtResource("Texture22")]}
+
+tracks/136/type = "value"
+tracks/136/imported = false
+tracks/136/enabled = true
+tracks/136/path = NodePath("anim/peashooter_cheek:transform")
+tracks/136/interp = 0
+tracks/136/loop_wrap = true
+tracks/136/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.564241409, 0.073599815, 0, 0.564241409, 176.705541992, 163.017126465), Transform2D(0.70079565, 0, 0, 0.70079565, 178.505963135, 159.655963135), Transform2D(0.718307495, 0, 0, 0.718307495, 180.811132813, 158.161132812), Transform2D(0.735843182, 0, 0, 0.735843182, 183.066241455, 156.666241455), Transform2D(0.753343105, 0, 0, 0.753343105, 185.42144165, 155.07144165)]}
+
+tracks/137/type = "value"
+tracks/137/imported = false
+tracks/137/enabled = true
+tracks/137/path = NodePath("anim/peashooter_cheek:modulate")
+tracks/137/interp = 0
+tracks/137/loop_wrap = true
+tracks/137/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/138/type = "value"
+tracks/138/imported = false
+tracks/138/enabled = true
+tracks/138/path = NodePath("anim/peashooter_cheek:animation_visible")
+tracks/138/interp = 0
+tracks/138/loop_wrap = true
+tracks/138/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [false, true]}
+
+tracks/139/type = "value"
+tracks/139/imported = false
+tracks/139/enabled = true
+tracks/139/path = NodePath("anim/peashooter_cheek:z_index")
+tracks/139/interp = 0
+tracks/139/loop_wrap = true
+tracks/139/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [-4069, 16]}
+
+tracks/140/type = "value"
+tracks/140/imported = false
+tracks/140/enabled = true
+tracks/140/path = NodePath("anim/peashooter_collar:texture")
+tracks/140/interp = 0
+tracks/140/loop_wrap = true
+tracks/140/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02")]}
+
+tracks/141/type = "value"
+tracks/141/imported = false
+tracks/141/enabled = true
+tracks/141/path = NodePath("anim/peashooter_collar:transform")
+tracks/141/interp = 0
+tracks/141/loop_wrap = true
+tracks/141/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.734152454, 0.267154893, -0.267154893, 0.734152454, 179.506168587, 177.525398138), Transform2D(0.831091404, 0.231015682, -0.267183781, 0.733232498, 172.865045166, 178.255846405), Transform2D(0.927519798, 0.183129311, -0.267219543, 0.734090805, 166.125743103, 179.121385193), Transform2D(0.894021988, 0.19916296, -0.267148018, 0.733017921, 168.743403625, 178.768723297), Transform2D(0.860464573, 0.215625763, -0.267088413, 0.732827187, 171.311315918, 178.461445618), Transform2D(0.825893879, 0.23317337, -0.26704073, 0.732624531, 173.882836914, 177.950391388), Transform2D(0.792598724, 0.246667862, -0.267207623, 0.733232498, 176.400623322, 177.850750732), Transform2D(1.038122177, 0.262928009, -0.267004967, 0.732517242, 172.935667419, 177.196032715), Transform2D(0.938200951, 0.274801254, -0.266766548, 0.73171854, 175.686550903, 177.257050323), Transform2D(0.838947296, 0.285148621, -0.266981125, 0.732469559, 178.286679077, 177.267984009), Transform2D(0.803637505, 0.277733803, -0.266897678, 0.73223114, 180.910675812, 176.794923401), Transform2D(0.768351555, 0.272750854, -0.26705265, 0.732707977, 183.485427856, 176.160784912), Transform2D(0.734152454, 0.267154893, -0.267154893, 0.734152454, 186.256168587, 175.525398138)]}
+
+tracks/142/type = "value"
+tracks/142/imported = false
+tracks/142/enabled = true
+tracks/142/path = NodePath("anim/peashooter_collar:modulate")
+tracks/142/interp = 0
+tracks/142/loop_wrap = true
+tracks/142/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/143/type = "value"
+tracks/143/imported = false
+tracks/143/enabled = true
+tracks/143/path = NodePath("anim/peashooter_collar:animation_visible")
+tracks/143/interp = 0
+tracks/143/loop_wrap = true
+tracks/143/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/144/type = "value"
+tracks/144/imported = false
+tracks/144/enabled = true
+tracks/144/path = NodePath("anim/peashooter_collar:z_index")
+tracks/144/interp = 0
+tracks/144/loop_wrap = true
+tracks/144/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [4, 3]}
+
+tracks/145/type = "value"
+tracks/145/imported = false
+tracks/145/enabled = true
+tracks/145/path = NodePath("anim/peashooter_eye:transform")
+tracks/145/interp = 0
+tracks/145/loop_wrap = true
+tracks/145/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/146/type = "value"
+tracks/146/imported = false
+tracks/146/enabled = true
+tracks/146/path = NodePath("anim/peashooter_eye:modulate")
+tracks/146/interp = 0
+tracks/146/loop_wrap = true
+tracks/146/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/147/type = "value"
+tracks/147/imported = false
+tracks/147/enabled = true
+tracks/147/path = NodePath("anim/peashooter_eye:animation_visible")
+tracks/147/interp = 0
+tracks/147/loop_wrap = true
+tracks/147/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/148/type = "value"
+tracks/148/imported = false
+tracks/148/enabled = true
+tracks/148/path = NodePath("anim/peashooter_eye:z_index")
+tracks/148/interp = 0
+tracks/148/loop_wrap = true
+tracks/148/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4067]}
+
+tracks/149/type = "value"
+tracks/149/imported = false
+tracks/149/enabled = true
+tracks/149/path = NodePath("anim/peashooter_eye_2:transform")
+tracks/149/interp = 0
+tracks/149/loop_wrap = true
+tracks/149/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/150/type = "value"
+tracks/150/imported = false
+tracks/150/enabled = true
+tracks/150/path = NodePath("anim/peashooter_eye_2:modulate")
+tracks/150/interp = 0
+tracks/150/loop_wrap = true
+tracks/150/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/151/type = "value"
+tracks/151/imported = false
+tracks/151/enabled = true
+tracks/151/path = NodePath("anim/peashooter_eye_2:animation_visible")
+tracks/151/interp = 0
+tracks/151/loop_wrap = true
+tracks/151/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/152/type = "value"
+tracks/152/imported = false
+tracks/152/enabled = true
+tracks/152/path = NodePath("anim/peashooter_eye_2:z_index")
+tracks/152/interp = 0
+tracks/152/loop_wrap = true
+tracks/152/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4066]}
+
+tracks/153/type = "value"
+tracks/153/imported = false
+tracks/153/enabled = true
+tracks/153/path = NodePath("anim/peashooter_eye_closed:transform")
+tracks/153/interp = 0
+tracks/153/loop_wrap = true
+tracks/153/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/154/type = "value"
+tracks/154/imported = false
+tracks/154/enabled = true
+tracks/154/path = NodePath("anim/peashooter_eye_closed:modulate")
+tracks/154/interp = 0
+tracks/154/loop_wrap = true
+tracks/154/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/155/type = "value"
+tracks/155/imported = false
+tracks/155/enabled = true
+tracks/155/path = NodePath("anim/peashooter_eye_closed:animation_visible")
+tracks/155/interp = 0
+tracks/155/loop_wrap = true
+tracks/155/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/156/type = "value"
+tracks/156/imported = false
+tracks/156/enabled = true
+tracks/156/path = NodePath("anim/peashooter_eye_closed:z_index")
+tracks/156/interp = 0
+tracks/156/loop_wrap = true
+tracks/156/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4065]}
+
+tracks/157/type = "value"
+tracks/157/imported = false
+tracks/157/enabled = true
+tracks/157/path = NodePath("anim/peashooter_eye_closed_reverse:transform")
+tracks/157/interp = 0
+tracks/157/loop_wrap = true
+tracks/157/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/158/type = "value"
+tracks/158/imported = false
+tracks/158/enabled = true
+tracks/158/path = NodePath("anim/peashooter_eye_closed_reverse:modulate")
+tracks/158/interp = 0
+tracks/158/loop_wrap = true
+tracks/158/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/159/type = "value"
+tracks/159/imported = false
+tracks/159/enabled = true
+tracks/159/path = NodePath("anim/peashooter_eye_closed_reverse:animation_visible")
+tracks/159/interp = 0
+tracks/159/loop_wrap = true
+tracks/159/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/160/type = "value"
+tracks/160/imported = false
+tracks/160/enabled = true
+tracks/160/path = NodePath("anim/peashooter_eye_closed_reverse:z_index")
+tracks/160/interp = 0
+tracks/160/loop_wrap = true
+tracks/160/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4064]}
+
+tracks/161/type = "value"
+tracks/161/imported = false
+tracks/161/enabled = true
+tracks/161/path = NodePath("anim/peashooter_eye_lid:transform")
+tracks/161/interp = 0
+tracks/161/loop_wrap = true
+tracks/161/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/162/type = "value"
+tracks/162/imported = false
+tracks/162/enabled = true
+tracks/162/path = NodePath("anim/peashooter_eye_lid:modulate")
+tracks/162/interp = 0
+tracks/162/loop_wrap = true
+tracks/162/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/163/type = "value"
+tracks/163/imported = false
+tracks/163/enabled = true
+tracks/163/path = NodePath("anim/peashooter_eye_lid:animation_visible")
+tracks/163/interp = 0
+tracks/163/loop_wrap = true
+tracks/163/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/164/type = "value"
+tracks/164/imported = false
+tracks/164/enabled = true
+tracks/164/path = NodePath("anim/peashooter_eye_lid:z_index")
+tracks/164/interp = 0
+tracks/164/loop_wrap = true
+tracks/164/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4063]}
+
+tracks/165/type = "value"
+tracks/165/imported = false
+tracks/165/enabled = true
+tracks/165/path = NodePath("anim/peashooter_eye_lid_2:transform")
+tracks/165/interp = 0
+tracks/165/loop_wrap = true
+tracks/165/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/166/type = "value"
+tracks/166/imported = false
+tracks/166/enabled = true
+tracks/166/path = NodePath("anim/peashooter_eye_lid_2:modulate")
+tracks/166/interp = 0
+tracks/166/loop_wrap = true
+tracks/166/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/167/type = "value"
+tracks/167/imported = false
+tracks/167/enabled = true
+tracks/167/path = NodePath("anim/peashooter_eye_lid_2:animation_visible")
+tracks/167/interp = 0
+tracks/167/loop_wrap = true
+tracks/167/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/168/type = "value"
+tracks/168/imported = false
+tracks/168/enabled = true
+tracks/168/path = NodePath("anim/peashooter_eye_lid_2:z_index")
+tracks/168/interp = 0
+tracks/168/loop_wrap = true
+tracks/168/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4062]}
+
+tracks/169/type = "value"
+tracks/169/imported = false
+tracks/169/enabled = true
+tracks/169/path = NodePath("anim/peashooter_eye_lid_low:transform")
+tracks/169/interp = 0
+tracks/169/loop_wrap = true
+tracks/169/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/170/type = "value"
+tracks/170/imported = false
+tracks/170/enabled = true
+tracks/170/path = NodePath("anim/peashooter_eye_lid_low:modulate")
+tracks/170/interp = 0
+tracks/170/loop_wrap = true
+tracks/170/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/171/type = "value"
+tracks/171/imported = false
+tracks/171/enabled = true
+tracks/171/path = NodePath("anim/peashooter_eye_lid_low:animation_visible")
+tracks/171/interp = 0
+tracks/171/loop_wrap = true
+tracks/171/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/172/type = "value"
+tracks/172/imported = false
+tracks/172/enabled = true
+tracks/172/path = NodePath("anim/peashooter_eye_lid_low:z_index")
+tracks/172/interp = 0
+tracks/172/loop_wrap = true
+tracks/172/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4061]}
+
+tracks/173/type = "value"
+tracks/173/imported = false
+tracks/173/enabled = true
+tracks/173/path = NodePath("anim/peashooter_eye_lid_low_2:transform")
+tracks/173/interp = 0
+tracks/173/loop_wrap = true
+tracks/173/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/174/type = "value"
+tracks/174/imported = false
+tracks/174/enabled = true
+tracks/174/path = NodePath("anim/peashooter_eye_lid_low_2:modulate")
+tracks/174/interp = 0
+tracks/174/loop_wrap = true
+tracks/174/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/175/type = "value"
+tracks/175/imported = false
+tracks/175/enabled = true
+tracks/175/path = NodePath("anim/peashooter_eye_lid_low_2:animation_visible")
+tracks/175/interp = 0
+tracks/175/loop_wrap = true
+tracks/175/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/176/type = "value"
+tracks/176/imported = false
+tracks/176/enabled = true
+tracks/176/path = NodePath("anim/peashooter_eye_lid_low_2:z_index")
+tracks/176/interp = 0
+tracks/176/loop_wrap = true
+tracks/176/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4060]}
+
+tracks/177/type = "value"
+tracks/177/imported = false
+tracks/177/enabled = true
+tracks/177/path = NodePath("anim/peashooter_head_base:texture")
+tracks/177/interp = 0
+tracks/177/loop_wrap = true
+tracks/177/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05")]}
+
+tracks/178/type = "value"
+tracks/178/imported = false
+tracks/178/enabled = true
+tracks/178/path = NodePath("anim/peashooter_head_base:transform")
+tracks/178/interp = 0
+tracks/178/loop_wrap = true
+tracks/178/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 162.3, 132.95), Transform2D(0.74930191, 0, -0.021600723, 0.799930096, 156.738491821, 131.634246063), Transform2D(0.717353821, 0, -0.048267841, 0.817918777, 151.444817352, 130.320925903), Transform2D(0.725913048, 0, -0.035774708, 0.813400745, 152.620713043, 130.686829376), Transform2D(0.734448433, 0, -0.024783611, 0.808811188, 153.951979828, 131.002984619), Transform2D(0.74300766, 0, -0.01128912, 0.804126263, 155.074350739, 131.319475555), Transform2D(0.751566887, 0, -0.000560284, 0.79921484, 156.406456757, 131.686763763), Transform2D(0.760126114, 0, 0.007414818, 0.794136524, 157.89825592, 132.004639435), Transform2D(0.768685341, 0, 0.017893314, 0.788915157, 159.231243134, 132.423018646), Transform2D(0.777244568, 0, 0.030851364, 0.783538818, 160.405502319, 132.791943359), Transform2D(0.778567791, 0, 0.020503998, 0.782847404, 163.237267303, 132.194377136), Transform2D(0.779902935, 0, 0.010251999, 0.782108307, 166.118654633, 131.54697876), Transform2D(0.78125, 0, 0, 0.78125, 169.05, 130.95)]}
+
+tracks/179/type = "value"
+tracks/179/imported = false
+tracks/179/enabled = true
+tracks/179/path = NodePath("anim/peashooter_head_base:modulate")
+tracks/179/interp = 0
+tracks/179/loop_wrap = true
+tracks/179/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/180/type = "value"
+tracks/180/imported = false
+tracks/180/enabled = true
+tracks/180/path = NodePath("anim/peashooter_head_base:animation_visible")
+tracks/180/interp = 0
+tracks/180/loop_wrap = true
+tracks/180/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/181/type = "value"
+tracks/181/imported = false
+tracks/181/enabled = true
+tracks/181/path = NodePath("anim/peashooter_head_base:z_index")
+tracks/181/interp = 0
+tracks/181/loop_wrap = true
+tracks/181/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [6, 5]}
+
+tracks/182/type = "value"
+tracks/182/imported = false
+tracks/182/enabled = true
+tracks/182/path = NodePath("anim/peashooter_head_leaf:transform")
+tracks/182/interp = 0
+tracks/182/loop_wrap = true
+tracks/182/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/183/type = "value"
+tracks/183/imported = false
+tracks/183/enabled = true
+tracks/183/path = NodePath("anim/peashooter_head_leaf:modulate")
+tracks/183/interp = 0
+tracks/183/loop_wrap = true
+tracks/183/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/184/type = "value"
+tracks/184/imported = false
+tracks/184/enabled = true
+tracks/184/path = NodePath("anim/peashooter_head_leaf:animation_visible")
+tracks/184/interp = 0
+tracks/184/loop_wrap = true
+tracks/184/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/185/type = "value"
+tracks/185/imported = false
+tracks/185/enabled = true
+tracks/185/path = NodePath("anim/peashooter_head_leaf:z_index")
+tracks/185/interp = 0
+tracks/185/loop_wrap = true
+tracks/185/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4058]}
+
+tracks/186/type = "value"
+tracks/186/imported = false
+tracks/186/enabled = true
+tracks/186/path = NodePath("anim/peashooter_head_leaf_stem:transform")
+tracks/186/interp = 0
+tracks/186/loop_wrap = true
+tracks/186/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/187/type = "value"
+tracks/187/imported = false
+tracks/187/enabled = true
+tracks/187/path = NodePath("anim/peashooter_head_leaf_stem:modulate")
+tracks/187/interp = 0
+tracks/187/loop_wrap = true
+tracks/187/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/188/type = "value"
+tracks/188/imported = false
+tracks/188/enabled = true
+tracks/188/path = NodePath("anim/peashooter_head_leaf_stem:animation_visible")
+tracks/188/interp = 0
+tracks/188/loop_wrap = true
+tracks/188/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/189/type = "value"
+tracks/189/imported = false
+tracks/189/enabled = true
+tracks/189/path = NodePath("anim/peashooter_head_leaf_stem:z_index")
+tracks/189/interp = 0
+tracks/189/loop_wrap = true
+tracks/189/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4057]}
+
+tracks/190/type = "value"
+tracks/190/imported = false
+tracks/190/enabled = true
+tracks/190/path = NodePath("anim/peashooter_leaf:texture")
+tracks/190/interp = 0
+tracks/190/loop_wrap = true
+tracks/190/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00")]}
+
+tracks/191/type = "value"
+tracks/191/imported = false
+tracks/191/enabled = true
+tracks/191/path = NodePath("anim/peashooter_leaf:transform")
+tracks/191/interp = 0
+tracks/191/loop_wrap = true
+tracks/191/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.285434723, -0.419747829, 0.56078434, 0.381350517, 180.483679199, 225.398297119), Transform2D(0.264036655, -0.389778614, 0.603675842, 0.408923626, 179.628656006, 224.60098877), Transform2D(0.244832039, -0.360035896, 0.646913052, 0.439929962, 178.767132568, 223.795471191), Transform2D(0.247859955, -0.365900993, 0.638115406, 0.432264805, 178.981903076, 223.980108643), Transform2D(0.251889229, -0.371861458, 0.629508495, 0.42642355, 179.143621826, 224.160321045), Transform2D(0.255942345, -0.377833843, 0.620901585, 0.420582294, 179.255279541, 224.290563965), Transform2D(0.259971619, -0.38381815, 0.612294674, 0.414764881, 179.416998291, 224.470776367), Transform2D(0.264024734, -0.389778614, 0.603675842, 0.408911705, 179.578686523, 224.551019287), Transform2D(0.268065929, -0.395739079, 0.595057011, 0.403082371, 179.840405273, 224.781201172), Transform2D(0.272119045, -0.401723385, 0.5864501, 0.397264957, 179.952062988, 224.961413574), Transform2D(0.27616024, -0.40769577, 0.57785511, 0.391435623, 180.163720703, 225.091625977), Transform2D(0.280201435, -0.413644314, 0.569236279, 0.385594368, 180.325439453, 225.221807861), Transform2D(0.285434723, -0.419747829, 0.56078434, 0.381350517, 180.483679199, 225.398297119)]}
+
+tracks/192/type = "value"
+tracks/192/imported = false
+tracks/192/enabled = true
+tracks/192/path = NodePath("anim/peashooter_leaf:modulate")
+tracks/192/interp = 0
+tracks/192/loop_wrap = true
+tracks/192/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1)]}
+
+tracks/193/type = "value"
+tracks/193/imported = false
+tracks/193/enabled = true
+tracks/193/path = NodePath("anim/peashooter_leaf:animation_visible")
+tracks/193/interp = 0
+tracks/193/loop_wrap = true
+tracks/193/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/194/type = "value"
+tracks/194/imported = false
+tracks/194/enabled = true
+tracks/194/path = NodePath("anim/peashooter_leaf:z_index")
+tracks/194/interp = 0
+tracks/194/loop_wrap = true
+tracks/194/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [0]}
+
+tracks/195/type = "value"
+tracks/195/imported = false
+tracks/195/enabled = true
+tracks/195/path = NodePath("anim/peashooter_leaf_2:texture")
+tracks/195/interp = 0
+tracks/195/loop_wrap = true
+tracks/195/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00")]}
+
+tracks/196/type = "value"
+tracks/196/imported = false
+tracks/196/enabled = true
+tracks/196/path = NodePath("anim/peashooter_leaf_2:transform")
+tracks/196/interp = 0
+tracks/196/loop_wrap = true
+tracks/196/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(-0.563418865, -0.40564537, -0.385904312, 0.535964966, 197.330267334, 223.066381836), Transform2D(-0.514996052, -0.371646881, -0.404918194, 0.561094284, 197.504980469, 222.365014648), Transform2D(-0.468993187, -0.337672234, -0.424003601, 0.588846207, 197.736071777, 221.556994629), Transform2D(-0.477325916, -0.344455242, -0.420153141, 0.582194328, 197.697546387, 221.741387939), Transform2D(-0.486755371, -0.351238251, -0.416326523, 0.576925278, 197.661889648, 221.822241211), Transform2D(-0.496160984, -0.358057022, -0.412523746, 0.571656227, 197.62623291, 222.003186035), Transform2D(-0.505578518, -0.364840031, -0.40872097, 0.566363335, 197.590606689, 222.134100342), Transform2D(-0.515007973, -0.371646881, -0.404906273, 0.561094284, 197.504980469, 222.365014648), Transform2D(-0.524413586, -0.37842989, -0.401103497, 0.555801392, 197.51932373, 222.495928955), Transform2D(-0.53383112, -0.38523674, -0.39730072, 0.550532341, 197.48369751, 222.626843262), Transform2D(-0.543248653, -0.392019749, -0.393474102, 0.54526329, 197.448010254, 222.757696533), Transform2D(-0.552678108, -0.39883852, -0.389659405, 0.539982319, 197.362384033, 222.938671875), Transform2D(-0.563418865, -0.40564537, -0.385904312, 0.535964966, 197.330267334, 223.066381836)]}
+
+tracks/197/type = "value"
+tracks/197/imported = false
+tracks/197/enabled = true
+tracks/197/path = NodePath("anim/peashooter_leaf_2:modulate")
+tracks/197/interp = 0
+tracks/197/loop_wrap = true
+tracks/197/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1), Color(0.650980392, 0.650980392, 0.650980392, 1)]}
+
+tracks/198/type = "value"
+tracks/198/imported = false
+tracks/198/enabled = true
+tracks/198/path = NodePath("anim/peashooter_leaf_2:animation_visible")
+tracks/198/interp = 0
+tracks/198/loop_wrap = true
+tracks/198/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/199/type = "value"
+tracks/199/imported = false
+tracks/199/enabled = true
+tracks/199/path = NodePath("anim/peashooter_leaf_2:z_index")
+tracks/199/interp = 0
+tracks/199/loop_wrap = true
+tracks/199/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [1]}
+
+tracks/200/type = "value"
+tracks/200/imported = false
+tracks/200/enabled = true
+tracks/200/path = NodePath("anim/peashooter_leaf_3:texture")
+tracks/200/interp = 0
+tracks/200/loop_wrap = true
+tracks/200/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00")]}
+
+tracks/201/type = "value"
+tracks/201/imported = false
+tracks/201/enabled = true
+tracks/201/path = NodePath("anim/peashooter_leaf_3:transform")
+tracks/201/interp = 0
+tracks/201/loop_wrap = true
+tracks/201/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(-0.699090958, 0, 0, 0.934004784, 192.589672852, 215.808947754), Transform2D(-0.637936592, 0, 0, 0.959956646, 192.283117676, 215.192510986), Transform2D(-0.576782227, 0, 0, 0.985896587, 192.0265625, 214.676104736), Transform2D(-0.589001179, 0, 0, 0.980710983, 192.107843018, 214.789379883), Transform2D(-0.601243973, 0, 0, 0.975501537, 192.18918457, 214.952716064), Transform2D(-0.613474846, 0, 0, 0.970327854, 192.170495605, 215.015960693), Transform2D(-0.625705719, 0, 0, 0.96514225, 192.251806641, 215.12923584), Transform2D(-0.637936592, 0, 0, 0.959944725, 192.333117676, 215.292541504), Transform2D(-0.650167465, 0, 0, 0.954759121, 192.364428711, 215.35581665), Transform2D(-0.662398338, 0, 0, 0.949561596, 192.445739746, 215.469122314), Transform2D(-0.67461729, 0, 0, 0.944375992, 192.527020264, 215.632397461), Transform2D(-0.686860085, 0, 0, 0.939190388, 192.558361816, 215.745672607), Transform2D(-0.699090958, 0, 0, 0.934004784, 192.589672852, 215.808947754)]}
+
+tracks/202/type = "value"
+tracks/202/imported = false
+tracks/202/enabled = true
+tracks/202/path = NodePath("anim/peashooter_leaf_3:modulate")
+tracks/202/interp = 0
+tracks/202/loop_wrap = true
+tracks/202/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/203/type = "value"
+tracks/203/imported = false
+tracks/203/enabled = true
+tracks/203/path = NodePath("anim/peashooter_leaf_3:animation_visible")
+tracks/203/interp = 0
+tracks/203/loop_wrap = true
+tracks/203/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/204/type = "value"
+tracks/204/imported = false
+tracks/204/enabled = true
+tracks/204/path = NodePath("anim/peashooter_leaf_3:z_index")
+tracks/204/interp = 0
+tracks/204/loop_wrap = true
+tracks/204/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.133333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [25, 24, 25, 23]}
+
+tracks/205/type = "value"
+tracks/205/imported = false
+tracks/205/enabled = true
+tracks/205/path = NodePath("anim/peashooter_leaf_4:texture")
+tracks/205/interp = 0
+tracks/205/loop_wrap = true
+tracks/205/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00")]}
+
+tracks/206/type = "value"
+tracks/206/imported = false
+tracks/206/enabled = true
+tracks/206/path = NodePath("anim/peashooter_leaf_4:transform")
+tracks/206/interp = 0
+tracks/206/loop_wrap = true
+tracks/206/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 187.7, 217.05), Transform2D(0.699090958, 0, 0, 0.821948051, 187.760327148, 216.045812988), Transform2D(0.616919994, 0, 0, 0.862634182, 187.870684814, 215.091656494), Transform2D(0.633358955, 0, 0, 0.854492188, 187.828601074, 215.2625), Transform2D(0.649785995, 0, 0, 0.846362114, 187.786547852, 215.483312988), Transform2D(0.666224957, 0, 0, 0.838220119, 187.844464111, 215.654156494), Transform2D(0.682651997, 0, 0, 0.830078125, 187.802410889, 215.875), Transform2D(0.699090958, 0, 0, 0.821948051, 187.810327148, 216.045812988), Transform2D(0.715517998, 0, 0, 0.813806057, 187.818273926, 216.266656494), Transform2D(0.731945038, 0, 0, 0.805664062, 187.776220703, 216.4875), Transform2D(0.748383999, 0, 0, 0.797522068, 187.784136963, 216.658343506), Transform2D(0.764811039, 0, 0, 0.789391994, 187.74208374, 216.879156494), Transform2D(0.78125, 0, 0, 0.78125, 187.7, 217.05)]}
+
+tracks/207/type = "value"
+tracks/207/imported = false
+tracks/207/enabled = true
+tracks/207/path = NodePath("anim/peashooter_leaf_4:modulate")
+tracks/207/interp = 0
+tracks/207/loop_wrap = true
+tracks/207/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/208/type = "value"
+tracks/208/imported = false
+tracks/208/enabled = true
+tracks/208/path = NodePath("anim/peashooter_leaf_4:animation_visible")
+tracks/208/interp = 0
+tracks/208/loop_wrap = true
+tracks/208/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/209/type = "value"
+tracks/209/imported = false
+tracks/209/enabled = true
+tracks/209/path = NodePath("anim/peashooter_leaf_4:z_index")
+tracks/209/interp = 0
+tracks/209/loop_wrap = true
+tracks/209/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.133333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [26, 25, 26, 24]}
+
+tracks/210/type = "value"
+tracks/210/imported = false
+tracks/210/enabled = true
+tracks/210/path = NodePath("anim/peashooter_lips:texture")
+tracks/210/interp = 0
+tracks/210/loop_wrap = true
+tracks/210/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture16"), ExtResource("Texture16"), ExtResource("Texture16"), ExtResource("Texture16"), ExtResource("Texture16"), ExtResource("Texture16"), ExtResource("Texture16"), ExtResource("Texture16")]}
+
+tracks/211/type = "value"
+tracks/211/imported = false
+tracks/211/enabled = true
+tracks/211/path = NodePath("anim/peashooter_lips:transform")
+tracks/211/interp = 0
+tracks/211/loop_wrap = true
+tracks/211/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.837802887, 0, 0.026321411, 0.779283047, 223.430419922, 150.479079437), Transform2D(0.858771801, 0, 0.023686886, 0.903105736, 204.51707077, 146.398484802), Transform2D(0.871348381, 0, 0.021398067, 0.977516174, 193.24958725, 143.848400879), Transform2D(0.822341442, 0, 0.017178059, 0.757944584, 201.20162735, 150.244547272), Transform2D(0.78035593, 0, 0.015187263, 0.569748878, 208.036228943, 155.726832581), Transform2D(0.745344162, 0, 0.011241436, 0.412988663, 213.715825653, 160.34437561), Transform2D(0.7173419, 0, 0.008904934, 0.287544727, 218.287291718, 163.998938751), Transform2D(0.696349144, 0, 0.006532669, 0.193500519, 221.77494812, 166.73928833), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/212/type = "value"
+tracks/212/imported = false
+tracks/212/enabled = true
+tracks/212/path = NodePath("anim/peashooter_lips:modulate")
+tracks/212/interp = 0
+tracks/212/loop_wrap = true
+tracks/212/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/213/type = "value"
+tracks/213/imported = false
+tracks/213/enabled = true
+tracks/213/path = NodePath("anim/peashooter_lips:animation_visible")
+tracks/213/interp = 0
+tracks/213/loop_wrap = true
+tracks/213/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [true, false]}
+
+tracks/214/type = "value"
+tracks/214/imported = false
+tracks/214/enabled = true
+tracks/214/path = NodePath("anim/peashooter_lips:z_index")
+tracks/214/interp = 0
+tracks/214/loop_wrap = true
+tracks/214/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.133333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [22, 21, 22, -4052]}
+
+tracks/215/type = "value"
+tracks/215/imported = false
+tracks/215/enabled = true
+tracks/215/path = NodePath("anim/peashooter_lips_closed:texture")
+tracks/215/interp = 0
+tracks/215/loop_wrap = true
+tracks/215/keys = {"times": PackedFloat32Array(0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture21"), ExtResource("Texture21"), ExtResource("Texture21"), ExtResource("Texture21"), ExtResource("Texture21")]}
+
+tracks/216/type = "value"
+tracks/216/imported = false
+tracks/216/enabled = true
+tracks/216/path = NodePath("anim/peashooter_lips_closed:transform")
+tracks/216/interp = 0
+tracks/216/loop_wrap = true
+tracks/216/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1.911914349, 0, 0, 0.529837608, 221.127861786, 169.32752533), Transform2D(1.905143261, 0, 0, 0.920057297, 225.144762421, 167.253536987), Transform2D(1.904189587, 0, 0, 0.978124142, 227.297142792, 166.308602142), Transform2D(1.90320015, 0, 0, 1.036190987, 229.499612427, 165.213667297), Transform2D(1.902186871, 0, 0, 1.094245911, 231.552141571, 164.268762207)]}
+
+tracks/217/type = "value"
+tracks/217/imported = false
+tracks/217/enabled = true
+tracks/217/path = NodePath("anim/peashooter_lips_closed:modulate")
+tracks/217/interp = 0
+tracks/217/loop_wrap = true
+tracks/217/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/218/type = "value"
+tracks/218/imported = false
+tracks/218/enabled = true
+tracks/218/path = NodePath("anim/peashooter_lips_closed:animation_visible")
+tracks/218/interp = 0
+tracks/218/loop_wrap = true
+tracks/218/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [false, true]}
+
+tracks/219/type = "value"
+tracks/219/imported = false
+tracks/219/enabled = true
+tracks/219/path = NodePath("anim/peashooter_lips_closed:z_index")
+tracks/219/interp = 0
+tracks/219/loop_wrap = true
+tracks/219/keys = {"times": PackedFloat32Array(0, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [-4051, 21]}
+
+tracks/220/type = "value"
+tracks/220/imported = false
+tracks/220/enabled = true
+tracks/220/path = NodePath("anim/peashooter_lips_dimple:texture")
+tracks/220/interp = 0
+tracks/220/loop_wrap = true
+tracks/220/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.133333333, 0.166666667, 0.2, 0.233333333), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture19"), ExtResource("Texture19"), ExtResource("Texture19"), ExtResource("Texture19"), ExtResource("Texture19"), ExtResource("Texture19")]}
+
+tracks/221/type = "value"
+tracks/221/imported = false
+tracks/221/enabled = true
+tracks/221/path = NodePath("anim/peashooter_lips_dimple:transform")
+tracks/221/interp = 0
+tracks/221/loop_wrap = true
+tracks/221/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.751757622, -0.288820267, 0.340557098, 0.871658325, 201.403674316, 170.25793457), Transform2D(0.399053097, 0.053775311, -0.059854984, 0.464057922, 190.981652832, 178.974346924), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.56951046, 0, 0, 0.439715385, 182.692053223, 176.124328613), Transform2D(0.643026829, -0.078999996, 0.07404089, 0.600290298, 185.314306641, 173.815496826), Transform2D(0.704562664, -0.175857544, 0.187122822, 0.746750832, 187.417285156, 171.838513184), Transform2D(0.751757622, -0.288820267, 0.340557098, 0.871658325, 188.903674316, 170.25793457), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/222/type = "value"
+tracks/222/imported = false
+tracks/222/enabled = true
+tracks/222/path = NodePath("anim/peashooter_lips_dimple:modulate")
+tracks/222/interp = 0
+tracks/222/loop_wrap = true
+tracks/222/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/223/type = "value"
+tracks/223/imported = false
+tracks/223/enabled = true
+tracks/223/path = NodePath("anim/peashooter_lips_dimple:animation_visible")
+tracks/223/interp = 0
+tracks/223/loop_wrap = true
+tracks/223/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.133333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [true, false, true, false]}
+
+tracks/224/type = "value"
+tracks/224/imported = false
+tracks/224/enabled = true
+tracks/224/path = NodePath("anim/peashooter_lips_dimple:z_index")
+tracks/224/interp = 0
+tracks/224/loop_wrap = true
+tracks/224/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.133333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [17, -4050, 17, -4050]}
+
+tracks/225/type = "value"
+tracks/225/imported = false
+tracks/225/enabled = true
+tracks/225/path = NodePath("anim/peashooter_lips_dimple_2:texture")
+tracks/225/interp = 0
+tracks/225/loop_wrap = true
+tracks/225/keys = {"times": PackedFloat32Array(0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture19"), ExtResource("Texture19"), ExtResource("Texture19"), ExtResource("Texture19"), ExtResource("Texture19"), ExtResource("Texture19")]}
+
+tracks/226/type = "value"
+tracks/226/imported = false
+tracks/226/enabled = true
+tracks/226/path = NodePath("anim/peashooter_lips_dimple_2:transform")
+tracks/226/interp = 0
+tracks/226/loop_wrap = true
+tracks/226/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.390625, 0, 0, 0.390625, 221.3, 167.45), Transform2D(0.473821163, 0, 0, 0.473821163, 223.737017822, 167.087017822), Transform2D(0.806617737, 0, 0, 0.806617737, 226.685058594, 163.985058594), Transform2D(0.852835178, 0, 0, 0.852835178, 228.516741943, 162.666741943), Transform2D(0.899064541, 0, 0, 0.899064541, 230.398394775, 161.448394775), Transform2D(0.945281982, 0, 0, 0.945281982, 232.280078125, 160.130078125)]}
+
+tracks/227/type = "value"
+tracks/227/imported = false
+tracks/227/enabled = true
+tracks/227/path = NodePath("anim/peashooter_lips_dimple_2:modulate")
+tracks/227/interp = 0
+tracks/227/loop_wrap = true
+tracks/227/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/228/type = "value"
+tracks/228/imported = false
+tracks/228/enabled = true
+tracks/228/path = NodePath("anim/peashooter_lips_dimple_2:animation_visible")
+tracks/228/interp = 0
+tracks/228/loop_wrap = true
+tracks/228/keys = {"times": PackedFloat32Array(0, 0.233333333), "transitions": PackedFloat32Array(1.0, 1.0), "update": 1, "values": [false, true]}
+
+tracks/229/type = "value"
+tracks/229/imported = false
+tracks/229/enabled = true
+tracks/229/path = NodePath("anim/peashooter_lips_dimple_2:z_index")
+tracks/229/interp = 0
+tracks/229/loop_wrap = true
+tracks/229/keys = {"times": PackedFloat32Array(0, 0.233333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [-4049, 24, 22]}
+
+tracks/230/type = "value"
+tracks/230/imported = false
+tracks/230/enabled = true
+tracks/230/path = NodePath("anim/peashooter_mouth:texture")
+tracks/230/interp = 0
+tracks/230/loop_wrap = true
+tracks/230/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15")]}
+
+tracks/231/type = "value"
+tracks/231/imported = false
+tracks/231/enabled = true
+tracks/231/path = NodePath("anim/peashooter_mouth:transform")
+tracks/231/interp = 0
+tracks/231/loop_wrap = true
+tracks/231/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.837802887, 0, 0.026321411, 0.779283047, 215.937841797, 144.3050354), Transform2D(0.809371471, 0, 0.045442581, 0.859892368, 198.011676025, 141.398675537), Transform2D(0.792312622, 0, 0.060176849, 0.908136368, 187.117626953, 139.725170898), Transform2D(0.85413456, 0, 0.045609474, 0.796210766, 191.296655273, 144.061700439), Transform2D(0.907111168, 0, 0.034403801, 0.700294971, 194.83972168, 147.857244873), Transform2D(0.951290131, 0, 0.027608871, 0.620186329, 197.644018555, 151.012322998), Transform2D(0.986623764, 0, 0.0223279, 0.556087494, 199.91708374, 153.426416016), Transform2D(1.01313591, 0, 0.020110607, 0.507998466, 201.454888916, 155.299523926), Transform2D(1.014137268, 0, 0.019109249, 0.537490845, 204.804888916, 154.224023437), Transform2D(1.015162468, 0, 0.01989603, 0.567030907, 208.050250244, 153.198400879), Transform2D(1.015460491, 0, 0.018179417, 0.575840473, 210.153881836, 152.225848389), Transform2D(1.015734673, 0, 0.018405914, 0.584638119, 212.152600098, 151.253326416), Transform2D(1.016044617, 0, 0.020039082, 0.593459606, 213.897625732, 150.280743408)]}
+
+tracks/232/type = "value"
+tracks/232/imported = false
+tracks/232/enabled = true
+tracks/232/path = NodePath("anim/peashooter_mouth:modulate")
+tracks/232/interp = 0
+tracks/232/loop_wrap = true
+tracks/232/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/233/type = "value"
+tracks/233/imported = false
+tracks/233/enabled = true
+tracks/233/path = NodePath("anim/peashooter_mouth:animation_visible")
+tracks/233/interp = 0
+tracks/233/loop_wrap = true
+tracks/233/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/234/type = "value"
+tracks/234/imported = false
+tracks/234/enabled = true
+tracks/234/path = NodePath("anim/peashooter_mouth:z_index")
+tracks/234/interp = 0
+tracks/234/loop_wrap = true
+tracks/234/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.133333333, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0), "update": 1, "values": [21, 20, 21, 20]}
+
+tracks/235/type = "value"
+tracks/235/imported = false
+tracks/235/enabled = true
+tracks/235/path = NodePath("anim/peashooter_spit:transform")
+tracks/235/interp = 0
+tracks/235/loop_wrap = true
+tracks/235/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/236/type = "value"
+tracks/236/imported = false
+tracks/236/enabled = true
+tracks/236/path = NodePath("anim/peashooter_spit:modulate")
+tracks/236/interp = 0
+tracks/236/loop_wrap = true
+tracks/236/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/237/type = "value"
+tracks/237/imported = false
+tracks/237/enabled = true
+tracks/237/path = NodePath("anim/peashooter_spit:animation_visible")
+tracks/237/interp = 0
+tracks/237/loop_wrap = true
+tracks/237/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/238/type = "value"
+tracks/238/imported = false
+tracks/238/enabled = true
+tracks/238/path = NodePath("anim/peashooter_spit:z_index")
+tracks/238/interp = 0
+tracks/238/loop_wrap = true
+tracks/238/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4047]}
+
+tracks/239/type = "value"
+tracks/239/imported = false
+tracks/239/enabled = true
+tracks/239/path = NodePath("anim/peashooter_stem:texture")
+tracks/239/interp = 0
+tracks/239/loop_wrap = true
+tracks/239/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01")]}
+
+tracks/240/type = "value"
+tracks/240/imported = false
+tracks/240/enabled = true
+tracks/240/path = NodePath("anim/peashooter_stem:transform")
+tracks/240/interp = 0
+tracks/240/loop_wrap = true
+tracks/240/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 177.95, 188.7), Transform2D(0.78125, 0, 0.072968006, 0.784909725, 173.109654999, 188.375406647), Transform2D(0.78125, 0, 0.151491165, 0.78125, 167.83197937, 188.7), Transform2D(0.78125, 0, 0.127732754, 0.783109665, 169.491635895, 188.537503052), Transform2D(0.78125, 0, 0.103712082, 0.784754753, 171.15305481, 188.376448059), Transform2D(0.78125, 0, 0.079715252, 0.785672665, 172.814313507, 188.370279694), Transform2D(0.78125, 0, 0.055754185, 0.785851479, 174.525331879, 188.269078064), Transform2D(0.78125, 0, 0.034439564, 0.785207748, 175.968566132, 188.323403931), Transform2D(0.78125, 0, 0.010633469, 0.784015656, 177.628543091, 188.431414795), Transform2D(0.78125, 0, -0.011312962, 0.782096386, 179.126023102, 188.644312286), Transform2D(0.78125, 0, -0.060606003, 0.807356834, 180.957272339, 187.074562073), Transform2D(0.78125, 0, -0.116586685, 0.828945637, 183.433462524, 186.029485321), Transform2D(0.78125, 0, -0.173854828, 0.847482681, 186.018304443, 185.004916382)]}
+
+tracks/241/type = "value"
+tracks/241/imported = false
+tracks/241/enabled = true
+tracks/241/path = NodePath("anim/peashooter_stem:modulate")
+tracks/241/interp = 0
+tracks/241/loop_wrap = true
+tracks/241/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/242/type = "value"
+tracks/242/imported = false
+tracks/242/enabled = true
+tracks/242/path = NodePath("anim/peashooter_stem:animation_visible")
+tracks/242/interp = 0
+tracks/242/loop_wrap = true
+tracks/242/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/243/type = "value"
+tracks/243/imported = false
+tracks/243/enabled = true
+tracks/243/path = NodePath("anim/peashooter_stem:z_index")
+tracks/243/interp = 0
+tracks/243/loop_wrap = true
+tracks/243/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [2]}
+
+tracks/244/type = "value"
+tracks/244/imported = false
+tracks/244/enabled = true
+tracks/244/path = NodePath("anim/peashooter_stem_pea:texture")
+tracks/244/interp = 0
+tracks/244/loop_wrap = true
+tracks/244/keys = {"times": PackedFloat32Array(0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture18"), ExtResource("Texture18"), ExtResource("Texture18"), ExtResource("Texture18"), ExtResource("Texture18"), ExtResource("Texture18")]}
+
+tracks/245/type = "value"
+tracks/245/imported = false
+tracks/245/enabled = true
+tracks/245/path = NodePath("anim/peashooter_stem_pea:transform")
+tracks/245/interp = 0
+tracks/245/loop_wrap = true
+tracks/245/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(0.446653366, -0.115227699, 0.115227699, 0.446653366, 179.411584473, 221.601550293), Transform2D(0.499749184, -0.134527683, 0.134527683, 0.499749184, 174.676251221, 212.565032959), Transform2D(0.552463531, -0.158071518, 0.158071518, 0.552463531, 169.731030273, 203.640356445), Transform2D(0.602924824, -0.087487698, 0.087487698, 0.602924824, 170.882543945, 196.030480957), Transform2D(0.644361973, -0.005757809, 0.005757809, 0.644361973, 172.485693359, 188.36517334), Transform2D(0.674033165, 0.084710121, -0.084710121, 0.674033165, 174.991333008, 181.057617188), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/246/type = "value"
+tracks/246/imported = false
+tracks/246/enabled = true
+tracks/246/path = NodePath("anim/peashooter_stem_pea:modulate")
+tracks/246/interp = 0
+tracks/246/loop_wrap = true
+tracks/246/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/247/type = "value"
+tracks/247/imported = false
+tracks/247/enabled = true
+tracks/247/path = NodePath("anim/peashooter_stem_pea:animation_visible")
+tracks/247/interp = 0
+tracks/247/loop_wrap = true
+tracks/247/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [false, true, false]}
+
+tracks/248/type = "value"
+tracks/248/imported = false
+tracks/248/enabled = true
+tracks/248/path = NodePath("anim/peashooter_stem_pea:z_index")
+tracks/248/interp = 0
+tracks/248/loop_wrap = true
+tracks/248/keys = {"times": PackedFloat32Array(0, 0.066666667, 0.266666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0), "update": 1, "values": [-4045, 3, -4045]}
