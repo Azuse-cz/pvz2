@@ -15,3 +15,6 @@ __pycache__/
 *.tmp
 *.preinject
 *.pre_c16
+
+# 输出模式验证的临时目录
+tests/_modes/
