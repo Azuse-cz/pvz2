@@ -626,7 +626,7 @@
       "node": "ground_swatch",
       "parent_gate": null,
       "part_id": "p_f2b86fa5dc",
-      "target_path": "anim/ground_swatch",
+      "target_path": "anim/Ground/ground_swatch",
       "textures": [
         "res://assets/art/zombie_tutorial/textures/zombie_tutorial_135x8.png"
       ]
@@ -654,7 +654,7 @@
       "node": "ground_swatch_plane",
       "parent_gate": null,
       "part_id": "p_d5c60f373a",
-      "target_path": "anim/ground_swatch_plane",
+      "target_path": "anim/Ground/ground_swatch_plane",
       "textures": [
         "res://assets/art/zombie_tutorial/textures/zombie_tutorial_6x6.png"
       ]
@@ -2113,7 +2113,7 @@
     }
   ],
   "scene_path": "res://assets/art/zombie_tutorial/zombie_tutorial.tscn",
-  "scene_sha256": "19331abde172b7a1722e386fe6a52a468a618045ab475c394898cbc5aac4e524",
+  "scene_sha256": "e9a17ffcf009e026c7ced0c8e9f117590e35236f68cc647b222a18e4be9651aa",
   "sprite_parent": "anim",
   "texture_index": {
     "res://assets/art/zombie_tutorial/textures/zombie_tutorial_108x113.png": [

@@ -1710,7 +1710,7 @@
       "textures": [
         "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_135x8.png"
       ],
-      "target_path": "anim/ground_swatch",
+      "target_path": "anim/Ground/ground_swatch",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1738,7 +1738,7 @@
       "textures": [
         "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_6x6.png"
       ],
-      "target_path": "anim/ground_swatch_plane",
+      "target_path": "anim/Ground/ground_swatch_plane",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -4720,6 +4720,5 @@
       "p_a923bf1e06"
     ]
   },
-  "scene_sha256": "2d901f2ac52b7982d757e17823b7237fc53ae172b6c94d684d01dfc8db08540c",
-  "scene_path": "res://assets/art/tutorial_gargantuar/tutorial_gargantuar.tscn"
+  "scene_sha256": "90c7e70abf2ffd27516a786ec675ce4cb09fe8f34dba12260a8e99c836a9091d"
 }
