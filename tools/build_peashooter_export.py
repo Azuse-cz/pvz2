@@ -27,11 +27,15 @@ def sha256(path: Path) -> str:
 
 def find_target(project: Path, stem: str, min_bytes: int) -> Path:
     exported = project / '.godot' / 'exported'
-    candidates = [p for p in exported.rglob(f'*{stem}.scn')
-                  if p.is_file() and p.stat().st_size >= min_bytes]
+    # 必须精确匹配 `<something>-<stem>.scn`：模糊匹配会把 peashooter_bad.scn /
+    # peashooter_original.scn 这类测试夹具算进来，再按体积取最大就会盖错哈希。
+    candidates = [p for p in exported.rglob('*.scn')
+                  if p.is_file()
+                  and p.name.endswith(f'-{stem}.scn')
+                  and p.stat().st_size >= min_bytes]
     if not candidates:
         raise RuntimeError(f'no exported .scn >= {min_bytes} bytes for {stem}')
-    return max(candidates, key=lambda p: p.stat().st_size)
+    return max(candidates, key=lambda p: p.stat().st_mtime)
 
 
 def export(godot: Path, project: Path, preset: str, out: Path, log: Path) -> None:
