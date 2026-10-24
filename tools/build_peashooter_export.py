@@ -104,7 +104,7 @@ def main() -> int:
         hash1 = sha256(target1)
         manifest['export_scene_sha256'] = hash1
         tmp = manifest_path.with_suffix(manifest_path.suffix + '.tmp')
-        tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        tmp.write_bytes((json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
         os.replace(tmp, manifest_path)
 
         export(godot, project, args.preset, built, staging / 'pass2.log')

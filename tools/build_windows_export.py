@@ -94,8 +94,8 @@ def main() -> int:
             if old and old != h and not args.restamp:
                 raise RuntimeError(f'{s["name"]}: stale export_scene_sha256 {old} != {h}; use --restamp only for an intentional scene change')
             s['data']['export_scene_sha256'] = h
-            s['manifest'].write_text(json.dumps(s['data'], ensure_ascii=False, indent=2) + '\n',
-                                     encoding='utf-8')
+            s['manifest'].write_bytes(
+                (json.dumps(s['data'], ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
             hashes[s['name']] = h
 
         export(godot, project, args.preset, staging / 'pass2.exe', staging / 'pass2.log')
