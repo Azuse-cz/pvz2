@@ -1,0 +1,1849 @@
+{
+  "version": 2,
+  "asset": "BLOOMERANG",
+  "asset_slug": "bloomerang",
+  "sprite_parent": "anim",
+  "parts": [
+    {
+      "part_id": "p_02efe1f24e",
+      "node": "bloomerang_middle_boomerang",
+      "label": "bloomerang middle boomerang",
+      "members": [
+        {
+          "main_layer": "226",
+          "inner_path": "bloomerang middle boomerang.layer0(image_15)"
+        },
+        {
+          "main_layer": "242",
+          "inner_path": "bloomerang middle boomerang.layer0(image_15)"
+        },
+        {
+          "main_layer": "243",
+          "inner_path": "bloomerang middle boomerang.layer0(image_15)"
+        },
+        {
+          "main_layer": "229",
+          "inner_path": "bloomerang middle boomerang.layer0(image_15)"
+        },
+        {
+          "main_layer": "230",
+          "inner_path": "bloomerang middle boomerang.layer0(image_15)"
+        },
+        {
+          "main_layer": "248",
+          "inner_path": "bloomerang middle boomerang.layer0(image_15)"
+        },
+        {
+          "main_layer": "249",
+          "inner_path": "bloomerang middle boomerang.layer0(image_15)"
+        },
+        {
+          "main_layer": "232",
+          "inner_path": "bloomerang middle boomerang.layer0(image_15)"
+        },
+        {
+          "main_layer": "246",
+          "inner_path": "bloomerang middle boomerang.layer0(image_15)"
+        },
+        {
+          "main_layer": "250",
+          "inner_path": "bloomerang middle boomerang.layer0(image_15)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 233,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_25x48.png"
+      ],
+      "target_path": "anim/bloomerang_middle_boomerang",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_19f296feb3",
+      "node": "bloomerang_back_left_boomerang",
+      "label": "bloomerang_back_left_boomerang",
+      "members": [
+        {
+          "main_layer": "99",
+          "inner_path": "bloomerang_back_left_boomerang.layer0(image_6)"
+        },
+        {
+          "main_layer": "100",
+          "inner_path": "bloomerang_back_left_boomerang.layer0(image_6)"
+        },
+        {
+          "main_layer": "107",
+          "inner_path": "bloomerang_back_left_boomerang.layer0(image_6)"
+        },
+        {
+          "main_layer": "108",
+          "inner_path": "bloomerang_back_left_boomerang.layer0(image_6)"
+        },
+        {
+          "main_layer": "109",
+          "inner_path": "bloomerang_back_left_boomerang.layer0(image_6)"
+        },
+        {
+          "main_layer": "165",
+          "inner_path": "bloomerang_back_left_boomerang.layer0(image_6)"
+        },
+        {
+          "main_layer": "131",
+          "inner_path": "bloomerang_back_left_boomerang.layer0(image_6)"
+        },
+        {
+          "main_layer": "110",
+          "inner_path": "bloomerang_back_left_boomerang.layer0(image_6)"
+        },
+        {
+          "main_layer": "158",
+          "inner_path": "bloomerang_back_left_boomerang.layer0(image_6)"
+        },
+        {
+          "main_layer": "159",
+          "inner_path": "bloomerang_back_left_boomerang.layer0(image_6)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 233,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_36x52.png"
+      ],
+      "target_path": "anim/bloomerang_back_left_boomerang",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_a086f9dbf1",
+      "node": "bloomerang_back_right_boomerang",
+      "label": "bloomerang_back_right_boomerang",
+      "members": [
+        {
+          "main_layer": "112",
+          "inner_path": "bloomerang_back_right_boomerang.layer0(image_7)"
+        },
+        {
+          "main_layer": "113",
+          "inner_path": "bloomerang_back_right_boomerang.layer0(image_7)"
+        },
+        {
+          "main_layer": "114",
+          "inner_path": "bloomerang_back_right_boomerang.layer0(image_7)"
+        },
+        {
+          "main_layer": "115",
+          "inner_path": "bloomerang_back_right_boomerang.layer0(image_7)"
+        },
+        {
+          "main_layer": "116",
+          "inner_path": "bloomerang_back_right_boomerang.layer0(image_7)"
+        },
+        {
+          "main_layer": "177",
+          "inner_path": "bloomerang_back_right_boomerang.layer0(image_7)"
+        },
+        {
+          "main_layer": "155",
+          "inner_path": "bloomerang_back_right_boomerang.layer0(image_7)"
+        },
+        {
+          "main_layer": "132",
+          "inner_path": "bloomerang_back_right_boomerang.layer0(image_7)"
+        },
+        {
+          "main_layer": "170",
+          "inner_path": "bloomerang_back_right_boomerang.layer0(image_7)"
+        },
+        {
+          "main_layer": "171",
+          "inner_path": "bloomerang_back_right_boomerang.layer0(image_7)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 233,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_36x52_2.png"
+      ],
+      "target_path": "anim/bloomerang_back_right_boomerang",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_e1cae5bbea",
+      "node": "bloomerang_backleaf",
+      "label": "bloomerang_backleaf",
+      "members": [
+        {
+          "main_layer": "0",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "1",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "18",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "19",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "20",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "21",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "22",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "23",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 274,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_22x17.png"
+      ],
+      "target_path": "anim/bloomerang_backleaf",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_eeabbc5d57",
+      "node": "bloomerang_backleaf_2",
+      "label": "bloomerang_backleaf",
+      "members": [
+        {
+          "main_layer": "16",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "17",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "2",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "3",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "4",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "5",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "6",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        },
+        {
+          "main_layer": "7",
+          "inner_path": "bloomerang_backleaf.layer0(image_0)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 274,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_22x17.png"
+      ],
+      "target_path": "anim/bloomerang_backleaf_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_bace80dff0",
+      "node": "bloomerang_body",
+      "label": "bloomerang_body",
+      "members": [
+        {
+          "main_layer": "24",
+          "inner_path": "bloomerang_body.layer0(image_2)"
+        },
+        {
+          "main_layer": "25",
+          "inner_path": "bloomerang_body.layer0(image_2)"
+        },
+        {
+          "main_layer": "26",
+          "inner_path": "bloomerang_body.layer0(image_2)"
+        },
+        {
+          "main_layer": "27",
+          "inner_path": "bloomerang_body.layer0(image_2)"
+        },
+        {
+          "main_layer": "28",
+          "inner_path": "bloomerang_body.layer0(image_2)"
+        },
+        {
+          "main_layer": "29",
+          "inner_path": "bloomerang_body.layer0(image_2)"
+        },
+        {
+          "main_layer": "30",
+          "inner_path": "bloomerang_body.layer0(image_2)"
+        },
+        {
+          "main_layer": "31",
+          "inner_path": "bloomerang_body.layer0(image_2)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 274,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_51x88.png"
+      ],
+      "target_path": "anim/bloomerang_body",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_76cd4d8a6b",
+      "node": "bloomerang_bud_raw",
+      "label": "bloomerang_bud_raw",
+      "members": [
+        {
+          "main_layer": "193",
+          "inner_path": "bloomerang_bud.layer0(sprite_9)/bloomerang_bud_raw.layer0(image_9)"
+        },
+        {
+          "main_layer": "194",
+          "inner_path": "bloomerang_bud.layer0(sprite_9)/bloomerang_bud_raw.layer0(image_9)"
+        },
+        {
+          "main_layer": "195",
+          "inner_path": "bloomerang_bud.layer0(sprite_9)/bloomerang_bud_raw.layer0(image_9)"
+        },
+        {
+          "main_layer": "196",
+          "inner_path": "bloomerang_bud.layer0(sprite_9)/bloomerang_bud_raw.layer0(image_9)"
+        },
+        {
+          "main_layer": "223",
+          "inner_path": "bloomerang_bud.layer0(sprite_9)/bloomerang_bud_raw.layer0(image_9)"
+        },
+        {
+          "main_layer": "207",
+          "inner_path": "bloomerang_bud.layer0(sprite_9)/bloomerang_bud_raw.layer0(image_9)"
+        },
+        {
+          "main_layer": "199",
+          "inner_path": "bloomerang_bud.layer0(sprite_9)/bloomerang_bud_raw.layer0(image_9)"
+        },
+        {
+          "main_layer": "217",
+          "inner_path": "bloomerang_bud.layer0(sprite_9)/bloomerang_bud_raw.layer0(image_9)"
+        },
+        {
+          "main_layer": "218",
+          "inner_path": "bloomerang_bud.layer0(sprite_9)/bloomerang_bud_raw.layer0(image_9)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 240,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_49x40.png"
+      ],
+      "target_path": "anim/bloomerang_bud_raw",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_7e13c0a4e1",
+      "node": "bloomerang_budsmear",
+      "label": "bloomerang_budsmear",
+      "members": [
+        {
+          "main_layer": "212",
+          "inner_path": "bloomerang_budsmear.layer0(image_19)"
+        },
+        {
+          "main_layer": "166",
+          "inner_path": "bloomerang_budsmear.layer0(image_19)"
+        },
+        {
+          "main_layer": "169",
+          "inner_path": "bloomerang_budsmear.layer0(image_19)"
+        },
+        {
+          "main_layer": "247",
+          "inner_path": "bloomerang_budsmear.layer0(image_19)"
+        }
+      ],
+      "active_frames": [
+        70,
+        268
+      ],
+      "active_frame_count": 50,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_42x36.png"
+      ],
+      "target_path": "anim/bloomerang_budsmear",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_2749c3d9ac",
+      "node": "bloomerang_eye",
+      "label": "bloomerang_eye",
+      "members": [
+        {
+          "main_layer": "48",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "49",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "50",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "51",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "52",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "58",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "59",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "60",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "53",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "61",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "62",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "63",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "64",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "54",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "56",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "57",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 235,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_10x21.png"
+      ],
+      "target_path": "anim/bloomerang_eye",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_83496bb88f",
+      "node": "bloomerang_eye_2",
+      "label": "bloomerang_eye",
+      "members": [
+        {
+          "main_layer": "66",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "67",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "68",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "69",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "70",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "75",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "76",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "77",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "71",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "78",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "79",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "80",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "81",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "72",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "73",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        },
+        {
+          "main_layer": "74",
+          "inner_path": "bloomerang_eye.layer0(image_4)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 235,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_10x21.png"
+      ],
+      "target_path": "anim/bloomerang_eye_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_a2eb725add",
+      "node": "bloomerang_eye_closed",
+      "label": "bloomerang_eye_closed",
+      "members": [
+        {
+          "main_layer": "55",
+          "inner_path": "bloomerang_eye_closed.layer0(image_21)"
+        },
+        {
+          "main_layer": "87",
+          "inner_path": "bloomerang_eye_closed.layer0(image_21)"
+        }
+      ],
+      "active_frames": [
+        224,
+        261
+      ],
+      "active_frame_count": 32,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_9x6.png"
+      ],
+      "target_path": "anim/bloomerang_eye_closed",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_b66f27389d",
+      "node": "bloomerang_eye_closed_2",
+      "label": "bloomerang_eye_closed",
+      "members": [
+        {
+          "main_layer": "65",
+          "inner_path": "bloomerang_eye_closed.layer0(image_21)"
+        },
+        {
+          "main_layer": "90",
+          "inner_path": "bloomerang_eye_closed.layer0(image_21)"
+        }
+      ],
+      "active_frames": [
+        224,
+        261
+      ],
+      "active_frame_count": 32,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_9x6.png"
+      ],
+      "target_path": "anim/bloomerang_eye_closed_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_0f0c2d1331",
+      "node": "bloomerang_front_left_boomerang",
+      "label": "bloomerang_front_left_boomerang",
+      "members": [
+        {
+          "main_layer": "219",
+          "inner_path": "bloomerang_front_left_boomerang.layer0(image_14)"
+        },
+        {
+          "main_layer": "236",
+          "inner_path": "bloomerang_front_left_boomerang.layer0(image_14)"
+        },
+        {
+          "main_layer": "237",
+          "inner_path": "bloomerang_front_left_boomerang.layer0(image_14)"
+        },
+        {
+          "main_layer": "221",
+          "inner_path": "bloomerang_front_left_boomerang.layer0(image_14)"
+        },
+        {
+          "main_layer": "222",
+          "inner_path": "bloomerang_front_left_boomerang.layer0(image_14)"
+        },
+        {
+          "main_layer": "244",
+          "inner_path": "bloomerang_front_left_boomerang.layer0(image_14)"
+        },
+        {
+          "main_layer": "245",
+          "inner_path": "bloomerang_front_left_boomerang.layer0(image_14)"
+        },
+        {
+          "main_layer": "224",
+          "inner_path": "bloomerang_front_left_boomerang.layer0(image_14)"
+        },
+        {
+          "main_layer": "240",
+          "inner_path": "bloomerang_front_left_boomerang.layer0(image_14)"
+        },
+        {
+          "main_layer": "241",
+          "inner_path": "bloomerang_front_left_boomerang.layer0(image_14)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 233,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_41x45_2.png"
+      ],
+      "target_path": "anim/bloomerang_front_left_boomerang",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_58642b948d",
+      "node": "bloomerang_front_right_boomerang",
+      "label": "bloomerang_front_right_boomerang",
+      "members": [
+        {
+          "main_layer": "211",
+          "inner_path": "bloomerang_front_right_boomerang.layer0(image_13)"
+        },
+        {
+          "main_layer": "227",
+          "inner_path": "bloomerang_front_right_boomerang.layer0(image_13)"
+        },
+        {
+          "main_layer": "228",
+          "inner_path": "bloomerang_front_right_boomerang.layer0(image_13)"
+        },
+        {
+          "main_layer": "213",
+          "inner_path": "bloomerang_front_right_boomerang.layer0(image_13)"
+        },
+        {
+          "main_layer": "214",
+          "inner_path": "bloomerang_front_right_boomerang.layer0(image_13)"
+        },
+        {
+          "main_layer": "238",
+          "inner_path": "bloomerang_front_right_boomerang.layer0(image_13)"
+        },
+        {
+          "main_layer": "239",
+          "inner_path": "bloomerang_front_right_boomerang.layer0(image_13)"
+        },
+        {
+          "main_layer": "216",
+          "inner_path": "bloomerang_front_right_boomerang.layer0(image_13)"
+        },
+        {
+          "main_layer": "233",
+          "inner_path": "bloomerang_front_right_boomerang.layer0(image_13)"
+        },
+        {
+          "main_layer": "235",
+          "inner_path": "bloomerang_front_right_boomerang.layer0(image_13)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 233,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_41x45.png"
+      ],
+      "target_path": "anim/bloomerang_front_right_boomerang",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_3bdbdd5c54",
+      "node": "bloomerang_frontleft_leaf",
+      "label": "bloomerang_frontleft_leaf",
+      "members": [
+        {
+          "main_layer": "82",
+          "inner_path": "bloomerang_frontleft_leaf.layer0(image_5)"
+        },
+        {
+          "main_layer": "83",
+          "inner_path": "bloomerang_frontleft_leaf.layer0(image_5)"
+        },
+        {
+          "main_layer": "84",
+          "inner_path": "bloomerang_frontleft_leaf.layer0(image_5)"
+        },
+        {
+          "main_layer": "85",
+          "inner_path": "bloomerang_frontleft_leaf.layer0(image_5)"
+        },
+        {
+          "main_layer": "88",
+          "inner_path": "bloomerang_frontleft_leaf.layer0(image_5)"
+        },
+        {
+          "main_layer": "86",
+          "inner_path": "bloomerang_frontleft_leaf.layer0(image_5)"
+        },
+        {
+          "main_layer": "89",
+          "inner_path": "bloomerang_frontleft_leaf.layer0(image_5)"
+        },
+        {
+          "main_layer": "96",
+          "inner_path": "bloomerang_frontleft_leaf.layer0(image_5)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 274,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_35x22.png"
+      ],
+      "target_path": "anim/bloomerang_frontleft_leaf",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_8428cdf92c",
+      "node": "bloomerang_midfront_leaf",
+      "label": "bloomerang_midfront_leaf",
+      "members": [
+        {
+          "main_layer": "8",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "9",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "10",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "11",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "12",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "13",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "14",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "111",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 274,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_34x22.png"
+      ],
+      "target_path": "anim/bloomerang_midfront_leaf",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_ece7608166",
+      "node": "bloomerang_midfront_leaf_2",
+      "label": "bloomerang_midfront_leaf",
+      "members": [
+        {
+          "main_layer": "91",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "92",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "93",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "94",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "97",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "95",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "98",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        },
+        {
+          "main_layer": "15",
+          "inner_path": "bloomerang_midfront_leaf.layer0(image_1)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 274,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_34x22.png"
+      ],
+      "target_path": "anim/bloomerang_midfront_leaf_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_e9b00b4c51",
+      "node": "bloomerang_mouth",
+      "label": "bloomerang_mouth",
+      "members": [
+        {
+          "main_layer": "32",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "33",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "34",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "35",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "36",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "41",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "42",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "43",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "38",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "44",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "45",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "46",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "47",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        },
+        {
+          "main_layer": "40",
+          "inner_path": "bloomerang_mouth.layer0(image_3)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 266,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_15x12.png"
+      ],
+      "target_path": "anim/bloomerang_mouth",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_2b7af743f7",
+      "node": "bloomerang_side_boomerang",
+      "label": "bloomerang_side_boomerang",
+      "members": [
+        {
+          "main_layer": "149",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "150",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "151",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "152",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "153",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "188",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "167",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "156",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "181",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "182",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 233,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_61x47.png"
+      ],
+      "target_path": "anim/bloomerang_side_boomerang",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_6f67fe83a2",
+      "node": "bloomerang_side_boomerang_2",
+      "label": "bloomerang_side_boomerang",
+      "members": [
+        {
+          "main_layer": "160",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "161",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "162",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "163",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "164",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "197",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "178",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "168",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "191",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "192",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 233,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_61x47.png"
+      ],
+      "target_path": "anim/bloomerang_side_boomerang_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_26ff932e33",
+      "node": "bloomerang_side_boomerang_3",
+      "label": "bloomerang_side_boomerang",
+      "members": [
+        {
+          "main_layer": "172",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "173",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "174",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "175",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "176",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "206",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "189",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "179",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "200",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "201",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 233,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_61x47.png"
+      ],
+      "target_path": "anim/bloomerang_side_boomerang_3",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_231af983ed",
+      "node": "bloomerang_side_boomerang_4",
+      "label": "bloomerang_side_boomerang",
+      "members": [
+        {
+          "main_layer": "183",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "184",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "185",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "186",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "187",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "215",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "198",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "190",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "209",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        },
+        {
+          "main_layer": "210",
+          "inner_path": "bloomerang_side_boomerang.layer0(image_8)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 233,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_61x47.png"
+      ],
+      "target_path": "anim/bloomerang_side_boomerang_4",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_19e38b3222",
+      "node": "bloomerang_spin_bud",
+      "label": "bloomerang_spin_bud",
+      "members": [
+        {
+          "main_layer": "203",
+          "inner_path": "bloomerang_spin_bud.layer0(image_18)"
+        },
+        {
+          "main_layer": "154",
+          "inner_path": "bloomerang_spin_bud.layer0(image_18)"
+        },
+        {
+          "main_layer": "157",
+          "inner_path": "bloomerang_spin_bud.layer0(image_18)"
+        }
+      ],
+      "active_frames": [
+        70,
+        215
+      ],
+      "active_frame_count": 40,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_54x35.png"
+      ],
+      "target_path": "anim/bloomerang_spin_bud",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_a7feefc294",
+      "node": "bloomerang_spinstreak",
+      "label": "bloomerang_spinstreak",
+      "members": [
+        {
+          "main_layer": "37",
+          "inner_path": "bloomerang_spinstreak.layer0(image_20)"
+        },
+        {
+          "main_layer": "39",
+          "inner_path": "bloomerang_spinstreak.layer0(image_20)"
+        }
+      ],
+      "active_frames": [
+        154,
+        215
+      ],
+      "active_frame_count": 33,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_40x22.png"
+      ],
+      "target_path": "anim/bloomerang_spinstreak",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_e312764170",
+      "node": "custom_01",
+      "label": "custom_01",
+      "members": [
+        {
+          "main_layer": "202",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer2(sprite_13)/custom_01.layer0(image_12)"
+        },
+        {
+          "main_layer": "220",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer2(sprite_13)/custom_01.layer0(image_12)"
+        },
+        {
+          "main_layer": "204",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer2(sprite_13)/custom_01.layer0(image_12)"
+        },
+        {
+          "main_layer": "205",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer2(sprite_13)/custom_01.layer0(image_12)"
+        },
+        {
+          "main_layer": "231",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer2(sprite_13)/custom_01.layer0(image_12)"
+        },
+        {
+          "main_layer": "208",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer2(sprite_13)/custom_01.layer0(image_12)"
+        },
+        {
+          "main_layer": "180",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer2(sprite_13)/custom_01.layer0(image_12)"
+        },
+        {
+          "main_layer": "225",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer2(sprite_13)/custom_01.layer0(image_12)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 274,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_57x51.png"
+      ],
+      "target_path": "anim/custom_01",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_44dc4a7fb9",
+      "node": "custom_02",
+      "label": "custom_02",
+      "members": [
+        {
+          "main_layer": "202",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer1(sprite_12)/custom_02.layer0(image_11)"
+        },
+        {
+          "main_layer": "220",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer1(sprite_12)/custom_02.layer0(image_11)"
+        },
+        {
+          "main_layer": "204",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer1(sprite_12)/custom_02.layer0(image_11)"
+        },
+        {
+          "main_layer": "205",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer1(sprite_12)/custom_02.layer0(image_11)"
+        },
+        {
+          "main_layer": "231",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer1(sprite_12)/custom_02.layer0(image_11)"
+        },
+        {
+          "main_layer": "208",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer1(sprite_12)/custom_02.layer0(image_11)"
+        },
+        {
+          "main_layer": "180",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer1(sprite_12)/custom_02.layer0(image_11)"
+        },
+        {
+          "main_layer": "225",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer1(sprite_12)/custom_02.layer0(image_11)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 274,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_82x56.png"
+      ],
+      "target_path": "anim/custom_02",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_ca75a8c351",
+      "node": "custom_03",
+      "label": "custom_03",
+      "members": [
+        {
+          "main_layer": "202",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer0(sprite_11)/custom_03.layer0(image_10)"
+        },
+        {
+          "main_layer": "220",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer0(sprite_11)/custom_03.layer0(image_10)"
+        },
+        {
+          "main_layer": "204",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer0(sprite_11)/custom_03.layer0(image_10)"
+        },
+        {
+          "main_layer": "205",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer0(sprite_11)/custom_03.layer0(image_10)"
+        },
+        {
+          "main_layer": "231",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer0(sprite_11)/custom_03.layer0(image_10)"
+        },
+        {
+          "main_layer": "208",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer0(sprite_11)/custom_03.layer0(image_10)"
+        },
+        {
+          "main_layer": "180",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer0(sprite_11)/custom_03.layer0(image_10)"
+        },
+        {
+          "main_layer": "225",
+          "inner_path": "_bloomerang_bud_custom.layer0(sprite_14)/_custom.layer0(sprite_11)/custom_03.layer0(image_10)"
+        }
+      ],
+      "active_frames": [
+        0,
+        273
+      ],
+      "active_frame_count": 274,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_67x62.png"
+      ],
+      "target_path": "anim/custom_03",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_0e1c5d527a",
+      "node": "smear_01",
+      "label": "smear_01",
+      "members": [
+        {
+          "main_layer": "102",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "104",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "106",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "118",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "120",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "122",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "124",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "126",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "128",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "130",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "133",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "135",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "137",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "139",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "141",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "143",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "145",
+          "inner_path": "smear_01.layer0(image_17)"
+        },
+        {
+          "main_layer": "147",
+          "inner_path": "smear_01.layer0(image_17)"
+        }
+      ],
+      "active_frames": [
+        71,
+        214
+      ],
+      "active_frame_count": 21,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_153x63.png"
+      ],
+      "target_path": "anim/smear_01",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_60a3bb3169",
+      "node": "smear_02",
+      "label": "smear_02",
+      "members": [
+        {
+          "main_layer": "101",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "103",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "105",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "117",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "119",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "121",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "123",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "125",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "127",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "129",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "134",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "136",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "138",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "140",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "142",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "144",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "146",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "148",
+          "inner_path": "_bloomerang_projectile_smear.layer0(sprite_19)/smear_02.layer0(image_16)"
+        },
+        {
+          "main_layer": "234",
+          "inner_path": "smear_02.layer0(image_16)"
+        }
+      ],
+      "active_frames": [
+        70,
+        258
+      ],
+      "active_frame_count": 21,
+      "textures": [
+        "res://assets/art/bloomerang/textures/bloomerang_149x58.png"
+      ],
+      "target_path": "anim/smear_02",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    }
+  ],
+  "groups": [],
+  "texture_index": {
+    "res://assets/art/bloomerang/textures/bloomerang_10x21.png": [
+      "p_2749c3d9ac",
+      "p_83496bb88f"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_149x58.png": [
+      "p_60a3bb3169"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_153x63.png": [
+      "p_0e1c5d527a"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_15x12.png": [
+      "p_e9b00b4c51"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_22x17.png": [
+      "p_e1cae5bbea",
+      "p_eeabbc5d57"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_25x48.png": [
+      "p_02efe1f24e"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_34x22.png": [
+      "p_8428cdf92c",
+      "p_ece7608166"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_35x22.png": [
+      "p_3bdbdd5c54"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_36x52.png": [
+      "p_19f296feb3"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_36x52_2.png": [
+      "p_a086f9dbf1"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_40x22.png": [
+      "p_a7feefc294"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_41x45.png": [
+      "p_58642b948d"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_41x45_2.png": [
+      "p_0f0c2d1331"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_42x36.png": [
+      "p_7e13c0a4e1"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_49x40.png": [
+      "p_76cd4d8a6b"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_51x88.png": [
+      "p_bace80dff0"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_54x35.png": [
+      "p_19e38b3222"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_57x51.png": [
+      "p_e312764170"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_61x47.png": [
+      "p_231af983ed",
+      "p_26ff932e33",
+      "p_2b7af743f7",
+      "p_6f67fe83a2"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_67x62.png": [
+      "p_ca75a8c351"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_82x56.png": [
+      "p_44dc4a7fb9"
+    ],
+    "res://assets/art/bloomerang/textures/bloomerang_9x6.png": [
+      "p_a2eb725add",
+      "p_b66f27389d"
+    ]
+  },
+  "scene_sha256": "c86578ef2493ecc0e2181b7fac3217b434b363fa2ab047c3a3eeaaf494074be6"
+}

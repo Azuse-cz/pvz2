@@ -1,0 +1,1126 @@
+[gd_resource type="Animation" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_25x48.png" id="Texture15"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_36x52.png" id="Texture06"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_36x52_2.png" id="Texture07"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_22x17.png" id="Texture00"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_51x88.png" id="Texture02"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_49x40.png" id="Texture09"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_10x21.png" id="Texture04"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_41x45_2.png" id="Texture14"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_41x45.png" id="Texture13"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_35x22.png" id="Texture05"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_34x22.png" id="Texture01"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_15x12.png" id="Texture03"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_61x47.png" id="Texture08"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_57x51.png" id="Texture12"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_82x56.png" id="Texture11"]
+[ext_resource type="Texture2D" path="res://assets/art/bloomerang/textures/bloomerang_67x62.png" id="Texture10"]
+
+[resource]
+resource_name = "plantfoodON"
+length = 0.6
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("anim/bloomerang_middle_boomerang:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15"), ExtResource("Texture15")]}
+
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("anim/bloomerang_middle_boomerang:transform")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, -0.160253125, 0, 0.78125, 180.3, 158.514091), Transform2D(0.803959375, -0.124430469, -0.027525781, 0.766277344, 180.11695375, 158.590699), Transform2D(0.825428906, -0.090515625, -0.058448438, 0.750196094, 180.05022875, 158.77792475), Transform2D(0.801098437, -0.131261719, -0.020802344, 0.765692969, 179.70335775, 157.816802), Transform2D(0.774550781, -0.172364844, 0.013614063, 0.779473437, 179.37565975, 156.71297775), Transform2D(0.746440625, -0.211751562, 0.051629688, 0.79155, 179.1407925, 155.7091095), Transform2D(0.745952344, -0.210869531, 0.049197656, 0.7915375, 179.201072, 155.00604875), Transform2D(0.745844531, -0.210821875, 0.049090625, 0.791514063, 179.25182825, 152.9059635), Transform2D(0.745653906, -0.210714063, 0.0488875, 0.791478125, 179.20321425, 149.5057105), Transform2D(0.745988281, -0.210904687, 0.049233594, 0.79155, 179.200819, 144.7061285), Transform2D(0.746440625, -0.211751562, 0.051629688, 0.79155, 179.1407925, 155.7091095), Transform2D(0.80505625, 0.011110156, -0.16044375, 0.750601562, 183.880964, 164.71877475), Transform2D(0.795102344, 0.253260156, -0.350939844, 0.65476875, 189.536548, 174.90373825), Transform2D(0.760435937, 0.368344531, -0.521135156, 0.527715625, 189.35766125, 185.54586825), Transform2D(0.745082031, 0.408935937, -0.570690625, 0.475585156, 189.13614225, 189.53648575), Transform2D(0.694585156, 0.487530469, -0.672352344, 0.446224219, 191.2217405, 188.4131835), Transform2D(0.6371375, 0.560403125, -0.775146875, 0.400161719, 193.535793, 188.06881175), Transform2D(0.574147656, 0.626683594, -0.87608125, 0.337374219, 195.76280625, 188.1565165)]}
+
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("anim/bloomerang_middle_boomerang:modulate")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("anim/bloomerang_middle_boomerang:animation_visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("anim/bloomerang_middle_boomerang:z_index")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [21]}
+
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("anim/bloomerang_back_left_boomerang:texture")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06"), ExtResource("Texture06")]}
+
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("anim/bloomerang_back_left_boomerang:transform")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 162.25, 120.9), Transform2D(0.798201562, 0.02174375, -0.020873437, 0.766515625, 162.163805, 121.675327), Transform2D(0.814389844, 0.049555469, -0.045692969, 0.751078125, 162.344187, 122.28176975), Transform2D(0.796532813, 0.017928906, -0.0172375, 0.765800781, 161.7568805, 120.7412715), Transform2D(0.77765, -0.007355469, 0.007378906, 0.779592969, 161.43669825, 119.181724), Transform2D(0.757765625, -0.036275, 0.037932031, 0.792336719, 160.69914425, 117.73866275), Transform2D(0.757753906, -0.033855469, 0.035392969, 0.792324219, 160.858123, 117.03019), Transform2D(0.757729688, -0.033760156, 0.035285937, 0.7923125, 160.858585, 115.12989575), Transform2D(0.757717969, -0.033557031, 0.035083594, 0.792289062, 160.9093385, 112.07926325), Transform2D(0.757765625, -0.033903125, 0.035440625, 0.792336719, 160.857914, 107.63031375), Transform2D(0.757765625, -0.036275, 0.037932031, 0.792336719, 160.69914425, 117.73866275), Transform2D(0.787401562, 0.045311719, -0.016951562, 0.769436719, 162.588016, 128.3320855), Transform2D(0.807654688, 0.136446875, -0.069582813, 0.742888281, 164.351987, 138.85474025), Transform2D(0.855242969, 0.155449219, -0.119948438, 0.733566406, 162.21176325, 147.520665), Transform2D(0.871228906, 0.164807031, -0.138080469, 0.729942187, 161.6193175, 150.35048275), Transform2D(0.810241406, 0.357508594, -0.299560938, 0.678825, 169.60240475, 144.95210575), Transform2D(0.706339063, 0.533675781, -0.447142188, 0.591790625, 178.437627, 141.98835825), Transform2D(0.567913281, 0.680947656, -0.570523438, 0.4758, 187.05918775, 141.67824825)]}
+
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("anim/bloomerang_back_left_boomerang:modulate")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("anim/bloomerang_back_left_boomerang:animation_visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("anim/bloomerang_back_left_boomerang:z_index")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [9]}
+
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("anim/bloomerang_back_right_boomerang:texture")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07"), ExtResource("Texture07")]}
+
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("anim/bloomerang_back_right_boomerang:transform")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0.013530469, 0.78125, 188.80237275, 120.95), Transform2D(0.798511719, -0.007808594, 0.023507812, 0.766551563, 187.65649125, 122.52922475), Transform2D(0.815629687, -0.021124219, 0.033605469, 0.751853125, 186.51069225, 124.17783425), Transform2D(0.796782812, -0.000274219, 0.013757031, 0.766003125, 187.89689975, 121.40463425), Transform2D(0.777482812, 0.017201562, -0.003659375, 0.779724219, 189.1761415, 118.79482125), Transform2D(0.757777344, 0.036036719, -0.024557031, 0.792967969, 190.5190645, 116.2819035), Transform2D(0.757742187, 0.033796094, -0.024307031, 0.792872656, 190.26830825, 115.740126), Transform2D(0.757729688, 0.033688281, -0.024307031, 0.792849219, 189.51835225, 114.040588), Transform2D(0.757694531, 0.033521875, -0.024282813, 0.7928375, 188.26839075, 111.291215), Transform2D(0.757753906, 0.03383125, -0.024307031, 0.792872656, 186.518267, 107.29000225), Transform2D(0.757777344, 0.036036719, -0.024557031, 0.792967969, 190.5190645, 116.2819035), Transform2D(0.787758594, -0.083100781, 0.040638281, 0.766957031, 187.034043, 132.342826), Transform2D(0.798464063, -0.212132812, 0.103795313, 0.735735937, 183.824047, 148.806917), Transform2D(0.863659375, -0.114214062, 0.0874875, 0.737583594, 183.001963, 153.95573925), Transform2D(0.883042969, -0.080394531, 0.082647656, 0.738429687, 182.750769, 155.63371625), Transform2D(0.885510156, 0.042664844, -0.072109375, 0.743830469, 189.98682925, 153.9315365), Transform2D(0.870573437, 0.1654625, -0.226676563, 0.716352344, 197.333483, 153.94601175), Transform2D(0.839603125, 0.285125, -0.374817969, 0.657260156, 204.56395625, 155.53280425)]}
+
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("anim/bloomerang_back_right_boomerang:modulate")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("anim/bloomerang_back_right_boomerang:animation_visible")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("anim/bloomerang_back_right_boomerang:z_index")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [10]}
+
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("anim/bloomerang_backleaf:texture")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00")]}
+
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("anim/bloomerang_backleaf:transform")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.59185, 172.55, 216.348512), Transform2D(0.78125, 0, -0.005746094, 0.601947656, 172.7257425, 216.1532745), Transform2D(0.78125, 0, -0.028264844, 0.631701562, 173.4266265, 215.769977), Transform2D(0.78125, 0, -0.073492188, 0.679171094, 174.679245, 215.0073135), Transform2D(0.78125, 0, -0.07193125, 0.679111719, 174.672252, 215.0075795), Transform2D(0.78125, 0, -0.07193125, 0.679111719, 174.672252, 215.0075795), Transform2D(0.78125, 0, -0.07193125, 0.679111719, 174.622252, 215.0075795), Transform2D(0.78125, 0, -0.07193125, 0.679111719, 174.572252, 215.0075795), Transform2D(0.78125, 0, -0.07193125, 0.679111719, 174.522252, 215.0075795), Transform2D(0.78125, 0, -0.07193125, 0.679111719, 174.522252, 215.0075795), Transform2D(0.78125, 0, -0.073492188, 0.679171094, 174.429245, 215.0073135), Transform2D(0.926041406, -0.04490625, -0.000667188, 0.637495313, 170.17305635, 218.561855), Transform2D(1.067971875, -0.106751563, 0.058865625, 0.588917969, 165.9839238, 222.4917636), Transform2D(1.067936719, -0.103842969, 0.057267969, 0.588882031, 166.04117355, 222.43429245), Transform2D(1.067971875, -0.106751563, 0.058865625, 0.588917969, 165.9839238, 222.4917636), Transform2D(1.067936719, -0.103842969, 0.057267969, 0.588882031, 166.04117355, 222.43429245), Transform2D(1.067936719, -0.103842969, 0.057267969, 0.588882031, 166.04117355, 222.43429245), Transform2D(1.067936719, -0.103842969, 0.057267969, 0.588882031, 166.04117355, 222.43429245)]}
+
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("anim/bloomerang_backleaf:modulate")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1)]}
+
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("anim/bloomerang_backleaf:animation_visible")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("anim/bloomerang_backleaf:z_index")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [2]}
+
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("anim/bloomerang_backleaf_2:texture")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00")]}
+
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("anim/bloomerang_backleaf_2:transform")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(-0.78125, 0, 0, 0.59185, 216.65, 218.348512), Transform2D(-0.78125, 0, 0.005864844, 0.59816875, 216.5237255, 218.220204), Transform2D(-0.78125, 0, 0.030255469, 0.616478906, 216.1144555, 217.9381745), Transform2D(-0.78125, 0, 0.075971875, 0.644696094, 215.259646, 217.4117615), Transform2D(-0.78125, 0, 0.0741125, 0.644671875, 215.217976, 217.41187), Transform2D(-0.78125, 0, 0.0741125, 0.644671875, 215.117976, 217.41187), Transform2D(-0.78125, 0, 0.0741125, 0.644671875, 215.067976, 217.41187), Transform2D(-0.78125, 0, 0.0741125, 0.644671875, 214.967976, 217.41187), Transform2D(-0.78125, 0, 0.0741125, 0.644671875, 214.917976, 217.41187), Transform2D(-0.78125, 0, 0.0741125, 0.644671875, 214.817976, 217.41187), Transform2D(-0.78125, 0, 0.075971875, 0.644696094, 214.759646, 217.4117615), Transform2D(-0.888407031, -0.0319125, 0.009632031, 0.5331875, 217.63802855, 220.2950584), Transform2D(-0.993919531, -0.077426563, -0.032425, 0.416195313, 220.20330885, 223.6386123), Transform2D(-0.993860156, -0.074767969, -0.031304688, 0.416171875, 220.19813405, 223.53174115), Transform2D(-0.993919531, -0.077426563, -0.032425, 0.416195313, 220.20330885, 223.6386123), Transform2D(-0.993860156, -0.074767969, -0.031304688, 0.416171875, 220.19813405, 223.53174115), Transform2D(-0.993860156, -0.074767969, -0.031304688, 0.416171875, 220.19813405, 223.53174115), Transform2D(-0.993860156, -0.074767969, -0.031304688, 0.416171875, 220.19813405, 223.53174115)]}
+
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("anim/bloomerang_backleaf_2:modulate")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1)]}
+
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("anim/bloomerang_backleaf_2:animation_visible")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("anim/bloomerang_backleaf_2:z_index")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [0]}
+
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("anim/bloomerang_body:texture")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02")]}
+
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("anim/bloomerang_body:transform")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 167, 148.05), Transform2D(0.799858594, 0, 0, 0.765085156, 166.28449775, 149.76278545), Transform2D(0.855672656, 0, 0, 0.716590625, 164.18803225, 155.0011418), Transform2D(0.834715625, 0, 0, 0.751721875, 165.011801, 151.2540302), Transform2D(0.813746094, 0, 0, 0.786840625, 165.78561375, 147.4572378), Transform2D(0.792789844, 0, 0, 0.821983594, 166.60937975, 143.80982695), Transform2D(0.771820312, 0, 0, 0.857114844, 167.3831925, 140.01271535), Transform2D(0.750863281, 0, 0, 0.892257813, 168.15696125, 136.1653045), Transform2D(0.750863281, 0, 0, 0.892269531, 168.15696125, 136.16500525), Transform2D(0.750863281, 0, 0, 0.892269531, 168.15696125, 136.16500525), Transform2D(0.750863281, 0, 0, 0.892257813, 168.15696125, 136.1653045), Transform2D(0.834369531, 0, 0, 0.771713281, 164.96301925, 149.04352965), Transform2D(1.084935937, 0, 0, 0.410044531, 155.4810255, 187.82910285), Transform2D(1.25511875, 0, 0, 0.347804687, 149.131982, 194.5184595), Transform2D(1.311826563, 0, 0, 0.3270625, 146.8823705, 196.748132), Transform2D(1.311850781, 0, 0, 0.3270625, 146.83228525, 196.748132), Transform2D(1.311850781, 0, 0, 0.3270625, 146.83228525, 196.748132), Transform2D(1.311850781, 0, 0, 0.3270625, 146.83228525, 196.748132)]}
+
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("anim/bloomerang_body:modulate")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("anim/bloomerang_body:animation_visible")
+tracks/28/interp = 0
+tracks/28/loop_wrap = true
+tracks/28/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("anim/bloomerang_body:z_index")
+tracks/29/interp = 0
+tracks/29/loop_wrap = true
+tracks/29/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [3]}
+
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("anim/bloomerang_bud_raw:texture")
+tracks/30/interp = 0
+tracks/30/loop_wrap = true
+tracks/30/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09"), ExtResource("Texture09")]}
+
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("anim/bloomerang_bud_raw:transform")
+tracks/31/interp = 0
+tracks/31/loop_wrap = true
+tracks/31/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 169.2, 139.95), Transform2D(0.789916406, 0, 0, 0.774061719, 168.66949425, 140.52530275), Transform2D(0.815903906, 0, 0, 0.752472656, 167.02801825, 142.25129625), Transform2D(0.79681875, 0, 0, 0.766050781, 167.845198, 139.70350125), Transform2D(0.777721094, 0, 0, 0.779652344, 168.66242175, 137.10562375), Transform2D(0.758635938, 0, 0, 0.793242187, 169.5296015, 134.5077875), Transform2D(0.758635938, 0, 0, 0.793242187, 169.5296015, 134.1577875), Transform2D(0.758635938, 0, 0, 0.793242187, 169.5296015, 133.0077875), Transform2D(0.758635938, 0, 0, 0.793242187, 169.5296015, 131.1577875), Transform2D(0.758635938, 0, 0, 0.793242187, 169.5296015, 128.5077875), Transform2D(0.758635938, 0, 0, 0.793242187, 169.5296015, 134.5077875), Transform2D(0.789546875, 0, 0, 0.768065625, 168.570795, 149.246409), Transform2D(0.820434375, 0, 0, 0.742888281, 167.562071, 163.98503325), Transform2D(0.870120312, 0, 0, 0.742888281, 164.7371765, 173.93503325), Transform2D(0.886678906, 0, 0, 0.742888281, 163.82889025, 177.23503325), Transform2D(0.886678906, 0, 0, 0.742888281, 161.97889025, 177.23503325), Transform2D(0.886678906, 0, 0, 0.742888281, 160.17889025, 177.23503325), Transform2D(0.886678906, 0, 0, 0.742888281, 158.32889025, 177.23503325)]}
+
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("anim/bloomerang_bud_raw:modulate")
+tracks/32/interp = 0
+tracks/32/loop_wrap = true
+tracks/32/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("anim/bloomerang_bud_raw:animation_visible")
+tracks/33/interp = 0
+tracks/33/loop_wrap = true
+tracks/33/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("anim/bloomerang_bud_raw:z_index")
+tracks/34/interp = 0
+tracks/34/loop_wrap = true
+tracks/34/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [15]}
+
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("anim/bloomerang_budsmear:transform")
+tracks/35/interp = 0
+tracks/35/loop_wrap = true
+tracks/35/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("anim/bloomerang_budsmear:modulate")
+tracks/36/interp = 0
+tracks/36/loop_wrap = true
+tracks/36/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("anim/bloomerang_budsmear:animation_visible")
+tracks/37/interp = 0
+tracks/37/loop_wrap = true
+tracks/37/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("anim/bloomerang_budsmear:z_index")
+tracks/38/interp = 0
+tracks/38/loop_wrap = true
+tracks/38/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4089]}
+
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("anim/bloomerang_eye:texture")
+tracks/39/interp = 0
+tracks/39/loop_wrap = true
+tracks/39/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04")]}
+
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("anim/bloomerang_eye:transform")
+tracks/40/interp = 0
+tracks/40/loop_wrap = true
+tracks/40/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 190.8, 192.1), Transform2D(0.855529688, 0, 0, 0.7436875, 189.8170589, 193.413472), Transform2D(0.929808594, 0, 0, 0.706124219, 188.93412025, 194.7769474), Transform2D(0.895059375, 0, 0, 0.757396094, 189.4930938, 192.3538122), Transform2D(0.860321875, 0, 0, 0.808692187, 189.9520306, 189.8805716), Transform2D(0.825571875, 0, 0, 0.859975781, 190.4610066, 187.4573854), Transform2D(0.790834375, 0, 0, 0.911247656, 190.9199434, 184.9842502), Transform2D(0.756085156, 0, 0, 0.96254375, 191.42891695, 182.5110096), Transform2D(0.756085156, 0, 0, 0.96254375, 191.42891695, 182.5110096), Transform2D(0.756085156, 0, 0, 0.96254375, 191.42891695, 182.5110096), Transform2D(0.756085156, 0, 0, 0.96254375, 191.42891695, 182.5110096), Transform2D(0.9109375, 0, 0, 0.857114844, 190.0433, 187.5698362), Transform2D(1.375484375, 0, 0, 0.540864844, 185.736481, 202.6961562), Transform2D(1.474439844, 0, 0, 0.510811719, 184.22615665, 204.5769474), Transform2D(1.573407812, 0, 0, 0.480771094, 182.5657931, 206.5076842), Transform2D(1.6723875, 0, 0, 0.45071875, 180.9553928, 208.388472), Transform2D(1.6723875, 0, 0, 0.45071875, 181.0053928, 208.388472), Transform2D(1.6723875, 0, 0, 0.45071875, 181.0053928, 208.388472)]}
+
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("anim/bloomerang_eye:modulate")
+tracks/41/interp = 0
+tracks/41/loop_wrap = true
+tracks/41/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("anim/bloomerang_eye:animation_visible")
+tracks/42/interp = 0
+tracks/42/loop_wrap = true
+tracks/42/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("anim/bloomerang_eye:z_index")
+tracks/43/interp = 0
+tracks/43/loop_wrap = true
+tracks/43/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [5]}
+
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("anim/bloomerang_eye_2:texture")
+tracks/44/interp = 0
+tracks/44/loop_wrap = true
+tracks/44/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04"), ExtResource("Texture04")]}
+
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("anim/bloomerang_eye_2:transform")
+tracks/45/interp = 0
+tracks/45/loop_wrap = true
+tracks/45/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.607407031, 0.088584375, -0.088584375, 0.607407031, 202.63069075, 193.328764), Transform2D(0.664925781, 0.08479375, -0.097000781, 0.578033594, 202.78694015, 194.6184846), Transform2D(0.722896875, 0.080060937, -0.105440625, 0.548994531, 202.941873, 195.9097047), Transform2D(0.695848438, 0.085961719, -0.10383125, 0.588453125, 202.9196929, 193.56947605), Transform2D(0.668954687, 0.091839062, -0.099980469, 0.628507031, 202.9872731, 191.1767301), Transform2D(0.641727344, 0.099086719, -0.096989063, 0.668239844, 202.85963945, 188.83108425), Transform2D(0.614785937, 0.103438281, -0.090635156, 0.708341406, 202.8664755, 186.54291575), Transform2D(0.587844531, 0.109147656, -0.085723437, 0.748371875, 202.82958795, 184.10079855), Transform2D(0.587499219, 0.109004688, -0.085389844, 0.748133594, 202.82921905, 184.1522839), Transform2D(0.587499219, 0.109004688, -0.085389844, 0.748133594, 202.82921905, 184.1522839), Transform2D(0.587844531, 0.109147656, -0.085723437, 0.748371875, 202.82958795, 184.10079855), Transform2D(0.707900781, 0.106513281, -0.115358594, 0.666809375, 203.93206375, 188.96401995), Transform2D(1.069426562, 0.061332813, -0.155961719, 0.420510938, 206.5250237, 203.5275967), Transform2D(1.146304688, 0.056004687, -0.168788281, 0.396919531, 206.5397551, 205.4469755), Transform2D(1.223194531, 0.05391875, -0.179088281, 0.373923438, 206.49345415, 207.253596), Transform2D(1.300239844, 0.051104688, -0.189638281, 0.350427344, 206.29775365, 209.1146759), Transform2D(1.300084375, 0.05108125, -0.188863281, 0.350236719, 206.2448684, 209.115579), Transform2D(1.300084375, 0.05108125, -0.188863281, 0.350236719, 206.2448684, 209.115579)]}
+
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("anim/bloomerang_eye_2:modulate")
+tracks/46/interp = 0
+tracks/46/loop_wrap = true
+tracks/46/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("anim/bloomerang_eye_2:animation_visible")
+tracks/47/interp = 0
+tracks/47/loop_wrap = true
+tracks/47/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("anim/bloomerang_eye_2:z_index")
+tracks/48/interp = 0
+tracks/48/loop_wrap = true
+tracks/48/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [6]}
+
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("anim/bloomerang_eye_closed:transform")
+tracks/49/interp = 0
+tracks/49/loop_wrap = true
+tracks/49/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("anim/bloomerang_eye_closed:modulate")
+tracks/50/interp = 0
+tracks/50/loop_wrap = true
+tracks/50/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/51/type = "value"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("anim/bloomerang_eye_closed:animation_visible")
+tracks/51/interp = 0
+tracks/51/loop_wrap = true
+tracks/51/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/52/type = "value"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("anim/bloomerang_eye_closed:z_index")
+tracks/52/interp = 0
+tracks/52/loop_wrap = true
+tracks/52/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4086]}
+
+tracks/53/type = "value"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("anim/bloomerang_eye_closed_2:transform")
+tracks/53/interp = 0
+tracks/53/loop_wrap = true
+tracks/53/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/54/type = "value"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("anim/bloomerang_eye_closed_2:modulate")
+tracks/54/interp = 0
+tracks/54/loop_wrap = true
+tracks/54/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/55/type = "value"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("anim/bloomerang_eye_closed_2:animation_visible")
+tracks/55/interp = 0
+tracks/55/loop_wrap = true
+tracks/55/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("anim/bloomerang_eye_closed_2:z_index")
+tracks/56/interp = 0
+tracks/56/loop_wrap = true
+tracks/56/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4085]}
+
+tracks/57/type = "value"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("anim/bloomerang_front_left_boomerang:texture")
+tracks/57/interp = 0
+tracks/57/loop_wrap = true
+tracks/57/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14"), ExtResource("Texture14")]}
+
+tracks/58/type = "value"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("anim/bloomerang_front_left_boomerang:transform")
+tracks/58/interp = 0
+tracks/58/loop_wrap = true
+tracks/58/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 153.55, 155.75), Transform2D(0.798225781, 0.021278906, -0.020432813, 0.766539844, 152.71216875, 155.726878), Transform2D(0.814616406, 0.045716406, -0.042164062, 0.751292969, 151.83096775, 155.544527), Transform2D(0.796759375, -0.007009375, 0.006723438, 0.766003125, 151.7217405, 155.428342), Transform2D(0.775599219, -0.055075, 0.055205469, 0.77751875, 151.7255675, 155.156998), Transform2D(0.751304688, -0.105178125, 0.109970313, 0.785577344, 151.868312, 155.15499475), Transform2D(0.751232813, -0.102996875, 0.107682031, 0.785505469, 152.02661975, 154.44756975), Transform2D(0.751185156, -0.102877344, 0.107574219, 0.785457812, 152.027167, 152.39731675), Transform2D(0.751114063, -0.102710938, 0.107395313, 0.785375, 152.028047, 148.9470225), Transform2D(0.751257031, -0.103032813, 0.107729687, 0.785529688, 152.02636675, 144.147611), Transform2D(0.751304688, -0.105178125, 0.109970313, 0.785577344, 151.868312, 155.15499475), Transform2D(0.785613281, 0.076139063, -0.074076562, 0.764226562, 154.79539075, 161.591913), Transform2D(0.7745625, 0.270485937, -0.244915625, 0.70135625, 159.135643, 168.5291155), Transform2D(0.788807812, 0.364685156, -0.544274219, 0.581061719, 159.08924175, 175.770971), Transform2D(0.791835937, 0.399017188, -0.635063281, 0.511860938, 159.09816025, 178.743709), Transform2D(0.791895312, 0.422703906, -0.638938281, 0.461566406, 153.61159125, 178.6373685), Transform2D(0.791167969, 0.449228125, -0.640321094, 0.413239063, 148.019019, 178.3641155), Transform2D(0.79038125, 0.477278125, -0.639057031, 0.367176563, 142.46733875, 178.0275195)]}
+
+tracks/59/type = "value"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("anim/bloomerang_front_left_boomerang:modulate")
+tracks/59/interp = 0
+tracks/59/loop_wrap = true
+tracks/59/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/60/type = "value"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("anim/bloomerang_front_left_boomerang:animation_visible")
+tracks/60/interp = 0
+tracks/60/loop_wrap = true
+tracks/60/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/61/type = "value"
+tracks/61/imported = false
+tracks/61/enabled = true
+tracks/61/path = NodePath("anim/bloomerang_front_left_boomerang:z_index")
+tracks/61/interp = 0
+tracks/61/loop_wrap = true
+tracks/61/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [20]}
+
+tracks/62/type = "value"
+tracks/62/imported = false
+tracks/62/enabled = true
+tracks/62/path = NodePath("anim/bloomerang_front_right_boomerang:texture")
+tracks/62/interp = 0
+tracks/62/loop_wrap = true
+tracks/62/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13"), ExtResource("Texture13")]}
+
+tracks/63/type = "value"
+tracks/63/imported = false
+tracks/63/enabled = true
+tracks/63/path = NodePath("anim/bloomerang_front_right_boomerang:transform")
+tracks/63/interp = 0
+tracks/63/loop_wrap = true
+tracks/63/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 191.95, 152.95), Transform2D(0.79810625, -0.024747656, 0.023770313, 0.766420312, 190.7569945, 154.18931225), Transform2D(0.814199219, -0.052726562, 0.048625781, 0.750899219, 189.512856, 155.39243225), Transform2D(0.796699219, -0.010967187, 0.010538281, 0.765967188, 190.808524, 152.9924), Transform2D(0.77726875, 0.024235156, -0.024307031, 0.779211719, 191.94957475, 150.721867), Transform2D(0.756085156, 0.062107812, -0.064933594, 0.790584375, 193.3671465, 148.4985235), Transform2D(0.7560375, 0.060141406, -0.062894531, 0.790536719, 193.31013675, 147.905613), Transform2D(0.756025, 0.060033594, -0.062775781, 0.790524219, 193.30976275, 146.0060365), Transform2D(0.755953906, 0.059890625, -0.062632813, 0.790453125, 193.25950975, 142.90679), Transform2D(0.756060938, 0.060176562, -0.062930469, 0.790548438, 193.31018075, 138.555448), Transform2D(0.756085156, 0.062107812, -0.064933594, 0.790584375, 193.3671465, 148.4985235), Transform2D(0.786292187, -0.068819531, 0.066935938, 0.76490625, 190.446637, 164.04977475), Transform2D(0.793576563, -0.208175, 0.18849375, 0.718569531, 187.9431125, 180.25341125), Transform2D(0.798022656, 0.344228906, -0.561165625, 0.584280469, 206.91626325, 185.631647), Transform2D(0.715613281, 0.523542969, -0.745082031, 0.375366406, 212.45373, 191.785839), Transform2D(0.779282812, 0.424516406, -0.711548437, 0.433301562, 207.261575, 191.68048075), Transform2D(0.830245312, 0.319540625, -0.673186719, 0.490582031, 202.04715375, 191.74836825), Transform2D(0.867676562, 0.209307812, -0.632190625, 0.544404687, 196.8710895, 191.846932)]}
+
+tracks/64/type = "value"
+tracks/64/imported = false
+tracks/64/enabled = true
+tracks/64/path = NodePath("anim/bloomerang_front_right_boomerang:modulate")
+tracks/64/interp = 0
+tracks/64/loop_wrap = true
+tracks/64/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/65/type = "value"
+tracks/65/imported = false
+tracks/65/enabled = true
+tracks/65/path = NodePath("anim/bloomerang_front_right_boomerang:animation_visible")
+tracks/65/interp = 0
+tracks/65/loop_wrap = true
+tracks/65/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/66/type = "value"
+tracks/66/imported = false
+tracks/66/enabled = true
+tracks/66/path = NodePath("anim/bloomerang_front_right_boomerang:z_index")
+tracks/66/interp = 0
+tracks/66/loop_wrap = true
+tracks/66/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [19]}
+
+tracks/67/type = "value"
+tracks/67/imported = false
+tracks/67/enabled = true
+tracks/67/path = NodePath("anim/bloomerang_frontleft_leaf:texture")
+tracks/67/interp = 0
+tracks/67/loop_wrap = true
+tracks/67/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05"), ExtResource("Texture05")]}
+
+tracks/68/type = "value"
+tracks/68/imported = false
+tracks/68/enabled = true
+tracks/68/path = NodePath("anim/bloomerang_frontleft_leaf:transform")
+tracks/68/interp = 0
+tracks/68/loop_wrap = true
+tracks/68/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 159.15, 221.05), Transform2D(0.774920312, 0, 0, 0.785851562, 159.4222805, 220.9838025), Transform2D(0.75590625, 0, 0, 0.799679687, 160.43921, 220.7851275), Transform2D(0.724232031, 0, 0, 0.822710937, 162.00070325, 220.4540575), Transform2D(0.679874219, 0, 0, 0.854957031, 164.25684275, 220.04055125), Transform2D(0.686740625, 0, 0, 0.834476563, 164.082673, 220.2126425), Transform2D(0.693595312, 0, 0, 0.813985156, 163.8585445, 220.33477225), Transform2D(0.700461719, 0, 0, 0.793504688, 163.73437475, 220.4568635), Transform2D(0.707316406, 0, 0, 0.7730125, 163.56024625, 220.678996), Transform2D(0.714171094, 0, 0, 0.752532813, 163.28611775, 220.8010845), Transform2D(0.7210375, 0, 0, 0.732052344, 163.111948, 220.97317575), Transform2D(0.778126563, 0, -0.071942969, 0.679397656, 161.46423375, 222.30852025), Transform2D(0.835216406, 0, -0.134921094, 0.619828906, 159.6349605, 223.71820225), Transform2D(0.89229375, 0, -0.186014062, 0.555253125, 157.6638955, 225.245509), Transform2D(0.949382812, 0, -0.224446875, 0.4884125, 155.4482255, 226.830788), Transform2D(0.853585938, 0, -0.114667187, 0.527465625, 157.749006, 226.293321), Transform2D(0.821674219, 0, -0.076651563, 0.535571875, 158.52752025, 226.164787), Transform2D(0.82165, 0, -0.075483594, 0.535332812, 158.62349425, 226.1656285)]}
+
+tracks/69/type = "value"
+tracks/69/imported = false
+tracks/69/enabled = true
+tracks/69/path = NodePath("anim/bloomerang_frontleft_leaf:modulate")
+tracks/69/interp = 0
+tracks/69/loop_wrap = true
+tracks/69/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/70/type = "value"
+tracks/70/imported = false
+tracks/70/enabled = true
+tracks/70/path = NodePath("anim/bloomerang_frontleft_leaf:animation_visible")
+tracks/70/interp = 0
+tracks/70/loop_wrap = true
+tracks/70/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/71/type = "value"
+tracks/71/imported = false
+tracks/71/enabled = true
+tracks/71/path = NodePath("anim/bloomerang_frontleft_leaf:z_index")
+tracks/71/interp = 0
+tracks/71/loop_wrap = true
+tracks/71/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [7]}
+
+tracks/72/type = "value"
+tracks/72/imported = false
+tracks/72/enabled = true
+tracks/72/path = NodePath("anim/bloomerang_midfront_leaf:texture")
+tracks/72/interp = 0
+tracks/72/loop_wrap = true
+tracks/72/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01")]}
+
+tracks/73/type = "value"
+tracks/73/imported = false
+tracks/73/enabled = true
+tracks/73/path = NodePath("anim/bloomerang_midfront_leaf:transform")
+tracks/73/interp = 0
+tracks/73/loop_wrap = true
+tracks/73/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.774991406, 0, 0.282597656, 0.619292188, 194.8772865, 222.1700915), Transform2D(0.767850781, 0, 0.277376563, 0.627958594, 194.97079975, 222.03958575), Transform2D(0.746405469, 0, 0.265526563, 0.654507031, 195.13799925, 221.74613525), Transform2D(0.710701563, 0, 0.244271875, 0.697839062, 195.4384935, 221.2436065), Transform2D(0.66069375, 0, 0.207447656, 0.758409375, 195.89414225, 220.430399), Transform2D(0.667154687, 0, 0.201904688, 0.7393125, 195.890911, 220.54762), Transform2D(0.673615625, 0, 0.196826562, 0.720751562, 195.8860435, 220.7129545), Transform2D(0.680089063, 0, 0.191771875, 0.702202344, 195.9810495, 220.72824775), Transform2D(0.68655, 0, 0.18669375, 0.683641406, 195.976182, 220.84358225), Transform2D(0.692999219, 0, 0.181639063, 0.665104688, 195.97127325, 220.9088315), Transform2D(0.699472656, 0, 0.176978125, 0.646996875, 195.96489325, 221.022571), Transform2D(0.841903906, 0, 0.237822656, 0.53254375, 194.5493625, 223.925446), Transform2D(0.984335156, 0, 0.270497656, 0.417089844, 193.4829885, 226.88184375), Transform2D(0.90850625, 0, 0.243091406, 0.481247656, 194.24637625, 226.05600825), Transform2D(0.883245313, 0, 0.231897656, 0.503253906, 194.72469675, 225.82854625), Transform2D(0.883245313, 0, 0.230324219, 0.503217969, 194.73023525, 225.82867275), Transform2D(0.883245313, 0, 0.230324219, 0.503217969, 194.73023525, 225.82867275), Transform2D(0.883245313, 0, 0.230324219, 0.503217969, 194.73023525, 225.82867275)]}
+
+tracks/74/type = "value"
+tracks/74/imported = false
+tracks/74/enabled = true
+tracks/74/path = NodePath("anim/bloomerang_midfront_leaf:modulate")
+tracks/74/interp = 0
+tracks/74/loop_wrap = true
+tracks/74/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1), Color(0.901961, 0.901961, 0.901961, 1)]}
+
+tracks/75/type = "value"
+tracks/75/imported = false
+tracks/75/enabled = true
+tracks/75/path = NodePath("anim/bloomerang_midfront_leaf:animation_visible")
+tracks/75/interp = 0
+tracks/75/loop_wrap = true
+tracks/75/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/76/type = "value"
+tracks/76/imported = false
+tracks/76/enabled = true
+tracks/76/path = NodePath("anim/bloomerang_midfront_leaf:z_index")
+tracks/76/interp = 0
+tracks/76/loop_wrap = true
+tracks/76/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [1]}
+
+tracks/77/type = "value"
+tracks/77/imported = false
+tracks/77/enabled = true
+tracks/77/path = NodePath("anim/bloomerang_midfront_leaf_2:texture")
+tracks/77/interp = 0
+tracks/77/loop_wrap = true
+tracks/77/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01")]}
+
+tracks/78/type = "value"
+tracks/78/imported = false
+tracks/78/enabled = true
+tracks/78/path = NodePath("anim/bloomerang_midfront_leaf_2:transform")
+tracks/78/interp = 0
+tracks/78/loop_wrap = true
+tracks/78/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 184.2, 224.95), Transform2D(0.78125, 0, 0, 0.786674219, 184.2, 224.78090675), Transform2D(0.78125, 0, 0, 0.802957813, 184.2, 224.5235885), Transform2D(0.78125, 0, 0, 0.830078125, 184.2, 223.928125), Transform2D(0.78125, 0, 0, 0.868058594, 184.2, 223.14443375), Transform2D(0.788402344, 0, 0, 0.855732031, 184.07482375, 223.03782325), Transform2D(0.795555469, 0, 0, 0.843405469, 183.99964475, 222.93121275), Transform2D(0.802707813, 0, 0, 0.831091406, 183.8744685, 222.87455825), Transform2D(0.809860156, 0, 0, 0.818753125, 183.74929225, 222.767989), Transform2D(0.8170125, 0, 0, 0.806439063, 183.624116, 222.6613345), Transform2D(0.824165625, 0, 0, 0.7941125, 183.548937, 222.604724), Transform2D(0.809848437, 0, 0.087725781, 0.829327344, 183.09053875, 223.63076775), Transform2D(0.795555469, 0, 0.18566875, 0.8538125, 182.59609075, 224.59458), Transform2D(0.78125, 0, 0.289189844, 0.86758125, 182.08205175, 225.646114), Transform2D(0.78125, 0, 0.174701563, 0.738811719, 182.8350505, 226.39938275), Transform2D(0.78125, 0, 0.144303125, 0.693309375, 182.992053, 226.709551), Transform2D(0.78125, 0, 0.144242969, 0.692867969, 182.99226475, 226.71110475), Transform2D(0.78125, 0, 0.144242969, 0.692867969, 182.99226475, 226.71110475)]}
+
+tracks/79/type = "value"
+tracks/79/imported = false
+tracks/79/enabled = true
+tracks/79/path = NodePath("anim/bloomerang_midfront_leaf_2:modulate")
+tracks/79/interp = 0
+tracks/79/loop_wrap = true
+tracks/79/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/80/type = "value"
+tracks/80/imported = false
+tracks/80/enabled = true
+tracks/80/path = NodePath("anim/bloomerang_midfront_leaf_2:animation_visible")
+tracks/80/interp = 0
+tracks/80/loop_wrap = true
+tracks/80/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/81/type = "value"
+tracks/81/imported = false
+tracks/81/enabled = true
+tracks/81/path = NodePath("anim/bloomerang_midfront_leaf_2:z_index")
+tracks/81/interp = 0
+tracks/81/loop_wrap = true
+tracks/81/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [8]}
+
+tracks/82/type = "value"
+tracks/82/imported = false
+tracks/82/enabled = true
+tracks/82/path = NodePath("anim/bloomerang_mouth:texture")
+tracks/82/interp = 0
+tracks/82/loop_wrap = true
+tracks/82/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03"), ExtResource("Texture03")]}
+
+tracks/83/type = "value"
+tracks/83/imported = false
+tracks/83/enabled = true
+tracks/83/path = NodePath("anim/bloomerang_mouth:transform")
+tracks/83/interp = 0
+tracks/83/loop_wrap = true
+tracks/83/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 191.8, 210.95), Transform2D(0.855529688, 0, 0, 0.7436875, 190.9719809, 211.35818), Transform2D(0.929808594, 0, 0, 0.706124219, 190.04396525, 211.81636225), Transform2D(0.895059375, 0, 0, 0.757396094, 190.4974178, 210.61869925), Transform2D(0.860321875, 0, 0, 0.808692187, 191.0008186, 209.4209665), Transform2D(0.825571875, 0, 0, 0.859975781, 191.4042746, 208.27326975), Transform2D(0.790834375, 0, 0, 0.911247656, 191.8576754, 207.07560675), Transform2D(0.756085156, 0, 0, 0.96254375, 192.36112795, 205.827874), Transform2D(0.756085156, 0, 0, 0.96254375, 192.36112795, 205.827874), Transform2D(0.756085156, 0, 0, 0.96254375, 192.36112795, 205.827874), Transform2D(0.756085156, 0, 0, 0.96254375, 192.36112795, 205.827874), Transform2D(0.9109375, 0, 0, 0.857114844, 191.1273, 208.38150925), Transform2D(1.375484375, 0, 0, 0.540864844, 187.525861, 215.74230925), Transform2D(1.474439844, 0, 0, 0.510811719, 186.08887365, 216.92886225), Transform2D(1.573407812, 0, 0, 0.480771094, 184.6518311, 218.11537925), Transform2D(1.6723875, 0, 0, 0.45071875, 183.1647368, 219.30193), Transform2D(1.6723875, 0, 0, 0.45071875, 183.2147368, 219.30193), Transform2D(1.6723875, 0, 0, 0.45071875, 183.2147368, 219.30193)]}
+
+tracks/84/type = "value"
+tracks/84/imported = false
+tracks/84/enabled = true
+tracks/84/path = NodePath("anim/bloomerang_mouth:modulate")
+tracks/84/interp = 0
+tracks/84/loop_wrap = true
+tracks/84/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/85/type = "value"
+tracks/85/imported = false
+tracks/85/enabled = true
+tracks/85/path = NodePath("anim/bloomerang_mouth:animation_visible")
+tracks/85/interp = 0
+tracks/85/loop_wrap = true
+tracks/85/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/86/type = "value"
+tracks/86/imported = false
+tracks/86/enabled = true
+tracks/86/path = NodePath("anim/bloomerang_mouth:z_index")
+tracks/86/interp = 0
+tracks/86/loop_wrap = true
+tracks/86/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [4]}
+
+tracks/87/type = "value"
+tracks/87/imported = false
+tracks/87/enabled = true
+tracks/87/path = NodePath("anim/bloomerang_side_boomerang:texture")
+tracks/87/interp = 0
+tracks/87/loop_wrap = true
+tracks/87/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08")]}
+
+tracks/88/type = "value"
+tracks/88/imported = false
+tracks/88/enabled = true
+tracks/88/path = NodePath("anim/bloomerang_side_boomerang:transform")
+tracks/88/interp = 0
+tracks/88/loop_wrap = true
+tracks/88/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.605508594, 0.493670312, -0.493670312, 0.605508594, 153.40632925, 117.13089025), Transform2D(0.606727344, 0.497996875, -0.51735625, 0.581848438, 152.93541375, 118.1989445), Transform2D(0.608753906, 0.505292187, -0.543057812, 0.557780469, 152.46874975, 118.95798425), Transform2D(0.629365625, 0.467085937, -0.48750625, 0.605785937, 150.600655, 118.373491), Transform2D(0.649583594, 0.427532031, -0.427305469, 0.650214844, 148.717581, 117.906331), Transform2D(0.667166406, 0.389742969, -0.363457031, 0.689673437, 146.880943, 117.50045425), Transform2D(0.666046094, 0.3893375, -0.363064063, 0.688600781, 146.88350325, 116.85565725), Transform2D(0.665867187, 0.389265625, -0.362980469, 0.688421875, 146.93383875, 115.00654), Transform2D(0.665569531, 0.389099219, -0.362825781, 0.688111719, 146.884342, 111.8582175), Transform2D(0.666117969, 0.389385156, -0.3630875, 0.688648437, 146.88333275, 107.50532175), Transform2D(0.667166406, 0.389742969, -0.363457031, 0.689673437, 146.880943, 117.50045425), Transform2D(0.607860156, 0.489175, -0.502276562, 0.59146875, 152.82834575, 127.046134), Transform2D(0.536811719, 0.580025, -0.617050781, 0.468659375, 159.0324415, 137.658631), Transform2D(0.509035937, 0.643325, -0.691711719, 0.392317969, 160.24301875, 145.30453675), Transform2D(0.499546875, 0.665497656, -0.715911719, 0.364864062, 160.51160425, 147.67312675), Transform2D(0.483691406, 0.675511719, -0.722563281, 0.349139844, 160.290829, 146.9932265), Transform2D(0.468826562, 0.685953906, -0.730061719, 0.333309375, 159.86954775, 146.21219325), Transform2D(0.45534375, 0.696492187, -0.738072656, 0.31766875, 159.44520575, 145.4801535)]}
+
+tracks/89/type = "value"
+tracks/89/imported = false
+tracks/89/enabled = true
+tracks/89/path = NodePath("anim/bloomerang_side_boomerang:modulate")
+tracks/89/interp = 0
+tracks/89/loop_wrap = true
+tracks/89/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/90/type = "value"
+tracks/90/imported = false
+tracks/90/enabled = true
+tracks/90/path = NodePath("anim/bloomerang_side_boomerang:animation_visible")
+tracks/90/interp = 0
+tracks/90/loop_wrap = true
+tracks/90/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/91/type = "value"
+tracks/91/imported = false
+tracks/91/enabled = true
+tracks/91/path = NodePath("anim/bloomerang_side_boomerang:z_index")
+tracks/91/interp = 0
+tracks/91/loop_wrap = true
+tracks/91/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [11]}
+
+tracks/92/type = "value"
+tracks/92/imported = false
+tracks/92/enabled = true
+tracks/92/path = NodePath("anim/bloomerang_side_boomerang_2:texture")
+tracks/92/interp = 0
+tracks/92/loop_wrap = true
+tracks/92/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08")]}
+
+tracks/93/type = "value"
+tracks/93/imported = false
+tracks/93/enabled = true
+tracks/93/path = NodePath("anim/bloomerang_side_boomerang_2:transform")
+tracks/93/interp = 0
+tracks/93/loop_wrap = true
+tracks/93/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(-0.605070312, 0.49420625, 0.49420625, 0.605070312, 231.3902415, 117.1305465), Transform2D(-0.604784375, 0.500333594, 0.519609375, 0.579846094, 230.499816, 118.1477675), Transform2D(-0.606405469, 0.50809375, 0.545644531, 0.555253125, 229.6138785, 118.957019), Transform2D(-0.625217187, 0.47258125, 0.4927875, 0.601482031, 232.1161525, 118.36929725), Transform2D(-0.643908594, 0.435984375, 0.435769531, 0.644528906, 234.7326495, 118.09659325), Transform2D(-0.660407813, 0.401079688, 0.3751875, 0.683355469, 237.2539755, 117.83278825), Transform2D(-0.659120313, 0.400853125, 0.374996875, 0.682151562, 237.2001145, 117.1878235), Transform2D(-0.658917187, 0.400769531, 0.374913281, 0.681936719, 237.19969375, 115.388874), Transform2D(-0.658619531, 0.400614844, 0.374770313, 0.681639062, 237.14914925, 112.29046625), Transform2D(-0.659191406, 0.400877344, 0.375020313, 0.682199219, 237.20028225, 107.8375705), Transform2D(-0.660407813, 0.401079688, 0.3751875, 0.683355469, 237.2539755, 117.83278825), Transform2D(-0.587594531, 0.513303125, 0.527584375, 0.568938281, 229.31123575, 126.79051025), Transform2D(-0.49535, 0.615811719, 0.648021875, 0.424790625, 220.712595, 137.18707975), Transform2D(-0.710594531, 0.391459375, 0.099027344, 0.89794375, 248.1027165, 148.711301), Transform2D(-0.762426563, 0.301289844, -0.17035, 0.931263281, 258.3333735, 156.761413), Transform2D(-0.793707031, 0.202596094, -0.380635156, 0.940025, 264.5336845, 159.82797375), Transform2D(-0.812816406, 0.103998437, -0.602304687, 0.899207813, 270.28122625, 164.118714), Transform2D(-0.819778125, 0.0046375, -0.821733594, 0.80814375, 275.27812125, 169.68901)]}
+
+tracks/94/type = "value"
+tracks/94/imported = false
+tracks/94/enabled = true
+tracks/94/path = NodePath("anim/bloomerang_side_boomerang_2:modulate")
+tracks/94/interp = 0
+tracks/94/loop_wrap = true
+tracks/94/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/95/type = "value"
+tracks/95/imported = false
+tracks/95/enabled = true
+tracks/95/path = NodePath("anim/bloomerang_side_boomerang_2:animation_visible")
+tracks/95/interp = 0
+tracks/95/loop_wrap = true
+tracks/95/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/96/type = "value"
+tracks/96/imported = false
+tracks/96/enabled = true
+tracks/96/path = NodePath("anim/bloomerang_side_boomerang_2:z_index")
+tracks/96/interp = 0
+tracks/96/loop_wrap = true
+tracks/96/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [12]}
+
+tracks/97/type = "value"
+tracks/97/imported = false
+tracks/97/enabled = true
+tracks/97/path = NodePath("anim/bloomerang_side_boomerang_3:texture")
+tracks/97/interp = 0
+tracks/97/loop_wrap = true
+tracks/97/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08")]}
+
+tracks/98/type = "value"
+tracks/98/imported = false
+tracks/98/enabled = true
+tracks/98/path = NodePath("anim/bloomerang_side_boomerang_3:transform")
+tracks/98/interp = 0
+tracks/98/loop_wrap = true
+tracks/98/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.78125, 0, 0, 0.78125, 134.7, 143.1), Transform2D(0.79784375, 0.031769531, -0.030505469, 0.766157813, 133.69896925, 142.29129575), Transform2D(0.813102344, 0.067389062, -0.062155469, 0.749897656, 132.956667, 141.27315075), Transform2D(0.796616406, 0.014519531, -0.013947656, 0.765896094, 133.245006, 142.102937), Transform2D(0.776994531, -0.03100625, 0.031065625, 0.7789375, 133.70562825, 142.767282), Transform2D(0.754546875, -0.07861875, 0.082207031, 0.788975, 134.10462625, 143.549546), Transform2D(0.754499219, -0.076639844, 0.080120312, 0.788927344, 134.16213925, 142.792748), Transform2D(0.754464062, -0.076544531, 0.080025, 0.788903125, 134.1125985, 140.94249775), Transform2D(0.754403906, -0.076389063, 0.079870312, 0.788832031, 134.21335475, 137.84220075), Transform2D(0.754511719, -0.076663281, 0.080144531, 0.788927344, 134.16201, 133.4428305), Transform2D(0.754546875, -0.07861875, 0.082207031, 0.788975, 134.10462625, 143.549546), Transform2D(0.78446875, 0.086796094, -0.084447656, 0.763142187, 136.28592575, 147.80821725), Transform2D(0.775992969, 0.266349219, -0.241172656, 0.70264375, 140.5174325, 152.13914475), Transform2D(0.801110156, 0.337004688, -0.564265625, 0.587392187, 145.66630725, 160.946123), Transform2D(0.808667969, 0.363695312, -0.662648438, 0.516533594, 147.23601125, 164.60159425), Transform2D(0.804746094, 0.385236719, -0.681972656, 0.488496094, 145.5178375, 163.0244605), Transform2D(0.800239844, 0.409102344, -0.700676562, 0.461328125, 143.84953725, 161.43608475), Transform2D(0.795841406, 0.434279688, -0.718403125, 0.4356625, 142.27741725, 159.5378035)]}
+
+tracks/99/type = "value"
+tracks/99/imported = false
+tracks/99/enabled = true
+tracks/99/path = NodePath("anim/bloomerang_side_boomerang_3:modulate")
+tracks/99/interp = 0
+tracks/99/loop_wrap = true
+tracks/99/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/100/type = "value"
+tracks/100/imported = false
+tracks/100/enabled = true
+tracks/100/path = NodePath("anim/bloomerang_side_boomerang_3:animation_visible")
+tracks/100/interp = 0
+tracks/100/loop_wrap = true
+tracks/100/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/101/type = "value"
+tracks/101/imported = false
+tracks/101/enabled = true
+tracks/101/path = NodePath("anim/bloomerang_side_boomerang_3:z_index")
+tracks/101/interp = 0
+tracks/101/loop_wrap = true
+tracks/101/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [13]}
+
+tracks/102/type = "value"
+tracks/102/imported = false
+tracks/102/enabled = true
+tracks/102/path = NodePath("anim/bloomerang_side_boomerang_4:texture")
+tracks/102/interp = 0
+tracks/102/loop_wrap = true
+tracks/102/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08"), ExtResource("Texture08")]}
+
+tracks/103/type = "value"
+tracks/103/imported = false
+tracks/103/enabled = true
+tracks/103/path = NodePath("anim/bloomerang_side_boomerang_4:transform")
+tracks/103/interp = 0
+tracks/103/loop_wrap = true
+tracks/103/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(-0.78125, 0, 0, 0.78125, 253.9, 143.2), Transform2D(-0.797963281, 0.02869375, 0.027560937, 0.766277344, 253.71181625, 142.55170175), Transform2D(-0.8134125, 0.06369375, 0.058746094, 0.750171875, 253.30642575, 141.585193), Transform2D(-0.796746875, 0.007224219, 0.00695, 0.765978906, 254.030085, 142.878325), Transform2D(-0.776303125, -0.044310156, -0.044429687, 0.778234375, 254.4889795, 143.96658675), Transform2D(-0.752628125, -0.095284375, -0.099623437, 0.786960156, 254.7999255, 145.16530125), Transform2D(-0.75255625, -0.093138281, -0.097382031, 0.786888281, 254.74178275, 144.408), Transform2D(-0.752532813, -0.09303125, -0.0972625, 0.786840625, 254.6912795, 142.557791), Transform2D(-0.752449219, -0.092864062, -0.097084375, 0.786757812, 254.69035825, 139.457494), Transform2D(-0.752580469, -0.093185937, -0.097417969, 0.7869125, 254.7419945, 135.0080825), Transform2D(-0.752628125, -0.095284375, -0.099623437, 0.786960156, 254.7999255, 145.16530125), Transform2D(-0.786853125, 0.062322656, 0.060653906, 0.765478906, 251.90622125, 149.4861385), Transform2D(-0.786853125, 0.232303125, 0.210344531, 0.712489844, 247.27931025, 154.22432875), Transform2D(-0.871038281, 0.000011719, -0.506425, 0.663173438, 272.79867075, 179.41558825), Transform2D(-0.883841406, -0.084782031, -0.713467969, 0.492071875, 279.222529, 193.51633975), Transform2D(-0.849592969, -0.123405469, -0.720917969, 0.478685156, 277.1781985, 195.2994155), Transform2D(-0.814103906, -0.158703125, -0.729203125, 0.466048438, 275.08244075, 196.7181445), Transform2D(-0.777507031, -0.192499219, -0.738000781, 0.454461719, 272.8845875, 198.227892)]}
+
+tracks/104/type = "value"
+tracks/104/imported = false
+tracks/104/enabled = true
+tracks/104/path = NodePath("anim/bloomerang_side_boomerang_4:modulate")
+tracks/104/interp = 0
+tracks/104/loop_wrap = true
+tracks/104/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/105/type = "value"
+tracks/105/imported = false
+tracks/105/enabled = true
+tracks/105/path = NodePath("anim/bloomerang_side_boomerang_4:animation_visible")
+tracks/105/interp = 0
+tracks/105/loop_wrap = true
+tracks/105/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/106/type = "value"
+tracks/106/imported = false
+tracks/106/enabled = true
+tracks/106/path = NodePath("anim/bloomerang_side_boomerang_4:z_index")
+tracks/106/interp = 0
+tracks/106/loop_wrap = true
+tracks/106/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [14]}
+
+tracks/107/type = "value"
+tracks/107/imported = false
+tracks/107/enabled = true
+tracks/107/path = NodePath("anim/bloomerang_spin_bud:transform")
+tracks/107/interp = 0
+tracks/107/loop_wrap = true
+tracks/107/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/108/type = "value"
+tracks/108/imported = false
+tracks/108/enabled = true
+tracks/108/path = NodePath("anim/bloomerang_spin_bud:modulate")
+tracks/108/interp = 0
+tracks/108/loop_wrap = true
+tracks/108/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/109/type = "value"
+tracks/109/imported = false
+tracks/109/enabled = true
+tracks/109/path = NodePath("anim/bloomerang_spin_bud:animation_visible")
+tracks/109/interp = 0
+tracks/109/loop_wrap = true
+tracks/109/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/110/type = "value"
+tracks/110/imported = false
+tracks/110/enabled = true
+tracks/110/path = NodePath("anim/bloomerang_spin_bud:z_index")
+tracks/110/interp = 0
+tracks/110/loop_wrap = true
+tracks/110/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4074]}
+
+tracks/111/type = "value"
+tracks/111/imported = false
+tracks/111/enabled = true
+tracks/111/path = NodePath("anim/bloomerang_spinstreak:transform")
+tracks/111/interp = 0
+tracks/111/loop_wrap = true
+tracks/111/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/112/type = "value"
+tracks/112/imported = false
+tracks/112/enabled = true
+tracks/112/path = NodePath("anim/bloomerang_spinstreak:modulate")
+tracks/112/interp = 0
+tracks/112/loop_wrap = true
+tracks/112/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/113/type = "value"
+tracks/113/imported = false
+tracks/113/enabled = true
+tracks/113/path = NodePath("anim/bloomerang_spinstreak:animation_visible")
+tracks/113/interp = 0
+tracks/113/loop_wrap = true
+tracks/113/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/114/type = "value"
+tracks/114/imported = false
+tracks/114/enabled = true
+tracks/114/path = NodePath("anim/bloomerang_spinstreak:z_index")
+tracks/114/interp = 0
+tracks/114/loop_wrap = true
+tracks/114/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4073]}
+
+tracks/115/type = "value"
+tracks/115/imported = false
+tracks/115/enabled = true
+tracks/115/path = NodePath("anim/custom_01:texture")
+tracks/115/interp = 0
+tracks/115/loop_wrap = true
+tracks/115/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12"), ExtResource("Texture12")]}
+
+tracks/116/type = "value"
+tracks/116/imported = false
+tracks/116/enabled = true
+tracks/116/path = NodePath("anim/custom_01:transform")
+tracks/116/interp = 0
+tracks/116/loop_wrap = true
+tracks/116/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.852908812, -0.1952786, 0.174353489, 0.761545005, 148.089689594, 127.966761579), Transform2D(0.86237013, -0.193481842, 0.176287592, 0.75453803, 147.32500717, 128.652322105), Transform2D(0.890741289, -0.188085513, 0.182087287, 0.733493495, 144.981317805, 130.709460416), Transform2D(0.869905579, -0.191479455, 0.177828005, 0.746729147, 146.314201328, 127.953396732), Transform2D(0.849056223, -0.194879255, 0.173565934, 0.759987646, 147.647466616, 125.146891051), Transform2D(0.828220514, -0.198276127, 0.169306653, 0.773234721, 149.030350139, 122.340606369), Transform2D(0.828220514, -0.198276127, 0.169306653, 0.773234721, 149.030350139, 121.990606369), Transform2D(0.828220514, -0.198276127, 0.169306653, 0.773234721, 149.030350139, 120.840606369), Transform2D(0.828220514, -0.198276127, 0.169306653, 0.773234721, 149.030350139, 118.990606369), Transform2D(0.828220514, -0.198276127, 0.169306653, 0.773234721, 149.030350139, 116.340606369), Transform2D(0.828220514, -0.198276127, 0.169306653, 0.773234721, 149.030350139, 122.340606369), Transform2D(0.861966704, -0.191983078, 0.176205123, 0.748693172, 147.236293097, 137.46539971), Transform2D(0.895687307, -0.185689835, 0.183098363, 0.724150861, 145.392951865, 152.590207785), Transform2D(0.949930601, -0.185689835, 0.194186896, 0.724150861, 141.225483844, 162.540207785), Transform2D(0.968008004, -0.185689835, 0.197882318, 0.724150861, 139.869764565, 165.840207785), Transform2D(0.968008004, -0.185689835, 0.197882318, 0.724150861, 138.019764565, 165.840207785), Transform2D(0.968008004, -0.185689835, 0.197882318, 0.724150861, 136.219764565, 165.840207785), Transform2D(0.968008004, -0.185689835, 0.197882318, 0.724150861, 134.369764565, 165.840207785)]}
+
+tracks/117/type = "value"
+tracks/117/imported = false
+tracks/117/enabled = true
+tracks/117/path = NodePath("anim/custom_01:modulate")
+tracks/117/interp = 0
+tracks/117/loop_wrap = true
+tracks/117/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/118/type = "value"
+tracks/118/imported = false
+tracks/118/enabled = true
+tracks/118/path = NodePath("anim/custom_01:animation_visible")
+tracks/118/interp = 0
+tracks/118/loop_wrap = true
+tracks/118/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/119/type = "value"
+tracks/119/imported = false
+tracks/119/enabled = true
+tracks/119/path = NodePath("anim/custom_01:z_index")
+tracks/119/interp = 0
+tracks/119/loop_wrap = true
+tracks/119/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [18]}
+
+tracks/120/type = "value"
+tracks/120/imported = false
+tracks/120/enabled = true
+tracks/120/path = NodePath("anim/custom_02:texture")
+tracks/120/interp = 0
+tracks/120/loop_wrap = true
+tracks/120/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11"), ExtResource("Texture11")]}
+
+tracks/121/type = "value"
+tracks/121/imported = false
+tracks/121/enabled = true
+tracks/121/path = NodePath("anim/custom_02:transform")
+tracks/121/interp = 0
+tracks/121/loop_wrap = true
+tracks/121/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.694560432, 0.144773618, -0.099638686, 0.777252493, 156.917275102, 111.68816687), Transform2D(0.702265191, 0.143441556, -0.100743978, 0.770100993, 156.250517084, 112.523506747), Transform2D(0.725369049, 0.139440882, -0.104058359, 0.748622398, 154.200468523, 115.030487744), Transform2D(0.708401632, 0.141957048, -0.101624286, 0.762131046, 155.31770296, 111.991502084), Transform2D(0.691423102, 0.144477556, -0.099188618, 0.775663012, 156.43517792, 108.901586069), Transform2D(0.674455686, 0.146995893, -0.096754545, 0.789183319, 157.602412357, 105.812135232), Transform2D(0.674455686, 0.146995893, -0.096754545, 0.789183319, 157.602412357, 105.462135232), Transform2D(0.674455686, 0.146995893, -0.096754545, 0.789183319, 157.602412357, 104.312135232), Transform2D(0.674455686, 0.146995893, -0.096754545, 0.789183319, 157.602412357, 102.462135232), Transform2D(0.674455686, 0.146995893, -0.096754545, 0.789183319, 157.602412357, 99.812135232), Transform2D(0.674455686, 0.146995893, -0.096754545, 0.789183319, 157.602412357, 105.812135232), Transform2D(0.701936664, 0.142330419, -0.100696849, 0.76413558, 156.157627563, 121.461522566), Transform2D(0.729396805, 0.137664799, -0.104636164, 0.739087064, 154.663293752, 137.110940912), Transform2D(0.773569459, 0.137664799, -0.110972985, 0.739087064, 151.057242514, 147.060940912), Transform2D(0.788290668, 0.137664799, -0.113084827, 0.739087064, 149.888623909, 150.360940912), Transform2D(0.788290668, 0.137664799, -0.113084827, 0.739087064, 148.038623909, 150.360940912), Transform2D(0.788290668, 0.137664799, -0.113084827, 0.739087064, 146.238623909, 150.360940912), Transform2D(0.788290668, 0.137664799, -0.113084827, 0.739087064, 144.388623909, 150.360940912)]}
+
+tracks/122/type = "value"
+tracks/122/imported = false
+tracks/122/enabled = true
+tracks/122/path = NodePath("anim/custom_02:modulate")
+tracks/122/interp = 0
+tracks/122/loop_wrap = true
+tracks/122/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/123/type = "value"
+tracks/123/imported = false
+tracks/123/enabled = true
+tracks/123/path = NodePath("anim/custom_02:animation_visible")
+tracks/123/interp = 0
+tracks/123/loop_wrap = true
+tracks/123/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/124/type = "value"
+tracks/124/imported = false
+tracks/124/enabled = true
+tracks/124/path = NodePath("anim/custom_02:z_index")
+tracks/124/interp = 0
+tracks/124/loop_wrap = true
+tracks/124/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [17]}
+
+tracks/125/type = "value"
+tracks/125/imported = false
+tracks/125/enabled = true
+tracks/125/path = NodePath("anim/custom_03:texture")
+tracks/125/interp = 0
+tracks/125/loop_wrap = true
+tracks/125/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10"), ExtResource("Texture10")]}
+
+tracks/126/type = "value"
+tracks/126/imported = false
+tracks/126/enabled = true
+tracks/126/path = NodePath("anim/custom_03:transform")
+tracks/126/interp = 0
+tracks/126/loop_wrap = true
+tracks/126/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(0.774657813, -0.101276563, 0.101276563, 0.774657813, 155.5544456, 118.2468408), Transform2D(0.783251092, -0.100344717, 0.102400023, 0.767530186, 154.872569715, 119.021834318), Transform2D(0.809019309, -0.09754604, 0.105768887, 0.746123292, 152.777187993, 121.347572919), Transform2D(0.790095193, -0.099306227, 0.103294802, 0.759586845, 153.927714992, 118.422577012), Transform2D(0.771158683, -0.101069452, 0.100819096, 0.773073637, 155.078504319, 115.446847511), Transform2D(0.752234567, -0.102831158, 0.098345011, 0.78654881, 156.279031318, 112.471484806), Transform2D(0.752234567, -0.102831158, 0.098345011, 0.78654881, 156.279031318, 112.121484806), Transform2D(0.752234567, -0.102831158, 0.098345011, 0.78654881, 156.279031318, 110.971484806), Transform2D(0.752234567, -0.102831158, 0.098345011, 0.78654881, 156.279031318, 109.121484806), Transform2D(0.752234567, -0.102831158, 0.098345011, 0.78654881, 156.279031318, 106.471484806), Transform2D(0.752234567, -0.102831158, 0.098345011, 0.78654881, 156.279031318, 112.471484806), Transform2D(0.782884678, -0.099567419, 0.10235212, 0.761584687, 154.780324812, 127.909512315), Transform2D(0.81351155, -0.096303579, 0.10635619, 0.73661979, 153.232110174, 143.347564276), Transform2D(0.862778237, -0.096303579, 0.112797177, 0.73661979, 149.539385705, 153.297564276), Transform2D(0.87919711, -0.096303579, 0.114943733, 0.73661979, 148.341881929, 156.597564276), Transform2D(0.87919711, -0.096303579, 0.114943733, 0.73661979, 146.491881929, 156.597564276), Transform2D(0.87919711, -0.096303579, 0.114943733, 0.73661979, 144.691881929, 156.597564276), Transform2D(0.87919711, -0.096303579, 0.114943733, 0.73661979, 142.841881929, 156.597564276)]}
+
+tracks/127/type = "value"
+tracks/127/imported = false
+tracks/127/enabled = true
+tracks/127/path = NodePath("anim/custom_03:modulate")
+tracks/127/interp = 0
+tracks/127/loop_wrap = true
+tracks/127/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/128/type = "value"
+tracks/128/imported = false
+tracks/128/enabled = true
+tracks/128/path = NodePath("anim/custom_03:animation_visible")
+tracks/128/interp = 0
+tracks/128/loop_wrap = true
+tracks/128/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [true]}
+
+tracks/129/type = "value"
+tracks/129/imported = false
+tracks/129/enabled = true
+tracks/129/path = NodePath("anim/custom_03:z_index")
+tracks/129/interp = 0
+tracks/129/loop_wrap = true
+tracks/129/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [16]}
+
+tracks/130/type = "value"
+tracks/130/imported = false
+tracks/130/enabled = true
+tracks/130/path = NodePath("anim/smear_01:transform")
+tracks/130/interp = 0
+tracks/130/loop_wrap = true
+tracks/130/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/131/type = "value"
+tracks/131/imported = false
+tracks/131/enabled = true
+tracks/131/path = NodePath("anim/smear_01:modulate")
+tracks/131/interp = 0
+tracks/131/loop_wrap = true
+tracks/131/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/132/type = "value"
+tracks/132/imported = false
+tracks/132/enabled = true
+tracks/132/path = NodePath("anim/smear_01:animation_visible")
+tracks/132/interp = 0
+tracks/132/loop_wrap = true
+tracks/132/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/133/type = "value"
+tracks/133/imported = false
+tracks/133/enabled = true
+tracks/133/path = NodePath("anim/smear_01:z_index")
+tracks/133/interp = 0
+tracks/133/loop_wrap = true
+tracks/133/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4069]}
+
+tracks/134/type = "value"
+tracks/134/imported = false
+tracks/134/enabled = true
+tracks/134/path = NodePath("anim/smear_02:transform")
+tracks/134/interp = 0
+tracks/134/loop_wrap = true
+tracks/134/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0), Transform2D(1, 0, 0, 1, 0, 0)]}
+
+tracks/135/type = "value"
+tracks/135/imported = false
+tracks/135/enabled = true
+tracks/135/path = NodePath("anim/smear_02:modulate")
+tracks/135/interp = 0
+tracks/135/loop_wrap = true
+tracks/135/keys = {"times": PackedFloat32Array(0, 0.033333333, 0.066666667, 0.1, 0.133333333, 0.166666667, 0.2, 0.233333333, 0.266666667, 0.3, 0.333333333, 0.366666667, 0.4, 0.433333333, 0.466666667, 0.5, 0.533333333, 0.566666667), "transitions": PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0), "update": 1, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]}
+
+tracks/136/type = "value"
+tracks/136/imported = false
+tracks/136/enabled = true
+tracks/136/path = NodePath("anim/smear_02:animation_visible")
+tracks/136/interp = 0
+tracks/136/loop_wrap = true
+tracks/136/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [false]}
+
+tracks/137/type = "value"
+tracks/137/imported = false
+tracks/137/enabled = true
+tracks/137/path = NodePath("anim/smear_02:z_index")
+tracks/137/interp = 0
+tracks/137/loop_wrap = true
+tracks/137/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1.0), "update": 1, "values": [-4068]}

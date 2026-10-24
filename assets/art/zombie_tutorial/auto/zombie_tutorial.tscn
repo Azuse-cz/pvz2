@@ -1,0 +1,498 @@
+[gd_scene load_steps=50 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_28x33.png" id="Texture00"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_22x40.png" id="Texture01"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_21x48.png" id="Texture02"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_30x21.png" id="Texture03"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x47.png" id="Texture04"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x23.png" id="Texture05"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_20x40.png" id="Texture06"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_43x25.png" id="Texture07"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_14x35.png" id="Texture08"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_37x32.png" id="Texture09"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_40x25.png" id="Texture10"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_28x46.png" id="Texture11"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_60x86.png" id="Texture12"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_52x31.png" id="Texture13"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_82x69.png" id="Texture14"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7.png" id="Texture15"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_79x69.png" id="Texture16"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_80x72.png" id="Texture17"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_91x97.png" id="Texture18"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_96x97.png" id="Texture19"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_82x82.png" id="Texture20"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_80x83.png" id="Texture21"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_80x83_2.png" id="Texture22"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_76x98.png" id="Texture23"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7_2.png" id="Texture24"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_81x64.png" id="Texture25"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_108x113.png" id="Texture26"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_8x7.png" id="Texture27"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_81x64_2.png" id="Texture28"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_115x115.png" id="Texture29"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_70x71.png" id="Texture30"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x39.png" id="Texture31"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_23x41.png" id="Texture32"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_24x58.png" id="Texture33"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_22x49.png" id="Texture34"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_135x8.png" id="Texture35"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_6x6.png" id="Texture36"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_56x30.png" id="Texture37"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_37x46.png" id="Texture38"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x45.png" id="Texture39"]
+[ext_resource type="Texture2D" path="res://assets/art/zombie_tutorial/textures/zombie_tutorial_30x37.png" id="Texture40"]
+[ext_resource type="Script" path="res://game/components/animated_part_sprite.gd" id="PartVisScript"]
+[ext_resource type="AnimationLibrary" path="res://assets/art/zombie_tutorial/auto/animation_library.tres" id="AnimationLibrary_Main"]
+
+[node name="ZombieTutorialReusePool" type="Node2D"]
+
+[node name="anim" type="Node2D" parent="."]
+
+[node name="Ground" type="Node2D" parent="anim"]
+
+[node name="gate_head_armor_bucket_norm" type="Node2D" parent="anim"]
+
+[node name="gate_head_armor_bucket_damage_01" type="Node2D" parent="anim"]
+
+[node name="gate_head_armor_bucket_damage_02" type="Node2D" parent="anim"]
+
+[node name="gate_head_armor_cone_norm" type="Node2D" parent="anim"]
+
+[node name="gate_head_armor_cone_damage_01" type="Node2D" parent="anim"]
+
+[node name="gate_head_armor_cone_damage_02" type="Node2D" parent="anim"]
+
+[node name="gate_brick_armor_brick_undamaged" type="Node2D" parent="anim"]
+
+[node name="gate_brick_armor_brick_damaged1" type="Node2D" parent="anim"]
+
+[node name="gate_brick_armor_brick_damaged2" type="Node2D" parent="anim"]
+
+[node name="brick_damaged1_108x113" type="Sprite2D" parent="anim/gate_brick_armor_brick_damaged1"]
+texture = ExtResource("Texture26")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 0
+
+[node name="brick_damaged2_76x98" type="Sprite2D" parent="anim/gate_brick_armor_brick_damaged2"]
+texture = ExtResource("Texture23")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 1
+
+[node name="brick_undamaged_115x115" type="Sprite2D" parent="anim/gate_brick_armor_brick_undamaged"]
+texture = ExtResource("Texture29")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 2
+
+[node name="butter" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture30")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 3
+
+[node name="cement_hl2" type="Sprite2D" parent="anim/gate_brick_armor_brick_damaged2"]
+texture = ExtResource("Texture24")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 4
+
+[node name="cement_hl2_2" type="Sprite2D" parent="anim/gate_brick_armor_brick_damaged1"]
+texture = ExtResource("Texture24")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 5
+
+[node name="cement_hl2_3" type="Sprite2D" parent="anim/gate_brick_armor_brick_undamaged"]
+texture = ExtResource("Texture24")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 6
+
+[node name="cement_hl2__particles" type="Sprite2D" parent="anim/gate_brick_armor_brick_undamaged"]
+texture = ExtResource("Texture24")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 7
+
+[node name="cement_hl2__particles_2" type="Sprite2D" parent="anim/gate_brick_armor_brick_damaged2"]
+texture = ExtResource("Texture24")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 8
+
+[node name="cement_hl2__particles_3" type="Sprite2D" parent="anim/gate_brick_armor_brick_damaged1"]
+texture = ExtResource("Texture24")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 9
+
+[node name="cementhl1" type="Sprite2D" parent="anim/gate_brick_armor_brick_damaged1"]
+texture = ExtResource("Texture27")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 10
+
+[node name="cementhl1_2" type="Sprite2D" parent="anim/gate_brick_armor_brick_undamaged"]
+texture = ExtResource("Texture27")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 11
+
+[node name="cementhl1__particles" type="Sprite2D" parent="anim/gate_brick_armor_brick_undamaged"]
+texture = ExtResource("Texture27")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 12
+
+[node name="cementhl1__particles_2" type="Sprite2D" parent="anim/gate_brick_armor_brick_damaged1"]
+texture = ExtResource("Texture27")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 13
+
+[node name="ground_swatch" type="Sprite2D" parent="anim/Ground"]
+texture = ExtResource("Texture00")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 14
+
+[node name="ground_swatch_plane" type="Sprite2D" parent="anim/Ground"]
+texture = ExtResource("Texture00")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 15
+
+[node name="ink" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture16")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 16
+
+[node name="trowel_base_wCement" type="Sprite2D" parent="anim/gate_brick_armor_brick_damaged1"]
+texture = ExtResource("Texture28")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 17
+
+[node name="trowel_base_wCement_2" type="Sprite2D" parent="anim/gate_brick_armor_brick_undamaged"]
+texture = ExtResource("Texture28")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 18
+
+[node name="trowel_base_wCement2" type="Sprite2D" parent="anim/gate_brick_armor_brick_damaged2"]
+texture = ExtResource("Texture25")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 19
+
+[node name="trowel_base_wCement__particles" type="Sprite2D" parent="anim/gate_brick_armor_brick_undamaged"]
+texture = ExtResource("Texture28")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 20
+
+[node name="trowel_base_wCement__particles_2" type="Sprite2D" parent="anim/gate_brick_armor_brick_damaged1"]
+texture = ExtResource("Texture28")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 21
+
+[node name="zombie_arm_inner_lower" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture01")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 22
+
+[node name="zombie_arm_inner_upper" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture02")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 23
+
+[node name="zombie_arm_outer_lower" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture32")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 24
+
+[node name="zombie_arm_outer_upper" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture34")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 25
+
+[node name="zombie_arm_outer_upper_bone" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture33")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 26
+
+[node name="zombie_armor_bucket_damage_01" type="Sprite2D" parent="anim/gate_head_armor_bucket_damage_01"]
+texture = ExtResource("Texture18")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 27
+
+[node name="zombie_armor_bucket_damage_02" type="Sprite2D" parent="anim/gate_head_armor_bucket_damage_02"]
+texture = ExtResource("Texture17")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 28
+
+[node name="zombie_armor_bucket_norm" type="Sprite2D" parent="anim/gate_head_armor_bucket_norm"]
+texture = ExtResource("Texture19")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 29
+
+[node name="zombie_armor_cone_damage_01" type="Sprite2D" parent="anim/gate_head_armor_cone_damage_01"]
+texture = ExtResource("Texture21")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 30
+
+[node name="zombie_armor_cone_damage_02" type="Sprite2D" parent="anim/gate_head_armor_cone_damage_02"]
+texture = ExtResource("Texture20")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 31
+
+[node name="zombie_armor_cone_norm" type="Sprite2D" parent="anim/gate_head_armor_cone_norm"]
+texture = ExtResource("Texture22")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 32
+
+[node name="zombie_foot_inner_heel" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture03")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 33
+
+[node name="zombie_foot_inner_toe_01" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture05")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 34
+
+[node name="zombie_foot_inner_toe_02" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture00")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 35
+
+[node name="zombie_foot_outer_heel" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture09")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 36
+
+[node name="zombie_foot_outer_toe" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture10")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 37
+
+[node name="zombie_hand_inner_01" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture00")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 38
+
+[node name="zombie_hand_inner_02" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture00")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 39
+
+[node name="zombie_hand_outer_01" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture31")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 40
+
+[node name="zombie_hand_outer_02" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture00")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 41
+
+[node name="zombie_hand_outer_03" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture00")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = false
+part_enabled = true
+z_index = 42
+
+[node name="zombie_jaw" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture13")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 43
+
+[node name="zombie_leg_inner_lower" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture04")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 44
+
+[node name="zombie_leg_inner_upper" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture06")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 45
+
+[node name="zombie_leg_outer_lower" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture08")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 46
+
+[node name="zombie_leg_upper_outer" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture11")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 47
+
+[node name="zombie_pupil" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture15")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 48
+
+[node name="zombie_pupil_2" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture15")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 49
+
+[node name="zombie_skull_82x69" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture14")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 50
+
+[node name="zombie_torso" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture12")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 51
+
+[node name="zombie_waist" type="Sprite2D" parent="anim"]
+texture = ExtResource("Texture07")
+centered = false
+script = ExtResource("PartVisScript")
+animation_visible = true
+part_enabled = true
+z_index = 52
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": ExtResource("AnimationLibrary_Main")}
+autoplay = "idle"
+callback_mode_discrete = 2

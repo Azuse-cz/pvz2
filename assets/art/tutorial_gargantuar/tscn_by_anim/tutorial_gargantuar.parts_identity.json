@@ -1,0 +1,4724 @@
+{
+  "version": 2,
+  "asset": "TUTORIAL_GARGANTUAR",
+  "asset_slug": "tutorial_gargantuar",
+  "sprite_parent": "anim",
+  "parts": [
+    {
+      "part_id": "p_289cc1d89e",
+      "node": "Gargantuar_Head_Particle_103x117",
+      "label": "Gargantuar_Head_Particle_103x117",
+      "members": [
+        {
+          "main_layer": "5",
+          "inner_path": "Gargantuar_Head_Particle.layer1(image_47)"
+        }
+      ],
+      "active_frames": [
+        348,
+        348
+      ],
+      "active_frame_count": 1,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_103x117.png"
+      ],
+      "target_path": "anim/Gargantuar_Head_Particle_103x117",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_7d1dac1673",
+      "node": "Gargantuar_Head_Particle_10x19",
+      "label": "Gargantuar_Head_Particle_10x19",
+      "members": [
+        {
+          "main_layer": "5",
+          "inner_path": "Gargantuar_Head_Particle.layer7(image_53)"
+        }
+      ],
+      "active_frames": [
+        348,
+        348
+      ],
+      "active_frame_count": 1,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_10x19.png"
+      ],
+      "target_path": "anim/Gargantuar_Head_Particle_10x19",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_226be50163",
+      "node": "Gargantuar_Head_Particle_12x15",
+      "label": "Gargantuar_Head_Particle_12x15",
+      "members": [
+        {
+          "main_layer": "5",
+          "inner_path": "Gargantuar_Head_Particle.layer6(image_52)"
+        }
+      ],
+      "active_frames": [
+        348,
+        348
+      ],
+      "active_frame_count": 1,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_12x15.png"
+      ],
+      "target_path": "anim/Gargantuar_Head_Particle_12x15",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_8ddbc045bb",
+      "node": "Gargantuar_Head_Particle_25x25",
+      "label": "Gargantuar_Head_Particle_25x25",
+      "members": [
+        {
+          "main_layer": "5",
+          "inner_path": "Gargantuar_Head_Particle.layer4(image_50)"
+        }
+      ],
+      "active_frames": [
+        348,
+        348
+      ],
+      "active_frame_count": 1,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_25x25.png"
+      ],
+      "target_path": "anim/Gargantuar_Head_Particle_25x25",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_405b37b87d",
+      "node": "Gargantuar_Head_Particle_32x19",
+      "label": "Gargantuar_Head_Particle_32x19",
+      "members": [
+        {
+          "main_layer": "5",
+          "inner_path": "Gargantuar_Head_Particle.layer8(image_54)"
+        }
+      ],
+      "active_frames": [
+        348,
+        348
+      ],
+      "active_frame_count": 1,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_32x19.png"
+      ],
+      "target_path": "anim/Gargantuar_Head_Particle_32x19",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_10f42b65c7",
+      "node": "Gargantuar_Head_Particle_34x48",
+      "label": "Gargantuar_Head_Particle_34x48",
+      "members": [
+        {
+          "main_layer": "5",
+          "inner_path": "Gargantuar_Head_Particle.layer3(image_49)"
+        }
+      ],
+      "active_frames": [
+        348,
+        348
+      ],
+      "active_frame_count": 1,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_34x48.png"
+      ],
+      "target_path": "anim/Gargantuar_Head_Particle_34x48",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_bde22b7f3c",
+      "node": "Gargantuar_Head_Particle_43x39",
+      "label": "Gargantuar_Head_Particle_43x39",
+      "members": [
+        {
+          "main_layer": "5",
+          "inner_path": "Gargantuar_Head_Particle.layer2(image_48)"
+        }
+      ],
+      "active_frames": [
+        348,
+        348
+      ],
+      "active_frame_count": 1,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_43x39.png"
+      ],
+      "target_path": "anim/Gargantuar_Head_Particle_43x39",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_1441bbef9c",
+      "node": "Gargantuar_Head_Particle_49x48",
+      "label": "Gargantuar_Head_Particle_49x48",
+      "members": [
+        {
+          "main_layer": "5",
+          "inner_path": "Gargantuar_Head_Particle.layer5(image_51)"
+        }
+      ],
+      "active_frames": [
+        348,
+        348
+      ],
+      "active_frame_count": 1,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_49x48.png"
+      ],
+      "target_path": "anim/Gargantuar_Head_Particle_49x48",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_0957727ce7",
+      "node": "Zombie_gargantua_body2",
+      "label": "Zombie_gargantua_body2",
+      "members": [
+        {
+          "main_layer": "65",
+          "inner_path": "Zombie_gargantua_body2.layer0(image_12)"
+        },
+        {
+          "main_layer": "84",
+          "inner_path": "Zombie_gargantua_body2.layer0(image_12)"
+        },
+        {
+          "main_layer": "71",
+          "inner_path": "Zombie_gargantua_body2.layer0(image_12)"
+        },
+        {
+          "main_layer": "67",
+          "inner_path": "Zombie_gargantua_body2.layer0(image_12)"
+        },
+        {
+          "main_layer": "68",
+          "inner_path": "Zombie_gargantua_body2.layer0(image_12)"
+        },
+        {
+          "main_layer": "69",
+          "inner_path": "Zombie_gargantua_body2.layer0(image_12)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_163x67.png"
+      ],
+      "target_path": "anim/Zombie_gargantua_body2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_6926c21940",
+      "node": "Zombie_gargantua_innerleg_upper",
+      "label": "Zombie_gargantua_innerleg_upper",
+      "members": [
+        {
+          "main_layer": "57",
+          "inner_path": "Zombie_gargantua_innerleg_upper.layer0(image_11)"
+        },
+        {
+          "main_layer": "76",
+          "inner_path": "Zombie_gargantua_innerleg_upper.layer0(image_11)"
+        },
+        {
+          "main_layer": "64",
+          "inner_path": "Zombie_gargantua_innerleg_upper.layer0(image_11)"
+        },
+        {
+          "main_layer": "60",
+          "inner_path": "Zombie_gargantua_innerleg_upper.layer0(image_11)"
+        },
+        {
+          "main_layer": "61",
+          "inner_path": "Zombie_gargantua_innerleg_upper.layer0(image_11)"
+        },
+        {
+          "main_layer": "62",
+          "inner_path": "Zombie_gargantua_innerleg_upper.layer0(image_11)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_74x65.png"
+      ],
+      "target_path": "anim/Zombie_gargantua_innerleg_upper",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_298b42ee28",
+      "node": "Zombie_gargantuar_head_103x117",
+      "label": "Zombie_gargantuar_head_103x117",
+      "members": [
+        {
+          "main_layer": "291",
+          "inner_path": "Zombie_gargantuar_head.layer0(image_47)"
+        },
+        {
+          "main_layer": "299",
+          "inner_path": "Zombie_gargantuar_head.layer0(image_47)"
+        },
+        {
+          "main_layer": "295",
+          "inner_path": "Zombie_gargantuar_head.layer0(image_47)"
+        },
+        {
+          "main_layer": "303",
+          "inner_path": "Zombie_gargantuar_head.layer0(image_47)"
+        },
+        {
+          "main_layer": "294",
+          "inner_path": "Zombie_gargantuar_head.layer0(image_47)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 330,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_103x117.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_head_103x117",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_0e02803eb2",
+      "node": "Zombie_gargantuar_head_10x19",
+      "label": "Zombie_gargantuar_head_10x19",
+      "members": [
+        {
+          "main_layer": "291",
+          "inner_path": "Zombie_gargantuar_head.layer6(image_53)"
+        },
+        {
+          "main_layer": "299",
+          "inner_path": "Zombie_gargantuar_head.layer6(image_53)"
+        },
+        {
+          "main_layer": "295",
+          "inner_path": "Zombie_gargantuar_head.layer6(image_53)"
+        },
+        {
+          "main_layer": "303",
+          "inner_path": "Zombie_gargantuar_head.layer6(image_53)"
+        },
+        {
+          "main_layer": "294",
+          "inner_path": "Zombie_gargantuar_head.layer6(image_53)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 330,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_10x19.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_head_10x19",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_23d203d1e6",
+      "node": "Zombie_gargantuar_head_12x15",
+      "label": "Zombie_gargantuar_head_12x15",
+      "members": [
+        {
+          "main_layer": "291",
+          "inner_path": "Zombie_gargantuar_head.layer5(image_52)"
+        },
+        {
+          "main_layer": "299",
+          "inner_path": "Zombie_gargantuar_head.layer5(image_52)"
+        },
+        {
+          "main_layer": "295",
+          "inner_path": "Zombie_gargantuar_head.layer5(image_52)"
+        },
+        {
+          "main_layer": "303",
+          "inner_path": "Zombie_gargantuar_head.layer5(image_52)"
+        },
+        {
+          "main_layer": "294",
+          "inner_path": "Zombie_gargantuar_head.layer5(image_52)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 330,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_12x15.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_head_12x15",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_a8b56ba6f3",
+      "node": "Zombie_gargantuar_head_25x25",
+      "label": "Zombie_gargantuar_head_25x25",
+      "members": [
+        {
+          "main_layer": "291",
+          "inner_path": "Zombie_gargantuar_head.layer3(image_50)"
+        },
+        {
+          "main_layer": "299",
+          "inner_path": "Zombie_gargantuar_head.layer3(image_50)"
+        },
+        {
+          "main_layer": "295",
+          "inner_path": "Zombie_gargantuar_head.layer3(image_50)"
+        },
+        {
+          "main_layer": "303",
+          "inner_path": "Zombie_gargantuar_head.layer3(image_50)"
+        },
+        {
+          "main_layer": "294",
+          "inner_path": "Zombie_gargantuar_head.layer3(image_50)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 330,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_25x25.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_head_25x25",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_634bd491ab",
+      "node": "Zombie_gargantuar_head_32x19",
+      "label": "Zombie_gargantuar_head_32x19",
+      "members": [
+        {
+          "main_layer": "291",
+          "inner_path": "Zombie_gargantuar_head.layer7(image_54)"
+        },
+        {
+          "main_layer": "299",
+          "inner_path": "Zombie_gargantuar_head.layer7(image_54)"
+        },
+        {
+          "main_layer": "295",
+          "inner_path": "Zombie_gargantuar_head.layer7(image_54)"
+        },
+        {
+          "main_layer": "303",
+          "inner_path": "Zombie_gargantuar_head.layer7(image_54)"
+        },
+        {
+          "main_layer": "294",
+          "inner_path": "Zombie_gargantuar_head.layer7(image_54)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 330,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_32x19.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_head_32x19",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_e21570c5eb",
+      "node": "Zombie_gargantuar_head_34x48",
+      "label": "Zombie_gargantuar_head_34x48",
+      "members": [
+        {
+          "main_layer": "291",
+          "inner_path": "Zombie_gargantuar_head.layer2(image_49)"
+        },
+        {
+          "main_layer": "299",
+          "inner_path": "Zombie_gargantuar_head.layer2(image_49)"
+        },
+        {
+          "main_layer": "295",
+          "inner_path": "Zombie_gargantuar_head.layer2(image_49)"
+        },
+        {
+          "main_layer": "303",
+          "inner_path": "Zombie_gargantuar_head.layer2(image_49)"
+        },
+        {
+          "main_layer": "294",
+          "inner_path": "Zombie_gargantuar_head.layer2(image_49)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 330,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_34x48.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_head_34x48",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_644bf37f10",
+      "node": "Zombie_gargantuar_head_43x39",
+      "label": "Zombie_gargantuar_head_43x39",
+      "members": [
+        {
+          "main_layer": "291",
+          "inner_path": "Zombie_gargantuar_head.layer1(image_48)"
+        },
+        {
+          "main_layer": "299",
+          "inner_path": "Zombie_gargantuar_head.layer1(image_48)"
+        },
+        {
+          "main_layer": "295",
+          "inner_path": "Zombie_gargantuar_head.layer1(image_48)"
+        },
+        {
+          "main_layer": "303",
+          "inner_path": "Zombie_gargantuar_head.layer1(image_48)"
+        },
+        {
+          "main_layer": "294",
+          "inner_path": "Zombie_gargantuar_head.layer1(image_48)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 330,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_43x39.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_head_43x39",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_84c819ea8d",
+      "node": "Zombie_gargantuar_head_49x48",
+      "label": "Zombie_gargantuar_head_49x48",
+      "members": [
+        {
+          "main_layer": "291",
+          "inner_path": "Zombie_gargantuar_head.layer4(image_51)"
+        },
+        {
+          "main_layer": "299",
+          "inner_path": "Zombie_gargantuar_head.layer4(image_51)"
+        },
+        {
+          "main_layer": "295",
+          "inner_path": "Zombie_gargantuar_head.layer4(image_51)"
+        },
+        {
+          "main_layer": "303",
+          "inner_path": "Zombie_gargantuar_head.layer4(image_51)"
+        },
+        {
+          "main_layer": "294",
+          "inner_path": "Zombie_gargantuar_head.layer4(image_51)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 330,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_49x48.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_head_49x48",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_6acb380641",
+      "node": "Zombie_gargantuar_innerarm_lower",
+      "label": "Zombie_gargantuar_innerarm_lower",
+      "members": [
+        {
+          "main_layer": "8",
+          "inner_path": "Zombie_gargantuar_innerarm_lower.layer0(image_1)"
+        },
+        {
+          "main_layer": "19",
+          "inner_path": "Zombie_gargantuar_innerarm_lower.layer0(image_1)"
+        },
+        {
+          "main_layer": "7",
+          "inner_path": "Zombie_gargantuar_innerarm_lower.layer0(image_1)"
+        },
+        {
+          "main_layer": "3",
+          "inner_path": "Zombie_gargantuar_innerarm_lower.layer0(image_1)"
+        },
+        {
+          "main_layer": "10",
+          "inner_path": "Zombie_gargantuar_innerarm_lower.layer0(image_1)"
+        },
+        {
+          "main_layer": "11",
+          "inner_path": "Zombie_gargantuar_innerarm_lower.layer0(image_1)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_81x83.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_innerarm_lower",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_32e1ad6e69",
+      "node": "Zombie_gargantuar_innerarm_upper",
+      "label": "Zombie_gargantuar_innerarm_upper",
+      "members": [
+        {
+          "main_layer": "0",
+          "inner_path": "Zombie_gargantuar_innerarm_upper.layer0(image_0)"
+        },
+        {
+          "main_layer": "13",
+          "inner_path": "Zombie_gargantuar_innerarm_upper.layer0(image_0)"
+        },
+        {
+          "main_layer": "14",
+          "inner_path": "Zombie_gargantuar_innerarm_upper.layer0(image_0)"
+        },
+        {
+          "main_layer": "12",
+          "inner_path": "Zombie_gargantuar_innerarm_upper.layer0(image_0)"
+        },
+        {
+          "main_layer": "4",
+          "inner_path": "Zombie_gargantuar_innerarm_upper.layer0(image_0)"
+        },
+        {
+          "main_layer": "6",
+          "inner_path": "Zombie_gargantuar_innerarm_upper.layer0(image_0)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_95x106.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_innerarm_upper",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_6bfd63e92e",
+      "node": "Zombie_gargantuar_innerleg_lower",
+      "label": "Zombie_gargantuar_innerleg_lower",
+      "members": [
+        {
+          "main_layer": "51",
+          "inner_path": "Zombie_gargantuar_innerleg_lower.layer0(image_10)"
+        },
+        {
+          "main_layer": "70",
+          "inner_path": "Zombie_gargantuar_innerleg_lower.layer0(image_10)"
+        },
+        {
+          "main_layer": "53",
+          "inner_path": "Zombie_gargantuar_innerleg_lower.layer0(image_10)"
+        },
+        {
+          "main_layer": "48",
+          "inner_path": "Zombie_gargantuar_innerleg_lower.layer0(image_10)"
+        },
+        {
+          "main_layer": "49",
+          "inner_path": "Zombie_gargantuar_innerleg_lower.layer0(image_10)"
+        },
+        {
+          "main_layer": "54",
+          "inner_path": "Zombie_gargantuar_innerleg_lower.layer0(image_10)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_105x78.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_innerleg_lower",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_613c216c63",
+      "node": "Zombie_gargantuar_jaw",
+      "label": "Zombie_gargantuar_jaw",
+      "members": [
+        {
+          "main_layer": "284",
+          "inner_path": "Zombie_gargantuar_jaw.layer0(image_46)"
+        },
+        {
+          "main_layer": "296",
+          "inner_path": "Zombie_gargantuar_jaw.layer0(image_46)"
+        },
+        {
+          "main_layer": "289",
+          "inner_path": "Zombie_gargantuar_jaw.layer0(image_46)"
+        },
+        {
+          "main_layer": "300",
+          "inner_path": "Zombie_gargantuar_jaw.layer0(image_46)"
+        },
+        {
+          "main_layer": "5",
+          "inner_path": "Gargantuar_Head_Particle.layer0(sprite_33)/Zombie_gargantuar_jaw.layer0(image_46)"
+        },
+        {
+          "main_layer": "287",
+          "inner_path": "Zombie_gargantuar_jaw.layer0(image_46)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 331,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_75x66.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_jaw",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_85e282228e",
+      "node": "Zombie_gargantuar_outerarm_finger",
+      "label": "Zombie_gargantuar_outerarm_finger",
+      "members": [
+        {
+          "main_layer": "307",
+          "inner_path": "Zombie_gargantuar_outerarm_finger.layer0(image_56)"
+        },
+        {
+          "main_layer": "318",
+          "inner_path": "Zombie_gargantuar_outerarm_finger.layer0(image_56)"
+        },
+        {
+          "main_layer": "331",
+          "inner_path": "Zombie_gargantuar_outerarm_finger.layer0(image_56)"
+        },
+        {
+          "main_layer": "325",
+          "inner_path": "Zombie_gargantuar_outerarm_finger.layer0(image_56)"
+        },
+        {
+          "main_layer": "251",
+          "inner_path": "Zombie_gargantuar_outerarm_finger.layer0(image_56)"
+        },
+        {
+          "main_layer": "308",
+          "inner_path": "Zombie_gargantuar_outerarm_finger.layer0(image_56)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_31x47.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_outerarm_finger",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_4924fa1e4c",
+      "node": "Zombie_gargantuar_outerarm_hand",
+      "label": "Zombie_gargantuar_outerarm_hand",
+      "members": [
+        {
+          "main_layer": "329",
+          "inner_path": "Zombie_gargantuar_outerarm_hand.layer0(image_61)"
+        },
+        {
+          "main_layer": "336",
+          "inner_path": "Zombie_gargantuar_outerarm_hand.layer0(image_61)"
+        },
+        {
+          "main_layer": "340",
+          "inner_path": "Zombie_gargantuar_outerarm_hand.layer0(image_61)"
+        },
+        {
+          "main_layer": "341",
+          "inner_path": "Zombie_gargantuar_outerarm_hand.layer0(image_61)"
+        },
+        {
+          "main_layer": "286",
+          "inner_path": "Zombie_gargantuar_outerarm_hand.layer0(image_61)"
+        },
+        {
+          "main_layer": "330",
+          "inner_path": "Zombie_gargantuar_outerarm_hand.layer0(image_61)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_101x74.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_outerarm_hand",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_a923bf1e06",
+      "node": "Zombie_gargantuar_outerarm_lower",
+      "label": "Zombie_gargantuar_outerarm_lower",
+      "members": [
+        {
+          "main_layer": "332",
+          "inner_path": "Zombie_gargantuar_outerarm_lower.layer0(image_62)"
+        },
+        {
+          "main_layer": "337",
+          "inner_path": "Zombie_gargantuar_outerarm_lower.layer0(image_62)"
+        },
+        {
+          "main_layer": "342",
+          "inner_path": "Zombie_gargantuar_outerarm_lower.layer0(image_62)"
+        },
+        {
+          "main_layer": "343",
+          "inner_path": "Zombie_gargantuar_outerarm_lower.layer0(image_62)"
+        },
+        {
+          "main_layer": "293",
+          "inner_path": "Zombie_gargantuar_outerarm_lower.layer0(image_62)"
+        },
+        {
+          "main_layer": "334",
+          "inner_path": "Zombie_gargantuar_outerarm_lower.layer0(image_62)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_99x108.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_outerarm_lower",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_395f770edb",
+      "node": "Zombie_gargantuar_outerarm_thumb",
+      "label": "Zombie_gargantuar_outerarm_thumb",
+      "members": [
+        {
+          "main_layer": "311",
+          "inner_path": "Zombie_gargantuar_outerarm_thumb.layer0(image_57)"
+        },
+        {
+          "main_layer": "316",
+          "inner_path": "Zombie_gargantuar_outerarm_thumb.layer0(image_57)"
+        },
+        {
+          "main_layer": "328",
+          "inner_path": "Zombie_gargantuar_outerarm_thumb.layer0(image_57)"
+        },
+        {
+          "main_layer": "322",
+          "inner_path": "Zombie_gargantuar_outerarm_thumb.layer0(image_57)"
+        },
+        {
+          "main_layer": "244",
+          "inner_path": "Zombie_gargantuar_outerarm_thumb.layer0(image_57)"
+        },
+        {
+          "main_layer": "312",
+          "inner_path": "Zombie_gargantuar_outerarm_thumb.layer0(image_57)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_61x41.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_outerarm_thumb",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_e970a869b9",
+      "node": "Zombie_gargantuar_outerarm_upper",
+      "label": "Zombie_gargantuar_outerarm_upper",
+      "members": [
+        {
+          "main_layer": "323",
+          "inner_path": "Zombie_gargantuar_outerarm_upper.layer0(image_60)"
+        },
+        {
+          "main_layer": "327",
+          "inner_path": "Zombie_gargantuar_outerarm_upper.layer0(image_60)"
+        },
+        {
+          "main_layer": "309",
+          "inner_path": "Zombie_gargantuar_outerarm_upper.layer0(image_60)"
+        },
+        {
+          "main_layer": "321",
+          "inner_path": "Zombie_gargantuar_outerarm_upper.layer0(image_60)"
+        },
+        {
+          "main_layer": "310",
+          "inner_path": "Zombie_gargantuar_outerarm_upper.layer0(image_60)"
+        },
+        {
+          "main_layer": "333",
+          "inner_path": "Zombie_gargantuar_outerarm_upper.layer0(image_60)"
+        },
+        {
+          "main_layer": "272",
+          "inner_path": "Zombie_gargantuar_outerarm_upper.layer0(image_60)"
+        },
+        {
+          "main_layer": "324",
+          "inner_path": "Zombie_gargantuar_outerarm_upper.layer0(image_60)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_119x111.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_outerarm_upper",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_10c1a7bf0e",
+      "node": "Zombie_gargantuar_outerleg_lower",
+      "label": "Zombie_gargantuar_outerleg_lower",
+      "members": [
+        {
+          "main_layer": "81",
+          "inner_path": "Zombie_gargantuar_outerleg_lower.layer0(image_15)"
+        },
+        {
+          "main_layer": "98",
+          "inner_path": "Zombie_gargantuar_outerleg_lower.layer0(image_15)"
+        },
+        {
+          "main_layer": "82",
+          "inner_path": "Zombie_gargantuar_outerleg_lower.layer0(image_15)"
+        },
+        {
+          "main_layer": "78",
+          "inner_path": "Zombie_gargantuar_outerleg_lower.layer0(image_15)"
+        },
+        {
+          "main_layer": "79",
+          "inner_path": "Zombie_gargantuar_outerleg_lower.layer0(image_15)"
+        },
+        {
+          "main_layer": "83",
+          "inner_path": "Zombie_gargantuar_outerleg_lower.layer0(image_15)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_107x75.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_outerleg_lower",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_d40d986cea",
+      "node": "Zombie_gargantuar_outerleg_upper",
+      "label": "Zombie_gargantuar_outerleg_upper",
+      "members": [
+        {
+          "main_layer": "86",
+          "inner_path": "Zombie_gargantuar_outerleg_upper.layer0(image_16)"
+        },
+        {
+          "main_layer": "105",
+          "inner_path": "Zombie_gargantuar_outerleg_upper.layer0(image_16)"
+        },
+        {
+          "main_layer": "92",
+          "inner_path": "Zombie_gargantuar_outerleg_upper.layer0(image_16)"
+        },
+        {
+          "main_layer": "88",
+          "inner_path": "Zombie_gargantuar_outerleg_upper.layer0(image_16)"
+        },
+        {
+          "main_layer": "89",
+          "inner_path": "Zombie_gargantuar_outerleg_upper.layer0(image_16)"
+        },
+        {
+          "main_layer": "90",
+          "inner_path": "Zombie_gargantuar_outerleg_upper.layer0(image_16)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_102x78.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_outerleg_upper",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_147daf10bb",
+      "node": "Zombie_gargantuar_rope",
+      "label": "Zombie_gargantuar_rope",
+      "members": [
+        {
+          "main_layer": "229",
+          "inner_path": "Zombie_gargantuar_rope.layer0(image_44)"
+        },
+        {
+          "main_layer": "246",
+          "inner_path": "Zombie_gargantuar_rope.layer0(image_44)"
+        },
+        {
+          "main_layer": "235",
+          "inner_path": "Zombie_gargantuar_rope.layer0(image_44)"
+        },
+        {
+          "main_layer": "261",
+          "inner_path": "Zombie_gargantuar_rope.layer0(image_44)"
+        },
+        {
+          "main_layer": "232",
+          "inner_path": "Zombie_gargantuar_rope.layer0(image_44)"
+        },
+        {
+          "main_layer": "233",
+          "inner_path": "Zombie_gargantuar_rope.layer0(image_44)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_52x73.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_rope",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_0984acbcf1",
+      "node": "Zombie_gargantuar_telephonepole_27x27",
+      "label": "Zombie_gargantuar_telephonepole_27x27",
+      "members": [
+        {
+          "main_layer": "313",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer1(image_59)"
+        },
+        {
+          "main_layer": "320",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer1(image_59)"
+        },
+        {
+          "main_layer": "335",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer1(image_59)"
+        },
+        {
+          "main_layer": "326",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer1(image_59)"
+        },
+        {
+          "main_layer": "257",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer1(image_59)"
+        },
+        {
+          "main_layer": "315",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer1(image_59)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_27x27.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_telephonepole_27x27",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_1930c86e82",
+      "node": "Zombie_gargantuar_telephonepole_27x27_2",
+      "label": "Zombie_gargantuar_telephonepole_27x27",
+      "members": [
+        {
+          "main_layer": "313",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer2(image_59)"
+        },
+        {
+          "main_layer": "320",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer2(image_59)"
+        },
+        {
+          "main_layer": "335",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer2(image_59)"
+        },
+        {
+          "main_layer": "326",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer2(image_59)"
+        },
+        {
+          "main_layer": "257",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer2(image_59)"
+        },
+        {
+          "main_layer": "315",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer2(image_59)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_27x27.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_telephonepole_27x27_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_7e2cf5c47b",
+      "node": "Zombie_gargantuar_telephonepole_27x27_3",
+      "label": "Zombie_gargantuar_telephonepole_27x27",
+      "members": [
+        {
+          "main_layer": "313",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer3(image_59)"
+        },
+        {
+          "main_layer": "320",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer3(image_59)"
+        },
+        {
+          "main_layer": "335",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer3(image_59)"
+        },
+        {
+          "main_layer": "326",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer3(image_59)"
+        },
+        {
+          "main_layer": "257",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer3(image_59)"
+        },
+        {
+          "main_layer": "315",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer3(image_59)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_27x27.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_telephonepole_27x27_3",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_4a0b58b416",
+      "node": "Zombie_gargantuar_telephonepole_27x27_4",
+      "label": "Zombie_gargantuar_telephonepole_27x27",
+      "members": [
+        {
+          "main_layer": "313",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer4(image_59)"
+        },
+        {
+          "main_layer": "320",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer4(image_59)"
+        },
+        {
+          "main_layer": "335",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer4(image_59)"
+        },
+        {
+          "main_layer": "326",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer4(image_59)"
+        },
+        {
+          "main_layer": "257",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer4(image_59)"
+        },
+        {
+          "main_layer": "315",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer4(image_59)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_27x27.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_telephonepole_27x27_4",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_c2cd2b6475",
+      "node": "Zombie_gargantuar_telephonepole_292x264",
+      "label": "Zombie_gargantuar_telephonepole_292x264",
+      "members": [
+        {
+          "main_layer": "313",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer0(image_58)"
+        },
+        {
+          "main_layer": "320",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer0(image_58)"
+        },
+        {
+          "main_layer": "335",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer0(image_58)"
+        },
+        {
+          "main_layer": "326",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer0(image_58)"
+        },
+        {
+          "main_layer": "257",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer0(image_58)"
+        },
+        {
+          "main_layer": "315",
+          "inner_path": "Zombie_gargantuar_telephonepole.layer0(image_58)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_292x264.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_telephonepole_292x264",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_d1be9d68a9",
+      "node": "Zombie_gargantuar_trashcan1",
+      "label": "Zombie_gargantuar_trashcan1",
+      "members": [
+        {
+          "main_layer": "208",
+          "inner_path": "Zombie_gargantuar_trashcan1.layer0(image_40)"
+        },
+        {
+          "main_layer": "223",
+          "inner_path": "Zombie_gargantuar_trashcan1.layer0(image_40)"
+        },
+        {
+          "main_layer": "213",
+          "inner_path": "Zombie_gargantuar_trashcan1.layer0(image_40)"
+        },
+        {
+          "main_layer": "238",
+          "inner_path": "Zombie_gargantuar_trashcan1.layer0(image_40)"
+        },
+        {
+          "main_layer": "210",
+          "inner_path": "Zombie_gargantuar_trashcan1.layer0(image_40)"
+        },
+        {
+          "main_layer": "211",
+          "inner_path": "Zombie_gargantuar_trashcan1.layer0(image_40)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_92x113.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_trashcan1",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_ae7b31295f",
+      "node": "Zombie_gargantuar_trashcan2",
+      "label": "Zombie_gargantuar_trashcan2",
+      "members": [
+        {
+          "main_layer": "93",
+          "inner_path": "Zombie_gargantuar_trashcan2.layer0(image_17)"
+        },
+        {
+          "main_layer": "112",
+          "inner_path": "Zombie_gargantuar_trashcan2.layer0(image_17)"
+        },
+        {
+          "main_layer": "99",
+          "inner_path": "Zombie_gargantuar_trashcan2.layer0(image_17)"
+        },
+        {
+          "main_layer": "95",
+          "inner_path": "Zombie_gargantuar_trashcan2.layer0(image_17)"
+        },
+        {
+          "main_layer": "96",
+          "inner_path": "Zombie_gargantuar_trashcan2.layer0(image_17)"
+        },
+        {
+          "main_layer": "97",
+          "inner_path": "Zombie_gargantuar_trashcan2.layer0(image_17)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_82x51.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_trashcan2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_013d965d44",
+      "node": "Zombie_gargantuar_whiterope",
+      "label": "Zombie_gargantuar_whiterope",
+      "members": [
+        {
+          "main_layer": "236",
+          "inner_path": "Zombie_gargantuar_whiterope.layer0(image_45)"
+        },
+        {
+          "main_layer": "253",
+          "inner_path": "Zombie_gargantuar_whiterope.layer0(image_45)"
+        },
+        {
+          "main_layer": "241",
+          "inner_path": "Zombie_gargantuar_whiterope.layer0(image_45)"
+        },
+        {
+          "main_layer": "266",
+          "inner_path": "Zombie_gargantuar_whiterope.layer0(image_45)"
+        },
+        {
+          "main_layer": "239",
+          "inner_path": "Zombie_gargantuar_whiterope.layer0(image_45)"
+        },
+        {
+          "main_layer": "240",
+          "inner_path": "Zombie_gargantuar_whiterope.layer0(image_45)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 364,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_106x25.png"
+      ],
+      "target_path": "anim/Zombie_gargantuar_whiterope",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_8ae9b63414",
+      "node": "butter",
+      "label": "butter",
+      "members": [
+        {
+          "main_layer": "291",
+          "inner_path": "Zombie_gargantuar_head.layer8(sprite_34)/butter.layer0(image_55)"
+        },
+        {
+          "main_layer": "299",
+          "inner_path": "Zombie_gargantuar_head.layer8(sprite_34)/butter.layer0(image_55)"
+        },
+        {
+          "main_layer": "295",
+          "inner_path": "Zombie_gargantuar_head.layer8(sprite_34)/butter.layer0(image_55)"
+        },
+        {
+          "main_layer": "303",
+          "inner_path": "Zombie_gargantuar_head.layer8(sprite_34)/butter.layer0(image_55)"
+        },
+        {
+          "main_layer": "5",
+          "inner_path": "Gargantuar_Head_Particle.layer9(sprite_34)/butter.layer0(image_55)"
+        },
+        {
+          "main_layer": "294",
+          "inner_path": "Zombie_gargantuar_head.layer8(sprite_34)/butter.layer0(image_55)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 331,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_70x71.png"
+      ],
+      "target_path": "anim/butter",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_52f3008581",
+      "node": "ground_swatch",
+      "label": "ground_swatch",
+      "members": [
+        {
+          "main_layer": "1",
+          "inner_path": "ground_swatch.layer0(image_64)"
+        }
+      ],
+      "active_frames": [
+        61,
+        131
+      ],
+      "active_frame_count": 71,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_135x8.png"
+      ],
+      "target_path": "anim/Ground/ground_swatch",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_2ef54c74e6",
+      "node": "ground_swatch_plane",
+      "label": "ground_swatch_plane",
+      "members": [
+        {
+          "main_layer": "9",
+          "inner_path": "ground_swatch_plane.layer0(image_65)"
+        }
+      ],
+      "active_frames": [
+        61,
+        131
+      ],
+      "active_frame_count": 71,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_6x6.png"
+      ],
+      "target_path": "anim/Ground/ground_swatch_plane",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_0c80787050",
+      "node": "tutorial_gargantuar_105x89",
+      "label": "tutorial_gargantuar_105x89",
+      "members": [
+        {
+          "main_layer": "349",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        171,
+        172
+      ],
+      "active_frame_count": 2,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_105x89.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_105x89",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_930c58575c",
+      "node": "tutorial_gargantuar_113x63",
+      "label": "tutorial_gargantuar_113x63",
+      "members": [
+        {
+          "main_layer": "219",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "237",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "224",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "250",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "221",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "222",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_113x63.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_113x63",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_5ef349e2cc",
+      "node": "tutorial_gargantuar_116x123",
+      "label": "tutorial_gargantuar_116x123",
+      "members": [
+        {
+          "main_layer": "346",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        173,
+        178
+      ],
+      "active_frame_count": 6,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_116x123.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_116x123",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_cab554bf54",
+      "node": "tutorial_gargantuar_153x104",
+      "label": "tutorial_gargantuar_153x104",
+      "members": [
+        {
+          "main_layer": "350",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        173,
+        174
+      ],
+      "active_frame_count": 2,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_153x104.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_153x104",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_38ed816923",
+      "node": "tutorial_gargantuar_187x102",
+      "label": "tutorial_gargantuar_187x102",
+      "members": [
+        {
+          "main_layer": "215",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "234",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "220",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "248",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "217",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "218",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_187x102.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_187x102",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_4da8246b96",
+      "node": "tutorial_gargantuar_223x118",
+      "label": "tutorial_gargantuar_223x118",
+      "members": [
+        {
+          "main_layer": "351",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        175,
+        176
+      ],
+      "active_frame_count": 2,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_223x118.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_223x118",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_77ff713720",
+      "node": "tutorial_gargantuar_230x270",
+      "label": "tutorial_gargantuar_230x270",
+      "members": [
+        {
+          "main_layer": "345",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        171,
+        172
+      ],
+      "active_frame_count": 2,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_230x270.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_230x270",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_2e1af59e03",
+      "node": "tutorial_gargantuar_252x191",
+      "label": "tutorial_gargantuar_252x191",
+      "members": [
+        {
+          "main_layer": "226",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "243",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "230",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "256",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "227",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "228",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_252x191.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_252x191",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_72a54a04bd",
+      "node": "tutorial_gargantuar_269x95",
+      "label": "tutorial_gargantuar_269x95",
+      "members": [
+        {
+          "main_layer": "352",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        177,
+        178
+      ],
+      "active_frame_count": 2,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_269x95.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_269x95",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_8c7e3d5481",
+      "node": "tutorial_gargantuar_274x90",
+      "label": "tutorial_gargantuar_274x90",
+      "members": [
+        {
+          "main_layer": "347",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        179,
+        180
+      ],
+      "active_frame_count": 2,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_274x90.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_274x90",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_e77121edbd",
+      "node": "tutorial_gargantuar_288x288",
+      "label": "tutorial_gargantuar_288x288",
+      "members": [
+        {
+          "main_layer": "2",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        171,
+        178
+      ],
+      "active_frame_count": 8,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_288x288.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_288x288",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_f2711af64c",
+      "node": "tutorial_gargantuar_32x40",
+      "label": "tutorial_gargantuar_32x40",
+      "members": [
+        {
+          "main_layer": "27",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "52",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "32",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "29",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "30",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_32x40.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_32x40",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_af4bd8975d",
+      "node": "tutorial_gargantuar_33x36",
+      "label": "tutorial_gargantuar_33x36",
+      "members": [
+        {
+          "main_layer": "23",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "46",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "28",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "25",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "26",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_33x36.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_33x36",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_635fbe5a3b",
+      "node": "tutorial_gargantuar_35x28",
+      "label": "tutorial_gargantuar_35x28",
+      "members": [
+        {
+          "main_layer": "18",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "41",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "24",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "21",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "22",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_35x28.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_35x28",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_7b1579490c",
+      "node": "tutorial_gargantuar_36x44",
+      "label": "tutorial_gargantuar_36x44",
+      "members": [
+        {
+          "main_layer": "35",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "58",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "42",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "38",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "39",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_36x44.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_36x44",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_bb5037ed69",
+      "node": "tutorial_gargantuar_38x38",
+      "label": "tutorial_gargantuar_38x38",
+      "members": [
+        {
+          "main_layer": "31",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "55",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "37",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "33",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "34",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_38x38.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_38x38",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_f6f16cc76e",
+      "node": "tutorial_gargantuar_60x48",
+      "label": "tutorial_gargantuar_60x48",
+      "members": [
+        {
+          "main_layer": "15",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "36",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "20",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "16",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "17",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_60x48.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_60x48",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_104ce442c4",
+      "node": "tutorial_gargantuar_84x60",
+      "label": "tutorial_gargantuar_84x60",
+      "members": [
+        {
+          "main_layer": "40",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "63",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "47",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "43",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "44",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_84x60.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_84x60",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_d6539ee262",
+      "node": "tutorial_gargantuar_84x60_2",
+      "label": "tutorial_gargantuar_84x60_2",
+      "members": [
+        {
+          "main_layer": "72",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "91",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "77",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "73",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "74",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_84x60_2.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_84x60_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_9397c3ce4c",
+      "node": "tutorial_gargantuar_87x62",
+      "label": "tutorial_gargantuar_87x62",
+      "members": [
+        {
+          "main_layer": "45",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "66",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "59",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "56",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "50",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_87x62.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_87x62",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_c19844e03a",
+      "node": "tutorial_gargantuar_87x65",
+      "label": "tutorial_gargantuar_87x65",
+      "members": [
+        {
+          "main_layer": "75",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "94",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "87",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "85",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "80",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_87x65.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_87x65",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_e32f1fb1d2",
+      "node": "tutorial_gargantuar_98x102",
+      "label": "tutorial_gargantuar_98x102",
+      "members": [
+        {
+          "main_layer": "338",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "344",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "319",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "348",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "290",
+          "inner_path": ""
+        },
+        {
+          "main_layer": "339",
+          "inner_path": ""
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 409,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_98x102.png"
+      ],
+      "target_path": "anim/tutorial_gargantuar_98x102",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_3dc295d6f6",
+      "node": "zombie_imp_arm_inner_lower",
+      "label": "zombie_imp_arm_inner_lower",
+      "members": [
+        {
+          "main_layer": "114",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        },
+        {
+          "main_layer": "129",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        },
+        {
+          "main_layer": "120",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        },
+        {
+          "main_layer": "115",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        },
+        {
+          "main_layer": "116",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        },
+        {
+          "main_layer": "301",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        },
+        {
+          "main_layer": "118",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_13x22.png"
+      ],
+      "target_path": "anim/zombie_imp_arm_inner_lower",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_461336fa8b",
+      "node": "zombie_imp_arm_inner_lower_2",
+      "label": "zombie_imp_arm_inner_lower",
+      "members": [
+        {
+          "main_layer": "242",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        },
+        {
+          "main_layer": "259",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        },
+        {
+          "main_layer": "247",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        },
+        {
+          "main_layer": "271",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        },
+        {
+          "main_layer": "117",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        },
+        {
+          "main_layer": "245",
+          "inner_path": "zombie_imp_arm_inner_lower.layer0(image_20)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_13x22.png"
+      ],
+      "target_path": "anim/zombie_imp_arm_inner_lower_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_ac5d20760d",
+      "node": "zombie_imp_arm_inner_upper",
+      "label": "zombie_imp_arm_inner_upper",
+      "members": [
+        {
+          "main_layer": "107",
+          "inner_path": "zombie_imp_arm_inner_upper.layer0(image_19)"
+        },
+        {
+          "main_layer": "126",
+          "inner_path": "zombie_imp_arm_inner_upper.layer0(image_19)"
+        },
+        {
+          "main_layer": "113",
+          "inner_path": "zombie_imp_arm_inner_upper.layer0(image_19)"
+        },
+        {
+          "main_layer": "108",
+          "inner_path": "zombie_imp_arm_inner_upper.layer0(image_19)"
+        },
+        {
+          "main_layer": "109",
+          "inner_path": "zombie_imp_arm_inner_upper.layer0(image_19)"
+        },
+        {
+          "main_layer": "110",
+          "inner_path": "zombie_imp_arm_inner_upper.layer0(image_19)"
+        },
+        {
+          "main_layer": "111",
+          "inner_path": "zombie_imp_arm_inner_upper.layer0(image_19)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 396,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_15x24.png"
+      ],
+      "target_path": "anim/zombie_imp_arm_inner_upper",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_98b87d402c",
+      "node": "zombie_imp_arm_outer_lower",
+      "label": "zombie_imp_arm_outer_lower",
+      "members": [
+        {
+          "main_layer": "202",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        },
+        {
+          "main_layer": "216",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        },
+        {
+          "main_layer": "207",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        },
+        {
+          "main_layer": "203",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        },
+        {
+          "main_layer": "231",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        },
+        {
+          "main_layer": "314",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        },
+        {
+          "main_layer": "206",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_13x23.png"
+      ],
+      "target_path": "anim/zombie_imp_arm_outer_lower",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_2d3ca2664c",
+      "node": "zombie_imp_arm_outer_lower_2",
+      "label": "zombie_imp_arm_outer_lower",
+      "members": [
+        {
+          "main_layer": "275",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        },
+        {
+          "main_layer": "288",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        },
+        {
+          "main_layer": "279",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        },
+        {
+          "main_layer": "297",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        },
+        {
+          "main_layer": "205",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        },
+        {
+          "main_layer": "278",
+          "inner_path": "zombie_imp_arm_outer_lower.layer0(image_39)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_13x23.png"
+      ],
+      "target_path": "anim/zombie_imp_arm_outer_lower_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_bedf1b1a69",
+      "node": "zombie_imp_arm_outer_upper_01",
+      "label": "zombie_imp_arm_outer_upper_01",
+      "members": [
+        {
+          "main_layer": "188",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        },
+        {
+          "main_layer": "197",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        },
+        {
+          "main_layer": "193",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        },
+        {
+          "main_layer": "189",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        },
+        {
+          "main_layer": "214",
+          "inner_path": "zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        },
+        {
+          "main_layer": "306",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        },
+        {
+          "main_layer": "191",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_16x25.png"
+      ],
+      "target_path": "anim/zombie_imp_arm_outer_upper_01",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_1eab811f9f",
+      "node": "zombie_imp_arm_outer_upper_01_2",
+      "label": "zombie_imp_arm_outer_upper_01",
+      "members": [
+        {
+          "main_layer": "267",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        },
+        {
+          "main_layer": "276",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        },
+        {
+          "main_layer": "270",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        },
+        {
+          "main_layer": "285",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        },
+        {
+          "main_layer": "190",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        },
+        {
+          "main_layer": "268",
+          "inner_path": "zombie_imp_arms_outer_upper.layer1(sprite_26)/zombie_imp_arm_outer_upper_01.layer0(image_37)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_16x25.png"
+      ],
+      "target_path": "anim/zombie_imp_arm_outer_upper_01_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_23c2d6b098",
+      "node": "zombie_imp_arm_outer_upper_02",
+      "label": "zombie_imp_arm_outer_upper_02",
+      "members": [
+        {
+          "main_layer": "188",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        },
+        {
+          "main_layer": "197",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        },
+        {
+          "main_layer": "193",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        },
+        {
+          "main_layer": "189",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        },
+        {
+          "main_layer": "306",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        },
+        {
+          "main_layer": "191",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 355,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_17x27.png"
+      ],
+      "target_path": "anim/zombie_imp_arm_outer_upper_02",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_6896c0b116",
+      "node": "zombie_imp_arm_outer_upper_02_2",
+      "label": "zombie_imp_arm_outer_upper_02",
+      "members": [
+        {
+          "main_layer": "267",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        },
+        {
+          "main_layer": "276",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        },
+        {
+          "main_layer": "270",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        },
+        {
+          "main_layer": "285",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        },
+        {
+          "main_layer": "190",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        },
+        {
+          "main_layer": "268",
+          "inner_path": "zombie_imp_arms_outer_upper.layer0(sprite_25)/zombie_imp_arm_outer_upper_02.layer0(image_36)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_17x27.png"
+      ],
+      "target_path": "anim/zombie_imp_arm_outer_upper_02_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_5235905c7d",
+      "node": "zombie_imp_eye",
+      "label": "zombie_imp_eye",
+      "members": [
+        {
+          "main_layer": "182",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        },
+        {
+          "main_layer": "194",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        },
+        {
+          "main_layer": "187",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        },
+        {
+          "main_layer": "183",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        },
+        {
+          "main_layer": "163",
+          "inner_path": "zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        },
+        {
+          "main_layer": "305",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        },
+        {
+          "main_layer": "185",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_30x30.png"
+      ],
+      "target_path": "anim/zombie_imp_eye",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_9723003fac",
+      "node": "zombie_imp_eye_2",
+      "label": "zombie_imp_eye",
+      "members": [
+        {
+          "main_layer": "262",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        },
+        {
+          "main_layer": "273",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        },
+        {
+          "main_layer": "265",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        },
+        {
+          "main_layer": "281",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        },
+        {
+          "main_layer": "184",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        },
+        {
+          "main_layer": "263",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer1(sprite_20)/zombie_imp_eye.layer0(image_31)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_30x30.png"
+      ],
+      "target_path": "anim/zombie_imp_eye_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_3072666a78",
+      "node": "zombie_imp_eye_sm",
+      "label": "zombie_imp_eye_sm",
+      "members": [
+        {
+          "main_layer": "182",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        },
+        {
+          "main_layer": "194",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        },
+        {
+          "main_layer": "187",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        },
+        {
+          "main_layer": "183",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        },
+        {
+          "main_layer": "163",
+          "inner_path": "zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        },
+        {
+          "main_layer": "305",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        },
+        {
+          "main_layer": "185",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_20x20.png"
+      ],
+      "target_path": "anim/zombie_imp_eye_sm",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_2a8337986a",
+      "node": "zombie_imp_eye_sm_2",
+      "label": "zombie_imp_eye_sm",
+      "members": [
+        {
+          "main_layer": "262",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        },
+        {
+          "main_layer": "273",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        },
+        {
+          "main_layer": "265",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        },
+        {
+          "main_layer": "281",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        },
+        {
+          "main_layer": "184",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        },
+        {
+          "main_layer": "263",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer4(sprite_22)/zombie_imp_eye_sm.layer0(image_34)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_20x20.png"
+      ],
+      "target_path": "anim/zombie_imp_eye_sm_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_7945ff9e06",
+      "node": "zombie_imp_hand_inner",
+      "label": "zombie_imp_hand_inner",
+      "members": [
+        {
+          "main_layer": "100",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        },
+        {
+          "main_layer": "119",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        },
+        {
+          "main_layer": "106",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        },
+        {
+          "main_layer": "101",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        },
+        {
+          "main_layer": "102",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        },
+        {
+          "main_layer": "302",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        },
+        {
+          "main_layer": "104",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_17x23.png"
+      ],
+      "target_path": "anim/zombie_imp_hand_inner",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_51ad3bbe78",
+      "node": "zombie_imp_hand_inner_2",
+      "label": "zombie_imp_hand_inner",
+      "members": [
+        {
+          "main_layer": "249",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        },
+        {
+          "main_layer": "264",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        },
+        {
+          "main_layer": "254",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        },
+        {
+          "main_layer": "274",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        },
+        {
+          "main_layer": "103",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        },
+        {
+          "main_layer": "252",
+          "inner_path": "zombie_imp_hand_inner.layer0(image_18)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_17x23.png"
+      ],
+      "target_path": "anim/zombie_imp_hand_inner_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_ef846c2f0a",
+      "node": "zombie_imp_hand_outer",
+      "label": "zombie_imp_hand_outer",
+      "members": [
+        {
+          "main_layer": "196",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        },
+        {
+          "main_layer": "212",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        },
+        {
+          "main_layer": "201",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        },
+        {
+          "main_layer": "198",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        },
+        {
+          "main_layer": "225",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        },
+        {
+          "main_layer": "317",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        },
+        {
+          "main_layer": "200",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_21x25.png"
+      ],
+      "target_path": "anim/zombie_imp_hand_outer",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_87d417d3c6",
+      "node": "zombie_imp_hand_outer_2",
+      "label": "zombie_imp_hand_outer",
+      "members": [
+        {
+          "main_layer": "280",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        },
+        {
+          "main_layer": "292",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        },
+        {
+          "main_layer": "283",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        },
+        {
+          "main_layer": "298",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        },
+        {
+          "main_layer": "199",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        },
+        {
+          "main_layer": "282",
+          "inner_path": "zombie_imp_hand_outer.layer0(image_38)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_21x25.png"
+      ],
+      "target_path": "anim/zombie_imp_hand_outer_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_bb84db27d0",
+      "node": "zombie_imp_jaw",
+      "label": "zombie_imp_jaw",
+      "members": [
+        {
+          "main_layer": "176",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        },
+        {
+          "main_layer": "192",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        },
+        {
+          "main_layer": "181",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        },
+        {
+          "main_layer": "177",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        },
+        {
+          "main_layer": "156",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        },
+        {
+          "main_layer": "304",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        },
+        {
+          "main_layer": "179",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_66x33.png"
+      ],
+      "target_path": "anim/zombie_imp_jaw",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_328afa20e9",
+      "node": "zombie_imp_jaw_2",
+      "label": "zombie_imp_jaw",
+      "members": [
+        {
+          "main_layer": "255",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        },
+        {
+          "main_layer": "269",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        },
+        {
+          "main_layer": "260",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        },
+        {
+          "main_layer": "277",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        },
+        {
+          "main_layer": "178",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        },
+        {
+          "main_layer": "258",
+          "inner_path": "zombie_imp_jaw.layer0(image_29)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_66x33.png"
+      ],
+      "target_path": "anim/zombie_imp_jaw_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_66c4c8da3f",
+      "node": "zombie_imp_leg_inner_lower",
+      "label": "zombie_imp_leg_inner_lower",
+      "members": [
+        {
+          "main_layer": "121",
+          "inner_path": "zombie_imp_leg_inner_lower.layer0(image_21)"
+        },
+        {
+          "main_layer": "136",
+          "inner_path": "zombie_imp_leg_inner_lower.layer0(image_21)"
+        },
+        {
+          "main_layer": "127",
+          "inner_path": "zombie_imp_leg_inner_lower.layer0(image_21)"
+        },
+        {
+          "main_layer": "122",
+          "inner_path": "zombie_imp_leg_inner_lower.layer0(image_21)"
+        },
+        {
+          "main_layer": "123",
+          "inner_path": "zombie_imp_leg_inner_lower.layer0(image_21)"
+        },
+        {
+          "main_layer": "124",
+          "inner_path": "zombie_imp_leg_inner_lower.layer0(image_21)"
+        },
+        {
+          "main_layer": "125",
+          "inner_path": "zombie_imp_leg_inner_lower.layer0(image_21)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 396,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_16x29.png"
+      ],
+      "target_path": "anim/zombie_imp_leg_inner_lower",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_a3a77cd0cd",
+      "node": "zombie_imp_leg_inner_upper",
+      "label": "zombie_imp_leg_inner_upper",
+      "members": [
+        {
+          "main_layer": "135",
+          "inner_path": "zombie_imp_leg_inner_upper.layer0(image_23)"
+        },
+        {
+          "main_layer": "152",
+          "inner_path": "zombie_imp_leg_inner_upper.layer0(image_23)"
+        },
+        {
+          "main_layer": "141",
+          "inner_path": "zombie_imp_leg_inner_upper.layer0(image_23)"
+        },
+        {
+          "main_layer": "137",
+          "inner_path": "zombie_imp_leg_inner_upper.layer0(image_23)"
+        },
+        {
+          "main_layer": "138",
+          "inner_path": "zombie_imp_leg_inner_upper.layer0(image_23)"
+        },
+        {
+          "main_layer": "139",
+          "inner_path": "zombie_imp_leg_inner_upper.layer0(image_23)"
+        },
+        {
+          "main_layer": "140",
+          "inner_path": "zombie_imp_leg_inner_upper.layer0(image_23)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 396,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_22x27.png"
+      ],
+      "target_path": "anim/zombie_imp_leg_inner_upper",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_964f7aa49f",
+      "node": "zombie_imp_leg_outer_lower",
+      "label": "zombie_imp_leg_outer_lower",
+      "members": [
+        {
+          "main_layer": "142",
+          "inner_path": "zombie_imp_leg_outer_lower.layer0(image_24)"
+        },
+        {
+          "main_layer": "159",
+          "inner_path": "zombie_imp_leg_outer_lower.layer0(image_24)"
+        },
+        {
+          "main_layer": "148",
+          "inner_path": "zombie_imp_leg_outer_lower.layer0(image_24)"
+        },
+        {
+          "main_layer": "143",
+          "inner_path": "zombie_imp_leg_outer_lower.layer0(image_24)"
+        },
+        {
+          "main_layer": "195",
+          "inner_path": "zombie_imp_leg_outer_lower.layer0(image_24)"
+        },
+        {
+          "main_layer": "157",
+          "inner_path": "zombie_imp_leg_outer_lower.layer0(image_24)"
+        },
+        {
+          "main_layer": "146",
+          "inner_path": "zombie_imp_leg_outer_lower.layer0(image_24)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 396,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_15x26.png"
+      ],
+      "target_path": "anim/zombie_imp_leg_outer_lower",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_bacdf295d6",
+      "node": "zombie_imp_leg_outer_upper",
+      "label": "zombie_imp_leg_outer_upper",
+      "members": [
+        {
+          "main_layer": "164",
+          "inner_path": "zombie_imp_leg_outer_upper.layer0(image_27)"
+        },
+        {
+          "main_layer": "180",
+          "inner_path": "zombie_imp_leg_outer_upper.layer0(image_27)"
+        },
+        {
+          "main_layer": "169",
+          "inner_path": "zombie_imp_leg_outer_upper.layer0(image_27)"
+        },
+        {
+          "main_layer": "165",
+          "inner_path": "zombie_imp_leg_outer_upper.layer0(image_27)"
+        },
+        {
+          "main_layer": "204",
+          "inner_path": "zombie_imp_leg_outer_upper.layer0(image_27)"
+        },
+        {
+          "main_layer": "172",
+          "inner_path": "zombie_imp_leg_outer_upper.layer0(image_27)"
+        },
+        {
+          "main_layer": "167",
+          "inner_path": "zombie_imp_leg_outer_upper.layer0(image_27)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 396,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_22x28.png"
+      ],
+      "target_path": "anim/zombie_imp_leg_outer_upper",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_865bdb2c82",
+      "node": "zombie_imp_pupil",
+      "label": "zombie_imp_pupil",
+      "members": [
+        {
+          "main_layer": "182",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "194",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "187",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "183",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "163",
+          "inner_path": "zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "305",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "185",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_7x7.png"
+      ],
+      "target_path": "anim/zombie_imp_pupil",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_829b12125f",
+      "node": "zombie_imp_pupil_2",
+      "label": "zombie_imp_pupil",
+      "members": [
+        {
+          "main_layer": "182",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "194",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "187",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "183",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "163",
+          "inner_path": "zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "305",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "185",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_7x7.png"
+      ],
+      "target_path": "anim/zombie_imp_pupil_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_9712ce082b",
+      "node": "zombie_imp_pupil_3",
+      "label": "zombie_imp_pupil",
+      "members": [
+        {
+          "main_layer": "262",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "273",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "265",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "281",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "184",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "263",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer2(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_7x7.png"
+      ],
+      "target_path": "anim/zombie_imp_pupil_3",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_b6e8df2ee3",
+      "node": "zombie_imp_pupil_4",
+      "label": "zombie_imp_pupil",
+      "members": [
+        {
+          "main_layer": "262",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "273",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "265",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "281",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "184",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        },
+        {
+          "main_layer": "263",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer5(sprite_21)/zombie_imp_pupil.layer0(image_32)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_7x7.png"
+      ],
+      "target_path": "anim/zombie_imp_pupil_4",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_03e0f1d134",
+      "node": "zombie_imp_skull_14x11",
+      "label": "zombie_imp_skull_14x11",
+      "members": [
+        {
+          "main_layer": "182",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        },
+        {
+          "main_layer": "194",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        },
+        {
+          "main_layer": "187",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        },
+        {
+          "main_layer": "183",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        },
+        {
+          "main_layer": "163",
+          "inner_path": "zombie_imp_skull.layer3(image_33)"
+        },
+        {
+          "main_layer": "305",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        },
+        {
+          "main_layer": "185",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_14x11.png"
+      ],
+      "target_path": "anim/zombie_imp_skull_14x11",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_6ab105061a",
+      "node": "zombie_imp_skull_14x11_2",
+      "label": "zombie_imp_skull_14x11",
+      "members": [
+        {
+          "main_layer": "262",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        },
+        {
+          "main_layer": "273",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        },
+        {
+          "main_layer": "265",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        },
+        {
+          "main_layer": "281",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        },
+        {
+          "main_layer": "184",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        },
+        {
+          "main_layer": "263",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer3(image_33)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_14x11.png"
+      ],
+      "target_path": "anim/zombie_imp_skull_14x11_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_5e51b35465",
+      "node": "zombie_imp_skull_52x29",
+      "label": "zombie_imp_skull_52x29",
+      "members": [
+        {
+          "main_layer": "182",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        },
+        {
+          "main_layer": "194",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        },
+        {
+          "main_layer": "187",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        },
+        {
+          "main_layer": "183",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        },
+        {
+          "main_layer": "163",
+          "inner_path": "zombie_imp_skull.layer6(image_35)"
+        },
+        {
+          "main_layer": "305",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        },
+        {
+          "main_layer": "185",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_52x29.png"
+      ],
+      "target_path": "anim/zombie_imp_skull_52x29",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_dc331563f7",
+      "node": "zombie_imp_skull_52x29_2",
+      "label": "zombie_imp_skull_52x29",
+      "members": [
+        {
+          "main_layer": "262",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        },
+        {
+          "main_layer": "273",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        },
+        {
+          "main_layer": "265",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        },
+        {
+          "main_layer": "281",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        },
+        {
+          "main_layer": "184",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        },
+        {
+          "main_layer": "263",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer6(image_35)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_52x29.png"
+      ],
+      "target_path": "anim/zombie_imp_skull_52x29_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_8c0e6c53ba",
+      "node": "zombie_imp_skull_73x54",
+      "label": "zombie_imp_skull_73x54",
+      "members": [
+        {
+          "main_layer": "182",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        },
+        {
+          "main_layer": "194",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        },
+        {
+          "main_layer": "187",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        },
+        {
+          "main_layer": "183",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        },
+        {
+          "main_layer": "163",
+          "inner_path": "zombie_imp_skull.layer0(image_30)"
+        },
+        {
+          "main_layer": "305",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        },
+        {
+          "main_layer": "185",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 366,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_73x54.png"
+      ],
+      "target_path": "anim/zombie_imp_skull_73x54",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_da4dc13140",
+      "node": "zombie_imp_skull_73x54_2",
+      "label": "zombie_imp_skull_73x54",
+      "members": [
+        {
+          "main_layer": "262",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        },
+        {
+          "main_layer": "273",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        },
+        {
+          "main_layer": "265",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        },
+        {
+          "main_layer": "281",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        },
+        {
+          "main_layer": "184",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        },
+        {
+          "main_layer": "263",
+          "inner_path": "_zombie_imp_head_top.layer0(sprite_23)/zombie_imp_skull.layer0(image_30)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 386,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_73x54.png"
+      ],
+      "target_path": "anim/zombie_imp_skull_73x54_2",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_21c1f78d7c",
+      "node": "zombie_imp_toe_inner",
+      "label": "zombie_imp_toe_inner",
+      "members": [
+        {
+          "main_layer": "128",
+          "inner_path": "zombie_imp_toe_inner.layer0(image_22)"
+        },
+        {
+          "main_layer": "147",
+          "inner_path": "zombie_imp_toe_inner.layer0(image_22)"
+        },
+        {
+          "main_layer": "134",
+          "inner_path": "zombie_imp_toe_inner.layer0(image_22)"
+        },
+        {
+          "main_layer": "130",
+          "inner_path": "zombie_imp_toe_inner.layer0(image_22)"
+        },
+        {
+          "main_layer": "131",
+          "inner_path": "zombie_imp_toe_inner.layer0(image_22)"
+        },
+        {
+          "main_layer": "132",
+          "inner_path": "zombie_imp_toe_inner.layer0(image_22)"
+        },
+        {
+          "main_layer": "133",
+          "inner_path": "zombie_imp_toe_inner.layer0(image_22)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 396,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_18x13.png"
+      ],
+      "target_path": "anim/zombie_imp_toe_inner",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_11663c1c7f",
+      "node": "zombie_imp_toe_outer",
+      "label": "zombie_imp_toe_outer",
+      "members": [
+        {
+          "main_layer": "151",
+          "inner_path": "zombie_imp_toe_outer.layer0(image_25)"
+        },
+        {
+          "main_layer": "168",
+          "inner_path": "zombie_imp_toe_outer.layer0(image_25)"
+        },
+        {
+          "main_layer": "155",
+          "inner_path": "zombie_imp_toe_outer.layer0(image_25)"
+        },
+        {
+          "main_layer": "153",
+          "inner_path": "zombie_imp_toe_outer.layer0(image_25)"
+        },
+        {
+          "main_layer": "209",
+          "inner_path": "zombie_imp_toe_outer.layer0(image_25)"
+        },
+        {
+          "main_layer": "166",
+          "inner_path": "zombie_imp_toe_outer.layer0(image_25)"
+        },
+        {
+          "main_layer": "154",
+          "inner_path": "zombie_imp_toe_outer.layer0(image_25)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 396,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_18x13_2.png"
+      ],
+      "target_path": "anim/zombie_imp_toe_outer",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_5fd96a506e",
+      "node": "zombie_imp_torso",
+      "label": "zombie_imp_torso",
+      "members": [
+        {
+          "main_layer": "170",
+          "inner_path": "zombie_imp_torso.layer0(image_28)"
+        },
+        {
+          "main_layer": "186",
+          "inner_path": "zombie_imp_torso.layer0(image_28)"
+        },
+        {
+          "main_layer": "175",
+          "inner_path": "zombie_imp_torso.layer0(image_28)"
+        },
+        {
+          "main_layer": "171",
+          "inner_path": "zombie_imp_torso.layer0(image_28)"
+        },
+        {
+          "main_layer": "149",
+          "inner_path": "zombie_imp_torso.layer0(image_28)"
+        },
+        {
+          "main_layer": "150",
+          "inner_path": "zombie_imp_torso.layer0(image_28)"
+        },
+        {
+          "main_layer": "173",
+          "inner_path": "zombie_imp_torso.layer0(image_28)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 396,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_67x65.png"
+      ],
+      "target_path": "anim/zombie_imp_torso",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    },
+    {
+      "part_id": "p_76cf5d6435",
+      "node": "zombie_imp_waist",
+      "label": "zombie_imp_waist",
+      "members": [
+        {
+          "main_layer": "158",
+          "inner_path": "zombie_imp_waist.layer0(image_26)"
+        },
+        {
+          "main_layer": "174",
+          "inner_path": "zombie_imp_waist.layer0(image_26)"
+        },
+        {
+          "main_layer": "162",
+          "inner_path": "zombie_imp_waist.layer0(image_26)"
+        },
+        {
+          "main_layer": "160",
+          "inner_path": "zombie_imp_waist.layer0(image_26)"
+        },
+        {
+          "main_layer": "144",
+          "inner_path": "zombie_imp_waist.layer0(image_26)"
+        },
+        {
+          "main_layer": "145",
+          "inner_path": "zombie_imp_waist.layer0(image_26)"
+        },
+        {
+          "main_layer": "161",
+          "inner_path": "zombie_imp_waist.layer0(image_26)"
+        }
+      ],
+      "active_frames": [
+        0,
+        409
+      ],
+      "active_frame_count": 396,
+      "textures": [
+        "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_53x28.png"
+      ],
+      "target_path": "anim/zombie_imp_waist",
+      "parent_gate": null,
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true
+    }
+  ],
+  "groups": [],
+  "texture_index": {
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_101x74.png": [
+      "p_4924fa1e4c"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_102x78.png": [
+      "p_d40d986cea"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_103x117.png": [
+      "p_289cc1d89e",
+      "p_298b42ee28"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_105x78.png": [
+      "p_6bfd63e92e"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_105x89.png": [
+      "p_0c80787050"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_106x25.png": [
+      "p_013d965d44"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_107x75.png": [
+      "p_10c1a7bf0e"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_10x19.png": [
+      "p_0e02803eb2",
+      "p_7d1dac1673"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_113x63.png": [
+      "p_930c58575c"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_116x123.png": [
+      "p_5ef349e2cc"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_119x111.png": [
+      "p_e970a869b9"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_12x15.png": [
+      "p_226be50163",
+      "p_23d203d1e6"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_135x8.png": [
+      "p_52f3008581"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_13x22.png": [
+      "p_3dc295d6f6",
+      "p_461336fa8b"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_13x23.png": [
+      "p_2d3ca2664c",
+      "p_98b87d402c"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_14x11.png": [
+      "p_03e0f1d134",
+      "p_6ab105061a"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_153x104.png": [
+      "p_cab554bf54"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_15x24.png": [
+      "p_ac5d20760d"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_15x26.png": [
+      "p_964f7aa49f"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_163x67.png": [
+      "p_0957727ce7"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_16x25.png": [
+      "p_1eab811f9f",
+      "p_bedf1b1a69"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_16x29.png": [
+      "p_66c4c8da3f"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_17x23.png": [
+      "p_51ad3bbe78",
+      "p_7945ff9e06"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_17x27.png": [
+      "p_23c2d6b098",
+      "p_6896c0b116"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_187x102.png": [
+      "p_38ed816923"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_18x13.png": [
+      "p_21c1f78d7c"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_18x13_2.png": [
+      "p_11663c1c7f"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_20x20.png": [
+      "p_2a8337986a",
+      "p_3072666a78"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_21x25.png": [
+      "p_87d417d3c6",
+      "p_ef846c2f0a"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_223x118.png": [
+      "p_4da8246b96"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_22x27.png": [
+      "p_a3a77cd0cd"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_22x28.png": [
+      "p_bacdf295d6"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_230x270.png": [
+      "p_77ff713720"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_252x191.png": [
+      "p_2e1af59e03"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_25x25.png": [
+      "p_8ddbc045bb",
+      "p_a8b56ba6f3"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_269x95.png": [
+      "p_72a54a04bd"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_274x90.png": [
+      "p_8c7e3d5481"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_27x27.png": [
+      "p_0984acbcf1",
+      "p_1930c86e82",
+      "p_4a0b58b416",
+      "p_7e2cf5c47b"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_288x288.png": [
+      "p_e77121edbd"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_292x264.png": [
+      "p_c2cd2b6475"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_30x30.png": [
+      "p_5235905c7d",
+      "p_9723003fac"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_31x47.png": [
+      "p_85e282228e"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_32x19.png": [
+      "p_405b37b87d",
+      "p_634bd491ab"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_32x40.png": [
+      "p_f2711af64c"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_33x36.png": [
+      "p_af4bd8975d"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_34x48.png": [
+      "p_10f42b65c7",
+      "p_e21570c5eb"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_35x28.png": [
+      "p_635fbe5a3b"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_36x44.png": [
+      "p_7b1579490c"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_38x38.png": [
+      "p_bb5037ed69"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_43x39.png": [
+      "p_644bf37f10",
+      "p_bde22b7f3c"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_49x48.png": [
+      "p_1441bbef9c",
+      "p_84c819ea8d"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_52x29.png": [
+      "p_5e51b35465",
+      "p_dc331563f7"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_52x73.png": [
+      "p_147daf10bb"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_53x28.png": [
+      "p_76cf5d6435"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_60x48.png": [
+      "p_f6f16cc76e"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_61x41.png": [
+      "p_395f770edb"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_66x33.png": [
+      "p_328afa20e9",
+      "p_bb84db27d0"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_67x65.png": [
+      "p_5fd96a506e"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_6x6.png": [
+      "p_2ef54c74e6"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_70x71.png": [
+      "p_8ae9b63414"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_73x54.png": [
+      "p_8c0e6c53ba",
+      "p_da4dc13140"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_74x65.png": [
+      "p_6926c21940"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_75x66.png": [
+      "p_613c216c63"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_7x7.png": [
+      "p_829b12125f",
+      "p_865bdb2c82",
+      "p_9712ce082b",
+      "p_b6e8df2ee3"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_81x83.png": [
+      "p_6acb380641"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_82x51.png": [
+      "p_ae7b31295f"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_84x60.png": [
+      "p_104ce442c4"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_84x60_2.png": [
+      "p_d6539ee262"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_87x62.png": [
+      "p_9397c3ce4c"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_87x65.png": [
+      "p_c19844e03a"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_92x113.png": [
+      "p_d1be9d68a9"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_95x106.png": [
+      "p_32e1ad6e69"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_98x102.png": [
+      "p_e32f1fb1d2"
+    ],
+    "res://assets/art/tutorial_gargantuar/textures/tutorial_gargantuar_99x108.png": [
+      "p_a923bf1e06"
+    ]
+  },
+  "scene_sha256": "90c7e70abf2ffd27516a786ec675ce4cb09fe8f34dba12260a8e99c836a9091d"
+}
