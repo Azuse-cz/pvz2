@@ -1,0 +1,40 @@
+<DOMSymbolItem name="particle_arm" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="particle_arm">
+			<layers>
+				<DOMLayer name="1">
+					<frames>
+						<DOMFrame index="0" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_35" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.9850727854955552" b="0.17213833761259542" c="-0.17213833761259542" d="0.9850727854955552" tx="15.75" ty="1.25"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="0">
+					<frames>
+						<DOMFrame index="0" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_34" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.966132414430519" b="-0.2580468131689594" c="0.2580468131689594" d="0.966132414430519" tx="1.85" ty="35.55"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>

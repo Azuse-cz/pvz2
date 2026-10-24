@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ZombieData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/data/zombie_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://game/entities/zombies/zombie_cone.tscn" id="2_prefab"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"zombie_cone"
+display_name = "路障僵尸"
+faction = 1
+prefab = ExtResource("2_prefab")
+spawn_delay = 0.0

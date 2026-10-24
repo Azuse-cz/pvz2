@@ -1,0 +1,184 @@
+<DOMDocument frameRate="30" width="390" height="390" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="peashooter_38x24" href="peashooter_38x24.png"/>
+		<DOMBitmapItem name="peashooter_23x43" href="peashooter_23x43.png"/>
+		<DOMBitmapItem name="peashooter_24x19" href="peashooter_24x19.png"/>
+		<DOMBitmapItem name="peashooter_24x33" href="peashooter_24x33.png"/>
+		<DOMBitmapItem name="peashooter_21x17" href="peashooter_21x17.png"/>
+		<DOMBitmapItem name="peashooter_69x63" href="peashooter_69x63.png"/>
+		<DOMBitmapItem name="peashooter_93x68" href="peashooter_93x68.png"/>
+		<DOMBitmapItem name="peashooter_49x38" href="peashooter_49x38.png"/>
+		<DOMBitmapItem name="peashooter_64x39" href="peashooter_64x39.png"/>
+		<DOMBitmapItem name="peashooter_47x41" href="peashooter_47x41.png"/>
+		<DOMBitmapItem name="peashooter_46x35" href="peashooter_46x35.png"/>
+		<DOMBitmapItem name="peashooter_94x71" href="peashooter_94x71.png"/>
+		<DOMBitmapItem name="peashooter_102x80" href="peashooter_102x80.png"/>
+		<DOMBitmapItem name="peashooter_99x88" href="peashooter_99x88.png"/>
+		<DOMBitmapItem name="peashooter_18x20" href="peashooter_18x20.png"/>
+		<DOMBitmapItem name="peashooter_36x45" href="peashooter_36x45.png"/>
+		<DOMBitmapItem name="peashooter_26x36" href="peashooter_26x36.png"/>
+		<DOMBitmapItem name="peashooter_8x8" href="peashooter_8x8.png"/>
+		<DOMBitmapItem name="peashooter_23x23" href="peashooter_23x23.png"/>
+		<DOMBitmapItem name="peashooter_8x16" href="peashooter_8x16.png"/>
+		<DOMBitmapItem name="peashooter_21x23" href="peashooter_21x23.png"/>
+		<DOMBitmapItem name="peashooter_11x11" href="peashooter_11x11.png"/>
+		<DOMBitmapItem name="peashooter_33x35" href="peashooter_33x35.png"/>
+		<DOMBitmapItem name="peashooter_21x20" href="peashooter_21x20.png"/>
+		<DOMBitmapItem name="peashooter_23x17" href="peashooter_23x17.png"/>
+		<DOMBitmapItem name="peashooter_21x17_2" href="peashooter_21x17_2.png"/>
+		<DOMBitmapItem name="peashooter_17x7" href="peashooter_17x7.png"/>
+		<DOMBitmapItem name="peashooter_81x36" href="peashooter_81x36.png"/>
+		<DOMBitmapItem name="peashooter_23x21" href="peashooter_23x21.png"/>
+		<DOMBitmapItem name="peashooter_60x44" href="peashooter_60x44.png"/>
+		<DOMBitmapItem name="peashooter_18x30" href="peashooter_18x30.png"/>
+		<DOMBitmapItem name="peashooter_99x74" href="peashooter_99x74.png"/>
+		<DOMBitmapItem name="peashooter_55x38" href="peashooter_55x38.png"/>
+		<DOMBitmapItem name="peashooter_101x76" href="peashooter_101x76.png"/>
+		<DOMBitmapItem name="peashooter_21x27" href="peashooter_21x27.png"/>
+		<DOMBitmapItem name="peashooter_22x27" href="peashooter_22x27.png"/>
+		<DOMBitmapItem name="peashooter_21x24" href="peashooter_21x24.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="image_3.xml"/>
+		<Include href="image_4.xml"/>
+		<Include href="image_5.xml"/>
+		<Include href="image_6.xml"/>
+		<Include href="image_7.xml"/>
+		<Include href="image_8.xml"/>
+		<Include href="image_9.xml"/>
+		<Include href="image_10.xml"/>
+		<Include href="image_11.xml"/>
+		<Include href="image_12.xml"/>
+		<Include href="image_13.xml"/>
+		<Include href="image_14.xml"/>
+		<Include href="image_15.xml"/>
+		<Include href="image_16.xml"/>
+		<Include href="image_17.xml"/>
+		<Include href="image_18.xml"/>
+		<Include href="image_19.xml"/>
+		<Include href="image_20.xml"/>
+		<Include href="image_21.xml"/>
+		<Include href="image_22.xml"/>
+		<Include href="image_23.xml"/>
+		<Include href="image_24.xml"/>
+		<Include href="image_25.xml"/>
+		<Include href="image_26.xml"/>
+		<Include href="image_27.xml"/>
+		<Include href="image_28.xml"/>
+		<Include href="image_29.xml"/>
+		<Include href="image_30.xml"/>
+		<Include href="image_31.xml"/>
+		<Include href="image_32.xml"/>
+		<Include href="image_33.xml"/>
+		<Include href="image_34.xml"/>
+		<Include href="image_35.xml"/>
+		<Include href="image_36.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="sprite_2.xml"/>
+		<Include href="sprite_3.xml"/>
+		<Include href="sprite_4.xml"/>
+		<Include href="sprite_5.xml"/>
+		<Include href="sprite_6.xml"/>
+		<Include href="sprite_7.xml"/>
+		<Include href="sprite_8.xml"/>
+		<Include href="sprite_9.xml"/>
+		<Include href="sprite_10.xml"/>
+		<Include href="sprite_11.xml"/>
+		<Include href="sprite_12.xml"/>
+		<Include href="sprite_13.xml"/>
+		<Include href="sprite_14.xml"/>
+		<Include href="sprite_15.xml"/>
+		<Include href="sprite_16.xml"/>
+		<Include href="sprite_17.xml"/>
+		<Include href="sprite_18.xml"/>
+		<Include href="sprite_19.xml"/>
+		<Include href="sprite_20.xml"/>
+		<Include href="sprite_21.xml"/>
+		<Include href="sprite_22.xml"/>
+		<Include href="sprite_23.xml"/>
+		<Include href="sprite_24.xml"/>
+		<Include href="sprite_25.xml"/>
+		<Include href="sprite_26.xml"/>
+		<Include href="sprite_27.xml"/>
+		<Include href="sprite_28.xml"/>
+		<Include href="sprite_29.xml"/>
+		<Include href="sprite_30.xml"/>
+		<Include href="sprite_31.xml"/>
+		<Include href="sprite_32.xml"/>
+		<Include href="sprite_33.xml"/>
+		<Include href="sprite_34.xml"/>
+		<Include href="sprite_35.xml"/>
+		<Include href="sprite_36.xml"/>
+		<Include href="sprite_37.xml"/>
+		<Include href="sprite_38.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" name="idle"/>
+						<DOMFrame index="1" duration="29"/>
+						<DOMFrame index="30">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="31" name="attack"/>
+						<DOMFrame index="32" duration="29"/>
+						<DOMFrame index="61">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="62" name="plantfood"/>
+						<DOMFrame index="63" duration="11"/>
+						<DOMFrame index="74">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="75" name="water"/>
+						<DOMFrame index="76" duration="67"/>
+						<DOMFrame index="143">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="47"/>
+						<DOMFrame index="47">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_action", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="48" duration="16"/>
+						<DOMFrame index="64">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_action", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="65" duration="79"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="144">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic" loop="loop"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>

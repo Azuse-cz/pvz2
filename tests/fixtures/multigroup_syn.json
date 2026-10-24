@@ -1,0 +1,66 @@
+﻿{
+  "version": 1,
+  "asset": "synthetic_multigroup",
+  "asset_slug": "synthetic_multigroup",
+  "sprite_parent": "anim",
+  "parts": [
+    {
+      "part_id": "p_syn_multi_01",
+      "node": "syn_multi",
+      "label": "syn_multi",
+      "members": [
+        {
+          "main_layer": "0",
+          "inner_path": "synthetic"
+        }
+      ],
+      "active_frames": [
+        0,
+        0
+      ],
+      "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_8x8.png"
+      ],
+      "logical": {
+        "slot": null,
+        "equipment": null,
+        "stage": null,
+        "group_gate": null
+      },
+      "default_visible": true,
+      "target_path": "anim/syn_multi"
+    }
+  ],
+  "groups": [
+    {
+      "group_id": "gate_gA",
+      "kind": "test",
+      "slot": null,
+      "equipment": null,
+      "stage": null,
+      "gate": "gate_gA",
+      "members": [
+        "p_syn_multi_01"
+      ],
+      "default_visible": false
+    },
+    {
+      "group_id": "gate_gB",
+      "kind": "test",
+      "slot": null,
+      "equipment": null,
+      "stage": null,
+      "gate": "gate_gB",
+      "members": [
+        "p_syn_multi_01"
+      ],
+      "default_visible": false
+    }
+  ],
+  "texture_index": {
+    "res://assets/texture/plant/peashooter/peashooter_8x8.png": [
+      "p_syn_multi_01"
+    ]
+  },
+  "scene_sha256": "c16d363dab84033b066d4c3f65dcf4af00e97ce32443f81902bf37ec24980698"
+}

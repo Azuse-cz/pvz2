@@ -1,0 +1,100 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/battle_hud.gd" id="1_hud"]
+
+[sub_resource type="SystemFont" id="SystemFont_ui"]
+font_names = PackedStringArray("Microsoft YaHei", "SimHei", "Noto Sans CJK SC")
+
+[node name="BattleHud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="SunIcon" type="ColorRect" parent="Root"]
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 40.0
+offset_bottom = 36.0
+color = Color(0.98, 0.82, 0.25, 1)
+
+[node name="SunValue" type="Label" parent="Root"]
+offset_left = 48.0
+offset_top = 8.0
+offset_right = 190.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(1, 0.96, 0.72, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = SubResource("SystemFont_ui")
+text = "50"
+
+[node name="LevelName" type="Label" parent="Root"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 14.0
+offset_right = 220.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.9, 0.95, 0.88, 0.85)
+theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = SubResource("SystemFont_ui")
+text = "前院 · 白天"
+horizontal_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="Root"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 42.0
+offset_right = 220.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.78, 0.85, 0.74, 0.8)
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = SubResource("SystemFont_ui")
+text = "第 0 / 0 波"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Root"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -34.0
+offset_bottom = -10.0
+theme_override_colors/font_color = Color(0.75, 0.82, 0.72, 0.55)
+theme_override_font_sizes/font_size = 13
+theme_override_fonts/font = SubResource("SystemFont_ui")
+horizontal_alignment = 1
+
+[node name="ShovelButton" type="Button" parent="Root"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -88.0
+offset_top = 10.0
+offset_right = -14.0
+offset_bottom = 58.0
+toggle_mode = true
+theme_override_colors/font_color = Color(1, 1, 0.95, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = SubResource("SystemFont_ui")
+text = "铲子"
+
+[node name="Banner" type="Label" parent="Root"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -60.0
+offset_right = 400.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(1, 0.93, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.08, 0.04, 0.85)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 44
+theme_override_fonts/font = SubResource("SystemFont_ui")
+horizontal_alignment = 1
+vertical_alignment = 1

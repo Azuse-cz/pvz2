@@ -1,0 +1,16 @@
+# Godot 4+ 缓存与本地目录
+.godot/
+/android/
+
+# 构建产物（不放入仓库；每次由 tools/build_windows_export.py 重新生成）
+build/
+*.exe
+*.pck
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 临时文件
+*.tmp
+*.preinject

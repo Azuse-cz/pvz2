@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlantData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/data/plant_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/plant/peashooter.tscn" id="2_prefab"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"peashooter"
+display_name = "豌豆射手"
+faction = 0
+prefab = ExtResource("2_prefab")
+sun_cost = 100
+recharge = 5.0

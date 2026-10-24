@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bpaof4vf1jdj5"]
+
+[ext_resource type="Texture2D" uid="uid://dsymwpss72vyo" path="res://assets/stage/modern/Modern.png" id="1_7o5l2"]
+[ext_resource type="Texture2D" uid="uid://weogup6egayj" path="res://assets/stage/modern/Row 05.png" id="4_sp8ar"]
+
+[node name="ModernStage" type="Node2D" unique_id=779792716]
+
+[node name="Background" type="Node2D" parent="." unique_id=732170599]
+metadata/_edit_lock_ = true
+
+[node name="Modern" type="Sprite2D" parent="Background" unique_id=691737666]
+texture = ExtResource("1_7o5l2")
+metadata/_edit_lock_ = true
+
+[node name="LawnTiles" type="Node2D" parent="." unique_id=892611348]
+metadata/_edit_lock_ = true
+
+[node name="Row05" type="Sprite2D" parent="LawnTiles" unique_id=1144519523]
+position = Vector2(-170, 130)
+texture = ExtResource("4_sp8ar")
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1974198032]
+position = Vector2(-178, -2)
+zoom = Vector2(0.47, 0.47)

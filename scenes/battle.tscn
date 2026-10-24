@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/battle.gd" id="1_main"]
+[ext_resource type="Script" path="res://scenes/lawn.gd" id="2_lawn"]
+[ext_resource type="Script" path="res://game/battle/battle_context.gd" id="3_ctx"]
+[ext_resource type="PackedScene" path="res://scenes/battle_hud.tscn" id="4_hud"]
+[ext_resource type="Resource" path="res://game/data/levels/level_1.tres" id="5_level"]
+[ext_resource type="PackedScene" path="res://scenes/stage/modern/modern_stage.tscn" id="6_stage"]
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_main")
+level = ExtResource("5_level")
+
+[node name="Stage" parent="." instance=ExtResource("6_stage")]
+
+[node name="Lawn" type="Node2D" parent="."]
+script = ExtResource("2_lawn")
+origin = Vector2(-909.5, -358)
+cell_size = Vector2(164, 191.4)
+color_a = Color(0, 0, 0, 0)
+color_b = Color(0, 0, 0, 0)
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="BattleContext" type="Node" parent="."]
+script = ExtResource("3_ctx")
+
+[node name="Hud" parent="." instance=ExtResource("4_hud")]

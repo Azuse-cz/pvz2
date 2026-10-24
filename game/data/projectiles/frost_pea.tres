@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ProjectileData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/data/projectile_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"frost_pea"
+damage = 12.0
+speed = 400.0
+kind = 2
+color = Color(0.55, 0.85, 1, 1)
+radius = 9.0
+pierce = false

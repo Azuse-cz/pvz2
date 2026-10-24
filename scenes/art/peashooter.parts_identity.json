@@ -1,0 +1,2021 @@
+{
+  "asset": "peashooter",
+  "asset_slug": "peashooter",
+  "groups": [
+	{
+	  "default_visible": false,
+	  "equipment": "custom_01",
+	  "gate": "gate_skin_custom_01",
+	  "group_id": "gate_skin_custom_01",
+	  "kind": "exclusive",
+	  "members": [
+        "p_5bebe838e7"
+	  ],
+	  "slot": "skin",
+	  "stage": null
+	},
+	{
+	  "default_visible": false,
+	  "equipment": "custom_02",
+	  "gate": "gate_skin_custom_02",
+	  "group_id": "gate_skin_custom_02",
+	  "kind": "exclusive",
+	  "members": [
+        "p_b6a50cd722"
+	  ],
+	  "slot": "skin",
+	  "stage": null
+	},
+	{
+	  "default_visible": false,
+	  "equipment": "custom_03",
+	  "gate": "gate_skin_custom_03",
+	  "group_id": "gate_skin_custom_03",
+	  "kind": "exclusive",
+	  "members": [
+        "p_6549025dd8"
+	  ],
+	  "slot": "skin",
+	  "stage": null
+	},
+	{
+	  "default_visible": false,
+	  "equipment": "custom_04",
+	  "gate": "gate_skin_custom_04",
+	  "group_id": "gate_skin_custom_04",
+	  "kind": "exclusive",
+	  "members": [
+        "p_bbef40fec9"
+	  ],
+	  "slot": "skin",
+	  "stage": null
+	},
+	{
+	  "default_visible": false,
+	  "equipment": "custom_halloween",
+	  "gate": "gate_skin_custom_halloween",
+	  "group_id": "gate_skin_custom_halloween",
+	  "kind": "exclusive",
+	  "members": [
+        "p_72256c9b7d"
+	  ],
+	  "slot": "skin",
+	  "stage": null
+	},
+	{
+	  "default_visible": false,
+	  "equipment": "custom_holiday",
+	  "gate": "gate_skin_custom_holiday",
+	  "group_id": "gate_skin_custom_holiday",
+	  "kind": "exclusive",
+	  "members": [
+        "p_f47b68aaaf"
+	  ],
+	  "slot": "skin",
+	  "stage": null
+	},
+	{
+	  "default_visible": false,
+	  "equipment": "custom_thingsandstuff",
+	  "gate": "gate_skin_custom_thingsandstuff",
+	  "group_id": "gate_skin_custom_thingsandstuff",
+	  "kind": "exclusive",
+	  "members": [
+        "p_29c79c6d6d"
+	  ],
+	  "slot": "skin",
+	  "stage": null
+	},
+	{
+	  "default_visible": false,
+	  "equipment": "custom_valentines",
+	  "gate": "gate_skin_custom_valentines",
+	  "group_id": "gate_skin_custom_valentines",
+	  "kind": "exclusive",
+	  "members": [
+        "p_ef0355c242"
+	  ],
+	  "slot": "skin",
+	  "stage": null
+	}
+  ],
+  "parts": [
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "custom_01",
+	  "logical": {
+		"equipment": "custom_01",
+		"group_gate": "gate_skin_custom_01",
+		"slot": "skin",
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer4(sprite_10)/custom_01.layer0(image_10)",
+		  "main_layer": "24"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer4(sprite_10)/custom_01.layer0(image_10)",
+		  "main_layer": "30"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer4(sprite_10)/custom_01.layer0(image_10)",
+		  "main_layer": "29"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer4(sprite_10)/custom_01.layer0(image_10)",
+		  "main_layer": "25"
+		}
+	  ],
+	  "node": "custom_01",
+	  "parent_gate": "gate_skin_custom_01",
+	  "part_id": "p_5bebe838e7",
+	  "target_path": "anim/gate_skin_custom_01/custom_01",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_46x35.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "custom_02",
+	  "logical": {
+		"equipment": "custom_02",
+		"group_gate": "gate_skin_custom_02",
+		"slot": "skin",
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer3(sprite_9)/custom_02.layer0(image_9)",
+		  "main_layer": "24"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer3(sprite_9)/custom_02.layer0(image_9)",
+		  "main_layer": "30"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer3(sprite_9)/custom_02.layer0(image_9)",
+		  "main_layer": "29"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer3(sprite_9)/custom_02.layer0(image_9)",
+		  "main_layer": "25"
+		}
+	  ],
+	  "node": "custom_02",
+	  "parent_gate": "gate_skin_custom_02",
+	  "part_id": "p_b6a50cd722",
+	  "target_path": "anim/gate_skin_custom_02/custom_02",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_47x41.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "custom_03",
+	  "logical": {
+		"equipment": "custom_03",
+		"group_gate": "gate_skin_custom_03",
+		"slot": "skin",
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer2(sprite_8)/custom_03.layer0(image_8)",
+		  "main_layer": "24"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer2(sprite_8)/custom_03.layer0(image_8)",
+		  "main_layer": "30"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer2(sprite_8)/custom_03.layer0(image_8)",
+		  "main_layer": "29"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer2(sprite_8)/custom_03.layer0(image_8)",
+		  "main_layer": "25"
+		}
+	  ],
+	  "node": "custom_03",
+	  "parent_gate": "gate_skin_custom_03",
+	  "part_id": "p_6549025dd8",
+	  "target_path": "anim/gate_skin_custom_03/custom_03",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_64x39.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "custom_04",
+	  "logical": {
+		"equipment": "custom_04",
+		"group_gate": "gate_skin_custom_04",
+		"slot": "skin",
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer1(sprite_7)/custom_04.layer0(image_7)",
+		  "main_layer": "24"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer1(sprite_7)/custom_04.layer0(image_7)",
+		  "main_layer": "30"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer1(sprite_7)/custom_04.layer0(image_7)",
+		  "main_layer": "29"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer1(sprite_7)/custom_04.layer0(image_7)",
+		  "main_layer": "25"
+		}
+	  ],
+	  "node": "custom_04",
+	  "parent_gate": "gate_skin_custom_04",
+	  "part_id": "p_bbef40fec9",
+	  "target_path": "anim/gate_skin_custom_04/custom_04",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_49x38.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "custom_halloween",
+	  "logical": {
+		"equipment": "custom_halloween",
+		"group_gate": "gate_skin_custom_halloween",
+		"slot": "skin",
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer5(sprite_11)/custom_halloween.layer0(image_11)",
+		  "main_layer": "24"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer5(sprite_11)/custom_halloween.layer0(image_11)",
+		  "main_layer": "30"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer5(sprite_11)/custom_halloween.layer0(image_11)",
+		  "main_layer": "29"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer5(sprite_11)/custom_halloween.layer0(image_11)",
+		  "main_layer": "25"
+		}
+	  ],
+	  "node": "custom_halloween",
+	  "parent_gate": "gate_skin_custom_halloween",
+	  "part_id": "p_72256c9b7d",
+	  "target_path": "anim/gate_skin_custom_halloween/custom_halloween",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_94x71.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "custom_holiday",
+	  "logical": {
+		"equipment": "custom_holiday",
+		"group_gate": "gate_skin_custom_holiday",
+		"slot": "skin",
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer6(sprite_12)/custom_holiday.layer0(image_12)",
+		  "main_layer": "24"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer6(sprite_12)/custom_holiday.layer0(image_12)",
+		  "main_layer": "30"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer6(sprite_12)/custom_holiday.layer0(image_12)",
+		  "main_layer": "29"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer6(sprite_12)/custom_holiday.layer0(image_12)",
+		  "main_layer": "25"
+		}
+	  ],
+	  "node": "custom_holiday",
+	  "parent_gate": "gate_skin_custom_holiday",
+	  "part_id": "p_f47b68aaaf",
+	  "target_path": "anim/gate_skin_custom_holiday/custom_holiday",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_102x80.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "custom_thingsandstuff",
+	  "logical": {
+		"equipment": "custom_thingsandstuff",
+		"group_gate": "gate_skin_custom_thingsandstuff",
+		"slot": "skin",
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer7(sprite_13)/custom_thingsandstuff.layer0(image_13)",
+		  "main_layer": "24"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer7(sprite_13)/custom_thingsandstuff.layer0(image_13)",
+		  "main_layer": "30"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer7(sprite_13)/custom_thingsandstuff.layer0(image_13)",
+		  "main_layer": "29"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer7(sprite_13)/custom_thingsandstuff.layer0(image_13)",
+		  "main_layer": "25"
+		}
+	  ],
+	  "node": "custom_thingsandstuff",
+	  "parent_gate": "gate_skin_custom_thingsandstuff",
+	  "part_id": "p_29c79c6d6d",
+	  "target_path": "anim/gate_skin_custom_thingsandstuff/custom_thingsandstuff",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_99x88.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "custom_valentines",
+	  "logical": {
+		"equipment": "custom_valentines",
+		"group_gate": "gate_skin_custom_valentines",
+		"slot": "skin",
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer0(sprite_6)/custom_valentines.layer0(image_6)",
+		  "main_layer": "24"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer0(sprite_6)/custom_valentines.layer0(image_6)",
+		  "main_layer": "30"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer0(sprite_6)/custom_valentines.layer0(image_6)",
+		  "main_layer": "29"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer1(sprite_14)/_custom.layer0(sprite_6)/custom_valentines.layer0(image_6)",
+		  "main_layer": "25"
+		}
+	  ],
+	  "node": "custom_valentines",
+	  "parent_gate": "gate_skin_custom_valentines",
+	  "part_id": "p_ef0355c242",
+	  "target_path": "anim/gate_skin_custom_valentines/custom_valentines",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_93x68.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 7.0,
+	  "active_frames": [
+		64.0,
+		70.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_eye",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_eye.layer0(image_34)",
+		  "main_layer": "36"
+		}
+	  ],
+	  "node": "gatlingpea_eye",
+	  "parent_gate": null,
+	  "part_id": "p_0d5ef5dbd8",
+	  "target_path": "anim/gatlingpea_eye",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_21x27.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 7.0,
+	  "active_frames": [
+		64.0,
+		70.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_eye",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_eye.layer0(image_34)",
+		  "main_layer": "51"
+		}
+	  ],
+	  "node": "gatlingpea_eye_2",
+	  "parent_gate": null,
+	  "part_id": "p_2842eb93bc",
+	  "target_path": "anim/gatlingpea_eye_2",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_21x27.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 2.0,
+	  "active_frames": [
+		62.0,
+		63.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_eye_closed",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_eye_closed.layer0(image_28)",
+		  "main_layer": "35"
+		}
+	  ],
+	  "node": "gatlingpea_eye_closed",
+	  "parent_gate": null,
+	  "part_id": "p_69ba0c6d3b",
+	  "target_path": "anim/gatlingpea_eye_closed",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_23x21.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 2.0,
+	  "active_frames": [
+		62.0,
+		63.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_eye_closed",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_eye_closed.layer0(image_28)",
+		  "main_layer": "50"
+		}
+	  ],
+	  "node": "gatlingpea_eye_closed_2",
+	  "parent_gate": null,
+	  "part_id": "p_8dd04f6ea9",
+	  "target_path": "anim/gatlingpea_eye_closed_2",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_23x21.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 1.0,
+	  "active_frames": [
+		71.0,
+		71.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_eye_lid",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_eye_lid.layer0(image_35)",
+		  "main_layer": "37"
+		}
+	  ],
+	  "node": "gatlingpea_eye_lid",
+	  "parent_gate": null,
+	  "part_id": "p_85d007fe84",
+	  "target_path": "anim/gatlingpea_eye_lid",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_22x27.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 1.0,
+	  "active_frames": [
+		71.0,
+		71.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_eye_lid",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_eye_lid.layer0(image_35)",
+		  "main_layer": "57"
+		}
+	  ],
+	  "node": "gatlingpea_eye_lid_2",
+	  "parent_gate": null,
+	  "part_id": "p_fd6cbe6414",
+	  "target_path": "anim/gatlingpea_eye_lid_2",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_22x27.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 3.0,
+	  "active_frames": [
+		72.0,
+		74.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_eye_lid_low",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_eye_lid_low.layer0(image_36)",
+		  "main_layer": "38"
+		}
+	  ],
+	  "node": "gatlingpea_eye_lid_low",
+	  "parent_gate": null,
+	  "part_id": "p_85bd673c6e",
+	  "target_path": "anim/gatlingpea_eye_lid_low",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_21x24.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 3.0,
+	  "active_frames": [
+		72.0,
+		74.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_eye_lid_low",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_eye_lid_low.layer0(image_36)",
+		  "main_layer": "58"
+		}
+	  ],
+	  "node": "gatlingpea_eye_lid_low_2",
+	  "parent_gate": null,
+	  "part_id": "p_02c8f9761b",
+	  "target_path": "anim/gatlingpea_eye_lid_low_2",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_21x24.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 5.0,
+	  "active_frames": [
+		63.0,
+		67.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_helemt_front_blast",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_helemt_front_blast.layer0(image_33)",
+		  "main_layer": "101"
+		}
+	  ],
+	  "node": "gatlingpea_helemt_front_blast",
+	  "parent_gate": null,
+	  "part_id": "p_a784e43efa",
+	  "target_path": "anim/gatlingpea_helemt_front_blast",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_101x76.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 13.0,
+	  "active_frames": [
+		62.0,
+		74.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_helmet_back",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_helmet_back.layer0(image_27)",
+		  "main_layer": "27"
+		}
+	  ],
+	  "node": "gatlingpea_helmet_back",
+	  "parent_gate": null,
+	  "part_id": "p_9cb38c2b75",
+	  "target_path": "anim/gatlingpea_helmet_back",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_81x36.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 13.0,
+	  "active_frames": [
+		62.0,
+		74.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_helmet_front",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_helmet_front.layer0(image_31)",
+		  "main_layer": "82"
+		}
+	  ],
+	  "node": "gatlingpea_helmet_front",
+	  "parent_gate": null,
+	  "part_id": "p_0f2f9dd266",
+	  "target_path": "anim/gatlingpea_helmet_front",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_99x74.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 2.0,
+	  "active_frames": [
+		31.0,
+		62.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_helmet_screw",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_helmet_screw.layer0(image_17)",
+		  "main_layer": "13"
+		},
+		{
+		  "inner_path": "gatlingpea_helmet_screw.layer0(image_17)",
+		  "main_layer": "100"
+		}
+	  ],
+	  "node": "gatlingpea_helmet_screw",
+	  "parent_gate": null,
+	  "part_id": "p_acb5b651bc",
+	  "target_path": "anim/gatlingpea_helmet_screw",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_8x8.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 4.0,
+	  "active_frames": [
+		31.0,
+		62.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_helmet_screw",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_helmet_screw.layer0(image_17)",
+		  "main_layer": "84"
+		},
+		{
+		  "inner_path": "gatlingpea_helmet_screw.layer0(image_17)",
+		  "main_layer": "98"
+		}
+	  ],
+	  "node": "gatlingpea_helmet_screw_2",
+	  "parent_gate": null,
+	  "part_id": "p_490154dd63",
+	  "target_path": "anim/gatlingpea_helmet_screw_2",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_8x8.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 6.0,
+	  "active_frames": [
+		31.0,
+		63.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_helmet_screw",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_helmet_screw.layer0(image_17)",
+		  "main_layer": "83"
+		},
+		{
+		  "inner_path": "gatlingpea_helmet_screw.layer0(image_17)",
+		  "main_layer": "15"
+		}
+	  ],
+	  "node": "gatlingpea_helmet_screw_3",
+	  "parent_gate": null,
+	  "part_id": "p_503be22ea5",
+	  "target_path": "anim/gatlingpea_helmet_screw_3",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_8x8.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 13.0,
+	  "active_frames": [
+		31.0,
+		68.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_helmet_screw",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_helmet_screw.layer0(image_17)",
+		  "main_layer": "79"
+		},
+		{
+		  "inner_path": "gatlingpea_helmet_screw.layer0(image_17)",
+		  "main_layer": "94"
+		}
+	  ],
+	  "node": "gatlingpea_helmet_screw_4",
+	  "parent_gate": null,
+	  "part_id": "p_be0614ff73",
+	  "target_path": "anim/gatlingpea_helmet_screw_4",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_8x8.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 24.0,
+	  "active_frames": [
+		31.0,
+		69.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_helmet_screw",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_helmet_screw.layer0(image_17)",
+		  "main_layer": "76"
+		},
+		{
+		  "inner_path": "gatlingpea_helmet_screw.layer0(image_17)",
+		  "main_layer": "93"
+		}
+	  ],
+	  "node": "gatlingpea_helmet_screw_5",
+	  "parent_gate": null,
+	  "part_id": "p_6cdbea48da",
+	  "target_path": "anim/gatlingpea_helmet_screw_5",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_8x8.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 13.0,
+	  "active_frames": [
+		62.0,
+		74.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_helmet_strap",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_helmet_strap.layer0(image_30)",
+		  "main_layer": "78"
+		}
+	  ],
+	  "node": "gatlingpea_helmet_strap",
+	  "parent_gate": null,
+	  "part_id": "p_a335fc76c3",
+	  "target_path": "anim/gatlingpea_helmet_strap",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_18x30.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 13.0,
+	  "active_frames": [
+		62.0,
+		74.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_helmet_strap_chin",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_helmet_strap_chin.layer0(image_29)",
+		  "main_layer": "75"
+		}
+	  ],
+	  "node": "gatlingpea_helmet_strap_chin",
+	  "parent_gate": null,
+	  "part_id": "p_358d89a30d",
+	  "target_path": "anim/gatlingpea_helmet_strap_chin",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_60x44.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 4.0,
+	  "active_frames": [
+		63.0,
+		66.0
+	  ],
+	  "default_visible": true,
+	  "label": "gatlingpea_muzzle_blast",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "gatlingpea_muzzle_blast.layer0(image_32)",
+		  "main_layer": "99"
+		}
+	  ],
+	  "node": "gatlingpea_muzzle_blast",
+	  "parent_gate": null,
+	  "part_id": "p_a1550d24b8",
+	  "target_path": "anim/gatlingpea_muzzle_blast",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_55x38.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 15.0,
+	  "active_frames": [
+		37.0,
+		74.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_cheek",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_cheek.layer0(image_22)",
+		  "main_layer": "87"
+		},
+		{
+		  "inner_path": "peashooter_cheek.layer0(image_22)",
+		  "main_layer": "70"
+		}
+	  ],
+	  "node": "peashooter_cheek",
+	  "parent_gate": null,
+	  "part_id": "p_657a97b1c1",
+	  "target_path": "anim/peashooter_cheek",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_33x35.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_collar",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_collar.layer0(image_2)",
+		  "main_layer": "12"
+		},
+		{
+		  "inner_path": "peashooter_collar.layer0(image_2)",
+		  "main_layer": "22"
+		},
+		{
+		  "inner_path": "peashooter_collar.layer0(image_2)",
+		  "main_layer": "23"
+		},
+		{
+		  "inner_path": "peashooter_collar.layer0(image_2)",
+		  "main_layer": "17"
+		}
+	  ],
+	  "node": "peashooter_collar",
+	  "parent_gate": null,
+	  "part_id": "p_df3455871c",
+	  "target_path": "anim/peashooter_collar",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_24x19.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 62.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_eye",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_eye.layer0(image_14)",
+		  "main_layer": "31"
+		},
+		{
+		  "inner_path": "peashooter_eye.layer0(image_14)",
+		  "main_layer": "43"
+		},
+		{
+		  "inner_path": "peashooter_eye.layer0(image_14)",
+		  "main_layer": "49"
+		},
+		{
+		  "inner_path": "peashooter_eye.layer0(image_14)",
+		  "main_layer": "32"
+		},
+		{
+		  "inner_path": "peashooter_eye.layer0(image_14)",
+		  "main_layer": "34"
+		}
+	  ],
+	  "node": "peashooter_eye",
+	  "parent_gate": null,
+	  "part_id": "p_2c397043fa",
+	  "target_path": "anim/peashooter_eye",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_18x20.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 62.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_eye",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_eye.layer0(image_14)",
+		  "main_layer": "40"
+		},
+		{
+		  "inner_path": "peashooter_eye.layer0(image_14)",
+		  "main_layer": "55"
+		},
+		{
+		  "inner_path": "peashooter_eye.layer0(image_14)",
+		  "main_layer": "56"
+		},
+		{
+		  "inner_path": "peashooter_eye.layer0(image_14)",
+		  "main_layer": "41"
+		},
+		{
+		  "inner_path": "peashooter_eye.layer0(image_14)",
+		  "main_layer": "42"
+		}
+	  ],
+	  "node": "peashooter_eye_2",
+	  "parent_gate": null,
+	  "part_id": "p_b236882ae6",
+	  "target_path": "anim/peashooter_eye_2",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_18x20.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 65.0,
+	  "active_frames": [
+		39.0,
+		136.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_eye_closed",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_eye_closed.layer0(image_24)",
+		  "main_layer": "46"
+		},
+		{
+		  "inner_path": "peashooter_eye_closed.layer0(image_24)",
+		  "main_layer": "33"
+		}
+	  ],
+	  "node": "peashooter_eye_closed",
+	  "parent_gate": null,
+	  "part_id": "p_4596202808",
+	  "target_path": "anim/peashooter_eye_closed",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_23x17.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 65.0,
+	  "active_frames": [
+		39.0,
+		136.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_eye_closed_reverse",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_eye_closed_reverse.layer0(image_25)",
+		  "main_layer": "53"
+		},
+		{
+		  "inner_path": "peashooter_eye_closed_reverse.layer0(image_25)",
+		  "main_layer": "39"
+		}
+	  ],
+	  "node": "peashooter_eye_closed_reverse",
+	  "parent_gate": null,
+	  "part_id": "p_31cff57a7b",
+	  "target_path": "anim/peashooter_eye_closed_reverse",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_21x17_2.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 2.0,
+	  "active_frames": [
+		37.0,
+		47.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_eye_lid",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_eye_lid.layer0(image_20)",
+		  "main_layer": "44"
+		},
+		{
+		  "inner_path": "peashooter_eye_lid.layer0(image_20)",
+		  "main_layer": "48"
+		}
+	  ],
+	  "node": "peashooter_eye_lid",
+	  "parent_gate": null,
+	  "part_id": "p_0d89618f8f",
+	  "target_path": "anim/peashooter_eye_lid",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_21x23.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 2.0,
+	  "active_frames": [
+		37.0,
+		47.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_eye_lid",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_eye_lid.layer0(image_20)",
+		  "main_layer": "60"
+		},
+		{
+		  "inner_path": "peashooter_eye_lid.layer0(image_20)",
+		  "main_layer": "63"
+		}
+	  ],
+	  "node": "peashooter_eye_lid_2",
+	  "parent_gate": null,
+	  "part_id": "p_aff4eb8722",
+	  "target_path": "anim/peashooter_eye_lid_2",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_21x23.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 2.0,
+	  "active_frames": [
+		38.0,
+		46.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_eye_lid_low",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_eye_lid_low.layer0(image_23)",
+		  "main_layer": "45"
+		},
+		{
+		  "inner_path": "peashooter_eye_lid_low.layer0(image_23)",
+		  "main_layer": "47"
+		}
+	  ],
+	  "node": "peashooter_eye_lid_low",
+	  "parent_gate": null,
+	  "part_id": "p_a1af399d44",
+	  "target_path": "anim/peashooter_eye_lid_low",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_21x20.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 2.0,
+	  "active_frames": [
+		38.0,
+		46.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_eye_lid_low",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_eye_lid_low.layer0(image_23)",
+		  "main_layer": "61"
+		},
+		{
+		  "inner_path": "peashooter_eye_lid_low.layer0(image_23)",
+		  "main_layer": "62"
+		}
+	  ],
+	  "node": "peashooter_eye_lid_low_2",
+	  "parent_gate": null,
+	  "part_id": "p_52f6fcd8c7",
+	  "target_path": "anim/peashooter_eye_lid_low_2",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_21x20.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_head_base",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "_peashooter_head.layer0(sprite_5)/peashooter_head_base.layer0(image_5)",
+		  "main_layer": "24"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer0(sprite_5)/peashooter_head_base.layer0(image_5)",
+		  "main_layer": "30"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer0(sprite_5)/peashooter_head_base.layer0(image_5)",
+		  "main_layer": "29"
+		},
+		{
+		  "inner_path": "_peashooter_head.layer0(sprite_5)/peashooter_head_base.layer0(image_5)",
+		  "main_layer": "25"
+		}
+	  ],
+	  "node": "peashooter_head_base",
+	  "parent_gate": null,
+	  "part_id": "p_19c674a840",
+	  "target_path": "anim/peashooter_head_base",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_69x63.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 131.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_head_leaf",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_head_leaf.layer0(image_3)",
+		  "main_layer": "18"
+		},
+		{
+		  "inner_path": "peashooter_head_leaf.layer0(image_3)",
+		  "main_layer": "26"
+		},
+		{
+		  "inner_path": "peashooter_head_leaf.layer0(image_3)",
+		  "main_layer": "19"
+		}
+	  ],
+	  "node": "peashooter_head_leaf",
+	  "parent_gate": null,
+	  "part_id": "p_29ff41cbeb",
+	  "target_path": "anim/peashooter_head_leaf",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_24x33.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 131.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_head_leaf_stem",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_head_leaf_stem.layer0(image_4)",
+		  "main_layer": "20"
+		},
+		{
+		  "inner_path": "peashooter_head_leaf_stem.layer0(image_4)",
+		  "main_layer": "28"
+		},
+		{
+		  "inner_path": "peashooter_head_leaf_stem.layer0(image_4)",
+		  "main_layer": "21"
+		}
+	  ],
+	  "node": "peashooter_head_leaf_stem",
+	  "parent_gate": null,
+	  "part_id": "p_845738b6d6",
+	  "target_path": "anim/peashooter_head_leaf_stem",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_21x17.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_leaf",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "0"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "1"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "2"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "3"
+		}
+	  ],
+	  "node": "peashooter_leaf",
+	  "parent_gate": null,
+	  "part_id": "p_6ed78d5118",
+	  "target_path": "anim/peashooter_leaf",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_38x24.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_leaf",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "4"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "5"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "6"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "68"
+		}
+	  ],
+	  "node": "peashooter_leaf_2",
+	  "parent_gate": null,
+	  "part_id": "p_945738b0b9",
+	  "target_path": "anim/peashooter_leaf_2",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_38x24.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_leaf",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "67"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "89"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "96"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "7"
+		}
+	  ],
+	  "node": "peashooter_leaf_3",
+	  "parent_gate": null,
+	  "part_id": "p_0e472f0e46",
+	  "target_path": "anim/peashooter_leaf_3",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_38x24.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_leaf",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "71"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "92"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "97"
+		},
+		{
+		  "inner_path": "peashooter_leaf.layer0(image_0)",
+		  "main_layer": "72"
+		}
+	  ],
+	  "node": "peashooter_leaf_4",
+	  "parent_gate": null,
+	  "part_id": "p_83850306ff",
+	  "target_path": "anim/peashooter_leaf_4",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_38x24.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 129.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_lips",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_lips.layer0(image_16)",
+		  "main_layer": "59"
+		},
+		{
+		  "inner_path": "peashooter_lips.layer0(image_16)",
+		  "main_layer": "73"
+		},
+		{
+		  "inner_path": "peashooter_lips.layer0(image_16)",
+		  "main_layer": "74"
+		},
+		{
+		  "inner_path": "peashooter_lips.layer0(image_16)",
+		  "main_layer": "90"
+		},
+		{
+		  "inner_path": "peashooter_lips.layer0(image_16)",
+		  "main_layer": "66"
+		}
+	  ],
+	  "node": "peashooter_lips",
+	  "parent_gate": null,
+	  "part_id": "p_3fef205fa4",
+	  "target_path": "anim/peashooter_lips",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_26x36.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 15.0,
+	  "active_frames": [
+		37.0,
+		74.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_lips_closed",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_lips_closed.layer0(image_21)",
+		  "main_layer": "80"
+		},
+		{
+		  "inner_path": "peashooter_lips_closed.layer0(image_21)",
+		  "main_layer": "91"
+		}
+	  ],
+	  "node": "peashooter_lips_closed",
+	  "parent_gate": null,
+	  "part_id": "p_6fd7c028ac",
+	  "target_path": "anim/peashooter_lips_closed",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_11x11.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 11.0,
+	  "active_frames": [
+		34.0,
+		69.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_lips_dimple",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_lips_dimple.layer0(image_19)",
+		  "main_layer": "86"
+		},
+		{
+		  "inner_path": "peashooter_lips_dimple.layer0(image_19)",
+		  "main_layer": "81"
+		},
+		{
+		  "inner_path": "peashooter_lips_dimple.layer0(image_19)",
+		  "main_layer": "64"
+		},
+		{
+		  "inner_path": "peashooter_lips_dimple.layer0(image_19)",
+		  "main_layer": "65"
+		}
+	  ],
+	  "node": "peashooter_lips_dimple",
+	  "parent_gate": null,
+	  "part_id": "p_731468faa5",
+	  "target_path": "anim/peashooter_lips_dimple",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_8x16.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 18.0,
+	  "active_frames": [
+		35.0,
+		74.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_lips_dimple",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_lips_dimple.layer0(image_19)",
+		  "main_layer": "85"
+		},
+		{
+		  "inner_path": "peashooter_lips_dimple.layer0(image_19)",
+		  "main_layer": "95"
+		}
+	  ],
+	  "node": "peashooter_lips_dimple_2",
+	  "parent_gate": null,
+	  "part_id": "p_1ca0aeb5ab",
+	  "target_path": "anim/peashooter_lips_dimple_2",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_8x16.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_mouth",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_mouth.layer0(image_15)",
+		  "main_layer": "52"
+		},
+		{
+		  "inner_path": "peashooter_mouth.layer0(image_15)",
+		  "main_layer": "69"
+		},
+		{
+		  "inner_path": "peashooter_mouth.layer0(image_15)",
+		  "main_layer": "88"
+		},
+		{
+		  "inner_path": "peashooter_mouth.layer0(image_15)",
+		  "main_layer": "54"
+		}
+	  ],
+	  "node": "peashooter_mouth",
+	  "parent_gate": null,
+	  "part_id": "p_6cd8eb3833",
+	  "target_path": "anim/peashooter_mouth",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_36x45.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 2.0,
+	  "active_frames": [
+		47.0,
+		48.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_spit",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_spit.layer0(image_26)",
+		  "main_layer": "77"
+		}
+	  ],
+	  "node": "peashooter_spit",
+	  "parent_gate": null,
+	  "part_id": "p_5f133a2b35",
+	  "target_path": "anim/peashooter_spit",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_17x7.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 144.0,
+	  "active_frames": [
+		0.0,
+		143.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_stem",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_stem.layer0(image_1)",
+		  "main_layer": "8"
+		},
+		{
+		  "inner_path": "peashooter_stem.layer0(image_1)",
+		  "main_layer": "9"
+		},
+		{
+		  "inner_path": "peashooter_stem.layer0(image_1)",
+		  "main_layer": "10"
+		},
+		{
+		  "inner_path": "peashooter_stem.layer0(image_1)",
+		  "main_layer": "11"
+		}
+	  ],
+	  "node": "peashooter_stem",
+	  "parent_gate": null,
+	  "part_id": "p_4db629247f",
+	  "target_path": "anim/peashooter_stem",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_23x43.png"
+	  ]
+	},
+	{
+	  "active_frame_count": 11.0,
+	  "active_frames": [
+		32.0,
+		69.0
+	  ],
+	  "default_visible": true,
+	  "label": "peashooter_stem_pea",
+	  "logical": {
+		"equipment": null,
+		"group_gate": null,
+		"slot": null,
+		"stage": null
+	  },
+	  "members": [
+		{
+		  "inner_path": "peashooter_stem_pea.layer0(image_18)",
+		  "main_layer": "14"
+		},
+		{
+		  "inner_path": "peashooter_stem_pea.layer0(image_18)",
+		  "main_layer": "16"
+		}
+	  ],
+	  "node": "peashooter_stem_pea",
+	  "parent_gate": null,
+	  "part_id": "p_bc8743374d",
+	  "target_path": "anim/peashooter_stem_pea",
+	  "textures": [
+        "res://assets/texture/plant/peashooter/peashooter_23x23.png"
+	  ]
+	}
+  ],
+  "scene_path": "res://scenes/plant/peashooter.tscn",
+  "scene_sha256": "c16d363dab84033b066d4c3f65dcf4af00e97ce32443f81902bf37ec24980698",
+  "sprite_parent": "anim",
+  "texture_index": {
+	"res://assets/texture/plant/peashooter/peashooter_101x76.png": [
+      "p_a784e43efa"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_102x80.png": [
+      "p_f47b68aaaf"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_11x11.png": [
+      "p_6fd7c028ac"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_17x7.png": [
+      "p_5f133a2b35"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_18x20.png": [
+	  "p_2c397043fa",
+      "p_b236882ae6"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_18x30.png": [
+      "p_a335fc76c3"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_21x17.png": [
+      "p_845738b6d6"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_21x17_2.png": [
+      "p_31cff57a7b"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_21x20.png": [
+	  "p_52f6fcd8c7",
+      "p_a1af399d44"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_21x23.png": [
+	  "p_0d89618f8f",
+      "p_aff4eb8722"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_21x24.png": [
+	  "p_02c8f9761b",
+      "p_85bd673c6e"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_21x27.png": [
+	  "p_0d5ef5dbd8",
+      "p_2842eb93bc"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_22x27.png": [
+	  "p_85d007fe84",
+      "p_fd6cbe6414"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_23x17.png": [
+      "p_4596202808"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_23x21.png": [
+	  "p_69ba0c6d3b",
+      "p_8dd04f6ea9"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_23x23.png": [
+      "p_bc8743374d"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_23x43.png": [
+      "p_4db629247f"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_24x19.png": [
+      "p_df3455871c"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_24x33.png": [
+      "p_29ff41cbeb"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_26x36.png": [
+      "p_3fef205fa4"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_33x35.png": [
+      "p_657a97b1c1"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_36x45.png": [
+      "p_6cd8eb3833"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_38x24.png": [
+	  "p_0e472f0e46",
+	  "p_6ed78d5118",
+	  "p_83850306ff",
+      "p_945738b0b9"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_46x35.png": [
+      "p_5bebe838e7"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_47x41.png": [
+      "p_b6a50cd722"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_49x38.png": [
+      "p_bbef40fec9"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_55x38.png": [
+      "p_a1550d24b8"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_60x44.png": [
+      "p_358d89a30d"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_64x39.png": [
+      "p_6549025dd8"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_69x63.png": [
+      "p_19c674a840"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_81x36.png": [
+      "p_9cb38c2b75"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_8x16.png": [
+	  "p_1ca0aeb5ab",
+      "p_731468faa5"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_8x8.png": [
+	  "p_490154dd63",
+	  "p_503be22ea5",
+	  "p_6cdbea48da",
+	  "p_acb5b651bc",
+      "p_be0614ff73"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_93x68.png": [
+      "p_ef0355c242"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_94x71.png": [
+      "p_72256c9b7d"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_99x74.png": [
+      "p_0f2f9dd266"
+	],
+	"res://assets/texture/plant/peashooter/peashooter_99x88.png": [
+      "p_29c79c6d6d"
+	]
+  },
+  "version": 4,
+  "export_scene_sha256": "269e06ebb35b7ad888d9475626f1c069b4d320f90938d27e295e8c2277d032db"
+}

@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="LevelConfig" format=3]
+
+[ext_resource type="Script" path="res://game/data/plant_entry.gd" id="1_0fh7a"]
+[ext_resource type="Script" path="res://game/data/level_config.gd" id="2_yq0p8"]
+[ext_resource type="Script" path="res://game/data/wave_entry.gd" id="3_qubqk"]
+
+[sub_resource type="Resource" id="Resource_bu5c7"]
+script = ExtResource("1_0fh7a")
+cell = Vector2i(2, 3)
+
+[sub_resource type="Resource" id="Resource_ukmob"]
+script = ExtResource("1_0fh7a")
+plant_id = &"peashooter"
+cell = Vector2i(3, 2)
+
+[sub_resource type="Resource" id="Resource_rc47v"]
+script = ExtResource("1_0fh7a")
+plant_id = &"peashooter"
+cell = Vector2i(3, 4)
+
+[sub_resource type="Resource" id="Resource_d3o4r"]
+script = ExtResource("1_0fh7a")
+plant_id = &"snow_pea"
+cell = Vector2i(4, 3)
+
+[sub_resource type="Resource" id="Resource_v6wkd"]
+script = ExtResource("3_qubqk")
+at = 4.0
+
+[sub_resource type="Resource" id="Resource_q4yrn"]
+script = ExtResource("3_qubqk")
+at = 8.0
+line = 2
+
+[sub_resource type="Resource" id="Resource_tw7xm"]
+script = ExtResource("3_qubqk")
+at = 12.0
+line = 4
+
+[sub_resource type="Resource" id="Resource_f2pyf"]
+script = ExtResource("3_qubqk")
+at = 17.0
+zombie_id = &"zombie_cone"
+
+[sub_resource type="Resource" id="Resource_eycpf"]
+script = ExtResource("3_qubqk")
+at = 22.0
+line = 1
+
+[sub_resource type="Resource" id="Resource_r6cnt"]
+script = ExtResource("3_qubqk")
+at = 24.0
+line = 5
+
+[sub_resource type="Resource" id="Resource_oufkt"]
+script = ExtResource("3_qubqk")
+at = 30.0
+zombie_id = &"zombie_cone"
+line = 2
+
+[sub_resource type="Resource" id="Resource_irxt8"]
+script = ExtResource("3_qubqk")
+at = 33.0
+zombie_id = &"zombie_cone"
+line = 4
+
+[resource]
+script = ExtResource("2_yq0p8")
+pre_plants = Array[ExtResource("1_0fh7a")]([SubResource("Resource_bu5c7"), SubResource("Resource_ukmob"), SubResource("Resource_rc47v"), SubResource("Resource_d3o4r")])
+waves = Array[ExtResource("3_qubqk")]([SubResource("Resource_v6wkd"), SubResource("Resource_q4yrn"), SubResource("Resource_tw7xm"), SubResource("Resource_f2pyf"), SubResource("Resource_eycpf"), SubResource("Resource_r6cnt"), SubResource("Resource_oufkt"), SubResource("Resource_irxt8")])

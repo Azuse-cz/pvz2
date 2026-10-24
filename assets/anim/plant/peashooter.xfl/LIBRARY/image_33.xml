@@ -1,0 +1,24 @@
+<DOMSymbolItem name="image_33" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="image_33">
+			<layers>
+				<DOMLayer>
+					<frames>
+						<DOMFrame index="0">
+							<elements>
+								<DOMBitmapInstance libraryItemName="peashooter_101x76" symbolType="graphic">
+									<matrix>
+										<Matrix a="0.7935839891433715" b="0" c="0" d="0.7935839891433715" tx="-5.2" ty="-4.85"/>
+									</matrix>
+									<transformationPoint>
+										<Point x="5.2" y="4.85"/>
+									</transformationPoint>
+								</DOMBitmapInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>

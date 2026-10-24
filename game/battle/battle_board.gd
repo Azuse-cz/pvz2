@@ -1,0 +1,46 @@
+class_name BattleBoard
+extends RefCounted
+
+## 棋盘：格位 -> 植物 的 O(1) 映射。
+##
+## 参考项目把格子内容放在 TowerDefenseCellInstance 里，再由 MapControl.plantGrid
+## 二维数组持有，查询要走 TowerDefenseManager.GetMapCell()，而 GetMapCell 又要经过
+## MapControl 单例、边界检查、Vector2i 反查……一次判断牵出四五个对象。
+##
+## 这里只保留最必要的一张表：格子有植物还是没植物。
+## 需要更复杂的地面物（墓碑/传送门/冰面）时，扩展成 CellState 结构即可，接口不变。
+
+var grid: BattleGrid
+var _plants: Dictionary[Vector2i, PlantBase] = {}
+
+
+func _init(p_grid: BattleGrid) -> void:
+	grid = p_grid
+
+
+func plant_at(cell: Vector2i) -> PlantBase:
+	return _plants.get(cell)
+
+
+func has_plant(cell: Vector2i) -> bool:
+	return _plants.has(cell) and is_instance_valid(_plants[cell])
+
+
+## 返回 false 表示该格已被占用。
+func place_plant(cell: Vector2i, plant: PlantBase) -> bool:
+	if has_plant(cell):
+		return false
+	_plants[cell] = plant
+	return true
+
+
+func remove_plant(cell: Vector2i) -> void:
+	_plants.erase(cell)
+
+
+func clear() -> void:
+	_plants.clear()
+
+
+func plant_count() -> int:
+	return _plants.size()
