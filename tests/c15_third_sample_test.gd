@@ -57,10 +57,10 @@ func _run() -> void:
 				continue
 			if base.get_node_or_null(p) == null:
 				unresolved += 1
-			if str(p).ends_with(":visible"):
+			if str(p).ends_with(":animation_visible"):
 				visible_tracks += 1
 	_check("所有轨道可解析", unresolved == 0)
-	_check("visible 轨道 900 条（9 段 × 100）", visible_tracks == 900)
+	_check("animation_visible 轨道 900 条（9 段 × 100）", visible_tracks == 900)
 
 	# 逐帧显隐真的在起作用：不同动画、不同时间点的可见集合应不同
 	var sigs: Array = []

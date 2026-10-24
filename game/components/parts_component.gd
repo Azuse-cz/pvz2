@@ -43,6 +43,9 @@ func _on_bind() -> void:
 		if target == null:
 			push_error("PartsComponent: missing target %s" % part["target_path"])
 			continue
+		if target.get("part_enabled") == null:
+			push_error("PartsComponent: %s lacks part_enabled (missing animated_part_sprite.gd?)" % part["target_path"])
+			continue
 		_parts[pid] = {
 			"target": target,
 			"textures": part.get("textures", []),
@@ -258,14 +261,11 @@ func _apply(part_id: String) -> void:
 	for tex in _parts[part_id]["textures"]:
 		if not bool(_texture_state.get(tex, true)):
 			visible = false
-	# 动画轨道拥有 Sprite2D.visible（逐帧"这一帧画不画"）。逻辑绝不写它，
-	# 否则双方会互相覆盖：动画会把游戏隐藏的部件重新显示出来。
-	# 逻辑改用 self_modulate.a 作为否决通道：
-	#   最终显示 = 动画 visible  AND  self_modulate.a > 0
-	# 两者相乘即 AND，不需要额外的父节点包装。
-	var target: Node = _parts[part_id]["target"]
-	if target is CanvasItem:
-		(target as CanvasItem).self_modulate = Color(1, 1, 1, 1.0 if visible else 0.0)
+	# 动画拥有 animation_visible，逻辑拥有 part_enabled，最终 visible 由
+	# game/components/animated_part_sprite.gd 单点合成：
+	#   visible = animation_visible AND part_enabled
+	# Parts 只写 part_enabled，不碰 visible / modulate / self_modulate。
+	_parts[part_id]["target"].set("part_enabled", visible)
 
 func _apply_all() -> void:
 	for pid in _parts.keys():

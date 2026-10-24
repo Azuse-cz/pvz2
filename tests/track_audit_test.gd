@@ -50,7 +50,7 @@ func _process(_delta: float) -> bool:
 				ap.pause()
 				for i in ntracks:
 					var p: NodePath = anim.track_get_path(i)
-					if not str(p).ends_with(":visible"):
+					if not str(p).ends_with(":animation_visible"):
 						continue
 					var node: Node = track_base.get_node_or_null(p)
 					if node == null:
@@ -58,7 +58,7 @@ func _process(_delta: float) -> bool:
 					vis_checks += 1
 					total_vis_checks += 1
 					var expect: Variant = anim.value_track_interpolate(i, t)
-					if bool(expect) != bool(node.visible):
+					if bool(expect) != bool(node.get("animation_visible")):
 						vis_bad += 1
 						total_vis_bad += 1
 			var names: Array = []

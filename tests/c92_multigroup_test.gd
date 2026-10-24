@@ -24,6 +24,7 @@ func _initialize() -> void:
 	gA = Node2D.new(); gA.name = "gate_gA"; anim.add_child(gA)
 	gB = Node2D.new(); gB.name = "gate_gB"; anim.add_child(gB)
 	sprite = Sprite2D.new(); sprite.name = "syn_multi"
+	sprite.set_script(load("res://game/components/animated_part_sprite.gd"))
 	sprite.texture = load("res://assets/texture/plant/peashooter/peashooter_8x8.png")
 	anim.add_child(sprite)
 	comp = load("res://game/components/parts_component.gd").new()
@@ -127,8 +128,8 @@ func _finish() -> void:
 
 
 func _shown() -> bool:
-	# 实际画出来 = 动画 visible（轨道，若有）AND 逻辑否决（self_modulate.a）
-	return sprite.is_visible_in_tree() and sprite.self_modulate.a > 0.001
+	# 最终 visible 由适配器脚本合成，这里直接读结果
+	return sprite.is_visible_in_tree()
 
 
 func _check(name: String, ok: bool) -> void:

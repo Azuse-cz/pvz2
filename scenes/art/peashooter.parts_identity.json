@@ -1886,7 +1886,7 @@
 	}
   ],
   "scene_path": "res://scenes/plant/peashooter.tscn",
-  "scene_sha256": "c16d363dab84033b066d4c3f65dcf4af00e97ce32443f81902bf37ec24980698",
+  "scene_sha256": "226005331e7853db5cdd84721c953c06e78437d6541468cd8183be8c1f945bea",
   "sprite_parent": "anim",
   "texture_index": {
 	"res://assets/texture/plant/peashooter/peashooter_101x76.png": [

@@ -29,7 +29,7 @@ func _audit(label: String, path: String) -> void:
 		var anim: Animation = ap.get_animation(anim_name)
 		for i in anim.get_track_count():
 			var p := str(anim.track_get_path(i))
-			if p.ends_with(":visible"):
+			if p.ends_with(":animation_visible"):
 				visible_tracks += 1
 			var target := art.get_node_or_null(NodePath(p.split(":")[0]))
 			if target == null:

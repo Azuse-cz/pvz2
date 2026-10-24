@@ -2113,7 +2113,7 @@
     }
   ],
   "scene_path": "res://scenes/zombie/zombie_tutorial.tscn",
-  "scene_sha256": "66fd7393582cf1596077f1767088b8c1d04215fa35b284d2503b84902eab5a09",
+  "scene_sha256": "00b97a12de720e4c33af779d9fd55441c42ef1b5a25bc0b15f53117724fd60db",
   "sprite_parent": "anim",
   "texture_index": {
     "res://assets/texture/zombie/zombie_tutorial/zombie_tutorial_108x113.png": [
@@ -2253,5 +2253,5 @@
     ]
   },
   "version": 4,
-  "export_scene_sha256": "2bc8f2b97fafcd17684862be74901d0abda4eae95c57caae4f8d6480eaef88fd"
+  "export_scene_sha256": "4fe24a046196c80e45167e119110cb192cd5a5dbc4ded28458742bd3967842d1"
 }
