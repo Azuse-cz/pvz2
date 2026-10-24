@@ -1,0 +1,49 @@
+#!/bin/sh
+# 提交前守卫：场景与清单哈希必须一致，且场景里必须有适配器字段。
+#
+# 为什么需要：Godot 编辑器在"播放动画后保存"时会把当前帧数值烘焙进节点基值、
+# 丢掉脚本导出的属性行、重写 uid —— 而清单里的 scene_sha256 是按整文件算的，
+# 一旦被改写，运行时 Parts 会静默拒绝初始化。
+#
+# 安装（本仓库）：
+#   cp .githooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+PY=""
+for c in python python3 py; do
+    if command -v "$c" >/dev/null 2>&1; then PY="$c"; break; fi
+done
+if [ -z "$PY" ]; then
+    echo "pre-commit: 找不到 python，跳过哈希检查" >&2
+    exit 0
+fi
+
+echo "pre-commit: 检查场景/清单哈希一致性"
+OUT=$("$PY" tools/restamp_scene_hash.py 2>&1 || true)
+echo "$OUT"
+case "$OUT" in
+    *DIFF*)
+        echo ""
+        echo "✗ 场景与清单的 scene_sha256 不一致，提交已阻止。" >&2
+        echo "  - 如果是编辑器保存污染：git checkout -- scenes/ 先把场景恢复" >&2
+        echo "  - 如果场景确实改了：python tools/restamp_scene_hash.py --apply 后重跑测试" >&2
+        exit 1
+        ;;
+esac
+
+# 适配器字段自检：每个 Sprite2D 都应有 animation_visible / part_enabled
+for f in scenes/plant/peashooter.tscn scenes/zombie/zombie_tutorial.tscn scenes/zombie/tutorial_gargantuar.tscn; do
+    [ -f "$f" ] || continue
+    sprites=$(grep -c 'type="Sprite2D"' "$f" || true)
+    parts=$(grep -c '^part_enabled = true' "$f" || true)
+    anim=$(grep -c '^animation_visible = ' "$f" || true)
+    if [ "$sprites" != "$parts" ] || [ "$sprites" != "$anim" ]; then
+        echo "✗ $f: Sprite2D=$sprites 但 part_enabled=$parts / animation_visible=$anim" >&2
+        echo "  适配器字段被丢了（多半是编辑器保存），先 git checkout -- $f" >&2
+        exit 1
+    fi
+done
+
+echo "pre-commit: OK"
