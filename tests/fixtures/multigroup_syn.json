@@ -19,7 +19,7 @@
         0
       ],
       "textures": [
-        "res://assets/texture/plant/peashooter/peashooter_8x8.png"
+        "res://assets/art/peashooter/textures/peashooter_8x8.png"
       ],
       "logical": {
         "slot": null,
@@ -58,7 +58,7 @@
     }
   ],
   "texture_index": {
-    "res://assets/texture/plant/peashooter/peashooter_8x8.png": [
+    "res://assets/art/peashooter/textures/peashooter_8x8.png": [
       "p_syn_multi_01"
     ]
   },

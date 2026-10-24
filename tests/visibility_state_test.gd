@@ -43,9 +43,9 @@ func _run() -> void:
 
 	cases = [
 		{"name": "peashooter", "host": pea, "ap": pea.get_node("Art/AnimationPlayer"),
-		 "manifest": "res://scenes/art/peashooter.parts_identity.json", "parts": pea.get_component(&"parts")},
+		 "manifest": "res://assets/art/peashooter/metadata/parts_identity.json", "parts": pea.get_component(&"parts")},
 		{"name": "zombie_tutorial", "host": zom, "ap": zom.get_node("Art/AnimationPlayer"),
-		 "manifest": "res://scenes/art/zombie_tutorial.parts_identity.json", "parts": zom.get_component(&"parts")},
+		 "manifest": "res://assets/art/zombie_tutorial/metadata/parts_identity.json", "parts": zom.get_component(&"parts")},
 	]
 
 	for c in cases:
@@ -262,7 +262,7 @@ func _check_gate_independence(c: Dictionary) -> void:
 # ---------- 第三样本（场景级，无 Parts） ----------
 
 func _check_gargantuar() -> void:
-	var inst: Node = (load("res://scenes/zombie/tutorial_gargantuar.tscn") as PackedScene).instantiate()
+	var inst: Node = (load("res://assets/art/tutorial_gargantuar/tutorial_gargantuar.tscn") as PackedScene).instantiate()
 	root.add_child(inst)
 	var ap: AnimationPlayer = inst.get_node("AnimationPlayer")
 	var base: Node = ap.get_node(ap.root_node)

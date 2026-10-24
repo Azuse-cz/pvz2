@@ -70,7 +70,7 @@ func _run_all() -> void:
 	_check("加载后 visible == animation_visible AND part_enabled（%d 个元件）" % total, bad == 0)
 
 	# 2) 动画播放中禁用部件：保持隐藏，且 animation_visible 仍在变
-	var eye := _find_part(pea, "res://scenes/art/peashooter.parts_identity.json", "peashooter_eye")
+	var eye := _find_part(pea, "res://assets/art/peashooter/metadata/parts_identity.json", "peashooter_eye")
 	var ap: AnimationPlayer = pea.get_node("Art/AnimationPlayer")
 	ap.play("attack")
 	ap.seek(0.5, true)
@@ -100,7 +100,7 @@ func _run_all() -> void:
 	# 4) 分组 Gate 仍能控制整组
 	var gid := &"gate_skin_custom_01"
 	parts.call("set_group_visible", gid, true)
-	var member := _first_member(pea, "res://scenes/art/peashooter.parts_identity.json", gid)
+	var member := _first_member(pea, "res://assets/art/peashooter/metadata/parts_identity.json", gid)
 	parts.call("set_group_visible", gid, false)
 	await _frames(1)
 	_check("组 gate 关闭后整组不可见", member != null and not member.is_visible_in_tree())
@@ -112,8 +112,8 @@ func _run_all() -> void:
 	var butter_id: StringName = zparts.call("part_id_for_label", "butter")
 	var ink_id: StringName = zparts.call("part_id_for_label", "ink")
 	var zsp: AnimationPlayer = zombie.get_node("Art/AnimationPlayer")
-	var butter := _sprite_by_id(zombie, "res://scenes/art/zombie_tutorial.parts_identity.json", str(butter_id))
-	var ink := _sprite_by_id(zombie, "res://scenes/art/zombie_tutorial.parts_identity.json", str(ink_id))
+	var butter := _sprite_by_id(zombie, "res://assets/art/zombie_tutorial/metadata/parts_identity.json", str(butter_id))
+	var ink := _sprite_by_id(zombie, "res://assets/art/zombie_tutorial/metadata/parts_identity.json", str(ink_id))
 	_check("butter/ink 部件存在", butter != null and ink != null)
 	_check("butter 默认不显示", not butter.is_visible_in_tree())
 

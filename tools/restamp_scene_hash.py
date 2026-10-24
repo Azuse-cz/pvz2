@@ -18,9 +18,10 @@ import json
 from pathlib import Path
 
 PAIRS = [
-    ("scenes/plant/peashooter.tscn", "scenes/art/peashooter.parts_identity.json"),
-    ("scenes/zombie/zombie_tutorial.tscn", "scenes/art/zombie_tutorial.parts_identity.json"),
-    ("scenes/zombie/tutorial_gargantuar.tscn", "scenes/art/tutorial_gargantuar.parts_identity.json"),
+    ("assets/art/peashooter/peashooter.tscn", "assets/art/peashooter/metadata/parts_identity.json"),
+    ("assets/art/zombie_tutorial/zombie_tutorial.tscn", "assets/art/zombie_tutorial/metadata/parts_identity.json"),
+    ("assets/art/tutorial_gargantuar/tutorial_gargantuar.tscn", "assets/art/tutorial_gargantuar/metadata/parts_identity.json"),
+    ("assets/art/bloomerang/bloomerang.tscn", "assets/art/bloomerang/metadata/parts_identity.json"),
 ]
 
 

@@ -45,7 +45,7 @@ func _test() -> void:
 	_check("default: all skin parts hidden", not default_skin_visible)
 
 	var screw := ""
-	for pid in _texture_parts("res://assets/texture/plant/peashooter/peashooter_8x8.png"):
+	for pid in _texture_parts("res://assets/art/peashooter/textures/peashooter_8x8.png"):
 		screw = str(pid); break
 	_check("hide one part", bool(parts.call("set_part_visible", screw, false)))
 	_check("own state false", not bool(parts.call("part_visible", screw)))
@@ -54,15 +54,15 @@ func _test() -> void:
 	parts.call("set_part_visible", screw, true)
 	_check("restore part", bool(parts.call("part_effective_visible", screw)))
 
-	var ids: PackedStringArray = parts.call("parts_for_texture", "res://assets/texture/plant/peashooter/peashooter_8x8.png")
+	var ids: PackedStringArray = parts.call("parts_for_texture", "res://assets/art/peashooter/textures/peashooter_8x8.png")
 	_check("8x8 group = 5", ids.size() == 5)
-	parts.call("set_texture_group_visible", "res://assets/texture/plant/peashooter/peashooter_8x8.png", false)
+	parts.call("set_texture_group_visible", "res://assets/art/peashooter/textures/peashooter_8x8.png", false)
 	var hidden := 0
 	for pid in ids:
 		if not bool(parts.call("part_effective_visible", pid)): hidden += 1
 	_check("texture group hides 5", hidden == 5)
 	parts.call("set_part_visible", ids[1], false)
-	parts.call("set_texture_group_visible", "res://assets/texture/plant/peashooter/peashooter_8x8.png", true)
+	parts.call("set_texture_group_visible", "res://assets/art/peashooter/textures/peashooter_8x8.png", true)
 	_check("reopen group keeps individual off",
 		bool(parts.call("part_effective_visible", ids[0])) and not bool(parts.call("part_effective_visible", ids[1])))
 	parts.call("set_part_visible", ids[1], true)
@@ -81,7 +81,7 @@ func _test() -> void:
 
 func _skin_groups() -> Array:
 	var out: Array = []
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://scenes/art/peashooter.parts_identity.json"))
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/art/peashooter/metadata/parts_identity.json"))
 	for g in data["groups"]:
 		if String(g["slot"]) == "skin": out.append(str(g["group_id"]))
 	return out
@@ -93,7 +93,7 @@ func _texture_parts(tex: String) -> PackedStringArray:
 
 func _in_tree(pid: String) -> bool:
 	# 实际"画出来"= 动画 visible（轨道）AND 逻辑否决（self_modulate.a）
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://scenes/art/peashooter.parts_identity.json"))
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/art/peashooter/metadata/parts_identity.json"))
 	for part in data["parts"]:
 		if str(part["part_id"]) == pid:
 			var n: CanvasItem = pea.get_node("Art/" + str(part["target_path"]))

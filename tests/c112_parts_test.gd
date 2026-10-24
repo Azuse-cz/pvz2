@@ -17,7 +17,7 @@ func _initialize() -> void:
 	zombie = ctx.spawn_zombie(&"zombie_basic", 3, 700.0)
 	parts = zombie.get_component(&"parts")
 	ap = zombie.get_node("Art/AnimationPlayer")
-	manifest = JSON.parse_string(FileAccess.get_file_as_string("res://scenes/art/zombie_tutorial.parts_identity.json"))
+	manifest = JSON.parse_string(FileAccess.get_file_as_string("res://assets/art/zombie_tutorial/metadata/parts_identity.json"))
 
 
 func _process(_delta: float) -> bool:
@@ -78,7 +78,7 @@ func _test() -> void:
 	parts.call("clear_armor")
 
 	# 纹理组
-	var tex7 := "res://assets/texture/zombie/zombie_tutorial/zombie_tutorial_7x7_2.png"
+	var tex7 := "res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7_2.png"
 	_check("7x7_2 group = 6", (parts.call("parts_for_texture", tex7) as PackedStringArray).size() == 6)
 	var tex := ""
 	var ids: PackedStringArray = PackedStringArray()

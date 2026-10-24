@@ -11,10 +11,10 @@ var ctx: BattleContext
 var hosts: Array = []          # [{name, node, manifest, parts}]
 
 const SPECS := [
-	{"name": "peashooter", "scene": "res://scenes/plant/peashooter.tscn",
-	 "manifest": "res://scenes/art/peashooter.parts_identity.json"},
-	{"name": "zombie_tutorial", "scene": "res://scenes/zombie/zombie_tutorial.tscn",
-	 "manifest": "res://scenes/art/zombie_tutorial.parts_identity.json"},
+	{"name": "peashooter", "scene": "res://assets/art/peashooter/peashooter.tscn",
+	 "manifest": "res://assets/art/peashooter/metadata/parts_identity.json"},
+	{"name": "zombie_tutorial", "scene": "res://assets/art/zombie_tutorial/zombie_tutorial.tscn",
+	 "manifest": "res://assets/art/zombie_tutorial/metadata/parts_identity.json"},
 ]
 
 
@@ -175,7 +175,7 @@ func _check_butter_ink_labels() -> void:
 func _check_gargantuar_manifest() -> void:
 	# 第三样本没接 gameplay，只校验清单本身的自洽性
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(
-		"res://scenes/art/tutorial_gargantuar.parts_identity.json"))
+		"res://assets/art/tutorial_gargantuar/metadata/parts_identity.json"))
 	var ids := {}
 	var targets := {}
 	var dup_target := 0

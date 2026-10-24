@@ -6,8 +6,8 @@ extends SceneTree
 ## 3) 每个动画中 Art/anim 下实际可见的 Sprite2D 数量
 
 const SCENES := {
-	"pea": ["res://scenes/plant/peashooter.tscn", ["idle", "attack", "plantfood", "water"]],
-	"zombie": ["res://scenes/zombie/zombie_tutorial.tscn", ["walk", "eat", "idle", "die", "particles"]],
+	"pea": ["res://assets/art/peashooter/peashooter.tscn", ["idle", "attack", "plantfood", "water"]],
+	"zombie": ["res://assets/art/zombie_tutorial/zombie_tutorial.tscn", ["walk", "eat", "idle", "die", "particles"]],
 }
 const TIMES := [0.0, 0.5, 1.0, 1.5]
 

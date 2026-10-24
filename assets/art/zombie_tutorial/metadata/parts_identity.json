@@ -1,0 +1,2257 @@
+{
+  "asset": "ZOMBIE_TUTORIAL",
+  "asset_slug": "zombie_tutorial",
+  "groups": [
+    {
+      "default_visible": false,
+      "equipment": "bucket",
+      "gate": "gate_head_armor_bucket_norm",
+      "group_id": "gate_head_armor_bucket_norm",
+      "kind": "equipment_stage",
+      "members": [
+        "p_17a03edc6d"
+      ],
+      "slot": "head_armor",
+      "stage": "norm"
+    },
+    {
+      "default_visible": false,
+      "equipment": "bucket",
+      "gate": "gate_head_armor_bucket_damage_01",
+      "group_id": "gate_head_armor_bucket_damage_01",
+      "kind": "equipment_stage",
+      "members": [
+        "p_ca9ce153f8"
+      ],
+      "slot": "head_armor",
+      "stage": "damage_01"
+    },
+    {
+      "default_visible": false,
+      "equipment": "bucket",
+      "gate": "gate_head_armor_bucket_damage_02",
+      "group_id": "gate_head_armor_bucket_damage_02",
+      "kind": "equipment_stage",
+      "members": [
+        "p_edea76cf7f"
+      ],
+      "slot": "head_armor",
+      "stage": "damage_02"
+    },
+    {
+      "default_visible": false,
+      "equipment": "cone",
+      "gate": "gate_head_armor_cone_norm",
+      "group_id": "gate_head_armor_cone_norm",
+      "kind": "equipment_stage",
+      "members": [
+        "p_6a54a32aa8"
+      ],
+      "slot": "head_armor",
+      "stage": "norm"
+    },
+    {
+      "default_visible": false,
+      "equipment": "cone",
+      "gate": "gate_head_armor_cone_damage_01",
+      "group_id": "gate_head_armor_cone_damage_01",
+      "kind": "equipment_stage",
+      "members": [
+        "p_9f7d5d94b4"
+      ],
+      "slot": "head_armor",
+      "stage": "damage_01"
+    },
+    {
+      "default_visible": false,
+      "equipment": "cone",
+      "gate": "gate_head_armor_cone_damage_02",
+      "group_id": "gate_head_armor_cone_damage_02",
+      "kind": "equipment_stage",
+      "members": [
+        "p_c359b64695"
+      ],
+      "slot": "head_armor",
+      "stage": "damage_02"
+    },
+    {
+      "default_visible": false,
+      "equipment": "brick",
+      "gate": "gate_brick_armor_brick_undamaged",
+      "group_id": "gate_brick_armor_brick_undamaged",
+      "kind": "equipment_stage",
+      "members": [
+        "p_d89caea4ca",
+        "p_c6e10f4488",
+        "p_53f37cdd68",
+        "p_a301fcb95e",
+        "p_e728b37692",
+        "p_a9a4c40c5f",
+        "p_0e63eafe7e"
+      ],
+      "slot": "brick_armor",
+      "stage": "undamaged"
+    },
+    {
+      "default_visible": false,
+      "equipment": "brick",
+      "gate": "gate_brick_armor_brick_damaged1",
+      "group_id": "gate_brick_armor_brick_damaged1",
+      "kind": "equipment_stage",
+      "members": [
+        "p_4576262835",
+        "p_6d15d2840c",
+        "p_9043360064",
+        "p_3048aced20",
+        "p_f9020b1b4c",
+        "p_1338375894",
+        "p_6ad88a1ecd"
+      ],
+      "slot": "brick_armor",
+      "stage": "damaged1"
+    },
+    {
+      "default_visible": false,
+      "equipment": "brick",
+      "gate": "gate_brick_armor_brick_damaged2",
+      "group_id": "gate_brick_armor_brick_damaged2",
+      "kind": "equipment_stage",
+      "members": [
+        "p_8c03c8d502",
+        "p_4bef944f55",
+        "p_3225f07b00",
+        "p_0bb4d24885"
+      ],
+      "slot": "brick_armor",
+      "stage": "damaged2"
+    }
+  ],
+  "parts": [
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "brick_damaged1_108x113",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_damaged1",
+        "slot": "brick_armor",
+        "stage": "damaged1"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer0(image_26)",
+          "main_layer": "89"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer0(image_26)",
+          "main_layer": "92"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer0(image_26)",
+          "main_layer": "91"
+        },
+        {
+          "inner_path": "_particles.layer9(sprite_30)/zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer0(image_26)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "brick_damaged1_108x113",
+      "parent_gate": "gate_brick_armor_brick_damaged1",
+      "part_id": "p_4576262835",
+      "target_path": "anim/gate_brick_armor_brick_damaged1/brick_damaged1_108x113",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_108x113.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "brick_damaged2_76x98",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_damaged2",
+        "slot": "brick_armor",
+        "stage": "damaged2"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_brick_damage_02.layer0(sprite_24)/brick_damaged2.layer0(image_23)",
+          "main_layer": "86"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_02.layer0(sprite_24)/brick_damaged2.layer0(image_23)",
+          "main_layer": "90"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_02.layer0(sprite_24)/brick_damaged2.layer0(image_23)",
+          "main_layer": "87"
+        },
+        {
+          "inner_path": "_particles.layer8(sprite_26)/zombie_armor_brick_damage_02.layer0(sprite_24)/brick_damaged2.layer0(image_23)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "brick_damaged2_76x98",
+      "parent_gate": "gate_brick_armor_brick_damaged2",
+      "part_id": "p_8c03c8d502",
+      "target_path": "anim/gate_brick_armor_brick_damaged2/brick_damaged2_76x98",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_76x98.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "brick_undamaged_115x115",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_undamaged",
+        "slot": "brick_armor",
+        "stage": "undamaged"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer0(image_29)",
+          "main_layer": "93"
+        },
+        {
+          "inner_path": "zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer0(image_29)",
+          "main_layer": "95"
+        },
+        {
+          "inner_path": "zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer0(image_29)",
+          "main_layer": "94"
+        },
+        {
+          "inner_path": "_particles.layer10(sprite_32)/zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer0(image_29)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "brick_undamaged_115x115",
+      "parent_gate": "gate_brick_armor_brick_undamaged",
+      "part_id": "p_d89caea4ca",
+      "target_path": "anim/gate_brick_armor_brick_undamaged/brick_undamaged_115x115",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_115x115.png"
+      ]
+    },
+    {
+      "active_frame_count": 412.0,
+      "active_frames": [
+        0.0,
+        411.0
+      ],
+      "default_visible": true,
+      "label": "butter",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "butter.layer0(image_30)",
+          "main_layer": "96"
+        },
+        {
+          "inner_path": "butter.layer0(image_30)",
+          "main_layer": "117"
+        },
+        {
+          "inner_path": "butter.layer0(image_30)",
+          "main_layer": "97"
+        }
+      ],
+      "node": "butter",
+      "parent_gate": null,
+      "part_id": "p_a040f33c60",
+      "target_path": "anim/butter",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_70x71.png"
+      ]
+    },
+    {
+      "active_frame_count": 412.0,
+      "active_frames": [
+        0.0,
+        411.0
+      ],
+      "default_visible": true,
+      "label": "cement_hl2",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_damaged2",
+        "slot": "brick_armor",
+        "stage": "damaged2"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_brick_damage_02.layer0(sprite_24)/brick_damaged2.layer1(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "86"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_02.layer0(sprite_24)/brick_damaged2.layer1(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "90"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_02.layer0(sprite_24)/brick_damaged2.layer1(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "87"
+        }
+      ],
+      "node": "cement_hl2",
+      "parent_gate": "gate_brick_armor_brick_damaged2",
+      "part_id": "p_4bef944f55",
+      "target_path": "anim/gate_brick_armor_brick_damaged2/cement_hl2",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7_2.png"
+      ]
+    },
+    {
+      "active_frame_count": 412.0,
+      "active_frames": [
+        0.0,
+        411.0
+      ],
+      "default_visible": true,
+      "label": "cement_hl2",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_damaged1",
+        "slot": "brick_armor",
+        "stage": "damaged1"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer2(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "89"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer2(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "92"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer2(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "91"
+        }
+      ],
+      "node": "cement_hl2_2",
+      "parent_gate": "gate_brick_armor_brick_damaged1",
+      "part_id": "p_9043360064",
+      "target_path": "anim/gate_brick_armor_brick_damaged1/cement_hl2_2",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7_2.png"
+      ]
+    },
+    {
+      "active_frame_count": 412.0,
+      "active_frames": [
+        0.0,
+        411.0
+      ],
+      "default_visible": true,
+      "label": "cement_hl2",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_undamaged",
+        "slot": "brick_armor",
+        "stage": "undamaged"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer2(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "93"
+        },
+        {
+          "inner_path": "zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer2(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "95"
+        },
+        {
+          "inner_path": "zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer2(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "94"
+        }
+      ],
+      "node": "cement_hl2_3",
+      "parent_gate": "gate_brick_armor_brick_undamaged",
+      "part_id": "p_53f37cdd68",
+      "target_path": "anim/gate_brick_armor_brick_undamaged/cement_hl2_3",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7_2.png"
+      ]
+    },
+    {
+      "active_frame_count": 1.0,
+      "active_frames": [
+        467.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "cement_hl2__particles",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_undamaged",
+        "slot": "brick_armor",
+        "stage": "undamaged"
+      },
+      "members": [
+        {
+          "inner_path": "_particles.layer10(sprite_32)/zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer2(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "cement_hl2__particles",
+      "parent_gate": "gate_brick_armor_brick_undamaged",
+      "part_id": "p_a9a4c40c5f",
+      "target_path": "anim/gate_brick_armor_brick_undamaged/cement_hl2__particles",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7_2.png"
+      ]
+    },
+    {
+      "active_frame_count": 1.0,
+      "active_frames": [
+        467.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "cement_hl2__particles",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_damaged2",
+        "slot": "brick_armor",
+        "stage": "damaged2"
+      },
+      "members": [
+        {
+          "inner_path": "_particles.layer8(sprite_26)/zombie_armor_brick_damage_02.layer0(sprite_24)/brick_damaged2.layer1(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "cement_hl2__particles_2",
+      "parent_gate": "gate_brick_armor_brick_damaged2",
+      "part_id": "p_0bb4d24885",
+      "target_path": "anim/gate_brick_armor_brick_damaged2/cement_hl2__particles_2",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7_2.png"
+      ]
+    },
+    {
+      "active_frame_count": 1.0,
+      "active_frames": [
+        467.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "cement_hl2__particles",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_damaged1",
+        "slot": "brick_armor",
+        "stage": "damaged1"
+      },
+      "members": [
+        {
+          "inner_path": "_particles.layer9(sprite_30)/zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer2(sprite_23)/cement_hl2.layer0(image_24)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "cement_hl2__particles_3",
+      "parent_gate": "gate_brick_armor_brick_damaged1",
+      "part_id": "p_1338375894",
+      "target_path": "anim/gate_brick_armor_brick_damaged1/cement_hl2__particles_3",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7_2.png"
+      ]
+    },
+    {
+      "active_frame_count": 412.0,
+      "active_frames": [
+        0.0,
+        411.0
+      ],
+      "default_visible": true,
+      "label": "cementhl1",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_damaged1",
+        "slot": "brick_armor",
+        "stage": "damaged1"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer1(sprite_27)/cementhl1.layer0(image_27)",
+          "main_layer": "89"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer1(sprite_27)/cementhl1.layer0(image_27)",
+          "main_layer": "92"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer1(sprite_27)/cementhl1.layer0(image_27)",
+          "main_layer": "91"
+        }
+      ],
+      "node": "cementhl1",
+      "parent_gate": "gate_brick_armor_brick_damaged1",
+      "part_id": "p_6d15d2840c",
+      "target_path": "anim/gate_brick_armor_brick_damaged1/cementhl1",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_8x7.png"
+      ]
+    },
+    {
+      "active_frame_count": 412.0,
+      "active_frames": [
+        0.0,
+        411.0
+      ],
+      "default_visible": true,
+      "label": "cementhl1",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_undamaged",
+        "slot": "brick_armor",
+        "stage": "undamaged"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer1(sprite_27)/cementhl1.layer0(image_27)",
+          "main_layer": "93"
+        },
+        {
+          "inner_path": "zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer1(sprite_27)/cementhl1.layer0(image_27)",
+          "main_layer": "95"
+        },
+        {
+          "inner_path": "zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer1(sprite_27)/cementhl1.layer0(image_27)",
+          "main_layer": "94"
+        }
+      ],
+      "node": "cementhl1_2",
+      "parent_gate": "gate_brick_armor_brick_undamaged",
+      "part_id": "p_c6e10f4488",
+      "target_path": "anim/gate_brick_armor_brick_undamaged/cementhl1_2",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_8x7.png"
+      ]
+    },
+    {
+      "active_frame_count": 1.0,
+      "active_frames": [
+        467.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "cementhl1__particles",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_undamaged",
+        "slot": "brick_armor",
+        "stage": "undamaged"
+      },
+      "members": [
+        {
+          "inner_path": "_particles.layer10(sprite_32)/zombie_armor_brick_norm.layer0(sprite_31)/brick_undamaged.layer1(sprite_27)/cementhl1.layer0(image_27)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "cementhl1__particles",
+      "parent_gate": "gate_brick_armor_brick_undamaged",
+      "part_id": "p_e728b37692",
+      "target_path": "anim/gate_brick_armor_brick_undamaged/cementhl1__particles",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_8x7.png"
+      ]
+    },
+    {
+      "active_frame_count": 1.0,
+      "active_frames": [
+        467.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "cementhl1__particles",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_damaged1",
+        "slot": "brick_armor",
+        "stage": "damaged1"
+      },
+      "members": [
+        {
+          "inner_path": "_particles.layer9(sprite_30)/zombie_armor_brick_damage_01.layer0(sprite_28)/brick_damaged1.layer1(sprite_27)/cementhl1.layer0(image_27)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "cementhl1__particles_2",
+      "parent_gate": "gate_brick_armor_brick_damaged1",
+      "part_id": "p_f9020b1b4c",
+      "target_path": "anim/gate_brick_armor_brick_damaged1/cementhl1__particles_2",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_8x7.png"
+      ]
+    },
+    {
+      "active_frame_count": 90.0,
+      "active_frames": [
+        63.0,
+        152.0
+      ],
+      "default_visible": true,
+      "label": "ground_swatch",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "ground_swatch.layer0(image_35)",
+          "main_layer": "1"
+        }
+      ],
+      "node": "ground_swatch",
+      "parent_gate": null,
+      "part_id": "p_f2b86fa5dc",
+      "target_path": "anim/ground_swatch",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_135x8.png"
+      ]
+    },
+    {
+      "active_frame_count": 90.0,
+      "active_frames": [
+        63.0,
+        152.0
+      ],
+      "default_visible": true,
+      "label": "ground_swatch_plane",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "ground_swatch_plane.layer0(image_36)",
+          "main_layer": "9"
+        }
+      ],
+      "node": "ground_swatch_plane",
+      "parent_gate": null,
+      "part_id": "p_d5c60f373a",
+      "target_path": "anim/ground_swatch_plane",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_6x6.png"
+      ]
+    },
+    {
+      "active_frame_count": 412.0,
+      "active_frames": [
+        0.0,
+        411.0
+      ],
+      "default_visible": true,
+      "label": "ink",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "ink.layer0(image_16)",
+          "main_layer": "66"
+        },
+        {
+          "inner_path": "ink.layer0(image_16)",
+          "main_layer": "71"
+        },
+        {
+          "inner_path": "ink.layer0(image_16)",
+          "main_layer": "67"
+        }
+      ],
+      "node": "ink",
+      "parent_gate": null,
+      "part_id": "p_327c720530",
+      "target_path": "anim/ink",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_79x69.png"
+      ]
+    },
+    {
+      "active_frame_count": 412.0,
+      "active_frames": [
+        0.0,
+        411.0
+      ],
+      "default_visible": true,
+      "label": "trowel_base_wCement",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_damaged1",
+        "slot": "brick_armor",
+        "stage": "damaged1"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer1(sprite_29)/trowel_base_wCement.layer0(image_28)",
+          "main_layer": "89"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer1(sprite_29)/trowel_base_wCement.layer0(image_28)",
+          "main_layer": "92"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_01.layer1(sprite_29)/trowel_base_wCement.layer0(image_28)",
+          "main_layer": "91"
+        }
+      ],
+      "node": "trowel_base_wCement",
+      "parent_gate": "gate_brick_armor_brick_damaged1",
+      "part_id": "p_3048aced20",
+      "target_path": "anim/gate_brick_armor_brick_damaged1/trowel_base_wCement",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_81x64_2.png"
+      ]
+    },
+    {
+      "active_frame_count": 412.0,
+      "active_frames": [
+        0.0,
+        411.0
+      ],
+      "default_visible": true,
+      "label": "trowel_base_wCement",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_undamaged",
+        "slot": "brick_armor",
+        "stage": "undamaged"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_brick_norm.layer1(sprite_29)/trowel_base_wCement.layer0(image_28)",
+          "main_layer": "93"
+        },
+        {
+          "inner_path": "zombie_armor_brick_norm.layer1(sprite_29)/trowel_base_wCement.layer0(image_28)",
+          "main_layer": "95"
+        },
+        {
+          "inner_path": "zombie_armor_brick_norm.layer1(sprite_29)/trowel_base_wCement.layer0(image_28)",
+          "main_layer": "94"
+        }
+      ],
+      "node": "trowel_base_wCement_2",
+      "parent_gate": "gate_brick_armor_brick_undamaged",
+      "part_id": "p_a301fcb95e",
+      "target_path": "anim/gate_brick_armor_brick_undamaged/trowel_base_wCement_2",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_81x64_2.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "trowel_base_wCement2",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_damaged2",
+        "slot": "brick_armor",
+        "stage": "damaged2"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_brick_damage_02.layer1(sprite_25)/trowel_base_wCement2.layer0(image_25)",
+          "main_layer": "86"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_02.layer1(sprite_25)/trowel_base_wCement2.layer0(image_25)",
+          "main_layer": "90"
+        },
+        {
+          "inner_path": "zombie_armor_brick_damage_02.layer1(sprite_25)/trowel_base_wCement2.layer0(image_25)",
+          "main_layer": "87"
+        },
+        {
+          "inner_path": "_particles.layer8(sprite_26)/zombie_armor_brick_damage_02.layer1(sprite_25)/trowel_base_wCement2.layer0(image_25)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "trowel_base_wCement2",
+      "parent_gate": "gate_brick_armor_brick_damaged2",
+      "part_id": "p_3225f07b00",
+      "target_path": "anim/gate_brick_armor_brick_damaged2/trowel_base_wCement2",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_81x64.png"
+      ]
+    },
+    {
+      "active_frame_count": 1.0,
+      "active_frames": [
+        467.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "trowel_base_wCement__particles",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_undamaged",
+        "slot": "brick_armor",
+        "stage": "undamaged"
+      },
+      "members": [
+        {
+          "inner_path": "_particles.layer10(sprite_32)/zombie_armor_brick_norm.layer1(sprite_29)/trowel_base_wCement.layer0(image_28)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "trowel_base_wCement__particles",
+      "parent_gate": "gate_brick_armor_brick_undamaged",
+      "part_id": "p_0e63eafe7e",
+      "target_path": "anim/gate_brick_armor_brick_undamaged/trowel_base_wCement__particles",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_81x64_2.png"
+      ]
+    },
+    {
+      "active_frame_count": 1.0,
+      "active_frames": [
+        467.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "trowel_base_wCement__particles",
+      "logical": {
+        "equipment": "brick",
+        "group_gate": "gate_brick_armor_brick_damaged1",
+        "slot": "brick_armor",
+        "stage": "damaged1"
+      },
+      "members": [
+        {
+          "inner_path": "_particles.layer9(sprite_30)/zombie_armor_brick_damage_01.layer1(sprite_29)/trowel_base_wCement.layer0(image_28)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "trowel_base_wCement__particles_2",
+      "parent_gate": "gate_brick_armor_brick_damaged1",
+      "part_id": "p_6ad88a1ecd",
+      "target_path": "anim/gate_brick_armor_brick_damaged1/trowel_base_wCement__particles_2",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_81x64_2.png"
+      ]
+    },
+    {
+      "active_frame_count": 467.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_arm_inner_lower",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_arm_inner_lower.layer0(image_1)",
+          "main_layer": "6"
+        },
+        {
+          "inner_path": "zombie_arm_inner_lower.layer0(image_1)",
+          "main_layer": "17"
+        },
+        {
+          "inner_path": "zombie_arm_inner_lower.layer0(image_1)",
+          "main_layer": "7"
+        },
+        {
+          "inner_path": "zombie_arm_inner_lower.layer0(image_1)",
+          "main_layer": "8"
+        }
+      ],
+      "node": "zombie_arm_inner_lower",
+      "parent_gate": null,
+      "part_id": "p_303bb815c3",
+      "target_path": "anim/zombie_arm_inner_lower",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_22x40.png"
+      ]
+    },
+    {
+      "active_frame_count": 467.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_arm_inner_upper",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_arm_inner_upper.layer0(image_2)",
+          "main_layer": "10"
+        },
+        {
+          "inner_path": "zombie_arm_inner_upper.layer0(image_2)",
+          "main_layer": "21"
+        },
+        {
+          "inner_path": "zombie_arm_inner_upper.layer0(image_2)",
+          "main_layer": "11"
+        },
+        {
+          "inner_path": "zombie_arm_inner_upper.layer0(image_2)",
+          "main_layer": "12"
+        }
+      ],
+      "node": "zombie_arm_inner_upper",
+      "parent_gate": null,
+      "part_id": "p_6e0bc8a6ea",
+      "target_path": "anim/zombie_arm_inner_upper",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_21x48.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_arm_outer_lower",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_arm_outer_lower.layer0(image_32)",
+          "main_layer": "115"
+        },
+        {
+          "inner_path": "zombie_arm_outer_lower.layer0(image_32)",
+          "main_layer": "121"
+        },
+        {
+          "inner_path": "zombie_arm_outer_lower.layer0(image_32)",
+          "main_layer": "116"
+        },
+        {
+          "inner_path": "_particles.layer1(sprite_46)/particle_arm.layer1(sprite_35)/zombie_arm_outer_lower.layer0(image_32)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_arm_outer_lower",
+      "parent_gate": null,
+      "part_id": "p_1b0f4bb61b",
+      "target_path": "anim/zombie_arm_outer_lower",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_23x41.png"
+      ]
+    },
+    {
+      "active_frame_count": 412.0,
+      "active_frames": [
+        0.0,
+        411.0
+      ],
+      "default_visible": true,
+      "label": "zombie_arm_outer_upper",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_arms_outer_upper.layer1(sprite_37)/zombie_arm_outer_upper.layer0(image_34)",
+          "main_layer": "118"
+        },
+        {
+          "inner_path": "zombie_arms_outer_upper.layer1(sprite_37)/zombie_arm_outer_upper.layer0(image_34)",
+          "main_layer": "122"
+        },
+        {
+          "inner_path": "zombie_arms_outer_upper.layer1(sprite_37)/zombie_arm_outer_upper.layer0(image_34)",
+          "main_layer": "119"
+        }
+      ],
+      "node": "zombie_arm_outer_upper",
+      "parent_gate": null,
+      "part_id": "p_84525fb24c",
+      "target_path": "anim/zombie_arm_outer_upper",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_22x49.png"
+      ]
+    },
+    {
+      "active_frame_count": 467.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_arm_outer_upper_bone",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_arms_outer_upper.layer0(sprite_36)/zombie_arm_outer_upper_bone.layer0(image_33)",
+          "main_layer": "118"
+        },
+        {
+          "inner_path": "zombie_arms_outer_upper.layer0(sprite_36)/zombie_arm_outer_upper_bone.layer0(image_33)",
+          "main_layer": "122"
+        },
+        {
+          "inner_path": "zombie_arms_outer_upper.layer0(sprite_36)/zombie_arm_outer_upper_bone.layer0(image_33)",
+          "main_layer": "119"
+        },
+        {
+          "inner_path": "zombie_arm_outer_upper_bone.layer0(image_33)",
+          "main_layer": "60"
+        }
+      ],
+      "node": "zombie_arm_outer_upper_bone",
+      "parent_gate": null,
+      "part_id": "p_d00ba873b4",
+      "target_path": "anim/zombie_arm_outer_upper_bone",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_24x58.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_armor_bucket_damage_01",
+      "logical": {
+        "equipment": "bucket",
+        "group_gate": "gate_head_armor_bucket_damage_01",
+        "slot": "head_armor",
+        "stage": "damage_01"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_bucket_damage_01.layer0(image_18)",
+          "main_layer": "70"
+        },
+        {
+          "inner_path": "zombie_armor_bucket_damage_01.layer0(image_18)",
+          "main_layer": "76"
+        },
+        {
+          "inner_path": "zombie_armor_bucket_damage_01.layer0(image_18)",
+          "main_layer": "72"
+        },
+        {
+          "inner_path": "_particles.layer3(sprite_18)/zombie_armor_bucket_damage_01.layer0(image_18)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_armor_bucket_damage_01",
+      "parent_gate": "gate_head_armor_bucket_damage_01",
+      "part_id": "p_ca9ce153f8",
+      "target_path": "anim/gate_head_armor_bucket_damage_01/zombie_armor_bucket_damage_01",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_91x97.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_armor_bucket_damage_02",
+      "logical": {
+        "equipment": "bucket",
+        "group_gate": "gate_head_armor_bucket_damage_02",
+        "slot": "head_armor",
+        "stage": "damage_02"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_bucket_damage_02.layer0(image_17)",
+          "main_layer": "68"
+        },
+        {
+          "inner_path": "zombie_armor_bucket_damage_02.layer0(image_17)",
+          "main_layer": "73"
+        },
+        {
+          "inner_path": "zombie_armor_bucket_damage_02.layer0(image_17)",
+          "main_layer": "69"
+        },
+        {
+          "inner_path": "_particles.layer2(sprite_17)/zombie_armor_bucket_damage_02.layer0(image_17)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_armor_bucket_damage_02",
+      "parent_gate": "gate_head_armor_bucket_damage_02",
+      "part_id": "p_edea76cf7f",
+      "target_path": "anim/gate_head_armor_bucket_damage_02/zombie_armor_bucket_damage_02",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_80x72.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_armor_bucket_norm",
+      "logical": {
+        "equipment": "bucket",
+        "group_gate": "gate_head_armor_bucket_norm",
+        "slot": "head_armor",
+        "stage": "norm"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_bucket_norm.layer0(image_19)",
+          "main_layer": "74"
+        },
+        {
+          "inner_path": "zombie_armor_bucket_norm.layer0(image_19)",
+          "main_layer": "79"
+        },
+        {
+          "inner_path": "zombie_armor_bucket_norm.layer0(image_19)",
+          "main_layer": "75"
+        },
+        {
+          "inner_path": "_particles.layer4(sprite_19)/zombie_armor_bucket_norm.layer0(image_19)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_armor_bucket_norm",
+      "parent_gate": "gate_head_armor_bucket_norm",
+      "part_id": "p_17a03edc6d",
+      "target_path": "anim/gate_head_armor_bucket_norm/zombie_armor_bucket_norm",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_96x97.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_armor_cone_damage_01",
+      "logical": {
+        "equipment": "cone",
+        "group_gate": "gate_head_armor_cone_damage_01",
+        "slot": "head_armor",
+        "stage": "damage_01"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_cone_damage_01.layer0(image_21)",
+          "main_layer": "80"
+        },
+        {
+          "inner_path": "zombie_armor_cone_damage_01.layer0(image_21)",
+          "main_layer": "85"
+        },
+        {
+          "inner_path": "zombie_armor_cone_damage_01.layer0(image_21)",
+          "main_layer": "81"
+        },
+        {
+          "inner_path": "_particles.layer6(sprite_21)/zombie_armor_cone_damage_01.layer0(image_21)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_armor_cone_damage_01",
+      "parent_gate": "gate_head_armor_cone_damage_01",
+      "part_id": "p_9f7d5d94b4",
+      "target_path": "anim/gate_head_armor_cone_damage_01/zombie_armor_cone_damage_01",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_80x83.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_armor_cone_damage_02",
+      "logical": {
+        "equipment": "cone",
+        "group_gate": "gate_head_armor_cone_damage_02",
+        "slot": "head_armor",
+        "stage": "damage_02"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_cone_damage_02.layer0(image_20)",
+          "main_layer": "77"
+        },
+        {
+          "inner_path": "zombie_armor_cone_damage_02.layer0(image_20)",
+          "main_layer": "82"
+        },
+        {
+          "inner_path": "zombie_armor_cone_damage_02.layer0(image_20)",
+          "main_layer": "78"
+        },
+        {
+          "inner_path": "_particles.layer5(sprite_20)/zombie_armor_cone_damage_02.layer0(image_20)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_armor_cone_damage_02",
+      "parent_gate": "gate_head_armor_cone_damage_02",
+      "part_id": "p_c359b64695",
+      "target_path": "anim/gate_head_armor_cone_damage_02/zombie_armor_cone_damage_02",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_82x82.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_armor_cone_norm",
+      "logical": {
+        "equipment": "cone",
+        "group_gate": "gate_head_armor_cone_norm",
+        "slot": "head_armor",
+        "stage": "norm"
+      },
+      "members": [
+        {
+          "inner_path": "zombie_armor_cone_norm.layer0(image_22)",
+          "main_layer": "83"
+        },
+        {
+          "inner_path": "zombie_armor_cone_norm.layer0(image_22)",
+          "main_layer": "88"
+        },
+        {
+          "inner_path": "zombie_armor_cone_norm.layer0(image_22)",
+          "main_layer": "84"
+        },
+        {
+          "inner_path": "_particles.layer7(sprite_22)/zombie_armor_cone_norm.layer0(image_22)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_armor_cone_norm",
+      "parent_gate": "gate_head_armor_cone_norm",
+      "part_id": "p_6a54a32aa8",
+      "target_path": "anim/gate_head_armor_cone_norm/zombie_armor_cone_norm",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_80x83_2.png"
+      ]
+    },
+    {
+      "active_frame_count": 458.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_foot_inner_heel",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_foot_inner_heel.layer0(image_3)",
+          "main_layer": "14"
+        },
+        {
+          "inner_path": "zombie_foot_inner_heel.layer0(image_3)",
+          "main_layer": "25"
+        },
+        {
+          "inner_path": "zombie_foot_inner_heel.layer0(image_3)",
+          "main_layer": "26"
+        },
+        {
+          "inner_path": "zombie_foot_inner_heel.layer0(image_3)",
+          "main_layer": "15"
+        },
+        {
+          "inner_path": "zombie_foot_inner_heel.layer0(image_3)",
+          "main_layer": "16"
+        }
+      ],
+      "node": "zombie_foot_inner_heel",
+      "parent_gate": null,
+      "part_id": "p_b8d774d470",
+      "target_path": "anim/zombie_foot_inner_heel",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_30x21.png"
+      ]
+    },
+    {
+      "active_frame_count": 462.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_foot_inner_toe_01",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_foot_inner_toe_01.layer0(image_5)",
+          "main_layer": "22"
+        },
+        {
+          "inner_path": "zombie_foot_inner_toe_01.layer0(image_5)",
+          "main_layer": "34"
+        },
+        {
+          "inner_path": "zombie_foot_inner_toe_01.layer0(image_5)",
+          "main_layer": "36"
+        },
+        {
+          "inner_path": "zombie_foot_inner_toe_01.layer0(image_5)",
+          "main_layer": "23"
+        },
+        {
+          "inner_path": "zombie_foot_inner_toe_01.layer0(image_5)",
+          "main_layer": "24"
+        }
+      ],
+      "node": "zombie_foot_inner_toe_01",
+      "parent_gate": null,
+      "part_id": "p_4849e59473",
+      "target_path": "anim/zombie_foot_inner_toe_01",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x23.png"
+      ]
+    },
+    {
+      "active_frame_count": 5.0,
+      "active_frames": [
+        140.0,
+        144.0
+      ],
+      "default_visible": true,
+      "label": "zombie_foot_inner_toe_02",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_foot_inner_toe_02.layer0(image_37)",
+          "main_layer": "35"
+        }
+      ],
+      "node": "zombie_foot_inner_toe_02",
+      "parent_gate": null,
+      "part_id": "p_b49977fda2",
+      "target_path": "anim/zombie_foot_inner_toe_02",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_56x30.png"
+      ]
+    },
+    {
+      "active_frame_count": 467.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_foot_outer_heel",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_foot_outer_heel.layer0(image_9)",
+          "main_layer": "41"
+        },
+        {
+          "inner_path": "zombie_foot_outer_heel.layer0(image_9)",
+          "main_layer": "52"
+        },
+        {
+          "inner_path": "zombie_foot_outer_heel.layer0(image_9)",
+          "main_layer": "42"
+        },
+        {
+          "inner_path": "zombie_foot_outer_heel.layer0(image_9)",
+          "main_layer": "43"
+        }
+      ],
+      "node": "zombie_foot_outer_heel",
+      "parent_gate": null,
+      "part_id": "p_17319ebcc4",
+      "target_path": "anim/zombie_foot_outer_heel",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_37x32.png"
+      ]
+    },
+    {
+      "active_frame_count": 467.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_foot_outer_toe",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_foot_outer_toe.layer0(image_10)",
+          "main_layer": "45"
+        },
+        {
+          "inner_path": "zombie_foot_outer_toe.layer0(image_10)",
+          "main_layer": "54"
+        },
+        {
+          "inner_path": "zombie_foot_outer_toe.layer0(image_10)",
+          "main_layer": "46"
+        },
+        {
+          "inner_path": "zombie_foot_outer_toe.layer0(image_10)",
+          "main_layer": "47"
+        }
+      ],
+      "node": "zombie_foot_outer_toe",
+      "parent_gate": null,
+      "part_id": "p_67112acbaa",
+      "target_path": "anim/zombie_foot_outer_toe",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_40x25.png"
+      ]
+    },
+    {
+      "active_frame_count": 436.0,
+      "active_frames": [
+        0.0,
+        435.0
+      ],
+      "default_visible": true,
+      "label": "zombie_hand_inner_01",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_hand_inner_01.layer0(image_0)",
+          "main_layer": "0"
+        },
+        {
+          "inner_path": "zombie_hand_inner_01.layer0(image_0)",
+          "main_layer": "13"
+        },
+        {
+          "inner_path": "zombie_hand_inner_01.layer0(image_0)",
+          "main_layer": "2"
+        },
+        {
+          "inner_path": "zombie_hand_inner_01.layer0(image_0)",
+          "main_layer": "3"
+        }
+      ],
+      "node": "zombie_hand_inner_01",
+      "parent_gate": null,
+      "part_id": "p_a9fc0ff81d",
+      "target_path": "anim/zombie_hand_inner_01",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_28x33.png"
+      ]
+    },
+    {
+      "active_frame_count": 31.0,
+      "active_frames": [
+        436.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_hand_inner_02",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_hand_inner_02.layer0(image_40)",
+          "main_layer": "4"
+        }
+      ],
+      "node": "zombie_hand_inner_02",
+      "parent_gate": null,
+      "part_id": "p_c68dd647cd",
+      "target_path": "anim/zombie_hand_inner_02",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_30x37.png"
+      ]
+    },
+    {
+      "active_frame_count": 295.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_hand_outer_01",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_hand_outer_01.layer0(image_31)",
+          "main_layer": "98"
+        },
+        {
+          "inner_path": "zombie_hand_outer_01.layer0(image_31)",
+          "main_layer": "120"
+        },
+        {
+          "inner_path": "zombie_hand_outer_01.layer0(image_31)",
+          "main_layer": "99"
+        },
+        {
+          "inner_path": "zombie_hand_outer_01.layer0(image_31)",
+          "main_layer": "102"
+        },
+        {
+          "inner_path": "zombie_hand_outer_01.layer0(image_31)",
+          "main_layer": "106"
+        },
+        {
+          "inner_path": "zombie_hand_outer_01.layer0(image_31)",
+          "main_layer": "110"
+        },
+        {
+          "inner_path": "zombie_hand_outer_01.layer0(image_31)",
+          "main_layer": "114"
+        },
+        {
+          "inner_path": "_particles.layer1(sprite_46)/particle_arm.layer0(sprite_34)/zombie_hand_outer_01.layer0(image_31)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_hand_outer_01",
+      "parent_gate": null,
+      "part_id": "p_0b110aadef",
+      "target_path": "anim/zombie_hand_outer_01",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x39.png"
+      ]
+    },
+    {
+      "active_frame_count": 48.0,
+      "active_frames": [
+        202.0,
+        366.0
+      ],
+      "default_visible": true,
+      "label": "zombie_hand_outer_02",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_hand_outer_02.layer0(image_39)",
+          "main_layer": "101"
+        },
+        {
+          "inner_path": "zombie_hand_outer_02.layer0(image_39)",
+          "main_layer": "103"
+        },
+        {
+          "inner_path": "zombie_hand_outer_02.layer0(image_39)",
+          "main_layer": "105"
+        },
+        {
+          "inner_path": "zombie_hand_outer_02.layer0(image_39)",
+          "main_layer": "107"
+        },
+        {
+          "inner_path": "zombie_hand_outer_02.layer0(image_39)",
+          "main_layer": "109"
+        },
+        {
+          "inner_path": "zombie_hand_outer_02.layer0(image_39)",
+          "main_layer": "111"
+        },
+        {
+          "inner_path": "zombie_hand_outer_02.layer0(image_39)",
+          "main_layer": "113"
+        }
+      ],
+      "node": "zombie_hand_outer_02",
+      "parent_gate": null,
+      "part_id": "p_482a7d7b63",
+      "target_path": "anim/zombie_hand_outer_02",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x45.png"
+      ]
+    },
+    {
+      "active_frame_count": 70.0,
+      "active_frames": [
+        183.0,
+        363.0
+      ],
+      "default_visible": true,
+      "label": "zombie_hand_outer_03",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_hand_outer_03.layer0(image_38)",
+          "main_layer": "100"
+        },
+        {
+          "inner_path": "zombie_hand_outer_03.layer0(image_38)",
+          "main_layer": "104"
+        },
+        {
+          "inner_path": "zombie_hand_outer_03.layer0(image_38)",
+          "main_layer": "108"
+        },
+        {
+          "inner_path": "zombie_hand_outer_03.layer0(image_38)",
+          "main_layer": "112"
+        }
+      ],
+      "node": "zombie_hand_outer_03",
+      "parent_gate": null,
+      "part_id": "p_65b442f3e9",
+      "target_path": "anim/zombie_hand_outer_03",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_37x46.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_jaw",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_jaw.layer0(image_13)",
+          "main_layer": "57"
+        },
+        {
+          "inner_path": "zombie_jaw.layer0(image_13)",
+          "main_layer": "64"
+        },
+        {
+          "inner_path": "zombie_jaw.layer0(image_13)",
+          "main_layer": "59"
+        },
+        {
+          "inner_path": "_particles.layer0(sprite_45)/particle_head.layer0(sprite_13)/zombie_jaw.layer0(image_13)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_jaw",
+      "parent_gate": null,
+      "part_id": "p_a7ba40949d",
+      "target_path": "anim/zombie_jaw",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_52x31.png"
+      ]
+    },
+    {
+      "active_frame_count": 467.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_leg_inner_lower",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_leg_inner_lower.layer0(image_4)",
+          "main_layer": "18"
+        },
+        {
+          "inner_path": "zombie_leg_inner_lower.layer0(image_4)",
+          "main_layer": "30"
+        },
+        {
+          "inner_path": "zombie_leg_inner_lower.layer0(image_4)",
+          "main_layer": "19"
+        },
+        {
+          "inner_path": "zombie_leg_inner_lower.layer0(image_4)",
+          "main_layer": "20"
+        }
+      ],
+      "node": "zombie_leg_inner_lower",
+      "parent_gate": null,
+      "part_id": "p_e8be62d65f",
+      "target_path": "anim/zombie_leg_inner_lower",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x47.png"
+      ]
+    },
+    {
+      "active_frame_count": 467.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_leg_inner_upper",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_leg_inner_upper.layer0(image_6)",
+          "main_layer": "27"
+        },
+        {
+          "inner_path": "zombie_leg_inner_upper.layer0(image_6)",
+          "main_layer": "40"
+        },
+        {
+          "inner_path": "zombie_leg_inner_upper.layer0(image_6)",
+          "main_layer": "28"
+        },
+        {
+          "inner_path": "zombie_leg_inner_upper.layer0(image_6)",
+          "main_layer": "29"
+        }
+      ],
+      "node": "zombie_leg_inner_upper",
+      "parent_gate": null,
+      "part_id": "p_73044acded",
+      "target_path": "anim/zombie_leg_inner_upper",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_20x40.png"
+      ]
+    },
+    {
+      "active_frame_count": 467.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_leg_outer_lower",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_leg_outer_lower.layer0(image_8)",
+          "main_layer": "37"
+        },
+        {
+          "inner_path": "zombie_leg_outer_lower.layer0(image_8)",
+          "main_layer": "48"
+        },
+        {
+          "inner_path": "zombie_leg_outer_lower.layer0(image_8)",
+          "main_layer": "38"
+        },
+        {
+          "inner_path": "zombie_leg_outer_lower.layer0(image_8)",
+          "main_layer": "39"
+        }
+      ],
+      "node": "zombie_leg_outer_lower",
+      "parent_gate": null,
+      "part_id": "p_c623a432d5",
+      "target_path": "anim/zombie_leg_outer_lower",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_14x35.png"
+      ]
+    },
+    {
+      "active_frame_count": 467.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_leg_upper_outer",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_leg_upper_outer.layer0(image_11)",
+          "main_layer": "49"
+        },
+        {
+          "inner_path": "zombie_leg_upper_outer.layer0(image_11)",
+          "main_layer": "58"
+        },
+        {
+          "inner_path": "zombie_leg_upper_outer.layer0(image_11)",
+          "main_layer": "50"
+        },
+        {
+          "inner_path": "zombie_leg_upper_outer.layer0(image_11)",
+          "main_layer": "51"
+        }
+      ],
+      "node": "zombie_leg_upper_outer",
+      "parent_gate": null,
+      "part_id": "p_4b64792951",
+      "target_path": "anim/zombie_leg_upper_outer",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_28x46.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_pupil",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_skull.layer1(sprite_14)/zombie_pupil.layer0(image_15)",
+          "main_layer": "61"
+        },
+        {
+          "inner_path": "zombie_skull.layer1(sprite_14)/zombie_pupil.layer0(image_15)",
+          "main_layer": "65"
+        },
+        {
+          "inner_path": "zombie_skull.layer1(sprite_14)/zombie_pupil.layer0(image_15)",
+          "main_layer": "62"
+        },
+        {
+          "inner_path": "_particles.layer0(sprite_45)/particle_head.layer1(sprite_15)/zombie_skull.layer1(sprite_14)/zombie_pupil.layer0(image_15)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_pupil",
+      "parent_gate": null,
+      "part_id": "p_296d52412b",
+      "target_path": "anim/zombie_pupil",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_pupil",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_skull.layer2(sprite_14)/zombie_pupil.layer0(image_15)",
+          "main_layer": "61"
+        },
+        {
+          "inner_path": "zombie_skull.layer2(sprite_14)/zombie_pupil.layer0(image_15)",
+          "main_layer": "65"
+        },
+        {
+          "inner_path": "zombie_skull.layer2(sprite_14)/zombie_pupil.layer0(image_15)",
+          "main_layer": "62"
+        },
+        {
+          "inner_path": "_particles.layer0(sprite_45)/particle_head.layer1(sprite_15)/zombie_skull.layer2(sprite_14)/zombie_pupil.layer0(image_15)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_pupil_2",
+      "parent_gate": null,
+      "part_id": "p_9c28fb3904",
+      "target_path": "anim/zombie_pupil_2",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7.png"
+      ]
+    },
+    {
+      "active_frame_count": 413.0,
+      "active_frames": [
+        0.0,
+        467.0
+      ],
+      "default_visible": true,
+      "label": "zombie_skull_82x69",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_skull.layer0(image_14)",
+          "main_layer": "61"
+        },
+        {
+          "inner_path": "zombie_skull.layer0(image_14)",
+          "main_layer": "65"
+        },
+        {
+          "inner_path": "zombie_skull.layer0(image_14)",
+          "main_layer": "62"
+        },
+        {
+          "inner_path": "_particles.layer0(sprite_45)/particle_head.layer1(sprite_15)/zombie_skull.layer0(image_14)",
+          "main_layer": "5"
+        }
+      ],
+      "node": "zombie_skull_82x69",
+      "parent_gate": null,
+      "part_id": "p_f6dd9d48ee",
+      "target_path": "anim/zombie_skull_82x69",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_82x69.png"
+      ]
+    },
+    {
+      "active_frame_count": 467.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_torso",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_torso.layer0(image_12)",
+          "main_layer": "53"
+        },
+        {
+          "inner_path": "zombie_torso.layer0(image_12)",
+          "main_layer": "63"
+        },
+        {
+          "inner_path": "zombie_torso.layer0(image_12)",
+          "main_layer": "55"
+        },
+        {
+          "inner_path": "zombie_torso.layer0(image_12)",
+          "main_layer": "56"
+        }
+      ],
+      "node": "zombie_torso",
+      "parent_gate": null,
+      "part_id": "p_47cb9be512",
+      "target_path": "anim/zombie_torso",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_60x86.png"
+      ]
+    },
+    {
+      "active_frame_count": 467.0,
+      "active_frames": [
+        0.0,
+        466.0
+      ],
+      "default_visible": true,
+      "label": "zombie_waist",
+      "logical": {
+        "equipment": null,
+        "group_gate": null,
+        "slot": null,
+        "stage": null
+      },
+      "members": [
+        {
+          "inner_path": "zombie_waist.layer0(image_7)",
+          "main_layer": "31"
+        },
+        {
+          "inner_path": "zombie_waist.layer0(image_7)",
+          "main_layer": "44"
+        },
+        {
+          "inner_path": "zombie_waist.layer0(image_7)",
+          "main_layer": "32"
+        },
+        {
+          "inner_path": "zombie_waist.layer0(image_7)",
+          "main_layer": "33"
+        }
+      ],
+      "node": "zombie_waist",
+      "parent_gate": null,
+      "part_id": "p_04cca296c5",
+      "target_path": "anim/zombie_waist",
+      "textures": [
+        "res://assets/art/zombie_tutorial/textures/zombie_tutorial_43x25.png"
+      ]
+    }
+  ],
+  "scene_path": "res://assets/art/zombie_tutorial/zombie_tutorial.tscn",
+  "scene_sha256": "19331abde172b7a1722e386fe6a52a468a618045ab475c394898cbc5aac4e524",
+  "sprite_parent": "anim",
+  "texture_index": {
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_108x113.png": [
+      "p_4576262835"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_115x115.png": [
+      "p_d89caea4ca"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_135x8.png": [
+      "p_f2b86fa5dc"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_14x35.png": [
+      "p_c623a432d5"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_20x40.png": [
+      "p_73044acded"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_21x48.png": [
+      "p_6e0bc8a6ea"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_22x40.png": [
+      "p_303bb815c3"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_22x49.png": [
+      "p_84525fb24c"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_23x41.png": [
+      "p_1b0f4bb61b"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_24x58.png": [
+      "p_d00ba873b4"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_28x33.png": [
+      "p_a9fc0ff81d"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_28x46.png": [
+      "p_4b64792951"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_30x21.png": [
+      "p_b8d774d470"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_30x37.png": [
+      "p_c68dd647cd"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x23.png": [
+      "p_4849e59473"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x39.png": [
+      "p_0b110aadef"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x45.png": [
+      "p_482a7d7b63"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_36x47.png": [
+      "p_e8be62d65f"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_37x32.png": [
+      "p_17319ebcc4"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_37x46.png": [
+      "p_65b442f3e9"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_40x25.png": [
+      "p_67112acbaa"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_43x25.png": [
+      "p_04cca296c5"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_52x31.png": [
+      "p_a7ba40949d"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_56x30.png": [
+      "p_b49977fda2"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_60x86.png": [
+      "p_47cb9be512"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_6x6.png": [
+      "p_d5c60f373a"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_70x71.png": [
+      "p_a040f33c60"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_76x98.png": [
+      "p_8c03c8d502"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_79x69.png": [
+      "p_327c720530"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7.png": [
+      "p_296d52412b",
+      "p_9c28fb3904"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_7x7_2.png": [
+      "p_0bb4d24885",
+      "p_1338375894",
+      "p_4bef944f55",
+      "p_53f37cdd68",
+      "p_9043360064",
+      "p_a9a4c40c5f"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_80x72.png": [
+      "p_edea76cf7f"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_80x83.png": [
+      "p_9f7d5d94b4"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_80x83_2.png": [
+      "p_6a54a32aa8"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_81x64.png": [
+      "p_3225f07b00"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_81x64_2.png": [
+      "p_0e63eafe7e",
+      "p_3048aced20",
+      "p_6ad88a1ecd",
+      "p_a301fcb95e"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_82x69.png": [
+      "p_f6dd9d48ee"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_82x82.png": [
+      "p_c359b64695"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_8x7.png": [
+      "p_6d15d2840c",
+      "p_c6e10f4488",
+      "p_e728b37692",
+      "p_f9020b1b4c"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_91x97.png": [
+      "p_ca9ce153f8"
+    ],
+    "res://assets/art/zombie_tutorial/textures/zombie_tutorial_96x97.png": [
+      "p_17a03edc6d"
+    ]
+  },
+  "version": 4,
+  "export_scene_sha256": "4fe24a046196c80e45167e119110cb192cd5a5dbc4ded28458742bd3967842d1"
+}

@@ -5,8 +5,8 @@ extends SceneTree
 
 var checks: Array = []
 var frame := 0
-const SCENE := "res://scenes/plant/bloomerang.tscn"
-const MANIFEST := "res://scenes/art/bloomerang.parts_identity.json"
+const SCENE := "res://assets/art/bloomerang/bloomerang.tscn"
+const MANIFEST := "res://assets/art/bloomerang/metadata/parts_identity.json"
 
 
 func _process(_delta: float) -> bool:

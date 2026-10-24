@@ -38,7 +38,7 @@ func _process(_delta: float) -> bool:
 
 
 func _find(label: String) -> Dictionary:
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://scenes/art/peashooter.parts_identity.json"))
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/art/peashooter/metadata/parts_identity.json"))
 	for p in data["parts"]:
 		if str(p["label"]) == label:
 			return {"pid": str(p["part_id"]), "node": pea.get_node("Art/" + str(p["target_path"]))}
@@ -48,7 +48,7 @@ func _find(label: String) -> Dictionary:
 func _run() -> void:
 	# 0) 刚实例化、还没跑任何动画时：脚本 _ready 必须已把 visible 同步为
 	#    animation_visible AND part_enabled（这就是编辑器打开场景看到的状态）
-	var fresh: Node = (load("res://scenes/plant/peashooter.tscn") as PackedScene).instantiate()
+	var fresh: Node = (load("res://assets/art/peashooter/peashooter.tscn") as PackedScene).instantiate()
 	root.add_child(fresh)
 	var bad := 0
 	var total := 0
@@ -108,7 +108,7 @@ func _run() -> void:
 	for m in members:
 		first = str(m); break
 	var member: CanvasItem = null
-	for p in JSON.parse_string(FileAccess.get_file_as_string("res://scenes/art/peashooter.parts_identity.json"))["parts"]:
+	for p in JSON.parse_string(FileAccess.get_file_as_string("res://assets/art/peashooter/metadata/parts_identity.json"))["parts"]:
 		if str(p["part_id"]) == first:
 			member = pea.get_node("Art/" + str(p["target_path"]))
 	parts.call("set_group_visible", gid, false)

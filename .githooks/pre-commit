@@ -34,7 +34,7 @@ case "$OUT" in
 esac
 
 # 适配器字段自检：每个 Sprite2D 都应有 animation_visible / part_enabled
-for f in scenes/plant/peashooter.tscn scenes/zombie/zombie_tutorial.tscn scenes/zombie/tutorial_gargantuar.tscn; do
+for f in assets/art/peashooter/peashooter.tscn assets/art/zombie_tutorial/zombie_tutorial.tscn assets/art/tutorial_gargantuar/tutorial_gargantuar.tscn; do
     [ -f "$f" ] || continue
     sprites=$(grep -c 'type="Sprite2D"' "$f" || true)
     parts=$(grep -c '^part_enabled = true' "$f" || true)

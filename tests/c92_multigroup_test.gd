@@ -25,7 +25,7 @@ func _initialize() -> void:
 	gB = Node2D.new(); gB.name = "gate_gB"; anim.add_child(gB)
 	sprite = Sprite2D.new(); sprite.name = "syn_multi"
 	sprite.set_script(load("res://game/components/animated_part_sprite.gd"))
-	sprite.texture = load("res://assets/texture/plant/peashooter/peashooter_8x8.png")
+	sprite.texture = load("res://assets/art/peashooter/textures/peashooter_8x8.png")
 	anim.add_child(sprite)
 	comp = load("res://game/components/parts_component.gd").new()
 	comp.set("manifest_path", "res://tests/fixtures/multigroup_syn.json")

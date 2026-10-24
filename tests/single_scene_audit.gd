@@ -1,7 +1,7 @@
 extends SceneTree
 
 func _initialize() -> void:
-	for spec in [["peashooter", "res://scenes/plant/peashooter.tscn"], ["zombie_tutorial", "res://scenes/zombie/zombie_tutorial.tscn"]]:
+	for spec in [["peashooter", "res://assets/art/peashooter/peashooter.tscn"], ["zombie_tutorial", "res://assets/art/zombie_tutorial/zombie_tutorial.tscn"]]:
 		var scene: Node = (load(spec[1]) as PackedScene).instantiate()
 		root.add_child(scene)
 		await process_frame

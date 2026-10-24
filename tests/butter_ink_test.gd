@@ -42,7 +42,7 @@ func _process(_delta: float) -> bool:
 
 
 func _sprite(id: String) -> Sprite2D:
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://scenes/art/zombie_tutorial.parts_identity.json"))
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/art/zombie_tutorial/metadata/parts_identity.json"))
 	for p in data["parts"]:
 		if str(p["part_id"]) == id:
 			return a.get_node("Art/" + str(p["target_path"]))
@@ -50,7 +50,7 @@ func _sprite(id: String) -> Sprite2D:
 
 
 func _sprite_of(z: ZombieBase, id: String) -> Sprite2D:
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://scenes/art/zombie_tutorial.parts_identity.json"))
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/art/zombie_tutorial/metadata/parts_identity.json"))
 	for p in data["parts"]:
 		if str(p["part_id"]) == id:
 			return z.get_node("Art/" + str(p["target_path"]))

@@ -1,0 +1,23 @@
+{
+  "peashooter": [
+    "已迁移，跳过"
+  ],
+  "zombie_tutorial": [
+    "textures: 移动 82 个文件",
+    "metadata/parts_identity.json",
+    "zombie_tutorial.tscn",
+    "场景内纹理引用改写 41 处"
+  ],
+  "tutorial_gargantuar": [
+    "textures: 移动 148 个文件",
+    "metadata/parts_identity.json",
+    "tutorial_gargantuar.tscn",
+    "场景内纹理引用改写 74 处"
+  ],
+  "bloomerang": [
+    "textures: 移动 44 个文件",
+    "metadata/parts_identity.json",
+    "bloomerang.tscn",
+    "场景内纹理引用改写 22 处"
+  ]
+}
