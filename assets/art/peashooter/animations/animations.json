@@ -122,8 +122,8 @@
         "anim/peashooter_stem_pea"
       ],
       "path": "res://assets/art/peashooter/animations/attack.tres",
-      "sha256": "0da56886ccc95ba87b57b55ce4eccaa2d9b1a1b405ef50b24971e4d3463f7167",
-      "tracks": 247
+      "sha256": "4b6e88c965cdfeea5df7e6c07070506090d2d7d0d90e08fc7558ae1e1f0abb6d",
+      "tracks": 246
     },
     {
       "file": "plantfood.tres",
