@@ -4,8 +4,8 @@ var checks: Array = []
 
 
 func _initialize() -> void:
-	await _audit("peashooter", "res://assets/art/peashooter/peashooter.tscn")
-	await _audit("zombie_tutorial", "res://assets/art/zombie_tutorial/zombie_tutorial.tscn")
+	await _audit("peashooter", "res://scenes/plant/peashooter.tscn")
+	await _audit("zombie_tutorial", "res://scenes/zombie/zombie_tutorial.tscn")
 	var failed := 0
 	for c in checks:
 		if not c[1]: failed += 1

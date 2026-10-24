@@ -10,7 +10,7 @@ var frame := 0
 var inst: Node
 var ap: AnimationPlayer
 var data: Variant
-const SCENE := "res://assets/art/tutorial_gargantuar/tutorial_gargantuar.tscn"
+const SCENE := "res://scenes/zombie/tutorial_gargantuar.tscn"
 const MANIFEST := "res://assets/art/tutorial_gargantuar/metadata/parts_identity.json"
 
 

@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="ZombieData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="ZombieData" format=3]
 
-[ext_resource type="Script" path="res://game/data/zombie_data.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://assets/art/zombie_tutorial/zombie_tutorial.tscn" id="2_prefab"]
+[ext_resource type="Script" uid="uid://berdk0hu2rk6" path="res://game/data/zombie_data.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dy0tu10wyorbn" path="res://scenes/plant/zombie_tutorial.tscn" id="2_prefab"]
+
 
 [resource]
 script = ExtResource("1_script")

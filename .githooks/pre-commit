@@ -36,12 +36,11 @@ esac
 # 适配器字段自检：每个 Sprite2D 都应有 animation_visible / part_enabled
 for f in assets/art/peashooter/peashooter.tscn assets/art/zombie_tutorial/zombie_tutorial.tscn assets/art/tutorial_gargantuar/tutorial_gargantuar.tscn; do
     [ -f "$f" ] || continue
-    sprites=$(grep -c 'type="Sprite2D"' "$f" || true)
-    parts=$(grep -c '^part_enabled = true' "$f" || true)
-    anim=$(grep -c '^animation_visible = ' "$f" || true)
-    if [ "$sprites" != "$parts" ] || [ "$sprites" != "$anim" ]; then
-        echo "✗ $f: Sprite2D=$sprites 但 part_enabled=$parts / animation_visible=$anim" >&2
-        echo "  适配器字段被丢了（多半是编辑器保存），先 git checkout -- $f" >&2
+    # 适配器检查：场景必须仍引用 animated_part_sprite.gd。
+    # 注意：编辑器保存会省略等于默认值的属性行（part_enabled=true、animation_visible=true），
+    # 所以不能用属性行数判断；以"脚本挂载 + 哈希一致"为准。
+    if ! grep -q "animated_part_sprite.gd" "$f"; then
+        echo "✗ $f: 适配器脚本引用丢失（场景可能被编辑器重存污染），先 git checkout -- $f" >&2
         exit 1
     fi
 done

@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="PlantData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="PlantData" format=3]
 
-[ext_resource type="Script" path="res://game/data/plant_data.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://assets/art/peashooter/peashooter.tscn" id="2_prefab"]
+[ext_resource type="Script" uid="uid://dpqcrxg0kuvs2" path="res://game/data/plant_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/plant/peashooter.tscn" id="2_prefab"]
+
 
 [resource]
 script = ExtResource("1_script")

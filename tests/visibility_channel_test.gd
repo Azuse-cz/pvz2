@@ -48,7 +48,7 @@ func _find(label: String) -> Dictionary:
 func _run() -> void:
 	# 0) 刚实例化、还没跑任何动画时：脚本 _ready 必须已把 visible 同步为
 	#    animation_visible AND part_enabled（这就是编辑器打开场景看到的状态）
-	var fresh: Node = (load("res://assets/art/peashooter/peashooter.tscn") as PackedScene).instantiate()
+	var fresh: Node = (load("res://scenes/plant/peashooter.tscn") as PackedScene).instantiate()
 	root.add_child(fresh)
 	var bad := 0
 	var total := 0

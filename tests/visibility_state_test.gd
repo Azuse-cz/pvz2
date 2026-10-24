@@ -262,7 +262,7 @@ func _check_gate_independence(c: Dictionary) -> void:
 # ---------- 第三样本（场景级，无 Parts） ----------
 
 func _check_gargantuar() -> void:
-	var inst: Node = (load("res://assets/art/tutorial_gargantuar/tutorial_gargantuar.tscn") as PackedScene).instantiate()
+	var inst: Node = (load("res://scenes/zombie/tutorial_gargantuar.tscn") as PackedScene).instantiate()
 	root.add_child(inst)
 	var ap: AnimationPlayer = inst.get_node("AnimationPlayer")
 	var base: Node = ap.get_node(ap.root_node)

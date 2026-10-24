@@ -11,9 +11,9 @@ var ctx: BattleContext
 var hosts: Array = []          # [{name, node, manifest, parts}]
 
 const SPECS := [
-	{"name": "peashooter", "scene": "res://assets/art/peashooter/peashooter.tscn",
+	{"name": "peashooter", "scene": "res://scenes/plant/peashooter.tscn",
 	 "manifest": "res://assets/art/peashooter/metadata/parts_identity.json"},
-	{"name": "zombie_tutorial", "scene": "res://assets/art/zombie_tutorial/zombie_tutorial.tscn",
+	{"name": "zombie_tutorial", "scene": "res://scenes/zombie/zombie_tutorial.tscn",
 	 "manifest": "res://assets/art/zombie_tutorial/metadata/parts_identity.json"},
 ]
 
