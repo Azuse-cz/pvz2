@@ -1,0 +1,25 @@
+<DOMSymbolItem name="image_1" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="image_1">
+			<layers>
+				<DOMLayer>
+					<frames>
+						<DOMFrame index="0">
+							<elements>
+								<DOMBitmapInstance libraryItemName="cabbagepult_80x33" symbolType="graphic">
+									<matrix>
+										<Matrix a="0.781250" b="0.000000" c="0.000000" d="0.781250" tx="-39.600000" ty="-16.050000"/>
+									</matrix>
+									<transformationPoint>
+										<Point x="39.600000" y="16.050000"/>
+									</transformationPoint>
+								</DOMBitmapInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>
+

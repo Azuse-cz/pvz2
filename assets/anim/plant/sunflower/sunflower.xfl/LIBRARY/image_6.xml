@@ -1,0 +1,24 @@
+<DOMSymbolItem name="image_6" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="image_6">
+			<layers>
+				<DOMLayer>
+					<frames>
+						<DOMFrame index="0">
+							<elements>
+								<DOMBitmapInstance libraryItemName="sunflower_55x15" symbolType="graphic">
+									<matrix>
+										<Matrix a="0.78125" b="0" c="0" d="0.78125" tx="-3.15" ty="-3.35"/>
+									</matrix>
+									<transformationPoint>
+										<Point x="3.15" y="3.35"/>
+									</transformationPoint>
+								</DOMBitmapInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>

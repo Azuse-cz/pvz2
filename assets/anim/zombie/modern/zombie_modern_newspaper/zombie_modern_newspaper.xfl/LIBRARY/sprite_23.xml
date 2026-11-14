@@ -1,0 +1,40 @@
+<DOMSymbolItem name="zombie_arms_outer_upper" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="zombie_arms_outer_upper">
+			<layers>
+				<DOMLayer name="1">
+					<frames>
+						<DOMFrame index="0" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_22" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="1" b="0" c="0" d="1" tx="0.15" ty="0"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="0">
+					<frames>
+						<DOMFrame index="0" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_21" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="1" b="0" c="0" d="1" tx="0.9" ty="0.1"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>

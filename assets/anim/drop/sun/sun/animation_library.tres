@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://assets/anim/drop/sun/sun/animation.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://assets/anim/drop/sun/sun/transition_red.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://assets/anim/drop/sun/sun/red.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://assets/anim/drop/sun/sun/transition_blue.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://assets/anim/drop/sun/sun/blue.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"animation": ExtResource("anim_0"),
+&"transition_red": ExtResource("anim_1"),
+&"red": ExtResource("anim_2"),
+&"transition_blue": ExtResource("anim_3"),
+&"blue": ExtResource("anim_4")
+}

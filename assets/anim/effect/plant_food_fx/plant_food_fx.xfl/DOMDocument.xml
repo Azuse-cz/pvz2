@@ -1,0 +1,60 @@
+<DOMDocument frameRate="30" width="300" height="400" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="plantfood_fx_column_filtered" href="plantfood_fx_column_filtered.png"/>
+		<DOMBitmapItem name="plantfood_fx_ground_filtered" href="plantfood_fx_ground_filtered.png"/>
+		<DOMBitmapItem name="plantfood_fx_164x156" href="plantfood_fx_164x156.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" name="plantfood_on"/>
+						<DOMFrame index="1" duration="5"/>
+						<DOMFrame index="6">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="7" name="plantfood"/>
+						<DOMFrame index="8" duration="73"/>
+						<DOMFrame index="81">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="82" name="plantfood_off"/>
+						<DOMFrame index="83" duration="6"/>
+						<DOMFrame index="89">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="90"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="90">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic" loop="loop"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>

@@ -1,0 +1,116 @@
+{
+  "animation_res_dir": "res://assets/anim/drop/sun/sun",
+  "animations": [
+    {
+      "file": "animation.tres",
+      "length": 1.0,
+      "name": "animation",
+      "node_paths": [
+        "anim/sun_1x1",
+        "anim/sun_blue_orb",
+        "anim/sun_blue_rays",
+        "anim/sun_orb_1x1_2",
+        "anim/sun_orb_78x78",
+        "anim/sun_rays",
+        "anim/sun_red_orb_110x110",
+        "anim/sun_red_orb_1x1_2",
+        "anim/sun_red_rays",
+        "anim/sun_red_rays_fader"
+      ],
+      "path": "res://assets/anim/drop/sun/sun/animation.tres",
+      "sha256": "98e64e103446a54dbf307def3d45ab8061a30bba9b9182633e05cd55d9daff57",
+      "tracks": 44
+    },
+    {
+      "file": "transition_red.tres",
+      "length": 0.533333333,
+      "name": "transition_red",
+      "node_paths": [
+        "anim/sun_1x1",
+        "anim/sun_blue_orb",
+        "anim/sun_blue_rays",
+        "anim/sun_orb_1x1_2",
+        "anim/sun_orb_78x78",
+        "anim/sun_rays",
+        "anim/sun_red_orb_110x110",
+        "anim/sun_red_orb_1x1_2",
+        "anim/sun_red_rays",
+        "anim/sun_red_rays_fader"
+      ],
+      "path": "res://assets/anim/drop/sun/sun/transition_red.tres",
+      "sha256": "98bb195cd8fdc4ae8d3ba5968e6dae9261e6275ab2b91f62cd31cc46af39fa5e",
+      "tracks": 45
+    },
+    {
+      "file": "red.tres",
+      "length": 1.0,
+      "name": "red",
+      "node_paths": [
+        "anim/sun_1x1",
+        "anim/sun_blue_orb",
+        "anim/sun_blue_rays",
+        "anim/sun_orb_1x1_2",
+        "anim/sun_orb_78x78",
+        "anim/sun_rays",
+        "anim/sun_red_orb_110x110",
+        "anim/sun_red_orb_1x1_2",
+        "anim/sun_red_rays",
+        "anim/sun_red_rays_fader"
+      ],
+      "path": "res://assets/anim/drop/sun/sun/red.tres",
+      "sha256": "0fb4132ed03153b50feb201ea159ba31751b30b975fca3fff8c163754ab979d4",
+      "tracks": 44
+    },
+    {
+      "file": "transition_blue.tres",
+      "length": 0.533333333,
+      "name": "transition_blue",
+      "node_paths": [
+        "anim/sun_1x1",
+        "anim/sun_blue_orb",
+        "anim/sun_blue_rays",
+        "anim/sun_orb_1x1_2",
+        "anim/sun_orb_78x78",
+        "anim/sun_rays",
+        "anim/sun_red_orb_110x110",
+        "anim/sun_red_orb_1x1_2",
+        "anim/sun_red_rays",
+        "anim/sun_red_rays_fader"
+      ],
+      "path": "res://assets/anim/drop/sun/sun/transition_blue.tres",
+      "sha256": "0f8794279055f63e138abd4d25f17f0ec2f8baf7291c3206fb996b0b5e8d0c56",
+      "tracks": 44
+    },
+    {
+      "file": "blue.tres",
+      "length": 1.0,
+      "name": "blue",
+      "node_paths": [
+        "anim/sun_1x1",
+        "anim/sun_blue_orb",
+        "anim/sun_blue_rays",
+        "anim/sun_orb_1x1_2",
+        "anim/sun_orb_78x78",
+        "anim/sun_rays",
+        "anim/sun_red_orb_110x110",
+        "anim/sun_red_orb_1x1_2",
+        "anim/sun_red_rays",
+        "anim/sun_red_rays_fader"
+      ],
+      "path": "res://assets/anim/drop/sun/sun/blue.tres",
+      "sha256": "072941e678b569533c0326dc54c977f6d2331ff609fca60b6ac3a257cf823ae8",
+      "tracks": 43
+    }
+  ],
+  "asset": "sun",
+  "library": {
+    "file": "animation_library.tres",
+    "path": "res://assets/anim/drop/sun/sun/animation_library.tres",
+    "sha256": "f9886d18fd1c1e98990d79c33254a8939712edafe2f7241d415268aacea36872"
+  },
+  "mode": "auto",
+  "scene": {
+    "file": "sun.tscn",
+    "sha256": "66b24771ab671b2dabb2540c05e0afbd171da12dda62ede26a8c36586be47eef"
+  }
+}

@@ -1,0 +1,176 @@
+<DOMDocument frameRate="30" width="390" height="390" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="sunflower_twin_34x19" href="sunflower_twin_34x19.png"/>
+		<DOMBitmapItem name="sunflower_twin_19x47" href="sunflower_twin_19x47.png"/>
+		<DOMBitmapItem name="sunflower_twin_17x15" href="sunflower_twin_17x15.png"/>
+		<DOMBitmapItem name="sunflower_twin_37x21" href="sunflower_twin_37x21.png"/>
+		<DOMBitmapItem name="sunflower_twin_107x90" href="sunflower_twin_107x90.png"/>
+		<DOMBitmapItem name="sunflower_twin_74x61" href="sunflower_twin_74x61.png"/>
+		<DOMBitmapItem name="sunflower_twin_55x15" href="sunflower_twin_55x15.png"/>
+		<DOMBitmapItem name="sunflower_twin_13x22" href="sunflower_twin_13x22.png"/>
+		<DOMBitmapItem name="sunflower_twin_88x101" href="sunflower_twin_88x101.png"/>
+		<DOMBitmapItem name="sunflower_twin_55x41" href="sunflower_twin_55x41.png"/>
+		<DOMBitmapItem name="sunflower_twin_11x10" href="sunflower_twin_11x10.png"/>
+		<DOMBitmapItem name="sunflower_twin_10x9" href="sunflower_twin_10x9.png"/>
+		<DOMBitmapItem name="sunflower_twin_12x16" href="sunflower_twin_12x16.png"/>
+		<DOMBitmapItem name="sunflower_twin_39x35" href="sunflower_twin_39x35.png"/>
+		<DOMBitmapItem name="sunflower_twin_26x12" href="sunflower_twin_26x12.png"/>
+		<DOMBitmapItem name="sunflower_twin_14x10" href="sunflower_twin_14x10.png"/>
+		<DOMBitmapItem name="sunflower_twin_40x35" href="sunflower_twin_40x35.png"/>
+		<DOMBitmapItem name="sunflower_twin_28x15" href="sunflower_twin_28x15.png"/>
+		<DOMBitmapItem name="sunflower_twin_85x36" href="sunflower_twin_85x36.png"/>
+		<DOMBitmapItem name="sunflower_twin_55x19" href="sunflower_twin_55x19.png"/>
+		<DOMBitmapItem name="sunflower_twin_103x90" href="sunflower_twin_103x90.png"/>
+		<DOMBitmapItem name="sunflower_twin_74x61_2" href="sunflower_twin_74x61_2.png"/>
+		<DOMBitmapItem name="sunflower_twin_20x11" href="sunflower_twin_20x11.png"/>
+		<DOMBitmapItem name="sunflower_twin_20x17" href="sunflower_twin_20x17.png"/>
+		<DOMBitmapItem name="sunflower_twin_20x16" href="sunflower_twin_20x16.png"/>
+		<DOMBitmapItem name="sunflower_twin_6x6" href="sunflower_twin_6x6.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="image_3.xml"/>
+		<Include href="image_4.xml"/>
+		<Include href="image_5.xml"/>
+		<Include href="image_6.xml"/>
+		<Include href="image_7.xml"/>
+		<Include href="image_8.xml"/>
+		<Include href="image_9.xml"/>
+		<Include href="image_10.xml"/>
+		<Include href="image_11.xml"/>
+		<Include href="image_12.xml"/>
+		<Include href="image_13.xml"/>
+		<Include href="image_14.xml"/>
+		<Include href="image_15.xml"/>
+		<Include href="image_16.xml"/>
+		<Include href="image_17.xml"/>
+		<Include href="image_18.xml"/>
+		<Include href="image_19.xml"/>
+		<Include href="image_20.xml"/>
+		<Include href="image_21.xml"/>
+		<Include href="image_22.xml"/>
+		<Include href="image_23.xml"/>
+		<Include href="image_24.xml"/>
+		<Include href="image_25.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="sprite_2.xml"/>
+		<Include href="sprite_3.xml"/>
+		<Include href="sprite_4.xml"/>
+		<Include href="sprite_5.xml"/>
+		<Include href="sprite_6.xml"/>
+		<Include href="sprite_7.xml"/>
+		<Include href="sprite_8.xml"/>
+		<Include href="sprite_9.xml"/>
+		<Include href="sprite_10.xml"/>
+		<Include href="sprite_11.xml"/>
+		<Include href="sprite_12.xml"/>
+		<Include href="sprite_13.xml"/>
+		<Include href="sprite_14.xml"/>
+		<Include href="sprite_15.xml"/>
+		<Include href="sprite_16.xml"/>
+		<Include href="sprite_17.xml"/>
+		<Include href="sprite_18.xml"/>
+		<Include href="sprite_19.xml"/>
+		<Include href="sprite_20.xml"/>
+		<Include href="sprite_21.xml"/>
+		<Include href="sprite_22.xml"/>
+		<Include href="sprite_23.xml"/>
+		<Include href="sprite_24.xml"/>
+		<Include href="sprite_25.xml"/>
+		<Include href="sprite_26.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" name="idle"/>
+						<DOMFrame index="1" duration="58"/>
+						<DOMFrame index="59">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="60" name="special"/>
+						<DOMFrame index="61" duration="43"/>
+						<DOMFrame index="104">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="105" name="plantfood_on"/>
+						<DOMFrame index="106" duration="13"/>
+						<DOMFrame index="119">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="120" name="plantfood"/>
+						<DOMFrame index="121" duration="13"/>
+						<DOMFrame index="134">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="135" name="plantfood_off"/>
+						<DOMFrame index="136" duration="18"/>
+						<DOMFrame index="154">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="155" name="water"/>
+						<DOMFrame index="156" duration="58"/>
+						<DOMFrame index="214">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="74"/>
+						<DOMFrame index="74">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_action", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="75" duration="48"/>
+						<DOMFrame index="123">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_special", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="124" duration="3"/>
+						<DOMFrame index="127">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_special", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="128" duration="3"/>
+						<DOMFrame index="131">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_special", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="132" duration="83"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="215">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic" loop="loop"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>

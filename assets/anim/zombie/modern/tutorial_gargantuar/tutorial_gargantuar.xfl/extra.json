@@ -1,0 +1,707 @@
+{
+	"version": 6,
+	"position": [
+		0.0,
+		0.0
+	],
+	"image": [
+		{
+			"name": "tutorial_gargantuar_95x106|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_95X106",
+			"size": [
+				95,
+				106
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_81x83|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_81X83",
+			"size": [
+				81,
+				83
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_60x48|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_60X48",
+			"size": [
+				60,
+				48
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_35x28|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_35X28",
+			"size": [
+				35,
+				28
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_33x36|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_33X36",
+			"size": [
+				33,
+				36
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_32x40|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_32X40",
+			"size": [
+				32,
+				40
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_38x38|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_38X38",
+			"size": [
+				38,
+				38
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_36x44|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_36X44",
+			"size": [
+				36,
+				44
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_84x60|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_84X60",
+			"size": [
+				84,
+				60
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_87x62|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_87X62",
+			"size": [
+				87,
+				62
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_105x78|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_105X78",
+			"size": [
+				105,
+				78
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_74x65|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_74X65",
+			"size": [
+				74,
+				65
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_163x67|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_163X67",
+			"size": [
+				163,
+				67
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_84x60_2|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_84X60_2",
+			"size": [
+				84,
+				60
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_87x65|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_87X65",
+			"size": [
+				87,
+				65
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_107x75|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_107X75",
+			"size": [
+				107,
+				75
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_102x78|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_102X78",
+			"size": [
+				102,
+				78
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_82x51|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_82X51",
+			"size": [
+				82,
+				51
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_17x23|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_17X23",
+			"size": [
+				17,
+				23
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_15x24|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_15X24",
+			"size": [
+				15,
+				24
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_13x22|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_13X22",
+			"size": [
+				13,
+				22
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_16x29|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_16X29",
+			"size": [
+				16,
+				29
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_18x13|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_18X13",
+			"size": [
+				18,
+				13
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_22x27|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_22X27",
+			"size": [
+				22,
+				27
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_15x26|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_15X26",
+			"size": [
+				15,
+				26
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_18x13_2|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_18X13_2",
+			"size": [
+				18,
+				13
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_53x28|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_53X28",
+			"size": [
+				53,
+				28
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_22x28|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_22X28",
+			"size": [
+				22,
+				28
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_67x65|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_67X65",
+			"size": [
+				67,
+				65
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_66x33|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_66X33",
+			"size": [
+				66,
+				33
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_73x54|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_73X54",
+			"size": [
+				73,
+				54
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_30x30|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_30X30",
+			"size": [
+				30,
+				30
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_7x7|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_7X7",
+			"size": [
+				7,
+				7
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_14x11|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_14X11",
+			"size": [
+				14,
+				11
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_20x20|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_20X20",
+			"size": [
+				20,
+				20
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_52x29|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_52X29",
+			"size": [
+				52,
+				29
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_17x27|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_17X27",
+			"size": [
+				17,
+				27
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_16x25|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_16X25",
+			"size": [
+				16,
+				25
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_21x25|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_21X25",
+			"size": [
+				21,
+				25
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_13x23|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_13X23",
+			"size": [
+				13,
+				23
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_92x113|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_92X113",
+			"size": [
+				92,
+				113
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_187x102|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_187X102",
+			"size": [
+				187,
+				102
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_113x63|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_113X63",
+			"size": [
+				113,
+				63
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_252x191|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_252X191",
+			"size": [
+				252,
+				191
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_52x73|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_52X73",
+			"size": [
+				52,
+				73
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_106x25|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_106X25",
+			"size": [
+				106,
+				25
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_75x66|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_75X66",
+			"size": [
+				75,
+				66
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_103x117|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_103X117",
+			"size": [
+				103,
+				117
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_43x39|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_43X39",
+			"size": [
+				43,
+				39
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_34x48|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_34X48",
+			"size": [
+				34,
+				48
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_25x25|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_25X25",
+			"size": [
+				25,
+				25
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_49x48|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_49X48",
+			"size": [
+				49,
+				48
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_12x15|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_12X15",
+			"size": [
+				12,
+				15
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_10x19|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_10X19",
+			"size": [
+				10,
+				19
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_32x19|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_32X19",
+			"size": [
+				32,
+				19
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_122x111|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_122X111",
+			"size": [
+				122,
+				111
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_70x71|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_70X71",
+			"size": [
+				70,
+				71
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_31x47|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_31X47",
+			"size": [
+				31,
+				47
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_61x41|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_61X41",
+			"size": [
+				61,
+				41
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_292x264|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_292X264",
+			"size": [
+				292,
+				264
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_27x27|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_27X27",
+			"size": [
+				27,
+				27
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_119x111|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_119X111",
+			"size": [
+				119,
+				111
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_101x74|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_101X74",
+			"size": [
+				101,
+				74
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_99x108|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_99X108",
+			"size": [
+				99,
+				108
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_98x102|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_98X102",
+			"size": [
+				98,
+				102
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_135x8|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_135X8",
+			"size": [
+				135,
+				8
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_6x6|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_6X6",
+			"size": [
+				6,
+				6
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_288x288|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_288X288",
+			"size": [
+				288,
+				288
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_230x270|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_230X270",
+			"size": [
+				230,
+				270
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_105x89|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_105X89",
+			"size": [
+				105,
+				89
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_116x123|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_116X123",
+			"size": [
+				116,
+				123
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_153x104|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_153X104",
+			"size": [
+				153,
+				104
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_223x118|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_223X118",
+			"size": [
+				223,
+				118
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_269x95|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_269X95",
+			"size": [
+				269,
+				95
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_274x90|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_274X90",
+			"size": [
+				274,
+				90
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_all_star_norm|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_ALL_STAR_NORM",
+			"size": [
+				180,
+				180
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_all_star_damage_01|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_ALL_STAR_DAMAGE_01",
+			"size": [
+				180,
+				180
+			]
+		},
+		{
+			"name": "tutorial_gargantuar_all_star_damage_02|IMAGE_ZOMBIE_TUTORIAL_GARGANTUAR_TUTORIAL_GARGANTUAR_ALL_STAR_DAMAGE_02",
+			"size": [
+				180,
+				180
+			]
+		}
+	],
+	"sprite": [
+		{
+			"name": "Zombie_gargantuar_innerarm_upper"
+		},
+		{
+			"name": "Zombie_gargantuar_innerarm_lower"
+		},
+		{
+			"name": "Zombie_gargantuar_innerleg_lower"
+		},
+		{
+			"name": "Zombie_gargantua_innerleg_upper"
+		},
+		{
+			"name": "Zombie_gargantua_body2"
+		},
+		{
+			"name": "Zombie_gargantuar_outerleg_lower"
+		},
+		{
+			"name": "Zombie_gargantuar_outerleg_upper"
+		},
+		{
+			"name": "Zombie_gargantuar_trashcan2"
+		},
+		{
+			"name": "zombie_imp_hand_inner"
+		},
+		{
+			"name": "zombie_imp_arm_inner_upper"
+		},
+		{
+			"name": "zombie_imp_arm_inner_lower"
+		},
+		{
+			"name": "zombie_imp_leg_inner_lower"
+		},
+		{
+			"name": "zombie_imp_toe_inner"
+		},
+		{
+			"name": "zombie_imp_leg_inner_upper"
+		},
+		{
+			"name": "zombie_imp_leg_outer_lower"
+		},
+		{
+			"name": "zombie_imp_toe_outer"
+		},
+		{
+			"name": "zombie_imp_waist"
+		},
+		{
+			"name": "zombie_imp_leg_outer_upper"
+		},
+		{
+			"name": "zombie_imp_torso"
+		},
+		{
+			"name": "zombie_imp_jaw"
+		},
+		{
+			"name": "zombie_imp_eye"
+		},
+		{
+			"name": "zombie_imp_pupil"
+		},
+		{
+			"name": "zombie_imp_eye_sm"
+		},
+		{
+			"name": "zombie_imp_skull"
+		},
+		{
+			"name": "_zombie_imp_head_top"
+		},
+		{
+			"name": "zombie_imp_arm_outer_upper_02"
+		},
+		{
+			"name": "zombie_imp_arm_outer_upper_01"
+		},
+		{
+			"name": "zombie_imp_arms_outer_upper"
+		},
+		{
+			"name": "zombie_imp_hand_outer"
+		},
+		{
+			"name": "zombie_imp_arm_outer_lower"
+		},
+		{
+			"name": "Zombie_gargantuar_trashcan1"
+		},
+		{
+			"name": "Zombie_gargantuar_rope"
+		},
+		{
+			"name": "Zombie_gargantuar_whiterope"
+		},
+		{
+			"name": "Zombie_gargantuar_jaw"
+		},
+		{
+			"name": "ink"
+		},
+		{
+			"name": "butter"
+		},
+		{
+			"name": "Zombie_gargantuar_head"
+		},
+		{
+			"name": "Zombie_gargantuar_outerarm_finger"
+		},
+		{
+			"name": "Zombie_gargantuar_outerarm_thumb"
+		},
+		{
+			"name": "Zombie_gargantuar_telephonepole"
+		},
+		{
+			"name": "Zombie_gargantuar_outerarm_upper"
+		},
+		{
+			"name": "Zombie_gargantuar_outerarm_hand"
+		},
+		{
+			"name": "Zombie_gargantuar_outerarm_lower"
+		},
+		{
+			"name": "ground_swatch"
+		},
+		{
+			"name": "ground_swatch_plane"
+		},
+		{
+			"name": "Gargantuar_Head_Particle"
+		},
+		{
+			"name": "all_star_norm"
+		},
+		{
+			"name": "all_star_damage_01"
+		},
+		{
+			"name": "all_star_damage_02"
+		}
+	],
+	"main_sprite": {
+		"name": ""
+	}
+}

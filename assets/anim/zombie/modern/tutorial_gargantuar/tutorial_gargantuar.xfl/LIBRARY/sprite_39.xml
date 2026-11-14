@@ -1,0 +1,89 @@
+<DOMSymbolItem name="sprite_39" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="sprite_39">
+			<layers>
+				<DOMLayer name="4">
+					<frames>
+						<DOMFrame index="0" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="image_60" symbolType="graphic">
+									<matrix>
+										<Matrix a="1.000000" b="0.000000" c="0.000000" d="1.000000" tx="36.700000" ty="67.950000"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1.000000" greenMultiplier="1.000000" blueMultiplier="1.000000" alphaMultiplier="1.000000"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="3">
+					<frames>
+						<DOMFrame index="0" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="image_60" symbolType="graphic">
+									<matrix>
+										<Matrix a="1.000000" b="0.000000" c="0.000000" d="1.000000" tx="72.050000" ty="112.150000"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1.000000" greenMultiplier="1.000000" blueMultiplier="1.000000" alphaMultiplier="1.000000"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="2">
+					<frames>
+						<DOMFrame index="0" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="image_60" symbolType="graphic">
+									<matrix>
+										<Matrix a="1.000000" b="0.000000" c="0.000000" d="1.000000" tx="126.050000" ty="49.650000"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1.000000" greenMultiplier="1.000000" blueMultiplier="1.000000" alphaMultiplier="1.000000"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="1">
+					<frames>
+						<DOMFrame index="0" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="image_60" symbolType="graphic">
+									<matrix>
+										<Matrix a="1.000000" b="0.000000" c="0.000000" d="1.000000" tx="80.800000" ty="17.650000"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1.000000" greenMultiplier="1.000000" blueMultiplier="1.000000" alphaMultiplier="1.000000"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="0">
+					<frames>
+						<DOMFrame index="0" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="image_59" symbolType="graphic">
+									<matrix>
+										<Matrix a="1.000000" b="0.000000" c="0.000000" d="1.000000" tx="0.000000" ty="0.000000"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1.000000" greenMultiplier="1.000000" blueMultiplier="1.000000" alphaMultiplier="1.000000"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>
+

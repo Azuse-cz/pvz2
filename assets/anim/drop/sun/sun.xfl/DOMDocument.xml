@@ -1,0 +1,91 @@
+<DOMDocument frameRate="30" width="200" height="200" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="sun_1x1" href="sun_1x1.png"/>
+		<DOMBitmapItem name="sun_166x166" href="sun_166x166.png"/>
+		<DOMBitmapItem name="sun_1x1_2" href="sun_1x1_2.png"/>
+		<DOMBitmapItem name="sun_78x78" href="sun_78x78.png"/>
+		<DOMBitmapItem name="sun_203x203" href="sun_203x203.png"/>
+		<DOMBitmapItem name="sun_110x110" href="sun_110x110.png"/>
+		<DOMBitmapItem name="sun_203x203_2" href="sun_203x203_2.png"/>
+		<DOMBitmapItem name="sun_203x203_3" href="sun_203x203_3.png"/>
+		<DOMBitmapItem name="sun_110x110_2" href="sun_110x110_2.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="image_3.xml"/>
+		<Include href="image_4.xml"/>
+		<Include href="image_5.xml"/>
+		<Include href="image_6.xml"/>
+		<Include href="image_7.xml"/>
+		<Include href="image_8.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="sprite_2.xml"/>
+		<Include href="sprite_3.xml"/>
+		<Include href="sprite_4.xml"/>
+		<Include href="sprite_5.xml"/>
+		<Include href="sprite_6.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" name="animation"/>
+						<DOMFrame index="1" duration="28"/>
+						<DOMFrame index="29">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="30" name="transition_red"/>
+						<DOMFrame index="31" duration="14"/>
+						<DOMFrame index="45">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="46" name="red"/>
+						<DOMFrame index="47" duration="28"/>
+						<DOMFrame index="75">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="76" name="transition_blue"/>
+						<DOMFrame index="77" duration="14"/>
+						<DOMFrame index="91">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="92" name="blue"/>
+						<DOMFrame index="93" duration="28"/>
+						<DOMFrame index="121">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="122"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="122">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic" loop="loop"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>

@@ -1,0 +1,383 @@
+<DOMDocument frameRate="30" width="390" height="390" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="tutorial_gargantuar_95x106" href="tutorial_gargantuar_95x106.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_81x83" href="tutorial_gargantuar_81x83.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_60x48" href="tutorial_gargantuar_60x48.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_35x28" href="tutorial_gargantuar_35x28.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_33x36" href="tutorial_gargantuar_33x36.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_32x40" href="tutorial_gargantuar_32x40.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_38x38" href="tutorial_gargantuar_38x38.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_36x44" href="tutorial_gargantuar_36x44.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_84x60" href="tutorial_gargantuar_84x60.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_87x62" href="tutorial_gargantuar_87x62.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_105x78" href="tutorial_gargantuar_105x78.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_74x65" href="tutorial_gargantuar_74x65.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_163x67" href="tutorial_gargantuar_163x67.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_84x60_2" href="tutorial_gargantuar_84x60_2.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_87x65" href="tutorial_gargantuar_87x65.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_107x75" href="tutorial_gargantuar_107x75.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_102x78" href="tutorial_gargantuar_102x78.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_82x51" href="tutorial_gargantuar_82x51.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_17x23" href="tutorial_gargantuar_17x23.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_15x24" href="tutorial_gargantuar_15x24.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_13x22" href="tutorial_gargantuar_13x22.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_16x29" href="tutorial_gargantuar_16x29.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_18x13" href="tutorial_gargantuar_18x13.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_22x27" href="tutorial_gargantuar_22x27.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_15x26" href="tutorial_gargantuar_15x26.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_18x13_2" href="tutorial_gargantuar_18x13_2.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_53x28" href="tutorial_gargantuar_53x28.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_22x28" href="tutorial_gargantuar_22x28.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_67x65" href="tutorial_gargantuar_67x65.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_66x33" href="tutorial_gargantuar_66x33.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_73x54" href="tutorial_gargantuar_73x54.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_30x30" href="tutorial_gargantuar_30x30.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_7x7" href="tutorial_gargantuar_7x7.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_14x11" href="tutorial_gargantuar_14x11.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_20x20" href="tutorial_gargantuar_20x20.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_52x29" href="tutorial_gargantuar_52x29.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_17x27" href="tutorial_gargantuar_17x27.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_16x25" href="tutorial_gargantuar_16x25.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_21x25" href="tutorial_gargantuar_21x25.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_13x23" href="tutorial_gargantuar_13x23.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_92x113" href="tutorial_gargantuar_92x113.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_187x102" href="tutorial_gargantuar_187x102.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_113x63" href="tutorial_gargantuar_113x63.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_252x191" href="tutorial_gargantuar_252x191.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_52x73" href="tutorial_gargantuar_52x73.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_106x25" href="tutorial_gargantuar_106x25.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_75x66" href="tutorial_gargantuar_75x66.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_103x117" href="tutorial_gargantuar_103x117.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_43x39" href="tutorial_gargantuar_43x39.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_34x48" href="tutorial_gargantuar_34x48.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_25x25" href="tutorial_gargantuar_25x25.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_49x48" href="tutorial_gargantuar_49x48.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_12x15" href="tutorial_gargantuar_12x15.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_10x19" href="tutorial_gargantuar_10x19.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_32x19" href="tutorial_gargantuar_32x19.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_122x111" href="tutorial_gargantuar_122x111.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_70x71" href="tutorial_gargantuar_70x71.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_31x47" href="tutorial_gargantuar_31x47.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_61x41" href="tutorial_gargantuar_61x41.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_292x264" href="tutorial_gargantuar_292x264.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_27x27" href="tutorial_gargantuar_27x27.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_119x111" href="tutorial_gargantuar_119x111.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_101x74" href="tutorial_gargantuar_101x74.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_99x108" href="tutorial_gargantuar_99x108.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_98x102" href="tutorial_gargantuar_98x102.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_135x8" href="tutorial_gargantuar_135x8.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_6x6" href="tutorial_gargantuar_6x6.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_288x288" href="tutorial_gargantuar_288x288.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_230x270" href="tutorial_gargantuar_230x270.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_105x89" href="tutorial_gargantuar_105x89.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_116x123" href="tutorial_gargantuar_116x123.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_153x104" href="tutorial_gargantuar_153x104.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_223x118" href="tutorial_gargantuar_223x118.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_269x95" href="tutorial_gargantuar_269x95.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_274x90" href="tutorial_gargantuar_274x90.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_all_star_norm" href="tutorial_gargantuar_all_star_norm.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_all_star_damage_01" href="tutorial_gargantuar_all_star_damage_01.png"/>
+		<DOMBitmapItem name="tutorial_gargantuar_all_star_damage_02" href="tutorial_gargantuar_all_star_damage_02.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="image_3.xml"/>
+		<Include href="image_4.xml"/>
+		<Include href="image_5.xml"/>
+		<Include href="image_6.xml"/>
+		<Include href="image_7.xml"/>
+		<Include href="image_8.xml"/>
+		<Include href="image_9.xml"/>
+		<Include href="image_10.xml"/>
+		<Include href="image_11.xml"/>
+		<Include href="image_12.xml"/>
+		<Include href="image_13.xml"/>
+		<Include href="image_14.xml"/>
+		<Include href="image_15.xml"/>
+		<Include href="image_16.xml"/>
+		<Include href="image_17.xml"/>
+		<Include href="image_18.xml"/>
+		<Include href="image_19.xml"/>
+		<Include href="image_20.xml"/>
+		<Include href="image_21.xml"/>
+		<Include href="image_22.xml"/>
+		<Include href="image_23.xml"/>
+		<Include href="image_24.xml"/>
+		<Include href="image_25.xml"/>
+		<Include href="image_26.xml"/>
+		<Include href="image_27.xml"/>
+		<Include href="image_28.xml"/>
+		<Include href="image_29.xml"/>
+		<Include href="image_30.xml"/>
+		<Include href="image_31.xml"/>
+		<Include href="image_32.xml"/>
+		<Include href="image_33.xml"/>
+		<Include href="image_34.xml"/>
+		<Include href="image_35.xml"/>
+		<Include href="image_36.xml"/>
+		<Include href="image_37.xml"/>
+		<Include href="image_38.xml"/>
+		<Include href="image_39.xml"/>
+		<Include href="image_40.xml"/>
+		<Include href="image_41.xml"/>
+		<Include href="image_42.xml"/>
+		<Include href="image_43.xml"/>
+		<Include href="image_44.xml"/>
+		<Include href="image_45.xml"/>
+		<Include href="image_46.xml"/>
+		<Include href="image_47.xml"/>
+		<Include href="image_48.xml"/>
+		<Include href="image_49.xml"/>
+		<Include href="image_50.xml"/>
+		<Include href="image_51.xml"/>
+		<Include href="image_52.xml"/>
+		<Include href="image_53.xml"/>
+		<Include href="image_54.xml"/>
+		<Include href="image_55.xml"/>
+		<Include href="image_56.xml"/>
+		<Include href="image_57.xml"/>
+		<Include href="image_58.xml"/>
+		<Include href="image_59.xml"/>
+		<Include href="image_60.xml"/>
+		<Include href="image_61.xml"/>
+		<Include href="image_62.xml"/>
+		<Include href="image_63.xml"/>
+		<Include href="image_64.xml"/>
+		<Include href="image_65.xml"/>
+		<Include href="image_66.xml"/>
+		<Include href="image_67.xml"/>
+		<Include href="image_68.xml"/>
+		<Include href="image_69.xml"/>
+		<Include href="image_70.xml"/>
+		<Include href="image_71.xml"/>
+		<Include href="image_72.xml"/>
+		<Include href="image_73.xml"/>
+		<Include href="image_74.xml"/>
+		<Include href="image_75.xml"/>
+		<Include href="image_76.xml"/>
+		<Include href="image_77.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="sprite_2.xml"/>
+		<Include href="sprite_3.xml"/>
+		<Include href="sprite_4.xml"/>
+		<Include href="sprite_5.xml"/>
+		<Include href="sprite_6.xml"/>
+		<Include href="sprite_7.xml"/>
+		<Include href="sprite_8.xml"/>
+		<Include href="sprite_9.xml"/>
+		<Include href="sprite_10.xml"/>
+		<Include href="sprite_11.xml"/>
+		<Include href="sprite_12.xml"/>
+		<Include href="sprite_13.xml"/>
+		<Include href="sprite_14.xml"/>
+		<Include href="sprite_15.xml"/>
+		<Include href="sprite_16.xml"/>
+		<Include href="sprite_17.xml"/>
+		<Include href="sprite_18.xml"/>
+		<Include href="sprite_19.xml"/>
+		<Include href="sprite_20.xml"/>
+		<Include href="sprite_21.xml"/>
+		<Include href="sprite_22.xml"/>
+		<Include href="sprite_23.xml"/>
+		<Include href="sprite_24.xml"/>
+		<Include href="sprite_25.xml"/>
+		<Include href="sprite_26.xml"/>
+		<Include href="sprite_27.xml"/>
+		<Include href="sprite_28.xml"/>
+		<Include href="sprite_29.xml"/>
+		<Include href="sprite_30.xml"/>
+		<Include href="sprite_31.xml"/>
+		<Include href="sprite_32.xml"/>
+		<Include href="sprite_33.xml"/>
+		<Include href="sprite_34.xml"/>
+		<Include href="sprite_35.xml"/>
+		<Include href="sprite_36.xml"/>
+		<Include href="sprite_37.xml"/>
+		<Include href="sprite_38.xml"/>
+		<Include href="sprite_39.xml"/>
+		<Include href="sprite_40.xml"/>
+		<Include href="sprite_41.xml"/>
+		<Include href="sprite_42.xml"/>
+		<Include href="sprite_43.xml"/>
+		<Include href="sprite_44.xml"/>
+		<Include href="sprite_45.xml"/>
+		<Include href="sprite_46.xml"/>
+		<Include href="sprite_47.xml"/>
+		<Include href="sprite_48.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" duration="61" name="idle"/>
+						<DOMFrame index="61" duration="71" name="walk"/>
+						<DOMFrame index="132" duration="38" name="eat"/>
+						<DOMFrame index="170" duration="53" name="smash_left"/>
+						<DOMFrame index="223" duration="29" name="fire"/>
+						<DOMFrame index="252" duration="17" name="cannon_fire"/>
+						<DOMFrame index="269" duration="79" name="die"/>
+						<DOMFrame index="348" duration="1" name="particles"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="60"/>
+						<DOMFrame index="60">
+							<Actionscript>
+								<script>
+									<![CDATA[stop();]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="61" duration="21"/>
+						<DOMFrame index="82">
+							<Actionscript>
+								<script>
+									<![CDATA[fscommand("playsample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Walk");]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="83" duration="34"/>
+						<DOMFrame index="117">
+							<Actionscript>
+								<script>
+									<![CDATA[fscommand("playsample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Walk");]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="118" duration="13"/>
+						<DOMFrame index="131">
+							<Actionscript>
+								<script>
+									<![CDATA[stop();]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="132" duration="20"/>
+						<DOMFrame index="152">
+							<Actionscript>
+								<script>
+									<![CDATA[fscommand("PlaySample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Attack_Swing");]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="153" duration="13"/>
+						<DOMFrame index="166">
+							<Actionscript>
+								<script>
+									<![CDATA[fscommand("PlaySample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Attack_Swing");]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="167" duration="3"/>
+						<DOMFrame index="170">
+							<Actionscript>
+								<script>
+									<![CDATA[fscommand("smash_left", "");
+fscommand("PlaySample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Attack_Weapon_Impact");]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="171" duration="15"/>
+						<DOMFrame index="186">
+							<Actionscript>
+								<script>
+									<![CDATA[fscommand("PlaySample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Attack_Voc");]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="187" duration="35"/>
+						<DOMFrame index="222">
+							<Actionscript>
+								<script>
+									<![CDATA[stop();]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="223" duration="16"/>
+						<DOMFrame index="239">
+							<Actionscript>
+								<script>
+									<![CDATA[fscommand("playsample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Walk");]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="240" duration="12"/>
+						<DOMFrame index="252">
+							<Actionscript>
+								<script>
+									<![CDATA[fscommand("cannon_fire", "");
+fscommand("PlaySample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Attack_Throw");]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="253" duration="15"/>
+						<DOMFrame index="268">
+							<Actionscript>
+								<script>
+									<![CDATA[stop();]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="269" duration="9"/>
+						<DOMFrame index="278">
+							<Actionscript>
+								<script>
+									<![CDATA[fscommand("playsample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Walk");]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="279" duration="15"/>
+						<DOMFrame index="294">
+							<Actionscript>
+								<script>
+									<![CDATA[fscommand("playsample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Walk");
+fscommand("PlaySample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Death_Pole");]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="295" duration="26"/>
+						<DOMFrame index="321">
+							<Actionscript>
+								<script>
+									<![CDATA[fscommand("PlaySample", "Play_Zomb_Tutorial_Gargantuar_Mvmt_Death_Fall");]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="322" duration="25"/>
+						<DOMFrame index="347">
+							<Actionscript>
+								<script>
+									<![CDATA[stop();]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="348" duration="0"/>
+						<DOMFrame index="348">
+							<Actionscript>
+								<script>
+									<![CDATA[stop();]]>
+								</script>
+							</Actionscript>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="349">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>
+

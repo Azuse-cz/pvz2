@@ -1,0 +1,24 @@
+<DOMSymbolItem name="_zombie_newspaper_dmg2" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="_zombie_newspaper_dmg2">
+			<layers>
+				<DOMLayer name="0">
+					<frames>
+						<DOMFrame index="0" duration="10">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_24" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="1" b="0" c="0" d="1" tx="-1.7" ty="4"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>

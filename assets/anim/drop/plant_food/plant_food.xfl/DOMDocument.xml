@@ -1,0 +1,86 @@
+<DOMDocument frameRate="30" width="450" height="450" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="plantfood_pickup_146x146" href="plantfood_pickup_146x146.png"/>
+		<DOMBitmapItem name="plantfood_pickup_1x1" href="plantfood_pickup_1x1.png"/>
+		<DOMBitmapItem name="plantfood_pickup_79x79" href="plantfood_pickup_79x79.png"/>
+		<DOMBitmapItem name="plantfood_pickup_74x53" href="plantfood_pickup_74x53.png"/>
+		<DOMBitmapItem name="plantfood_pickup_1x1_2" href="plantfood_pickup_1x1_2.png"/>
+		<DOMBitmapItem name="plantfood_pickup_124x56" href="plantfood_pickup_124x56.png"/>
+		<DOMBitmapItem name="plantfood_pickup_166x71" href="plantfood_pickup_166x71.png"/>
+		<DOMBitmapItem name="plantfood_pickup_171x85" href="plantfood_pickup_171x85.png"/>
+		<DOMBitmapItem name="plantfood_pickup_121x64" href="plantfood_pickup_121x64.png"/>
+		<DOMBitmapItem name="plantfood_pickup_108x77" href="plantfood_pickup_108x77.png"/>
+		<DOMBitmapItem name="plantfood_pickup_87x79" href="plantfood_pickup_87x79.png"/>
+		<DOMBitmapItem name="plantfood_pickup_58x85" href="plantfood_pickup_58x85.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="image_3.xml"/>
+		<Include href="image_4.xml"/>
+		<Include href="image_5.xml"/>
+		<Include href="image_6.xml"/>
+		<Include href="image_7.xml"/>
+		<Include href="image_8.xml"/>
+		<Include href="image_9.xml"/>
+		<Include href="image_10.xml"/>
+		<Include href="image_11.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="sprite_2.xml"/>
+		<Include href="sprite_3.xml"/>
+		<Include href="sprite_4.xml"/>
+		<Include href="sprite_5.xml"/>
+		<Include href="sprite_6.xml"/>
+		<Include href="sprite_7.xml"/>
+		<Include href="sprite_8.xml"/>
+		<Include href="sprite_9.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" name="idle"/>
+						<DOMFrame index="1" duration="58"/>
+						<DOMFrame index="59">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="60" name="animation"/>
+						<DOMFrame index="61" duration="19"/>
+						<DOMFrame index="80">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="81" name="animation2"/>
+						<DOMFrame index="82" duration="19"/>
+						<DOMFrame index="101">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="102"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="102">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic" loop="loop"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>

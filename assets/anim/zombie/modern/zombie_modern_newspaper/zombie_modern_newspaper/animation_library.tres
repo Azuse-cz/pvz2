@@ -1,0 +1,22 @@
+[gd_resource type="AnimationLibrary" load_steps=9 format=3]
+
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_modern_newspaper/zombie_modern_newspaper/idle_newspaper.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_modern_newspaper/zombie_modern_newspaper/walk_newspaper.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_modern_newspaper/zombie_modern_newspaper/walk.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_modern_newspaper/zombie_modern_newspaper/eat_newspaper.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_modern_newspaper/zombie_modern_newspaper/newspaper_defeat.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_modern_newspaper/zombie_modern_newspaper/eat.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_modern_newspaper/zombie_modern_newspaper/die.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_modern_newspaper/zombie_modern_newspaper/particles.tres" id="anim_7"]
+
+[resource]
+_data = {
+&"idle_newspaper": ExtResource("anim_0"),
+&"walk_newspaper": ExtResource("anim_1"),
+&"walk": ExtResource("anim_2"),
+&"eat_newspaper": ExtResource("anim_3"),
+&"newspaper_defeat": ExtResource("anim_4"),
+&"eat": ExtResource("anim_5"),
+&"die": ExtResource("anim_6"),
+&"particles": ExtResource("anim_7")
+}

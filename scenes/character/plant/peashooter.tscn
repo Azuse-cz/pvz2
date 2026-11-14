@@ -1,0 +1,484 @@
+[gd_scene format=3 uid="uid://dpp2iu00lh6gc"]
+
+[ext_resource type="Texture2D" uid="uid://b4g6xuqnjg4gy" path="res://assets/art/plant/peashooter/textures/peashooter_46x35.png" id="2_2iojr"]
+[ext_resource type="PackedScene" uid="uid://cx7grb4bguisp" path="res://scenes/effects/plant_food_fx.tscn" id="fx_plantfood"]
+[ext_resource type="Texture2D" uid="uid://4c1iwq2a3j3d" path="res://assets/art/plant/peashooter/textures/peashooter_47x41.png" id="3_f5luw"]
+[ext_resource type="Texture2D" uid="uid://bgn6vw3ra3eak" path="res://assets/art/plant/peashooter/textures/peashooter_64x39.png" id="4_mp1us"]
+[ext_resource type="Texture2D" uid="uid://dhuy0m54dunp0" path="res://assets/art/plant/peashooter/textures/peashooter_49x38.png" id="5_0vxjl"]
+[ext_resource type="Texture2D" uid="uid://dyrqau456to1u" path="res://assets/art/plant/peashooter/textures/peashooter_94x71.png" id="6_xxko4"]
+[ext_resource type="Texture2D" uid="uid://b7hl13ds0fqr3" path="res://assets/art/plant/peashooter/textures/peashooter_102x80.png" id="7_f3mg2"]
+[ext_resource type="Texture2D" uid="uid://rord71ew5kh2" path="res://assets/art/plant/peashooter/textures/peashooter_99x88.png" id="8_v0jsk"]
+[ext_resource type="Texture2D" uid="uid://btcnj62r2b75i" path="res://assets/art/plant/peashooter/textures/peashooter_93x68.png" id="9_4rqg5"]
+[ext_resource type="Texture2D" uid="uid://7e575kj4wfaa" path="res://assets/art/plant/peashooter/textures/peashooter_38x24.png" id="10_wc607"]
+[ext_resource type="Texture2D" uid="uid://begv4suuud6u6" path="res://assets/art/plant/peashooter/textures/peashooter_8x8.png" id="11_02cvx"]
+[ext_resource type="Texture2D" uid="uid://bqhhlkq8ox0hr" path="res://assets/art/plant/peashooter/textures/peashooter_24x19.png" id="12_jyxbr"]
+[ext_resource type="Texture2D" uid="uid://7a0q4snedua7" path="res://assets/art/plant/peashooter/textures/peashooter_18x20.png" id="13_kkhao"]
+[ext_resource type="Texture2D" uid="uid://b52o3ya2xduwd" path="res://assets/art/plant/peashooter/textures/peashooter_69x63.png" id="14_c4ch2"]
+[ext_resource type="Texture2D" uid="uid://bdo0givba0dum" path="res://assets/art/plant/peashooter/textures/peashooter_24x33.png" id="15_8gswq"]
+[ext_resource type="Texture2D" uid="uid://bo6fi1vf8umo6" path="res://assets/art/plant/peashooter/textures/peashooter_21x17.png" id="16_viuwb"]
+[ext_resource type="Texture2D" uid="uid://qgwd3q2lgc1k" path="res://assets/art/plant/peashooter/textures/peashooter_26x36.png" id="17_e2mkw"]
+[ext_resource type="Texture2D" uid="uid://cpqsv26jtl5sn" path="res://assets/art/plant/peashooter/textures/peashooter_36x45.png" id="18_tow4d"]
+[ext_resource type="Texture2D" uid="uid://cwoym7t3sekbg" path="res://assets/art/plant/peashooter/textures/peashooter_23x43.png" id="19_4oefh"]
+[ext_resource type="AnimationLibrary" path="res://assets/anim/plant/peashooter/peashooter/animations/animation_library.tres" id="20_u2x7i"]
+[ext_resource type="Script" uid="uid://cmrmrypgtanj5" path="res://script/components/buff_component.gd" id="comp_buff"]
+[ext_resource type="Script" uid="uid://do5vk15auqrvw" path="res://script/framework/state_chart.gd" id="comp_chart"]
+[ext_resource type="Script" uid="uid://6y3qad7jum2x" path="res://script/components/fire_component.gd" id="comp_fire"]
+[ext_resource type="Script" uid="uid://ckdavqhwxa8x3" path="res://script/components/health_component.gd" id="comp_health"]
+[ext_resource type="Script" uid="uid://cyk3lxcy17jk0" path="res://script/components/visual_component.gd" id="comp_visual"]
+[ext_resource type="PackedScene" uid="uid://nsiwcmt0s5xr" path="res://scenes/core/hit_box.tscn" id="core_hit"]
+[ext_resource type="PackedScene" uid="uid://sbxal3yuftlw" path="res://scenes/core/hurt_box.tscn" id="core_hurt"]
+[ext_resource type="Script" uid="uid://dup6qf8gemktp" path="res://script/framework/state_node.gd" id="node_state"]
+[ext_resource type="Script" uid="uid://d3x7rmupb6vdj" path="res://script/entities/plant_base.gd" id="script_plant"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nt4np"]
+radius = 38.0
+height = 146.0
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_pvca7"]
+a = Vector2(1624, -80)
+b = Vector2(61, -80)
+
+[node name="Peashooter" type="Node2D" unique_id=421915600]
+script = ExtResource("script_plant")
+
+[node name="Health" type="Node" parent="." unique_id=134743622]
+script = ExtResource("comp_health")
+max_hp = 300.0
+
+[node name="Visual" type="Node" parent="." unique_id=1470735389]
+script = ExtResource("comp_visual")
+body_size = Vector2(78, 92)
+art_path = NodePath(".")
+
+[node name="Buff" type="Node" parent="." unique_id=482379855]
+script = ExtResource("comp_buff")
+
+[node name="Fire" type="Node" parent="." unique_id=1828119004]
+script = ExtResource("comp_fire")
+arc_range_cells = 6.0
+arc_height = 160.0
+arc_time = 1.1
+interval = 1.35
+
+[node name="StateChart" type="Node" parent="." unique_id=2092989617]
+script = ExtResource("comp_chart")
+initial_state = &"idle"
+
+[node name="Idle" type="Node" parent="StateChart" unique_id=1601530510]
+script = ExtResource("node_state")
+state_name = &"idle"
+anim = &"idle"
+
+[node name="Attack" type="Node" parent="StateChart" unique_id=732356411]
+script = ExtResource("node_state")
+state_name = &"attack"
+auto_to = &"idle"
+auto_after = 1.05
+loop = false
+anim = &"attack"
+
+[node name="Die" type="Node" parent="StateChart" unique_id=931229048]
+script = ExtResource("node_state")
+state_name = &"die"
+
+[node name="HurtBox" parent="." unique_id=1196066616 instance=ExtResource("core_hurt")]
+z_index = 4096
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1548451611]
+position = Vector2(2, -57)
+shape = SubResource("CapsuleShape2D_nt4np")
+
+[node name="HitBox" parent="." unique_id=1048419669 instance=ExtResource("core_hit")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1646523512]
+shape = SubResource("SegmentShape2D_pvca7")
+
+[node name="FireMarker" type="Marker2D" parent="." unique_id=2050080947]
+position = Vector2(59, -80)
+
+[node name="Point" type="Node2D" parent="." unique_id=1369492156]
+scale = Vector2(1.4, 1.4)
+
+[node name="anim" type="Node2D" parent="Point" unique_id=1138559479]
+position = Vector2(-190.7143, -230)
+
+[node name="gate_skin_custom_01" type="Node2D" parent="Point/anim" unique_id=1902265458]
+visible = false
+
+[node name="custom_01" type="Sprite2D" parent="Point/anim/gate_skin_custom_01" unique_id=1595719543]
+z_index = 12
+position = Vector2(166.18854, 114.01497)
+rotation = -0.13
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("2_2iojr")
+centered = false
+
+[node name="gate_skin_custom_02" type="Node2D" parent="Point/anim" unique_id=45611273]
+visible = false
+
+[node name="custom_02" type="Sprite2D" parent="Point/anim/gate_skin_custom_02" unique_id=1506649632]
+z_index = 11
+position = Vector2(163.03429, 112.25905)
+rotation = -0.13
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("3_f5luw")
+centered = false
+
+[node name="gate_skin_custom_03" type="Node2D" parent="Point/anim" unique_id=740401002]
+visible = false
+
+[node name="custom_03" type="Sprite2D" parent="Point/anim/gate_skin_custom_03" unique_id=58655444]
+z_index = 10
+position = Vector2(156.83192, 116.8753)
+rotation = -0.22500001
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("4_mp1us")
+centered = false
+
+[node name="gate_skin_custom_04" type="Node2D" parent="Point/anim" unique_id=1627137776]
+visible = false
+
+[node name="custom_04" type="Sprite2D" parent="Point/anim/gate_skin_custom_04" unique_id=1609831659]
+z_index = 9
+position = Vector2(163.32108, 112.52411)
+rotation = -0.13
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("5_0vxjl")
+centered = false
+
+[node name="gate_skin_custom_halloween" type="Node2D" parent="Point/anim" unique_id=487543219]
+visible = false
+
+[node name="custom_halloween" type="Sprite2D" parent="Point/anim/gate_skin_custom_halloween" unique_id=147038052]
+z_index = 13
+position = Vector2(132.8244, 117.62052)
+rotation = -0.13
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("6_xxko4")
+centered = false
+
+[node name="gate_skin_custom_holiday" type="Node2D" parent="Point/anim" unique_id=33861808]
+visible = false
+
+[node name="custom_holiday" type="Sprite2D" parent="Point/anim/gate_skin_custom_holiday" unique_id=444517147]
+z_index = 14
+position = Vector2(145.3847, 124.59159)
+rotation = -0.13000001
+scale = Vector2(0.62499046, 0.62499046)
+texture = ExtResource("7_f3mg2")
+centered = false
+
+[node name="gate_skin_custom_thingsandstuff" type="Node2D" parent="Point/anim" unique_id=1709941879]
+visible = false
+
+[node name="custom_thingsandstuff" type="Sprite2D" parent="Point/anim/gate_skin_custom_thingsandstuff" unique_id=942022920]
+z_index = 15
+position = Vector2(131.14206, 121.723236)
+rotation = -0.13
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("8_v0jsk")
+centered = false
+
+[node name="gate_skin_custom_valentines" type="Node2D" parent="Point/anim" unique_id=1871439068]
+visible = false
+
+[node name="custom_valentines" type="Sprite2D" parent="Point/anim/gate_skin_custom_valentines" unique_id=482016156]
+z_index = 8
+position = Vector2(141.31053, 108.09001)
+rotation = -0.13
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("9_4rqg5")
+centered = false
+
+[node name="gatlingpea_eye" type="Sprite2D" parent="Point/anim" unique_id=2097403817]
+visible = false
+z_index = -4088
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_eye_2" type="Sprite2D" parent="Point/anim" unique_id=616957288]
+visible = false
+z_index = -4087
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_eye_closed" type="Sprite2D" parent="Point/anim" unique_id=330549604]
+visible = false
+z_index = -4086
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_eye_closed_2" type="Sprite2D" parent="Point/anim" unique_id=467438573]
+visible = false
+z_index = -4085
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_eye_lid" type="Sprite2D" parent="Point/anim" unique_id=180767170]
+visible = false
+z_index = -4084
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_eye_lid_2" type="Sprite2D" parent="Point/anim" unique_id=1924819461]
+visible = false
+z_index = -4083
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_eye_lid_low" type="Sprite2D" parent="Point/anim" unique_id=1260735174]
+visible = false
+z_index = -4082
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_eye_lid_low_2" type="Sprite2D" parent="Point/anim" unique_id=1262517617]
+visible = false
+z_index = -4081
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_helemt_front_blast" type="Sprite2D" parent="Point/anim" unique_id=1545084560]
+visible = false
+z_index = -4080
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_helmet_back" type="Sprite2D" parent="Point/anim" unique_id=593161075]
+visible = false
+z_index = -4079
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_helmet_front" type="Sprite2D" parent="Point/anim" unique_id=1054193035]
+visible = false
+z_index = -4078
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_helmet_screw" type="Sprite2D" parent="Point/anim" unique_id=827267385]
+modulate = Color(1, 1, 1, 0)
+z_index = 3
+position = Vector2(230.75, 198.9)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("11_02cvx")
+centered = false
+
+[node name="gatlingpea_helmet_screw_2" type="Sprite2D" parent="Point/anim" unique_id=1549500750]
+modulate = Color(1, 1, 1, 0)
+z_index = 23
+position = Vector2(232.25, 206.65)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("11_02cvx")
+centered = false
+
+[node name="gatlingpea_helmet_screw_3" type="Sprite2D" parent="Point/anim" unique_id=1949467413]
+modulate = Color(1, 1, 1, 0)
+z_index = 22
+position = Vector2(228, 206.65)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("11_02cvx")
+centered = false
+
+[node name="gatlingpea_helmet_screw_4" type="Sprite2D" parent="Point/anim" unique_id=731196160]
+modulate = Color(1, 1, 1, 0)
+z_index = 21
+position = Vector2(228, 206.65)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("11_02cvx")
+centered = false
+
+[node name="gatlingpea_helmet_screw_5" type="Sprite2D" parent="Point/anim" unique_id=2088116835]
+modulate = Color(1, 1, 1, 0)
+z_index = 20
+position = Vector2(228, 206.65)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("11_02cvx")
+centered = false
+
+[node name="gatlingpea_helmet_strap" type="Sprite2D" parent="Point/anim" unique_id=1032226993]
+visible = false
+z_index = -4072
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_helmet_strap_chin" type="Sprite2D" parent="Point/anim" unique_id=1605221542]
+visible = false
+z_index = -4071
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="gatlingpea_muzzle_blast" type="Sprite2D" parent="Point/anim" unique_id=1358708082]
+visible = false
+z_index = -4070
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="peashooter_cheek" type="Sprite2D" parent="Point/anim" unique_id=951451339]
+visible = false
+z_index = -4069
+centered = false
+
+[node name="peashooter_collar" type="Sprite2D" parent="Point/anim" unique_id=262779868]
+z_index = 4
+position = Vector2(178.75616, 177.52539)
+rotation = 0.349
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("12_jyxbr")
+centered = false
+
+[node name="peashooter_eye" type="Sprite2D" parent="Point/anim" unique_id=1195649805]
+z_index = 16
+position = Vector2(194.45, 145.9)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("13_kkhao")
+centered = false
+
+[node name="peashooter_eye_2" type="Sprite2D" parent="Point/anim" unique_id=752002944]
+z_index = 17
+position = Vector2(210.91537, 144.81207)
+scale = Vector2(0.5075455, 0.5526712)
+skew = -0.037971735
+texture = ExtResource("13_kkhao")
+centered = false
+
+[node name="peashooter_eye_closed" type="Sprite2D" parent="Point/anim" unique_id=1009526437]
+visible = false
+z_index = -4065
+centered = false
+
+[node name="peashooter_eye_closed_reverse" type="Sprite2D" parent="Point/anim" unique_id=267991153]
+visible = false
+z_index = -4064
+centered = false
+
+[node name="peashooter_eye_lid" type="Sprite2D" parent="Point/anim" unique_id=1440009527]
+visible = false
+z_index = -4063
+centered = false
+
+[node name="peashooter_eye_lid_2" type="Sprite2D" parent="Point/anim" unique_id=101942084]
+visible = false
+z_index = -4062
+centered = false
+
+[node name="peashooter_eye_lid_low" type="Sprite2D" parent="Point/anim" unique_id=2105499532]
+visible = false
+z_index = -4061
+centered = false
+
+[node name="peashooter_eye_lid_low_2" type="Sprite2D" parent="Point/anim" unique_id=2037086337]
+visible = false
+z_index = -4060
+centered = false
+
+[node name="peashooter_head_base" type="Sprite2D" parent="Point/anim" unique_id=1724073927]
+z_index = 7
+position = Vector2(162.55, 133.7)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("14_c4ch2")
+centered = false
+
+[node name="peashooter_head_leaf" type="Sprite2D" parent="Point/anim" unique_id=1288064065]
+z_index = 5
+position = Vector2(144.65, 136.55)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("15_8gswq")
+centered = false
+
+[node name="peashooter_head_leaf_stem" type="Sprite2D" parent="Point/anim" unique_id=2006876290]
+z_index = 6
+position = Vector2(154.8, 136.65)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("16_viuwb")
+centered = false
+
+[node name="peashooter_leaf" type="Sprite2D" parent="Point/anim" unique_id=1447836058]
+modulate = Color(0.6509804, 0.6509804, 0.6509804, 1)
+position = Vector2(180.48367, 225.3983)
+rotation = -0.97360957
+scale = Vector2(0.5076034, 0.6781647)
+skew = 1.0609627e-05
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="peashooter_leaf_2" type="Sprite2D" parent="Point/anim" unique_id=1466619179]
+modulate = Color(0.6509804, 0.6509804, 0.6509804, 1)
+z_index = 1
+position = Vector2(197.33026, 223.06638)
+rotation = -2.5175886
+scale = Vector2(0.6942543, -0.6604397)
+skew = 3.0398369e-05
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="peashooter_leaf_3" type="Sprite2D" parent="Point/anim" unique_id=1524144639]
+z_index = 24
+position = Vector2(192.58968, 215.80894)
+rotation = 3.1415925
+scale = Vector2(0.69909096, -0.9340048)
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="peashooter_leaf_4" type="Sprite2D" parent="Point/anim" unique_id=493211459]
+z_index = 25
+position = Vector2(187.7, 217.05)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("10_wc607")
+centered = false
+
+[node name="peashooter_lips" type="Sprite2D" parent="Point/anim" unique_id=495711779]
+z_index = 19
+position = Vector2(224.18042, 151.97908)
+scale = Vector2(0.8378029, 0.77972746)
+skew = -0.033763647
+texture = ExtResource("17_e2mkw")
+centered = false
+
+[node name="peashooter_lips_closed" type="Sprite2D" parent="Point/anim" unique_id=635824238]
+visible = false
+z_index = -4051
+centered = false
+
+[node name="peashooter_lips_dimple" type="Sprite2D" parent="Point/anim" unique_id=1956088221]
+visible = false
+z_index = -4050
+centered = false
+
+[node name="peashooter_lips_dimple_2" type="Sprite2D" parent="Point/anim" unique_id=110973289]
+visible = false
+z_index = -4049
+centered = false
+
+[node name="peashooter_mouth" type="Sprite2D" parent="Point/anim" unique_id=911425654]
+z_index = 18
+position = Vector2(216.93784, 145.80504)
+scale = Vector2(0.8378029, 0.77972746)
+skew = -0.033763647
+texture = ExtResource("18_tow4d")
+centered = false
+
+[node name="peashooter_spit" type="Sprite2D" parent="Point/anim" unique_id=736025584]
+visible = false
+z_index = -4047
+centered = false
+
+[node name="peashooter_stem" type="Sprite2D" parent="Point/anim" unique_id=1636114513]
+z_index = 2
+position = Vector2(177.95, 188.7)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("19_4oefh")
+centered = false
+
+[node name="peashooter_stem_pea" type="Sprite2D" parent="Point/anim" unique_id=987303634]
+visible = false
+z_index = -4045
+centered = false
+
+[node name="PlantFoodFx" parent="." unique_id=2080000001 instance=ExtResource("fx_plantfood")]
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1295028541]
+callback_mode_discrete = 2
+libraries/ = ExtResource("20_u2x7i")
+autoplay = &"idle"

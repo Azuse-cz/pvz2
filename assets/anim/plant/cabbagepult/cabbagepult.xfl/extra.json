@@ -1,0 +1,306 @@
+{
+	"version": 6,
+	"position": [
+		0.0,
+		0.0
+	],
+	"image": [
+		{
+			"name": "cabbagepult_46x24|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_46X24",
+			"size": [
+				46,
+				24
+			]
+		},
+		{
+			"name": "cabbagepult_80x33|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_80X33",
+			"size": [
+				80,
+				33
+			]
+		},
+		{
+			"name": "cabbagepult_62x52|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_62X52",
+			"size": [
+				62,
+				52
+			]
+		},
+		{
+			"name": "cabbagepult_33x54|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_33X54",
+			"size": [
+				33,
+				54
+			]
+		},
+		{
+			"name": "cabbagepult_61x45|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_61X45",
+			"size": [
+				61,
+				45
+			]
+		},
+		{
+			"name": "cabbagepult_57x60|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_57X60",
+			"size": [
+				57,
+				60
+			]
+		},
+		{
+			"name": "cabbagepult_91x52|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_91X52",
+			"size": [
+				91,
+				52
+			]
+		},
+		{
+			"name": "cabbagepult_102x81|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_102X81",
+			"size": [
+				102,
+				81
+			]
+		},
+		{
+			"name": "cabbagepult_59x58|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_59X58",
+			"size": [
+				59,
+				58
+			]
+		},
+		{
+			"name": "cabbagepult_84x110|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_84X110",
+			"size": [
+				84,
+				110
+			]
+		},
+		{
+			"name": "cabbagepult_77x99|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_77X99",
+			"size": [
+				77,
+				99
+			]
+		},
+		{
+			"name": "cabbagepult_97x43|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_97X43",
+			"size": [
+				97,
+				43
+			]
+		},
+		{
+			"name": "cabbagepult_98x41|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_98X41",
+			"size": [
+				98,
+				41
+			]
+		},
+		{
+			"name": "cabbagepult_16x23|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_16X23",
+			"size": [
+				16,
+				23
+			]
+		},
+		{
+			"name": "cabbagepult_23x18|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_23X18",
+			"size": [
+				23,
+				18
+			]
+		},
+		{
+			"name": "cabbagepult_35x53|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_35X53",
+			"size": [
+				35,
+				53
+			]
+		},
+		{
+			"name": "cabbagepult_49x35|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_49X35",
+			"size": [
+				49,
+				35
+			]
+		},
+		{
+			"name": "cabbagepult_107x107|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_107X107",
+			"size": [
+				107,
+				107
+			]
+		},
+		{
+			"name": "cabbagepult_170x164|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_170X164",
+			"size": [
+				170,
+				164
+			]
+		},
+		{
+			"name": "cabbagepult_180x174|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_180X174",
+			"size": [
+				180,
+				174
+			]
+		},
+		{
+			"name": "cabbagepult_102x86|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_102X86",
+			"size": [
+				102,
+				86
+			]
+		},
+		{
+			"name": "cabbagepult_49x51|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_49X51",
+			"size": [
+				49,
+				51
+			]
+		},
+		{
+			"name": "cabbagepult_60x82|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_60X82",
+			"size": [
+				60,
+				82
+			]
+		},
+		{
+			"name": "cabbagepult_21x9|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_21X9",
+			"size": [
+				21,
+				9
+			]
+		},
+		{
+			"name": "cabbagepult_33x33|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_33X33",
+			"size": [
+				33,
+				33
+			]
+		},
+		{
+			"name": "cabbagepult_65x44|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_65X44",
+			"size": [
+				65,
+				44
+			]
+		},
+		{
+			"name": "cabbagepult_33x26|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_33X26",
+			"size": [
+				33,
+				26
+			]
+		},
+		{
+			"name": "cabbagepult_19x12|IMAGE_PLANT_CABBAGEPULT_CABBAGEPULT_19X12",
+			"size": [
+				19,
+				12
+			]
+		}
+	],
+	"sprite": [
+		{
+			"name": "cabbage_leaf_side"
+		},
+		{
+			"name": "cabbage_leaf_middle"
+		},
+		{
+			"name": "cabbage_body_back"
+		},
+		{
+			"name": "cabbage_stem_lower"
+		},
+		{
+			"name": "cabbage_basket_back"
+		},
+		{
+			"name": "cabbage_projectile"
+		},
+		{
+			"name": "cabbage_basket_front"
+		},
+		{
+			"name": "cabbage_body_base"
+		},
+		{
+			"name": "custom_05"
+		},
+		{
+			"name": "custom_04"
+		},
+		{
+			"name": "custom_03"
+		},
+		{
+			"name": "custom_02"
+		},
+		{
+			"name": "custom_01"
+		},
+		{
+			"name": "_custom"
+		},
+		{
+			"name": "_cabbage_body"
+		},
+		{
+			"name": "cabbage_eye"
+		},
+		{
+			"name": "cabbage_eyebrow"
+		},
+		{
+			"name": "cabbage_basket_stem_attack"
+		},
+		{
+			"name": "cabbage_basket_empty"
+		},
+		{
+			"name": "cabbage_basket_attack"
+		},
+		{
+			"name": "cabbage_basket_loaded"
+		},
+		{
+			"name": "cabbage_midleaf_plantfood"
+		},
+		{
+			"name": "cabbage_body_plantFood_round"
+		},
+		{
+			"name": "cabbage_white_burst"
+		},
+		{
+			"name": "cabbage_body_plantfood"
+		},
+		{
+			"name": "cabbagepult_particle_bits"
+		},
+		{
+			"name": "cabbage_body_back_plantfood"
+		},
+		{
+			"name": "cabbage_eye_closed"
+		},
+		{
+			"name": "cabbage_blast_ring"
+		},
+		{
+			"name": "cabbage_basket_front_noarm"
+		},
+		{
+			"name": "cabbage_basket_front_arm"
+		},
+		{
+			"name": "cabbage_eye_closed_happy"
+		}
+	],
+	"main_sprite": {
+		"name": ""
+	}
+}

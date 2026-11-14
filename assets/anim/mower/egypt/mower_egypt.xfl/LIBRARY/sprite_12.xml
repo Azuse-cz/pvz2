@@ -1,0 +1,158 @@
+<DOMSymbolItem name="_vacuum_wheel_transition" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="_vacuum_wheel_transition">
+			<layers>
+				<DOMLayer name="2">
+					<frames>
+						<DOMFrame index="0" duration="5">
+							<elements/>
+						</DOMFrame>
+						<DOMFrame index="5" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_11" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.9616062271291891" b="0.27443298625778634" c="-0.27443298625778634" d="0.9616062271291891" tx="0.7" ty="-3.6"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+						<DOMFrame index="6" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_11" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.9243011474609375" b="-0.0364990234375" c="-0.01312255859375" d="0.9377899169921875" tx="-1.15" ty="-3.8"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+						<DOMFrame index="7" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_11" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.7962493896484375" b="-0.2983245849609375" c="0.2122955322265625" d="0.8497467041015625" tx="-3" ty="-3.65"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+						<DOMFrame index="8" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_11" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.60528564453125" b="-0.4869384765625" c="0.3958282470703125" d="0.7122039794921875" tx="-4.6" ty="-2.75"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+						<DOMFrame index="9" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_11" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.7962493896484375" b="-0.2983245849609375" c="0.2122955322265625" d="0.8497467041015625" tx="-3" ty="-3.65"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="1">
+					<frames>
+						<DOMFrame index="0" duration="5">
+							<elements/>
+						</DOMFrame>
+						<DOMFrame index="5" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_10" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.9984324097278344" b="0.05597073525575547" c="-0.05597073525575547" d="0.9984324097278344" tx="-0.2" ty="-15.8"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+						<DOMFrame index="6" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_10" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.9870452880859375" b="-0.1572113037109375" c="0.0748748779296875" d="0.8105926513671875" tx="-3.5" ty="-15.55"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+						<DOMFrame index="7" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_10" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.9256591796875" b="-0.379852294921875" c="0.1680755615234375" d="0.6844635009765625" tx="-7.35" ty="-14.65"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+						<DOMFrame index="8" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_10" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.8291015625" b="-0.559112548828125" c="0.282440185546875" d="0.68145751953125" tx="-10.15" ty="-12.7"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+						<DOMFrame index="9" duration="1">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_10" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="0.9256591796875" b="-0.379852294921875" c="0.1680755615234375" d="0.6844635009765625" tx="-7.35" ty="-14.65"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="0">
+					<frames>
+						<DOMFrame index="0" duration="10">
+							<elements>
+								<DOMSymbolInstance libraryItemName="sprite_7" symbolType="graphic" loop="loop" firstFrame="0">
+									<matrix>
+										<Matrix a="1" b="0" c="0" d="1" tx="-0.2" ty="0"/>
+									</matrix>
+									<color>
+										<Color redMultiplier="1" greenMultiplier="1" blueMultiplier="1" alphaMultiplier="1"/>
+									</color>
+								</DOMSymbolInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>

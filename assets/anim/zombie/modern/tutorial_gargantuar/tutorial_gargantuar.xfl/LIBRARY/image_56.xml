@@ -1,0 +1,25 @@
+<DOMSymbolItem name="image_56" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="image_56">
+			<layers>
+				<DOMLayer>
+					<frames>
+						<DOMFrame index="0">
+							<elements>
+								<DOMBitmapInstance libraryItemName="tutorial_gargantuar_70x71" symbolType="graphic">
+									<matrix>
+										<Matrix a="0.781250" b="0.000000" c="0.000000" d="0.781250" tx="1.100000" ty="6.500000"/>
+									</matrix>
+									<transformationPoint>
+										<Point x="-1.100000" y="-6.500000"/>
+									</transformationPoint>
+								</DOMBitmapInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>
+

@@ -1,0 +1,55 @@
+{
+  "animation_res_dir": "res://assets/anim/effect/plant_food_fx/plant_food_fx",
+  "animations": [
+    {
+      "file": "plantfood_on.tres",
+      "length": 0.233333333,
+      "name": "plantfood_on",
+      "node_paths": [
+        "anim/plantfood_fx_164x156",
+        "anim/plantfood_fx_column_filtered",
+        "anim/plantfood_fx_ground_filtered"
+      ],
+      "path": "res://assets/anim/effect/plant_food_fx/plant_food_fx/plantfood_on.tres",
+      "sha256": "2744735bc7ae7ac0cfbdc1a530935e52f7845e37c9bf119613ea5620bfde7971",
+      "tracks": 14
+    },
+    {
+      "file": "plantfood.tres",
+      "length": 2.5,
+      "name": "plantfood",
+      "node_paths": [
+        "anim/plantfood_fx_164x156",
+        "anim/plantfood_fx_column_filtered",
+        "anim/plantfood_fx_ground_filtered"
+      ],
+      "path": "res://assets/anim/effect/plant_food_fx/plant_food_fx/plantfood.tres",
+      "sha256": "f5992eac2b9cfacfcced2d6effe9d52e7967d14bc13af764e2aaf8e66c08e997",
+      "tracks": 15
+    },
+    {
+      "file": "plantfood_off.tres",
+      "length": 0.266666667,
+      "name": "plantfood_off",
+      "node_paths": [
+        "anim/plantfood_fx_164x156",
+        "anim/plantfood_fx_column_filtered",
+        "anim/plantfood_fx_ground_filtered"
+      ],
+      "path": "res://assets/anim/effect/plant_food_fx/plant_food_fx/plantfood_off.tres",
+      "sha256": "3e0a542fe3127a3e437d58db9f8beaea962abdc34aacc6e0e41dd0bbe5611eac",
+      "tracks": 14
+    }
+  ],
+  "asset": "plant_food_fx",
+  "library": {
+    "file": "animation_library.tres",
+    "path": "res://assets/anim/effect/plant_food_fx/plant_food_fx/animation_library.tres",
+    "sha256": "a78fa6f24249aff92cccc0c04ab7bfbbc16e6ab2d9ae28934af227682f190c42"
+  },
+  "mode": "auto",
+  "scene": {
+    "file": "plant_food_fx.tscn",
+    "sha256": "3271099b820d44681b534a55d478cf39ed094dac9825297306b89ab6905ef10b"
+  }
+}

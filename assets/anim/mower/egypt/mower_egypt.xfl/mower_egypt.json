@@ -1,0 +1,5438 @@
+{
+  "version": 6,
+  "frame_rate": 30,
+  "position": [
+    0,
+    0
+  ],
+  "size": [
+    390,
+    390
+  ],
+  "image": [
+    {
+      "name": "mower_egypt_33x33|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_33X33",
+      "size": [
+        33,
+        33
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -16.45,
+        -16.45
+      ]
+    },
+    {
+      "name": "mower_egypt_57x90|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_57X90",
+      "size": [
+        57,
+        90
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -28.2,
+        -44.35
+      ]
+    },
+    {
+      "name": "mower_egypt_40x39|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_40X39",
+      "size": [
+        40,
+        39
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -18.65,
+        -19.85
+      ]
+    },
+    {
+      "name": "mower_egypt_76x120|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_76X120",
+      "size": [
+        76,
+        120
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -45.2,
+        -64.1
+      ]
+    },
+    {
+      "name": "mower_egypt_96x63|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_96X63",
+      "size": [
+        96,
+        63
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -46.25,
+        -31.2
+      ]
+    },
+    {
+      "name": "mower_egypt_73x47|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_73X47",
+      "size": [
+        73,
+        47
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -36.35,
+        -24.05
+      ]
+    },
+    {
+      "name": "mower_egypt_38x34|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_38X34",
+      "size": [
+        38,
+        34
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -18.95,
+        -16.8
+      ]
+    },
+    {
+      "name": "mower_egypt_45x45|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_45X45",
+      "size": [
+        45,
+        45
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -22.35,
+        -22.35
+      ]
+    },
+    {
+      "name": "mower_egypt_57x90_2|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_57X90_2",
+      "size": [
+        57,
+        90
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -28.9,
+        -45
+      ]
+    },
+    {
+      "name": "mower_egypt_16x11|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_16X11",
+      "size": [
+        16,
+        11
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -7.75,
+        -5.3
+      ]
+    },
+    {
+      "name": "mower_egypt_11x7|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_11X7",
+      "size": [
+        11,
+        7
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -5.2,
+        -3.3
+      ]
+    },
+    {
+      "name": "mower_egypt_45x45_2|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_45X45_2",
+      "size": [
+        45,
+        45
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -22.35,
+        -22.35
+      ]
+    },
+    {
+      "name": "mower_egypt_37x37|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_37X37",
+      "size": [
+        37,
+        37
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -19.1,
+        -18.1
+      ]
+    },
+    {
+      "name": "mower_egypt_22x22|IMAGE_MOWERS_MOWER_EGYPT_MOWER_EGYPT_22X22",
+      "size": [
+        22,
+        22
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        -11.8,
+        -10.8
+      ]
+    }
+  ],
+  "sprite": [
+    {
+      "name": "vacuum_backwheel_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 0,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_bag_2_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 1,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_bag_top_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 2,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_handle_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 3,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_base_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 4,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_mid_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 5,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_top_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 6,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_wheel_idle_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 7,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_bag_2_transition_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 8,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "_vacuum_main_pyramid",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 4,
+              "sprite": true,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            },
+            {
+              "index": 1,
+              "name": null,
+              "resource": 5,
+              "sprite": true,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            },
+            {
+              "index": 2,
+              "name": null,
+              "resource": 6,
+              "sprite": true,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                -1.6,
+                13.3
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            },
+            {
+              "index": 1,
+              "transform": [
+                -4.05,
+                -0.75
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            },
+            {
+              "index": 2,
+              "transform": [
+                -7.55,
+                -19.75
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_wheel_shine_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 9,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_wheel_rim_shine_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 10,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "_vacuum_wheel_transition",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        10
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 7,
+              "sprite": true,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                -0.2,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        },
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [],
+          "change": []
+        },
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [],
+          "change": []
+        },
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [],
+          "change": []
+        },
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [],
+          "change": []
+        },
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 1,
+              "name": null,
+              "resource": 10,
+              "sprite": true,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            },
+            {
+              "index": 2,
+              "name": null,
+              "resource": 11,
+              "sprite": true,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 1,
+              "transform": [
+                0.9984324097278344,
+                0.05597073525575547,
+                -0.05597073525575547,
+                0.9984324097278344,
+                -0.2,
+                -15.8
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0,
+              "rotate_raw": 56
+            },
+            {
+              "index": 2,
+              "transform": [
+                0.9616062271291891,
+                0.27443298625778634,
+                -0.27443298625778634,
+                0.9616062271291891,
+                0.7,
+                -3.6
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0,
+              "rotate_raw": 278
+            }
+          ]
+        },
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [],
+          "change": [
+            {
+              "index": 1,
+              "transform": [
+                0.9870452880859375,
+                -0.1572113037109375,
+                0.0748748779296875,
+                0.8105926513671875,
+                -3.5,
+                -15.55
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            },
+            {
+              "index": 2,
+              "transform": [
+                0.9243011474609375,
+                -0.0364990234375,
+                -0.01312255859375,
+                0.9377899169921875,
+                -1.15,
+                -3.8
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        },
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [],
+          "change": [
+            {
+              "index": 1,
+              "transform": [
+                0.9256591796875,
+                -0.379852294921875,
+                0.1680755615234375,
+                0.6844635009765625,
+                -7.35,
+                -14.65
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            },
+            {
+              "index": 2,
+              "transform": [
+                0.7962493896484375,
+                -0.2983245849609375,
+                0.2122955322265625,
+                0.8497467041015625,
+                -3,
+                -3.65
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        },
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [],
+          "change": [
+            {
+              "index": 1,
+              "transform": [
+                0.8291015625,
+                -0.559112548828125,
+                0.282440185546875,
+                0.68145751953125,
+                -10.15,
+                -12.7
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            },
+            {
+              "index": 2,
+              "transform": [
+                0.60528564453125,
+                -0.4869384765625,
+                0.3958282470703125,
+                0.7122039794921875,
+                -4.6,
+                -2.75
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        },
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [],
+          "change": [
+            {
+              "index": 1,
+              "transform": [
+                0.9256591796875,
+                -0.379852294921875,
+                0.1680755615234375,
+                0.6844635009765625,
+                -7.35,
+                -14.65
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            },
+            {
+              "index": 2,
+              "transform": [
+                0.7962493896484375,
+                -0.2983245849609375,
+                0.2122955322265625,
+                0.8497467041015625,
+                -3,
+                -3.65
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_wheel_edge_outer",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 11,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_wheel_innerEdge",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 12,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_wheel_spoke",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 13,
+              "sprite": false,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                0,
+                0
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vacuum_bag_2_run_anim",
+      "description": "",
+      "frame_rate": 30,
+      "work_area": [
+        0,
+        1
+      ],
+      "frame": [
+        {
+          "label": null,
+          "stop": false,
+          "command": [],
+          "remove": [],
+          "append": [
+            {
+              "index": 0,
+              "name": null,
+              "resource": 1,
+              "sprite": true,
+              "additive": false,
+              "preload_frames": 0,
+              "timescale": 1
+            }
+          ],
+          "change": [
+            {
+              "index": 0,
+              "transform": [
+                1,
+                0,
+                0.0214080810546875,
+                1,
+                0.1,
+                -0.05
+              ],
+              "color": null,
+              "src_rect": null,
+              "anim_frame_num": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "main_sprite": {
+    "name": "",
+    "description": "",
+    "frame_rate": 30,
+    "work_area": [
+      0,
+      29
+    ],
+    "frame": [
+      {
+        "label": "idle",
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [
+          {
+            "index": 0,
+            "name": null,
+            "resource": 0,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 3,
+            "name": null,
+            "resource": 1,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 6,
+            "name": null,
+            "resource": 2,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 10,
+            "name": null,
+            "resource": 3,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 14,
+            "name": null,
+            "resource": 4,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 17,
+            "name": null,
+            "resource": 5,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 20,
+            "name": null,
+            "resource": 6,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 24,
+            "name": null,
+            "resource": 7,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          }
+        ],
+        "change": [
+          {
+            "index": 0,
+            "transform": [
+              170.5,
+              198
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 3,
+            "transform": [
+              1,
+              0,
+              0.0242767333984375,
+              1,
+              142.5,
+              189.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 6,
+            "transform": [
+              134,
+              154.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 10,
+            "transform": [
+              145.5,
+              170.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 14,
+            "transform": [
+              200.2,
+              215.05
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 17,
+            "transform": [
+              197.75,
+              201
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 20,
+            "transform": [
+              194.25,
+              182
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 24,
+            "transform": [
+              162,
+              232
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 3,
+            "transform": [
+              1,
+              0,
+              0.0224151611328125,
+              0.9999847412109375,
+              142.45,
+              189.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 3,
+            "transform": [
+              1,
+              0,
+              0.0223846435546875,
+              0.9999847412109375,
+              142.45,
+              189.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 6,
+            "transform": [
+              133.95,
+              154.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 3,
+            "transform": [
+              1,
+              0,
+              0.0223236083984375,
+              0.999969482421875,
+              142.45,
+              189.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 6,
+            "transform": [
+              133.85,
+              154.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 3,
+            "transform": [
+              1,
+              0,
+              0.0242767333984375,
+              1,
+              142.5,
+              189.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 6,
+            "transform": [
+              134,
+              154.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 3,
+            "transform": [
+              1,
+              0,
+              0.0224151611328125,
+              0.9999847412109375,
+              142.45,
+              189.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 3,
+            "transform": [
+              1,
+              0,
+              0.0223846435546875,
+              0.9999847412109375,
+              142.45,
+              189.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 6,
+            "transform": [
+              133.95,
+              154.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 3,
+            "transform": [
+              1,
+              0,
+              0.0223236083984375,
+              0.999969482421875,
+              142.45,
+              189.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 6,
+            "transform": [
+              133.85,
+              154.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": true,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 3,
+            "transform": [
+              1,
+              0,
+              0.0242767333984375,
+              1,
+              142.5,
+              189.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 6,
+            "transform": [
+              134,
+              154.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": "transition",
+        "stop": false,
+        "command": [],
+        "remove": [
+          {
+            "index": 0
+          },
+          {
+            "index": 3
+          },
+          {
+            "index": 6
+          },
+          {
+            "index": 10
+          },
+          {
+            "index": 14
+          },
+          {
+            "index": 17
+          },
+          {
+            "index": 20
+          },
+          {
+            "index": 24
+          }
+        ],
+        "append": [
+          {
+            "index": 1,
+            "name": null,
+            "resource": 0,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 4,
+            "name": null,
+            "resource": 8,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 7,
+            "name": null,
+            "resource": 2,
+            "sprite": false,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 8,
+            "name": null,
+            "resource": 3,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 11,
+            "name": null,
+            "resource": 9,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 21,
+            "name": null,
+            "resource": 12,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          }
+        ],
+        "change": [
+          {
+            "index": 1,
+            "transform": [
+              169.4,
+              199.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 4,
+            "transform": [
+              142.95,
+              192.15
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              132.15,
+              157.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 8,
+            "transform": [
+              143.4,
+              173.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 11,
+            "transform": [
+              201.7,
+              202.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 21,
+            "transform": [
+              161.65,
+              231.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 4,
+            "transform": [
+              0.9860687255859375,
+              0,
+              0,
+              1,
+              142.95,
+              192.15
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 11,
+            "transform": [
+              201.1,
+              202.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [
+          {
+            "index": 11
+          },
+          {
+            "index": 21
+          }
+        ],
+        "append": [
+          {
+            "index": 12,
+            "name": null,
+            "resource": 4,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 15,
+            "name": null,
+            "resource": 5,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 18,
+            "name": null,
+            "resource": 6,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 22,
+            "name": null,
+            "resource": 13,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 25,
+            "name": null,
+            "resource": 14,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 27,
+            "name": null,
+            "resource": 15,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 29,
+            "name": null,
+            "resource": 7,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 31,
+            "name": null,
+            "resource": 10,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 33,
+            "name": null,
+            "resource": 11,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          }
+        ],
+        "change": [
+          {
+            "index": 1,
+            "transform": [
+              0.9999280008639958,
+              0.011999712002073594,
+              -0.011999712002073594,
+              0.9999280008639958,
+              169.3,
+              199.95
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 12
+          },
+          {
+            "index": 4,
+            "transform": [
+              1.02862548828125,
+              -0.0058746337890625,
+              -0.01214599609375,
+              1.010955810546875,
+              142.85,
+              191.95
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9999280008639958,
+              0.011999712002073594,
+              -0.011999712002073594,
+              0.9999280008639958,
+              132.6,
+              157
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 12
+          },
+          {
+            "index": 8,
+            "transform": [
+              0.9999280008639958,
+              0.011999712002073594,
+              -0.011999712002073594,
+              0.9999280008639958,
+              143.65,
+              173.4
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 12
+          },
+          {
+            "index": 12,
+            "transform": [
+              0.9999280008639958,
+              0.011999712002073594,
+              -0.011999712002073594,
+              0.9999280008639958,
+              197.45,
+              215.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 12
+          },
+          {
+            "index": 15,
+            "transform": [
+              0.9999280008639958,
+              0.011999712002073594,
+              -0.011999712002073594,
+              0.9999280008639958,
+              195.15,
+              201.75
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 12
+          },
+          {
+            "index": 18,
+            "transform": [
+              0.9999280008639958,
+              0.011999712002073594,
+              -0.011999712002073594,
+              0.9999280008639958,
+              191.9,
+              182.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 12
+          },
+          {
+            "index": 22,
+            "transform": [
+              0.9999280008639958,
+              0.011999712002073594,
+              -0.011999712002073594,
+              0.9999280008639958,
+              159.7,
+              232.3
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 12
+          },
+          {
+            "index": 25,
+            "transform": [
+              -0.9999207135855285,
+              -0.012592320779250115,
+              0.012592320779250115,
+              -0.9999207135855285,
+              158.2,
+              234.15
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -3129
+          },
+          {
+            "index": 27,
+            "transform": [
+              0.9999280008639958,
+              0.011999712002073594,
+              -0.011999712002073594,
+              0.9999280008639958,
+              159.2,
+              234.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 12
+          },
+          {
+            "index": 29,
+            "transform": [
+              0.9999280008639958,
+              0.011999712002073594,
+              -0.011999712002073594,
+              0.9999280008639958,
+              159.9,
+              232.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 12
+          },
+          {
+            "index": 31,
+            "transform": [
+              0.48162841796875,
+              -0.50927734375,
+              0.2933349609375,
+              0.5335540771484375,
+              146.85,
+              221.6
+            ],
+            "color": [
+              1,
+              1,
+              1,
+              0.5019607843137255
+            ],
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 33,
+            "transform": [
+              0.3426361083984375,
+              -0.5155181884765625,
+              0.414154052734375,
+              0.4796905517578125,
+              153.75,
+              230.9
+            ],
+            "color": [
+              1,
+              1,
+              1,
+              0.5019607843137255
+            ],
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 1,
+            "transform": [
+              0.9999995000000417,
+              -0.0009999998333333417,
+              0.0009999998333333417,
+              0.9999995000000417,
+              168.85,
+              199.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -1
+          },
+          {
+            "index": 4,
+            "transform": [
+              1.0565032958984375,
+              -0.0297393798828125,
+              0.0016021728515625,
+              1.016571044921875,
+              142.3,
+              192.15
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9999995000000417,
+              -0.0009999998333333417,
+              0.0009999998333333417,
+              0.9999995000000417,
+              131.55,
+              157.4
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -1
+          },
+          {
+            "index": 8,
+            "transform": [
+              0.9999995000000417,
+              -0.0009999998333333417,
+              0.0009999998333333417,
+              0.9999995000000417,
+              142.8,
+              173.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -1
+          },
+          {
+            "index": 12,
+            "transform": [
+              0.9999995000000417,
+              -0.0009999998333333417,
+              0.0009999998333333417,
+              0.9999995000000417,
+              197,
+              215.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -1
+          },
+          {
+            "index": 15,
+            "transform": [
+              0.9999995000000417,
+              -0.0009999998333333417,
+              0.0009999998333333417,
+              0.9999995000000417,
+              194.55,
+              201.45
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -1
+          },
+          {
+            "index": 18,
+            "transform": [
+              0.9999995000000417,
+              -0.0009999998333333417,
+              0.0009999998333333417,
+              0.9999995000000417,
+              191.05,
+              182.45
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -1
+          },
+          {
+            "index": 22,
+            "transform": [
+              0.9999995000000417,
+              -0.0009999998333333417,
+              0.0009999998333333417,
+              0.9999995000000417,
+              159.7,
+              232.3
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -1
+          },
+          {
+            "index": 25,
+            "transform": [
+              -0.7076761331705491,
+              -0.7065369703991287,
+              0.7065369703991287,
+              -0.7076761331705491,
+              158.45,
+              233.4
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -2357
+          },
+          {
+            "index": 27,
+            "transform": [
+              0.9999995000000417,
+              -0.0009999998333333417,
+              0.0009999998333333417,
+              0.9999995000000417,
+              159.25,
+              234.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -1
+          },
+          {
+            "index": 29,
+            "transform": [
+              0.9999995000000417,
+              -0.0009999998333333417,
+              0.0009999998333333417,
+              0.9999995000000417,
+              159.9,
+              232.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -1
+          },
+          {
+            "index": 31,
+            "transform": [
+              0.9984878812375985,
+              0.05497227502706773,
+              -0.05497227502706773,
+              0.9984878812375985,
+              159.5,
+              216.5
+            ],
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 55
+          },
+          {
+            "index": 33,
+            "transform": [
+              0.9618801792666346,
+              0.27347124297444314,
+              -0.27347124297444314,
+              0.9618801792666346,
+              160.4,
+              228.7
+            ],
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 277
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 1,
+            "transform": [
+              0.9990321561605888,
+              -0.043985804040905185,
+              0.043985804040905185,
+              0.9990321561605888,
+              167.5,
+              199.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -44
+          },
+          {
+            "index": 4,
+            "transform": [
+              1.0811767578125,
+              -0.0908355712890625,
+              0.046112060546875,
+              1.020904541015625,
+              140.65,
+              193.05
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9990321561605888,
+              -0.043985804040905185,
+              0.043985804040905185,
+              0.9990321561605888,
+              128.4,
+              158.8
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -44
+          },
+          {
+            "index": 8,
+            "transform": [
+              0.9990321561605888,
+              -0.043985804040905185,
+              0.043985804040905185,
+              0.9990321561605888,
+              140.35,
+              174.45
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -44
+          },
+          {
+            "index": 12,
+            "transform": [
+              0.9990321561605888,
+              -0.043985804040905185,
+              0.043985804040905185,
+              0.9990321561605888,
+              196.2,
+              214.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -44
+          },
+          {
+            "index": 15,
+            "transform": [
+              0.9990321561605888,
+              -0.043985804040905185,
+              0.043985804040905185,
+              0.9990321561605888,
+              193.1,
+              200.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -44
+          },
+          {
+            "index": 18,
+            "transform": [
+              0.9990321561605888,
+              -0.043985804040905185,
+              0.043985804040905185,
+              0.9990321561605888,
+              188.75,
+              181.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -44
+          },
+          {
+            "index": 22,
+            "transform": [
+              0.9990321561605888,
+              -0.043985804040905185,
+              0.043985804040905185,
+              0.9990321561605888,
+              159.75,
+              232.3
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -44
+          },
+          {
+            "index": 25,
+            "transform": [
+              -0.044189279208418364,
+              -0.9990231767096499,
+              0.9990231767096499,
+              -0.044189279208418364,
+              159.3,
+              233.05
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -1615
+          },
+          {
+            "index": 27,
+            "transform": [
+              0.9990321561605888,
+              -0.043985804040905185,
+              0.043985804040905185,
+              0.9990321561605888,
+              159.4,
+              234.25
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -44
+          },
+          {
+            "index": 29,
+            "transform": [
+              0.9990321561605888,
+              -0.043985804040905185,
+              0.043985804040905185,
+              0.9990321561605888,
+              159.95,
+              232.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -44
+          },
+          {
+            "index": 31,
+            "transform": [
+              0.97894287109375,
+              -0.2008819580078125,
+              0.1107940673828125,
+              0.8063507080078125,
+              155.55,
+              216.9
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 33,
+            "transform": [
+              0.9216461181640625,
+              -0.0775299072265625,
+              0.028564453125,
+              0.93731689453125,
+              158.45,
+              228.55
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 1,
+            "transform": [
+              0.9950041652780258,
+              -0.09983341664682815,
+              0.09983341664682815,
+              0.9950041652780258,
+              165.65,
+              199.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -100
+          },
+          {
+            "index": 4,
+            "transform": [
+              1.1007232666015625,
+              -0.1650543212890625,
+              0.1038818359375,
+              1.0220184326171875,
+              138.3,
+              194.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9950041652780258,
+              -0.09983341664682815,
+              0.09983341664682815,
+              0.9950041652780258,
+              124.3,
+              160.75
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -100
+          },
+          {
+            "index": 8,
+            "transform": [
+              0.9950041652780258,
+              -0.09983341664682815,
+              0.09983341664682815,
+              0.9950041652780258,
+              137.1,
+              175.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -100
+          },
+          {
+            "index": 12,
+            "transform": [
+              0.9950041652780258,
+              -0.09983341664682815,
+              0.09983341664682815,
+              0.9950041652780258,
+              194.85,
+              212.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -100
+          },
+          {
+            "index": 15,
+            "transform": [
+              0.9950041652780258,
+              -0.09983341664682815,
+              0.09983341664682815,
+              0.9950041652780258,
+              190.95,
+              198.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -100
+          },
+          {
+            "index": 18,
+            "transform": [
+              0.9950041652780258,
+              -0.09983341664682815,
+              0.09983341664682815,
+              0.9950041652780258,
+              185.6,
+              180.05
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -100
+          },
+          {
+            "index": 22,
+            "transform": [
+              0.9950041652780258,
+              -0.09983341664682815,
+              0.09983341664682815,
+              0.9950041652780258,
+              159.75,
+              232.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -100
+          },
+          {
+            "index": 25,
+            "transform": [
+              0.6332895014884152,
+              -0.7739149871300817,
+              0.7739149871300817,
+              0.6332895014884152,
+              160,
+              233.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -885
+          },
+          {
+            "index": 27,
+            "transform": [
+              0.9950041652780258,
+              -0.09983341664682815,
+              0.09983341664682815,
+              0.9950041652780258,
+              159.5,
+              234.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -100
+          },
+          {
+            "index": 29,
+            "transform": [
+              0.9950041652780258,
+              -0.09983341664682815,
+              0.09983341664682815,
+              0.9950041652780258,
+              159.95,
+              232.55
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -100
+          },
+          {
+            "index": 31,
+            "transform": [
+              0.88262939453125,
+              -0.470611572265625,
+              0.23577880859375,
+              0.6639556884765625,
+              151,
+              218.45
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 33,
+            "transform": [
+              0.7620849609375,
+              -0.3765411376953125,
+              0.29632568359375,
+              0.82391357421875,
+              156.4,
+              229
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 1,
+            "transform": [
+              0.9896499035251115,
+              -0.14350285172336283,
+              0.14350285172336283,
+              0.9896499035251115,
+              164.25,
+              199
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -144
+          },
+          {
+            "index": 4,
+            "transform": [
+              1.117645263671875,
+              -0.2313232421875,
+              0.1529693603515625,
+              1.021240234375,
+              136.75,
+              195.25
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9896499035251115,
+              -0.14350285172336283,
+              0.14350285172336283,
+              0.9896499035251115,
+              121.3,
+              162.45
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -144
+          },
+          {
+            "index": 8,
+            "transform": [
+              0.9896499035251115,
+              -0.14350285172336283,
+              0.14350285172336283,
+              0.9896499035251115,
+              134.7,
+              176.8
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -144
+          },
+          {
+            "index": 12,
+            "transform": [
+              0.9896499035251115,
+              -0.14350285172336283,
+              0.14350285172336283,
+              0.9896499035251115,
+              193.95,
+              211.05
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -144
+          },
+          {
+            "index": 15,
+            "transform": [
+              0.9896499035251115,
+              -0.14350285172336283,
+              0.14350285172336283,
+              0.9896499035251115,
+              189.55,
+              197.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -144
+          },
+          {
+            "index": 18,
+            "transform": [
+              0.9896499035251115,
+              -0.14350285172336283,
+              0.14350285172336283,
+              0.9896499035251115,
+              183.35,
+              179.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -144
+          },
+          {
+            "index": 22,
+            "transform": [
+              0.9896499035251115,
+              -0.14350285172336283,
+              0.14350285172336283,
+              0.9896499035251115,
+              159.85,
+              232.45
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -144
+          },
+          {
+            "index": 25,
+            "transform": [
+              0.9896499035251115,
+              -0.14350285172336283,
+              0.14350285172336283,
+              0.9896499035251115,
+              160.6,
+              234.05
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -144
+          },
+          {
+            "index": 27,
+            "transform": [
+              0.9896499035251115,
+              -0.14350285172336283,
+              0.14350285172336283,
+              0.9896499035251115,
+              159.65,
+              234.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -144
+          },
+          {
+            "index": 29,
+            "transform": [
+              0.9896499035251115,
+              -0.14350285172336283,
+              0.14350285172336283,
+              0.9896499035251115,
+              160.1,
+              232.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -144
+          },
+          {
+            "index": 31,
+            "transform": [
+              0.739532470703125,
+              -0.67242431640625,
+              0.37750244140625,
+              0.6333465576171875,
+              147.95,
+              221.3
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 33,
+            "transform": [
+              0.5285491943359375,
+              -0.5688018798828125,
+              0.49407958984375,
+              0.647430419921875,
+              154.9,
+              230.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": true,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 1,
+            "transform": [
+              0.9864183553463477,
+              -0.16425233099048098,
+              0.16425233099048098,
+              0.9864183553463477,
+              163.6,
+              198.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -165
+          },
+          {
+            "index": 4,
+            "transform": [
+              1.1132049560546875,
+              -0.2542724609375,
+              0.173919677734375,
+              1.0183868408203125,
+              136,
+              195.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9864183553463477,
+              -0.16425233099048098,
+              0.16425233099048098,
+              0.9864183553463477,
+              119.9,
+              163.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -165
+          },
+          {
+            "index": 8,
+            "transform": [
+              0.9864183553463477,
+              -0.16425233099048098,
+              0.16425233099048098,
+              0.9864183553463477,
+              133.65,
+              177.3
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -165
+          },
+          {
+            "index": 12,
+            "transform": [
+              0.9864183553463477,
+              -0.16425233099048098,
+              0.16425233099048098,
+              0.9864183553463477,
+              193.45,
+              210.45
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -165
+          },
+          {
+            "index": 15,
+            "transform": [
+              0.9864183553463477,
+              -0.16425233099048098,
+              0.16425233099048098,
+              0.9864183553463477,
+              188.75,
+              197
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -165
+          },
+          {
+            "index": 18,
+            "transform": [
+              0.9864183553463477,
+              -0.16425233099048098,
+              0.16425233099048098,
+              0.9864183553463477,
+              182.15,
+              178.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -165
+          },
+          {
+            "index": 22,
+            "transform": [
+              0.9864183553463477,
+              -0.16425233099048098,
+              0.16425233099048098,
+              0.9864183553463477,
+              159.85,
+              232.4
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -165
+          },
+          {
+            "index": 25,
+            "transform": [
+              0.9864183553463477,
+              -0.16425233099048098,
+              0.16425233099048098,
+              0.9864183553463477,
+              160.7,
+              234.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -165
+          },
+          {
+            "index": 27,
+            "transform": [
+              0.9864183553463477,
+              -0.16425233099048098,
+              0.16425233099048098,
+              0.9864183553463477,
+              159.7,
+              234.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -165
+          },
+          {
+            "index": 29,
+            "transform": [
+              0.9864183553463477,
+              -0.16425233099048098,
+              0.16425233099048098,
+              0.9864183553463477,
+              160.1,
+              232.55
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -165
+          },
+          {
+            "index": 31,
+            "transform": [
+              0.9941736665004669,
+              -0.10779017041000746,
+              0.10779017041000746,
+              0.9941736665004669,
+              157.05,
+              216.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -108
+          },
+          {
+            "index": 33,
+            "transform": [
+              0.9936222907491012,
+              0.1127596706562612,
+              -0.1127596706562612,
+              0.9936222907491012,
+              159.9,
+              228.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 113
+          }
+        ]
+      },
+      {
+        "label": "attack",
+        "stop": false,
+        "command": [],
+        "remove": [
+          {
+            "index": 1
+          },
+          {
+            "index": 4
+          },
+          {
+            "index": 8
+          },
+          {
+            "index": 12
+          },
+          {
+            "index": 15
+          },
+          {
+            "index": 18
+          },
+          {
+            "index": 22
+          },
+          {
+            "index": 25
+          },
+          {
+            "index": 27
+          },
+          {
+            "index": 29
+          },
+          {
+            "index": 31
+          },
+          {
+            "index": 33
+          }
+        ],
+        "append": [
+          {
+            "index": 2,
+            "name": null,
+            "resource": 0,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 5,
+            "name": null,
+            "resource": 16,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 9,
+            "name": null,
+            "resource": 3,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 13,
+            "name": null,
+            "resource": 4,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 16,
+            "name": null,
+            "resource": 5,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 19,
+            "name": null,
+            "resource": 6,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 23,
+            "name": null,
+            "resource": 13,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 26,
+            "name": null,
+            "resource": 14,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 28,
+            "name": null,
+            "resource": 15,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 30,
+            "name": null,
+            "resource": 7,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 32,
+            "name": null,
+            "resource": 10,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          },
+          {
+            "index": 34,
+            "name": null,
+            "resource": 11,
+            "sprite": true,
+            "additive": false,
+            "preload_frames": 0,
+            "timescale": 1
+          }
+        ],
+        "change": [
+          {
+            "index": 2,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              155.25,
+              192.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 5,
+            "transform": [
+              1.0932159423828125,
+              -0.4769287109375,
+              0.37713623046875,
+              1.0672149658203125,
+              122.2,
+              192.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              99.45,
+              163.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 9,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              116.6,
+              174.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 13,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              189.8,
+              198.75
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 16,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              181.9,
+              186.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 19,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              171.05,
+              170.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.8,
+              232.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              162.1,
+              233.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              161.2,
+              234.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              161.1,
+              232.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.9369494332599789,
+              -0.3494649617827292,
+              0.3494649617827292,
+              0.9369494332599789,
+              154.3,
+              217.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -357
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.9909013312045479,
+              -0.1345903110073483,
+              0.1345903110073483,
+              0.9909013312045479,
+              160,
+              228.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -135
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 5,
+            "transform": [
+              1.0859375,
+              -0.4527435302734375,
+              0.363677978515625,
+              1.061279296875,
+              122.15,
+              192.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9245284090510633,
+              -0.38111313393467555,
+              0.38111313393467555,
+              0.9245284090510633,
+              100.35,
+              163.05
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -391
+          },
+          {
+            "index": 9,
+            "transform": [
+              0.9194959563093155,
+              -0.39309946111743466,
+              0.39309946111743466,
+              0.9194959563093155,
+              116.9,
+              174.3
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -404
+          },
+          {
+            "index": 13,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              188.45,
+              200.15
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 16,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              180.55,
+              188.25
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 19,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              169.7,
+              172.25
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.45,
+              232.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              0.9319652640707048,
+              0.3625475783474792,
+              -0.3625475783474792,
+              0.9319652640707048,
+              161.75,
+              234.9
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 371
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.85,
+              234.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.75,
+              232.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.8403778076171875,
+              -0.541046142578125,
+              0.394683837890625,
+              0.7119598388671875,
+              151,
+              219.75
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.8314971923828125,
+              -0.405303955078125,
+              0.3653106689453125,
+              0.8638153076171875,
+              157.9,
+              229.55
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 5,
+            "transform": [
+              1.0577392578125,
+              -0.3935394287109375,
+              0.3410491943359375,
+              1.03839111328125,
+              121.95,
+              191.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9341237611646731,
+              -0.35694929447691137,
+              0.35694929447691137,
+              0.9341237611646731,
+              101.2,
+              162.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -365
+          },
+          {
+            "index": 9,
+            "transform": [
+              0.9222251025060648,
+              -0.38665341109018836,
+              0.38665341109018836,
+              0.9222251025060648,
+              117.15,
+              173.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -397
+          },
+          {
+            "index": 13,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              187.1,
+              201.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 16,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              179.2,
+              189.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 19,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              168.35,
+              173.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.15,
+              233.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              0.4030035373501593,
+              0.9151984204986691,
+              -0.9151984204986691,
+              0.4030035373501593,
+              160.85,
+              235.9
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 1156
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.55,
+              235.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.45,
+              233.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.6945953369140625,
+              -0.720184326171875,
+              0.42926025390625,
+              0.558990478515625,
+              147.55,
+              222.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.6089324951171875,
+              -0.5934906005859375,
+              0.5362396240234375,
+              0.6925048828125,
+              155.95,
+              230.95
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 5,
+            "transform": [
+              1.0103607177734375,
+              -0.3206329345703125,
+              0.314544677734375,
+              1.0035400390625,
+              121.55,
+              191.3
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9420858062800114,
+              -0.3353719332409032,
+              0.3353719332409032,
+              0.9420858062800114,
+              102.2,
+              161.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -342
+          },
+          {
+            "index": 9,
+            "transform": [
+              0.9260454613041876,
+              -0.3774119812590935,
+              0.3774119812590935,
+              0.9260454613041876,
+              117.6,
+              172.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -387
+          },
+          {
+            "index": 13,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              188,
+              200.55
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 16,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              180.1,
+              188.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 19,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              169.25,
+              172.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              159.75,
+              233.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              0.4030035373501593,
+              0.9151984204986691,
+              -0.9151984204986691,
+              0.4030035373501593,
+              160.45,
+              236.4
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 1156
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.15,
+              235.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.05,
+              233.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.6945953369140625,
+              -0.720184326171875,
+              0.42926025390625,
+              0.558990478515625,
+              147.15,
+              223.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.6089324951171875,
+              -0.5934906005859375,
+              0.5362396240234375,
+              0.6925048828125,
+              155.55,
+              231.45
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 5,
+            "transform": [
+              0.9656524658203125,
+              -0.2562713623046875,
+              0.2903900146484375,
+              0.9724884033203125,
+              121.3,
+              190.8
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9517215483530664,
+              -0.30696269219636757,
+              0.30696269219636757,
+              0.9517215483530664,
+              103.15,
+              160.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -312
+          },
+          {
+            "index": 9,
+            "transform": [
+              0.9326884948140962,
+              -0.3606829239670429,
+              0.3606829239670429,
+              0.9326884948140962,
+              118.05,
+              172.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -369
+          },
+          {
+            "index": 13,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              188.95,
+              199.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 16,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              181.05,
+              187.75
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 19,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              170.2,
+              171.75
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.25,
+              232.9
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              -0.36273738717880544,
+              0.9318914035136784,
+              -0.9318914035136784,
+              -0.36273738717880544,
+              160.2,
+              235.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 1942
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.75,
+              235.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.55,
+              233
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.5340728759765625,
+              -0.8454437255859375,
+              0.5327606201171875,
+              0.510223388671875,
+              145.85,
+              225.3
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.3582000732421875,
+              -0.6893157958984375,
+              0.64892578125,
+              0.4927520751953125,
+              154.95,
+              232.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 5,
+            "transform": [
+              0.9505767822265625,
+              -0.2201385498046875,
+              0.268585205078125,
+              0.9642791748046875,
+              121.45,
+              190.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9526381523045685,
+              -0.3041061505029745,
+              0.3041061505029745,
+              0.9526381523045685,
+              103.65,
+              160.15
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -309
+          },
+          {
+            "index": 9,
+            "transform": [
+              0.9383397937940146,
+              -0.3457143783278419,
+              0.3457143783278419,
+              0.9383397937940146,
+              118.7,
+              172.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -353
+          },
+          {
+            "index": 13,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              189.8,
+              198.75
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 16,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              181.9,
+              186.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 19,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              171.05,
+              170.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.8,
+              232.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              162.1,
+              233.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              161.2,
+              234.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              161.1,
+              232.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.9369494332599789,
+              -0.3494649617827292,
+              0.3494649617827292,
+              0.9369494332599789,
+              154.3,
+              217.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -357
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.9909013312045479,
+              -0.1345903110073483,
+              0.1345903110073483,
+              0.9909013312045479,
+              160,
+              228.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -135
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 5,
+            "transform": [
+              0.9677886962890625,
+              -0.2534942626953125,
+              0.2873077392578125,
+              0.97430419921875,
+              121.4,
+              190.8
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9447386065426066,
+              -0.32782459533710095,
+              0.32782459533710095,
+              0.9447386065426066,
+              102.7,
+              160.8
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -334
+          },
+          {
+            "index": 9,
+            "transform": [
+              0.9319652640707048,
+              -0.3625475783474792,
+              0.3625475783474792,
+              0.9319652640707048,
+              118.2,
+              172.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -371
+          },
+          {
+            "index": 13,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              188.45,
+              200.15
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 16,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              180.55,
+              188.25
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 19,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              169.7,
+              172.25
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.45,
+              232.55
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              0.9319652640707048,
+              0.3625475783474792,
+              -0.3625475783474792,
+              0.9319652640707048,
+              161.75,
+              234.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 371
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.85,
+              234.55
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.75,
+              232.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.8403778076171875,
+              -0.541046142578125,
+              0.394683837890625,
+              0.7119598388671875,
+              151,
+              219.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.8314971923828125,
+              -0.405303955078125,
+              0.3653106689453125,
+              0.8638153076171875,
+              157.9,
+              229.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 5,
+            "transform": [
+              1.0215911865234375,
+              -0.3257904052734375,
+              0.3132171630859375,
+              1.0117034912109375,
+              121.8,
+              191.3
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9372984296888399,
+              -0.3485278377731611,
+              0.3485278377731611,
+              0.9372984296888399,
+              101.85,
+              161.55
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -356
+          },
+          {
+            "index": 9,
+            "transform": [
+              0.9271735283481612,
+              -0.3746321506897417,
+              0.3746321506897417,
+              0.9271735283481612,
+              117.8,
+              172.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -384
+          },
+          {
+            "index": 13,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              187.1,
+              201.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 16,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              179.2,
+              189.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 19,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              168.35,
+              173.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.15,
+              233.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              0.4030035373501593,
+              0.9151984204986691,
+              -0.9151984204986691,
+              0.4030035373501593,
+              160.85,
+              235.9
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 1156
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.55,
+              235.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.45,
+              233.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.6945953369140625,
+              -0.720184326171875,
+              0.42926025390625,
+              0.558990478515625,
+              147.55,
+              222.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.6089324951171875,
+              -0.5934906005859375,
+              0.5362396240234375,
+              0.6925048828125,
+              155.95,
+              230.95
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 5,
+            "transform": [
+              1.0780181884765625,
+              -0.417449951171875,
+              0.345977783203125,
+              1.05419921875,
+              122.3,
+              191.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9279209378035927,
+              -0.3727770556052249,
+              0.3727770556052249,
+              0.9279209378035927,
+              100.85,
+              162.4
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -382
+          },
+          {
+            "index": 9,
+            "transform": [
+              0.9245284090510633,
+              -0.38111313393467555,
+              0.38111313393467555,
+              0.9245284090510633,
+              117.35,
+              173.75
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -391
+          },
+          {
+            "index": 13,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              188,
+              200.55
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 16,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              180.1,
+              188.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 19,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              169.25,
+              172.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              159.75,
+              233.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              0.4030035373501593,
+              0.9151984204986691,
+              -0.9151984204986691,
+              0.4030035373501593,
+              160.45,
+              236.4
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 1156
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.15,
+              235.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.05,
+              233.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.6945953369140625,
+              -0.720184326171875,
+              0.42926025390625,
+              0.558990478515625,
+              147.15,
+              223.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.6089324951171875,
+              -0.5934906005859375,
+              0.5362396240234375,
+              0.6925048828125,
+              155.55,
+              231.45
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 5,
+            "transform": [
+              1.0976715087890625,
+              -0.4664459228515625,
+              0.366912841796875,
+              1.07073974609375,
+              122.4,
+              192.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9194959563093155,
+              -0.39309946111743466,
+              0.39309946111743466,
+              0.9194959563093155,
+              99.95,
+              163.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -404
+          },
+          {
+            "index": 9,
+            "transform": [
+              0.9194959563093155,
+              -0.39309946111743466,
+              0.39309946111743466,
+              0.9194959563093155,
+              117,
+              174.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -404
+          },
+          {
+            "index": 13,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              188.95,
+              199.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 16,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              181.05,
+              187.75
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 19,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              170.2,
+              171.75
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.1,
+              233.15
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              -0.36273738717880544,
+              0.9318914035136784,
+              -0.9318914035136784,
+              -0.36273738717880544,
+              160.05,
+              236.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 1942
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.6,
+              235.35
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.4,
+              233.25
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.5340728759765625,
+              -0.8454437255859375,
+              0.5327606201171875,
+              0.510223388671875,
+              145.7,
+              225.55
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.3582000732421875,
+              -0.6893157958984375,
+              0.64892578125,
+              0.4927520751953125,
+              154.8,
+              232.45
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": false,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 5,
+            "transform": [
+              1.0932159423828125,
+              -0.4769287109375,
+              0.37713623046875,
+              1.0672149658203125,
+              122.2,
+              192.5
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 7,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              99.45,
+              163.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 9,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              116.6,
+              174.65
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 13,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              189.8,
+              198.75
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 16,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              181.9,
+              186.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 19,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              171.05,
+              170.85
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.45,
+              232.6
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              -0.9152804825377369,
+              0.4028171275969872,
+              -0.4028171275969872,
+              -0.9152804825377369,
+              159.85,
+              234.9
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": 2727
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.95,
+              234.8
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.75,
+              232.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.2278289794921875,
+              -0.6628875732421875,
+              0.4877471923828125,
+              0.36444091796875,
+              144.3,
+              228.1
+            ],
+            "color": [
+              1,
+              1,
+              1,
+              0.5019607843137255
+            ],
+            "src_rect": null,
+            "anim_frame_num": 0
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.098724365234375,
+              -0.6110687255859375,
+              0.5754547119140625,
+              0.2654266357421875,
+              154.45,
+              233.75
+            ],
+            "color": [
+              1,
+              1,
+              1,
+              0.5019607843137255
+            ],
+            "src_rect": null,
+            "anim_frame_num": 0
+          }
+        ]
+      },
+      {
+        "label": null,
+        "stop": true,
+        "command": [],
+        "remove": [],
+        "append": [],
+        "change": [
+          {
+            "index": 23,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              160.8,
+              232.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 26,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              162.1,
+              233.7
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 28,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              161.2,
+              234.1
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 30,
+            "transform": [
+              0.9155190527996969,
+              -0.402274612622703,
+              0.402274612622703,
+              0.9155190527996969,
+              161.1,
+              232.2
+            ],
+            "color": null,
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -414
+          },
+          {
+            "index": 32,
+            "transform": [
+              0.9369494332599789,
+              -0.3494649617827292,
+              0.3494649617827292,
+              0.9369494332599789,
+              154.3,
+              217.65
+            ],
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -357
+          },
+          {
+            "index": 34,
+            "transform": [
+              0.9909013312045479,
+              -0.1345903110073483,
+              0.1345903110073483,
+              0.9909013312045479,
+              160,
+              228.5
+            ],
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "src_rect": null,
+            "anim_frame_num": 0,
+            "rotate_raw": -135
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,430 @@
+[gd_resource type="Animation" format=3 uid="uid://bplaru6v7tdbm"]
+
+[ext_resource type="Texture2D" uid="uid://qf6b8oheiy1o" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_146x146.png" id="Texture00"]
+[ext_resource type="Texture2D" uid="uid://bkwa0xxgi2ut3" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_1x1.png" id="Texture01"]
+[ext_resource type="Texture2D" uid="uid://detlxu672376k" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_79x79.png" id="Texture02"]
+
+[resource]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Point/anim/plantfood_nucleus_bubble:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02"), ExtResource("Texture02")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Point/anim/plantfood_nucleus_bubble:transform")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Transform2D(0.78125, 0, 0, 0.78125, 187, 187.95), Transform2D(0.8227825, 0, 0, 0.8227825, 184.83548, 185.38814), Transform2D(0.86125135, 0, 0, 0.86125135, 182.91998, 182.9751), Transform2D(0.8966327, 0, 0, 0.8966327, 181.20387, 180.81126), Transform2D(0.9289384, 0, 0, 0.9289384, 179.53699, 178.79643), Transform2D(0.9581685, 0, 0, 0.9581685, 178.0693, 176.93063), Transform2D(0.984323, 0, 0, 0.984323, 176.75082, 175.36383), Transform2D(1.007402, 0, 0, 1.007402, 175.58157, 173.94604), Transform2D(1.0273933, 0, 0, 1.0273933, 174.5617, 172.67746), Transform2D(1.0443211, 0, 0, 1.0443211, 173.74086, 171.6077), Transform2D(1.0581613, 0, 0, 1.0581613, 172.96942, 170.78714), Transform2D(1.0689378, 0, 0, 1.0689378, 172.497, 170.1154), Transform2D(1.0766268, 0, 0, 1.0766268, 172.07397, 169.64287), Transform2D(1.0812402, 0, 0, 1.0812402, 171.85016, 169.36935), Transform2D(1.082778, 0, 0, 1.082778, 171.82555, 169.29485), Transform2D(1.0814428, 0, 0, 1.0814428, 171.89691, 169.36612), Transform2D(1.0774255, 0, 0, 1.0774255, 172.1612, 169.63014), Transform2D(1.070714, 0, 0, 1.070714, 172.46858, 170.03711), Transform2D(1.0613322, 0, 0, 1.0613322, 172.91869, 170.63661), Transform2D(1.0492682, 0, 0, 1.0492682, 173.5117, 171.37886), Transform2D(1.034534, 0, 0, 1.034534, 174.29745, 172.31366), Transform2D(1.0171175, 0, 0, 1.0171175, 175.17612, 173.34122), Transform2D(0.9970188, 0, 0, 0.9970188, 176.1477, 174.61151), Transform2D(0.974226, 0, 0, 0.974226, 177.31238, 176.02473), Transform2D(0.9487748, 0, 0, 0.9487748, 178.6196, 177.58032), Transform2D(0.9206176, 0, 0, 0.9206176, 180.02011, 179.32904), Transform2D(0.889802, 0, 0, 0.889802, 181.61317, 181.27011), Transform2D(0.85629225, 0, 0, 0.85629225, 183.24933, 183.35413), Transform2D(0.8201122, 0, 0, 0.8201122, 185.0782, 185.58069), Transform2D(0.78125, 0, 0, 0.78125, 187, 187.95), Transform2D(0.8201122, 0, 0, 0.8201122, 184.8782, 186.88069), Transform2D(0.85629225, 0, 0, 0.85629225, 182.94933, 185.90413), Transform2D(0.889802, 0, 0, 0.889802, 181.16316, 185.02011), Transform2D(0.9206176, 0, 0, 0.9206176, 179.47012, 184.12904), Transform2D(0.9487629, 0, 0, 0.9487629, 178.01979, 183.43051), Transform2D(0.974226, 0, 0, 0.974226, 176.66238, 182.67473), Transform2D(0.9970069, 0, 0, 0.9970069, 175.39789, 182.1117), Transform2D(1.0171175, 0, 0, 1.0171175, 174.27612, 181.54121), Transform2D(1.034534, 0, 0, 1.034534, 173.39746, 181.01367), Transform2D(1.0492682, 0, 0, 1.0492682, 172.61171, 180.67886), Transform2D(1.0613322, 0, 0, 1.0613322, 171.91869, 180.33661), Transform2D(1.070714, 0, 0, 1.070714, 171.41858, 180.0871), Transform2D(1.0774136, 0, 0, 1.0774136, 171.06139, 179.88034), Transform2D(1.0814428, 0, 0, 1.0814428, 170.84691, 179.76613), Transform2D(1.082778, 0, 0, 1.082778, 170.82555, 179.79485), Transform2D(1.0814428, 0, 0, 1.0814428, 170.84691, 179.81613), Transform2D(1.0774255, 0, 0, 1.0774255, 171.11119, 179.93015), Transform2D(1.070714, 0, 0, 1.070714, 171.41858, 180.0871), Transform2D(1.0613322, 0, 0, 1.0613322, 171.91869, 180.33661), Transform2D(1.0492682, 0, 0, 1.0492682, 172.61171, 180.67886), Transform2D(1.034534, 0, 0, 1.034534, 173.39746, 181.06366), Transform2D(1.0171175, 0, 0, 1.0171175, 174.32613, 181.49121), Transform2D(0.9970188, 0, 0, 0.9970188, 175.3977, 182.11151), Transform2D(0.974226, 0, 0, 0.974226, 176.66238, 182.72473), Transform2D(0.9487748, 0, 0, 0.9487748, 178.0696, 183.43033), Transform2D(0.9206176, 0, 0, 0.9206176, 179.52011, 184.17903), Transform2D(0.889802, 0, 0, 0.889802, 181.21317, 185.02011), Transform2D(0.85629225, 0, 0, 0.85629225, 182.99933, 185.95413), Transform2D(0.8201122, 0, 0, 0.8201122, 184.9282, 186.9307), Transform2D(0.78125, 0, 0, 0.78125, 187, 187.95)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Point/anim/plantfood_nucleus_bubble:modulate")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Point/anim/plantfood_nucleus_bubble:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Point/anim/plantfood_nucleus_bubble:z_index")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Point/anim/plantfood_trail_146x146:texture")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00")]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Point/anim/plantfood_trail_146x146:transform")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Transform2D(1.0716273, 0, 0, 0.26891974, 126.26842, 202.0419), Transform2D(1.0474072, 0.055992115, -0.22312437, 0.26284218, 149.37357, 196.6843), Transform2D(0.97727907, 0.10953071, -0.43647966, 0.24523984, 175.72366, 192.6969), Transform2D(0.8643382, 0.15826355, -0.63065696, 0.21690051, 204.40334, 190.23793), Transform2D(0.7108804, 0.20064874, -0.7995674, 0.17838694, 234.40057, 189.34384), Transform2D(0.52834046, 0.2335237, -0.9305946, 0.13258033, 263.52026, 190.0251), Transform2D(0.3226384, 0.25617942, -1.0208348, 0.08096629, 291.134, 192.35281), Transform2D(0.102834165, 0.26759169, -1.0663488, 0.02580702, 315.85806, 196.0309), Transform2D(-0.12150571, 0.26708522, -1.064323, -0.030488973, 336.53168, 200.94485), Transform2D(-0.3405446, 0.25469378, -1.0149486, -0.085456915, 352.2959, 207.0017), Transform2D(-0.5446485, 0.23114896, -0.9211069, -0.13667704, 362.5494, 213.68414), Transform2D(-0.72743607, 0.19686715, -0.78450865, -0.18255118, 366.9184, 221.01721), Transform2D(-0.87531155, 0.1544257, -0.6153618, -0.21965791, 364.97678, 228.27768), Transform2D(-0.9848535, 0.10519765, -0.41921493, -0.24714188, 356.85367, 235.33258), Transform2D(-1.0512224, 0.051366437, -0.20467791, -0.26379883, 343.08948, 241.85587), Transform2D(-1.0714021, -0.004726973, 0.018840361, -0.26886344, 324.07205, 247.58191), Transform2D(-1.0432767, -0.06059529, 0.24146952, -0.26180676, 300.74, 252.19849), Transform2D(-0.969412, -0.11381875, 0.4535643, -0.24327028, 274.09775, 255.5394), Transform2D(-0.8530722, -0.16205637, 0.64578325, -0.2140756, 245.41444, 257.49808), Transform2D(-0.69667697, -0.20376629, 0.8119814, -0.17483047, 215.30884, 257.88983), Transform2D(-0.51187485, -0.23584217, 0.9398009, -0.12844986, 186.17435, 256.80746), Transform2D(-0.30466464, -0.257575, 1.0263946, -0.07645316, 158.89017, 254.28116), Transform2D(-0.08058363, -0.26808688, 1.0683296, -0.02022469, 134.09013, 250.32977), Transform2D(0.14021102, -0.2664887, 1.0619482, 0.03518218, 114.060555, 245.45828), Transform2D(0.35834953, -0.25314063, 1.0087584, 0.08992503, 98.72183, 239.47421), Transform2D(0.56073153, -0.22870669, 0.91138285, 0.14071748, 88.913925, 232.9746), Transform2D(0.74112177, -0.19362581, 0.77161074, 0.18598387, 85.15228, 225.9844), Transform2D(0.88603723, -0.15053158, 0.5998416, 0.2223478, 87.70167, 219.17729), Transform2D(0.992124, -0.10083083, 0.40181518, 0.24896514, 96.273285, 212.63705), Transform2D(1.0547227, -0.046718247, 0.18615268, 0.2646767, 110.5197, 206.78848), Transform2D(1.0708394, 0.009442691, -0.0376132, 0.26871714, 129.89755, 201.84802), Transform2D(1.0388085, 0.0651872, -0.2597809, 0.2606813, 153.50778, 197.9725), Transform2D(0.9612411, 0.11808428, -0.47055888, 0.24122192, 180.33882, 195.4281), Transform2D(0.83936405, 0.16649073, -0.66347563, 0.21063165, 209.70415, 194.26505), Transform2D(0.68225974, 0.2068163, -0.8241477, 0.17120644, 239.28049, 194.68153), Transform2D(0.4952967, 0.2380706, -0.9486809, 0.124296874, 268.3231, 196.56416), Transform2D(0.2865671, 0.2588918, -1.0316617, 0.07191751, 295.42938, 199.88863), Transform2D(0.06177703, 0.2684245, -1.0696352, 0.015497717, 319.90836, 204.53357), Transform2D(-0.15886004, 0.26581344, -1.0592695, -0.039864138, 339.4838, 210.24109), Transform2D(-0.37599692, 0.2515087, -1.0022645, -0.094348125, 354.44324, 216.90112), Transform2D(-0.5766907, 0.22618563, -0.9013211, -0.1447129, 363.75555, 224.16792), Transform2D(-0.75461614, 0.19031693, -0.758409, -0.18937153, 367.0086, 231.81482), Transform2D(-0.8965041, 0.14659242, -0.5841525, -0.22497013, 364.00397, 239.26689), Transform2D(-0.9990907, 0.09643024, -0.38428035, -0.2507209, 354.9334, 246.44206), Transform2D(-1.0584368, 0.041203447, -0.16417226, -0.26561084, 339.9505, 253.00153), Transform2D(-1.069939, -0.014158409, 0.05643105, -0.26849204, 320.51862, 258.4191), Transform2D(-1.034014, -0.06976786, 0.27801353, -0.25947705, 296.48526, 262.65314), Transform2D(-0.95276636, -0.12230479, 0.4873959, -0.23909478, 269.4192, 265.5498), Transform2D(-0.82755786, -0.17017102, 0.6781067, -0.20767167, 240.01196, 266.91177), Transform2D(-0.66767365, -0.2097988, 0.83601016, -0.16754867, 210.38521, 266.69333), Transform2D(-0.47851595, -0.2402315, 0.95729077, -0.12007636, 181.48196, 264.8592), Transform2D(-0.2683795, -0.2601298, 1.0365801, -0.06734811, 154.56071, 261.4874), Transform2D(-0.042970434, -0.26866087, 1.0706143, -0.010782, 130.3553, 256.6997), Transform2D(0.17741904, -0.26505935, 1.0562533, 0.04452358, 111.137764, 250.80743), Transform2D(0.3935655, -0.249798, 0.9954442, 0.098759964, 96.70674, 243.97102), Transform2D(0.595396, -0.22310185, 0.88904226, 0.14941736, 87.855286, 236.24223), Transform2D(0.7678629, -0.18695177, 0.7449821, 0.19269167, 85.148094, 228.38638), Transform2D(0.90665585, -0.14261952, 0.5683172, 0.22752495, 88.65754, 220.44017), Transform2D(1.005731, -0.0920184, 0.36668926, 0.25238657, 98.27413, 212.78175), Transform2D(1.0612729, -0.03728681, 0.14857325, 0.2663199, 113.42448, 205.72633)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Point/anim/plantfood_trail_146x146:modulate")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Point/anim/plantfood_trail_146x146:visible")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Point/anim/plantfood_trail_146x146:z_index")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Point/anim/plantfood_trail_146x146_2:texture")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00")]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Point/anim/plantfood_trail_146x146_2:transform")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Transform2D(0.28315693, 0.044748675, -0.51083946, 0.936357, 247.32341, 135.73726), Transform2D(0.17054242, 0.2387909, -0.5585818, 0.90644205, 262.34125, 119.77911), Transform2D(0.05029724, 0.42226496, -0.5814964, 0.8362015, 275.61905, 108.66503), Transform2D(-0.07215386, 0.5872363, -0.5789304, 0.72932684, 286.7807, 102.7029), Transform2D(-0.1932544, 0.728404, -0.55035466, 0.5880917, 295.42407, 102.05542), Transform2D(-0.30394435, 0.8352223, -0.4979078, 0.42306405, 300.84164, 107.02173), Transform2D(-0.40135375, 0.9054741, -0.42363805, 0.23945493, 303.0028, 117.19043), Transform2D(-0.48114955, 0.9360306, -0.3307868, 0.045345172, 301.76694, 131.9772), Transform2D(-0.53982025, 0.9254512, -0.22341698, -0.1507454, 297.25458, 150.96861), Transform2D(-0.5741246, 0.8731619, -0.10598548, -0.3400269, 289.51093, 173.2089), Transform2D(-0.5832972, 0.7825841, 0.016127981, -0.5144184, 278.9577, 197.61996), Transform2D(-0.5668878, 0.65771323, 0.13752113, -0.66627806, 266.17926, 223.21875), Transform2D(-0.5248065, 0.5014305, 0.25460374, -0.7905862, 251.30585, 249.2112), Transform2D(-0.46018204, 0.32535076, 0.35867593, -0.87809145, 235.57764, 273.72073), Transform2D(-0.37540042, 0.13503385, 0.44701403, -0.92708313, 219.48483, 295.87683), Transform2D(-0.2724537, -0.06427557, 0.5166694, -0.9352653, 203.41129, 315.2488), Transform2D(-0.16067205, -0.25468254, 0.56146306, -0.90204144, 188.8342, 330.04852), Transform2D(-0.040032957, -0.43690732, 0.582273, -0.8286045, 175.62004, 340.29718), Transform2D(0.08231685, -0.59994286, 0.57756853, -0.7188825, 164.69177, 345.43127), Transform2D(0.20289968, -0.73863447, 0.54687697, -0.575205, 156.29639, 345.14572), Transform2D(0.31268924, -0.8425716, 0.49248302, -0.4082754, 151.13478, 339.45142), Transform2D(0.40875933, -0.90959334, 0.41652507, -0.223462, 149.28629, 328.76767), Transform2D(0.48693445, -0.9367284, 0.3222895, -0.028857043, 150.784, 313.48514), Transform2D(0.54361314, -0.92262626, 0.21390676, 0.16694091, 155.60822, 294.32352), Transform2D(0.57588035, -0.8670056, 0.09585625, 0.35532203, 163.55072, 272.04276), Transform2D(0.58290327, -0.7733777, -0.026403518, 0.5281154, 174.33936, 247.72766), Transform2D(0.5638828, -0.6436336, -0.14934982, 0.67988497, 187.52278, 221.95087), Transform2D(0.5202371, -0.48740715, -0.26382133, 0.79930854, 202.30725, 196.8923), Transform2D(0.45382315, -0.30987558, -0.36672303, 0.88369626, 218.05849, 173.09474), Transform2D(0.36747712, -0.11871454, -0.4535868, 0.92936784, 234.15465, 151.6808), Transform2D(0.2633374, 0.08072994, -0.5214076, 0.9340498, 250.10431, 133.38405), Transform2D(0.15075666, 0.27048412, -0.5641754, 0.897382, 264.63574, 119.6868), Transform2D(0.029813692, 0.45138088, -0.58285826, 0.8207713, 277.63205, 110.4557), Transform2D(-0.09247985, 0.6125031, -0.57600415, 0.708168, 288.42822, 106.45003), Transform2D(-0.21251118, 0.7486624, -0.54320794, 0.56208205, 296.57477, 107.86945), Transform2D(-0.3213216, 0.84966207, -0.4869007, 0.39337417, 301.4287, 114.58928), Transform2D(-0.41605237, 0.91343117, -0.4092658, 0.20741281, 303.01495, 126.38677), Transform2D(-0.49356347, 0.9371899, -0.312104, 0.009352653, 301.18365, 142.92355), Transform2D(-0.5472596, 0.91947496, -0.20429526, -0.18312517, 296.1698, 162.69608), Transform2D(-0.57744473, 0.8605566, -0.08570451, -0.37051588, 287.8797, 186.0127), Transform2D(-0.582318, 0.7639238, 0.036656547, -0.54164356, 276.9073, 211.12764), Transform2D(-0.56117046, 0.63156855, 0.15923145, -0.69108343, 263.55853, 237.5149), Transform2D(-0.5155326, 0.47329375, 0.2729264, -0.80776083, 248.7288, 263.2975), Transform2D(-0.44729543, 0.2942653, 0.3746801, -0.8890535, 232.85245, 287.58557), Transform2D(-0.35946375, 0.102338955, 0.4599907, -0.9313487, 216.80879, 309.40234), Transform2D(-0.2541423, -0.09713929, 0.5259883, -0.9325304, 200.83301, 328.0701), Transform2D(-0.14083003, -0.28618443, 0.56670773, -0.89244115, 186.45058, 341.86362), Transform2D(-0.019538155, -0.46574187, 0.5832634, -0.81265664, 173.67046, 351.02676), Transform2D(0.10449986, -0.627168, 0.57393324, -0.6951914, 163.0015, 354.9628), Transform2D(0.22204392, -0.75844276, 0.5393813, -0.54880154, 155.21288, 353.40027), Transform2D(0.3298414, -0.8564599, 0.48120582, -0.3783829, 150.56615, 346.4058), Transform2D(0.42319912, -0.9169652, 0.40191647, -0.19135235, 149.29257, 334.29706), Transform2D(0.49836922, -0.93769634, 0.3049235, 0.004513133, 151.35474, 317.62927), Transform2D(0.5358361, -0.92801726, 0.23288219, 0.13447112, 154.54144, 304.28253), Transform2D(0.57221127, -0.8790481, 0.11604718, 0.32465297, 162.08583, 281.5823), Transform2D(0.583511, -0.7915428, -0.005874952, 0.5006202, 172.35275, 256.52695), Transform2D(0.56924003, -0.6693731, -0.12751572, 0.6545957, 185.01083, 230.29996), Transform2D(0.5292184, -0.5152738, -0.24531862, 0.7816162, 199.68442, 203.53783), Transform2D(0.46641713, -0.34075844, -0.35049376, 0.8721827, 215.3358, 178.37256), Transform2D(0.38316616, -0.15129688, -0.44032875, 0.9245171, 231.47736, 155.12392)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Point/anim/plantfood_trail_146x146_2:modulate")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Point/anim/plantfood_trail_146x146_2:visible")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Point/anim/plantfood_trail_146x146_2:z_index")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Point/anim/plantfood_trail_146x146_3:texture")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00"), ExtResource("Texture00")]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Point/anim/plantfood_trail_146x146_3:transform")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Transform2D(-0.5701067, -0.8846642, 0.12610888, -0.30915526, 267.5738, 338.07907), Transform2D(-0.5316269, -0.93017817, 0.24225734, -0.1181293, 253.11916, 323.81372), Transform2D(-0.4691858, -0.9337572, 0.34746626, 0.078197636, 237.5299, 305.19043), Transform2D(-0.3861599, -0.8964141, 0.4374588, 0.2711369, 221.44087, 283.17026), Transform2D(-0.2862182, -0.8197809, 0.5082959, 0.4521912, 205.53517, 258.68018), Transform2D(-0.17190424, -0.70520806, 0.5574001, 0.6157332, 190.30342, 232.22989), Transform2D(-0.051704075, -0.5612042, 0.58115876, 0.74963033, 176.89586, 205.93755), Transform2D(0.07071326, -0.39263135, 0.57943684, 0.8506187, 165.65407, 180.50558), Transform2D(0.19187008, -0.20383382, 0.551694, 0.9150519, 156.92758, 156.58138), Transform2D(0.30088305, -0.011828686, 0.5005301, 0.9372236, 151.52467, 136.3106), Transform2D(0.39840502, 0.18374418, 0.4265305, 0.91852957, 149.29927, 119.57788), Transform2D(0.47843716, 0.3712249, 0.33385932, 0.8596112, 150.51965, 107.44331), Transform2D(0.53826714, 0.5449862, 0.22476755, 0.7612002, 155.10297, 100.28909), Transform2D(0.57339305, 0.6920288, 0.10739232, 0.6306457, 162.76396, 98.72547), Transform2D(0.5834097, 0.8087513, -0.014687379, 0.47246093, 173.23448, 102.518524), Transform2D(0.56783324, 0.89002144, -0.13613681, 0.293545, 186.03403, 111.6025), Transform2D(0.5272713, 0.93205774, -0.25151998, 0.101798736, 200.53766, 125.72409), Transform2D(0.4629732, 0.93219274, -0.35563716, -0.09461824, 216.1554, 144.0289), Transform2D(0.3783829, 0.891462, -0.44417787, -0.28688222, 232.29861, 165.85002), Transform2D(0.275515, 0.8101356, -0.51415956, -0.46924207, 248.43138, 190.66335), Transform2D(0.16204512, 0.694246, -0.5603601, -0.6280796, 263.27365, 216.48756), Transform2D(0.04149607, 0.5479574, -0.5820029, -0.7593994, 276.51544, 242.669), Transform2D(-0.08091001, 0.3776176, -0.57813126, -0.8574503, 287.5768, 267.9074), Transform2D(-0.20154911, 0.1877171, -0.5482613, -0.91854084, 296.00488, 291.69827), Transform2D(-0.30962795, -0.00464819, -0.49513912, -0.93724614, 301.10013, 311.75345), Transform2D(-0.4058106, -0.1998384, -0.41944003, -0.9151307, 303.06244, 328.3946), Transform2D(-0.48423332, -0.38630623, -0.32536203, -0.8529034, 301.57983, 340.5183), Transform2D(-0.54213876, -0.558323, -0.21522357, -0.7514761, 296.73593, 347.64536), Transform2D(-0.575205, -0.7030584, -0.09726309, -0.6183556, 288.87653, 349.27762), Transform2D(-0.58307207, -0.81697845, 0.024962919, -0.45814493, 278.17053, 345.65488), Transform2D(-0.5649183, -0.89599764, 0.14792047, -0.274986, 265.01895, 336.57922), Transform2D(-0.5227244, -0.9336334, 0.2607263, -0.08538938, 250.6505, 323.07385), Transform2D(-0.45661432, -0.93033576, 0.36371803, 0.111005075, 234.85722, 304.99213), Transform2D(-0.37048212, -0.8862398, 0.45076185, 0.30252624, 218.71231, 283.47342), Transform2D(-0.26643243, -0.8017396, 0.51890904, 0.48338923, 202.70386, 259.3477), Transform2D(-0.1521635, -0.6831038, 0.5631175, 0.6402009, 187.90598, 234.04668), Transform2D(-0.031231783, -0.53450805, 0.58266693, 0.7689659, 174.82784, 208.62444), Transform2D(0.09106175, -0.36248, 0.5766344, 0.86400056, 164.00108, 184.08546), Transform2D(0.21117188, -0.17155534, 0.54467106, 0.9217484, 155.82062, 161.23088), Transform2D(0.31824905, 0.021091303, 0.48959056, 0.93696475, 150.93552, 142.09508), Transform2D(0.4131149, 0.2159101, 0.41221452, 0.91142786, 149.33461, 126.5451), Transform2D(0.4909186, 0.40405488, 0.31514275, 0.8446087, 151.15169, 115.42985), Transform2D(0.5458415, 0.57147974, 0.20563456, 0.74150443, 156.18314, 109.436104), Transform2D(0.5768595, 0.7138404, 0.08713386, 0.6059304, 164.33888, 108.93353), Transform2D(0.5825656, 0.82494676, -0.035215948, 0.44375017, 175.22989, 113.73429), Transform2D(0.5629487, 0.9004208, -0.15633899, 0.26184052, 188.31766, 123.64539), Transform2D(0.5358361, 0.92801726, -0.23288219, 0.13447112, 197.9753, 132.80853), Transform2D(0.47524083, 0.93505144, -0.3391828, -0.061788283, 213.53648, 150.35072), Transform2D(0.39380184, 0.9010735, -0.4306272, -0.2553578, 229.62048, 171.4191), Transform2D(0.29514316, 0.82763666, -0.50317496, -0.43767264, 245.59209, 195.08714), Transform2D(0.18169582, 0.715945, -0.55428255, -0.60320675, 260.91617, 220.60434), Transform2D(0.061945852, 0.5743159, -0.58013463, -0.7395799, 274.43488, 246.15045), Transform2D(-0.060516506, 0.4074988, -0.5805623, -0.8435508, 285.90833, 271.12808), Transform2D(-0.1803115, 0.2228655, -0.55554307, -0.91053873, 294.7355, 294.1424), Transform2D(-0.29204813, 0.028328072, -0.5057748, -0.9369423, 300.4917, 314.3149), Transform2D(-0.39084184, -0.16754867, -0.43349716, -0.9216696, 302.92853, 330.58624), Transform2D(-0.47250593, -0.35606486, -0.34222156, -0.8660039, 302.07083, 342.4804), Transform2D(-0.5342267, -0.5315143, -0.23418774, -0.77066535, 297.74725, 349.4118), Transform2D(-0.57140094, -0.68078536, -0.11747652, -0.6427332, 290.3372, 350.80594), Transform2D(-0.5835448, -0.8002652, 0.004400586, -0.48660806, 280.15338, 346.74216)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Point/anim/plantfood_trail_146x146_3:modulate")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Point/anim/plantfood_trail_146x146_3:visible")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Point/anim/plantfood_trail_146x146_3:z_index")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Point/anim/plantfood_trail_1x1:texture")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01")]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Point/anim/plantfood_trail_1x1:transform")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Transform2D(1.1350632, 0, 0, 0.28483868, 149.07864, 206.7634), Transform2D(1.1094093, 0.05930662, -0.23633242, 0.27840137, 167.75081, 202.4909), Transform2D(1.03513, 0.11601448, -0.46231747, 0.25975704, 188.86226, 199.33405), Transform2D(0.9155035, 0.1676321, -0.66798925, 0.22974014, 211.72871, 197.41484), Transform2D(0.75296164, 0.21252632, -0.84689856, 0.18894672, 235.4939, 196.74675), Transform2D(0.5596161, 0.24734735, -0.985682, 0.14042854, 258.42764, 197.32355), Transform2D(0.34173727, 0.27134418, -1.081264, 0.08575916, 280.07852, 199.2273), Transform2D(0.10892153, 0.283432, -1.1294723, 0.02733469, 299.32483, 202.17986), Transform2D(-0.12869835, 0.28289557, -1.1273265, -0.032293797, 315.2588, 206.09462), Transform2D(-0.36070347, 0.26977062, -1.0750294, -0.09051561, 327.22754, 210.92262), Transform2D(-0.5768895, 0.24483204, -0.97563267, -0.14476776, 334.78415, 216.20462), Transform2D(-0.7704973, 0.20852089, -0.83094835, -0.19335747, 337.66068, 222.00256), Transform2D(-0.9271264, 0.16356707, -0.6517887, -0.23266077, 335.54117, 227.70813), Transform2D(-1.0431528, 0.11142492, -0.44403076, -0.26177168, 328.53024, 233.23265), Transform2D(-1.1134505, 0.05440712, -0.21679401, -0.27941465, 317.12, 238.31766), Transform2D(-1.1348248, -0.00500679, 0.019955635, -0.28477907, 301.59738, 242.7608), Transform2D(-1.1050344, -0.06418228, 0.25576353, -0.27730465, 282.77274, 246.31207), Transform2D(-1.0267973, -0.120556355, 0.48041344, -0.25767088, 261.42654, 248.84554), Transform2D(-0.90357065, -0.17164946, 0.684011, -0.22674799, 238.59445, 250.29005), Transform2D(-0.7379174, -0.21582842, 0.86004734, -0.18517971, 214.7358, 250.483), Transform2D(-0.54217577, -0.24980307, 0.99543333, -0.13605356, 191.77908, 249.5322), Transform2D(-0.32269955, -0.27282238, 1.087153, -0.08097887, 170.42584, 247.45622), Transform2D(-0.08535385, -0.28395653, 1.1315703, -0.02142191, 151.13177, 244.2683), Transform2D(0.14851093, -0.28226376, 1.1248112, 0.037264824, 135.6899, 240.40361), Transform2D(0.37956238, -0.26812553, 1.0684729, 0.09524822, 124.060524, 235.6648), Transform2D(0.5939245, -0.2422452, 0.965333, 0.14904737, 116.85079, 230.57704), Transform2D(0.7849932, -0.20508766, 0.81728697, 0.19699335, 114.47485, 225.12833), Transform2D(0.93848705, -0.15944242, 0.63534975, 0.23550987, 117.09306, 219.87695), Transform2D(1.0508537, -0.1067996, 0.425601, 0.26370287, 124.44601, 214.86194), Transform2D(1.1171579, -0.049483776, 0.19717216, 0.2803445, 136.23843, 210.44104), Transform2D(1.1342287, 0.010001659, -0.039839745, 0.2846241, 152.03062, 206.76695), Transform2D(1.1003017, 0.06904602, -0.27515888, 0.27611256, 171.05841, 203.9369), Transform2D(1.0181427, 0.12507439, -0.49841404, 0.25550127, 192.5377, 202.17677), Transform2D(0.88905096, 0.1763463, -0.7027507, 0.22310019, 215.92172, 201.50702), Transform2D(0.7226467, 0.21905899, -0.87293386, 0.18134117, 239.33304, 202.08966), Transform2D(0.52461624, 0.2521634, -1.004839, 0.13165474, 262.2096, 203.81395), Transform2D(0.3035307, 0.27421713, -1.092732, 0.076174736, 283.41602, 206.66197), Transform2D(0.06543398, 0.28431416, -1.1329532, 0.01641512, 302.44348, 210.51926), Transform2D(-0.16826391, 0.2815485, -1.121974, -0.04222393, 317.50452, 215.19919), Transform2D(-0.3982544, 0.266397, -1.0615945, -0.09993315, 328.84293, 220.59814), Transform2D(-0.6108284, 0.23957491, -0.9546757, -0.1532793, 335.65564, 226.44165), Transform2D(-0.79928637, 0.20158291, -0.8033037, -0.20058155, 337.63058, 232.54099), Transform2D(-0.9495735, 0.1552701, -0.618732, -0.23828745, 334.66525, 238.43735), Transform2D(-1.0582328, 0.10213852, -0.4070282, -0.26556253, 326.92026, 244.09268), Transform2D(-1.1210918, 0.04364252, -0.17389059, -0.28133392, 314.53864, 249.21518), Transform2D(-1.133275, -0.014996529, 0.059771538, -0.28438568, 298.7351, 253.40375), Transform2D(-1.0952234, -0.07389784, 0.2944708, -0.27483702, 279.35678, 256.6124), Transform2D(-1.0091662, -0.12954473, 0.51624775, -0.2532482, 257.6963, 258.74863), Transform2D(-0.8765459, -0.18024445, 0.7182479, -0.21996498, 234.30257, 259.64343), Transform2D(-0.7071972, -0.22221804, 0.8854985, -0.17746687, 210.8514, 259.28595), Transform2D(-0.50684214, -0.25445223, 1.0139585, -0.12718439, 188.10384, 257.6375), Transform2D(-0.28426647, -0.27552843, 1.0979414, -0.07133484, 167.04758, 254.76793), Transform2D(-0.045514107, -0.2845645, 1.1339903, -0.01142025, 148.23767, 250.79181), Transform2D(0.18792152, -0.2807498, 1.1187792, 0.047159195, 133.45912, 245.9472), Transform2D(0.41686296, -0.26458502, 1.0543704, 0.10460615, 122.561264, 240.38786), Transform2D(0.630641, -0.23630857, 0.94166994, 0.15826225, 116.137764, 234.11673), Transform2D(0.8133173, -0.19801855, 0.78908205, 0.20409822, 114.57234, 227.79013), Transform2D(0.9603262, -0.15106201, 0.6019592, 0.2409935, 117.93433, 221.39914), Transform2D(1.0652661, -0.097465515, 0.3883958, 0.26732683, 126.119774, 215.25429), Transform2D(1.1240959, -0.039494038, 0.15736818, 0.28208494, 138.62285, 209.60849)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Point/anim/plantfood_trail_1x1:modulate")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Point/anim/plantfood_trail_1x1:visible")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Point/anim/plantfood_trail_1x1:z_index")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Point/anim/plantfood_trail_1x1_2:texture")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01")]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Point/anim/plantfood_trail_1x1_2:transform")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Transform2D(0.29991865, 0.047397614, -0.54107904, 0.9917855, 244.38165, 153.12961), Transform2D(0.18063784, 0.25292635, -0.5916476, 0.9600997, 256.16418, 140.77654), Transform2D(0.05327463, 0.44726133, -0.61591864, 0.8857012, 266.4802, 132.33458), Transform2D(-0.076425076, 0.6219983, -0.61320066, 0.77250004, 275.08044, 128.00754), Transform2D(-0.20469427, 0.7715225, -0.5829334, 0.6229043, 281.64786, 127.8852), Transform2D(-0.3219366, 0.88466406, -0.5273819, 0.44810772, 285.63013, 132.22777), Transform2D(-0.42511225, 0.9590745, -0.4487157, 0.25362968, 287.02185, 140.66815), Transform2D(-0.50963163, 0.9914398, -0.35036802, 0.048029423, 285.71768, 152.69733), Transform2D(-0.57177544, 0.98023415, -0.23664236, -0.15966892, 281.84158, 168.02074), Transform2D(-0.6081104, 0.9248495, -0.11225939, -0.3601551, 275.4295, 185.82474), Transform2D(-0.617826, 0.8289099, 0.017082691, -0.5448699, 266.82504, 205.24599), Transform2D(-0.6004453, 0.69664717, 0.14566183, -0.705719, 256.52722, 225.52057), Transform2D(-0.5558729, 0.53111315, 0.26967525, -0.83738565, 244.60516, 246.00394), Transform2D(-0.48742294, 0.3446102, 0.37990808, -0.9300709, 232.07974, 265.2292), Transform2D(-0.3976226, 0.1430273, 0.47347546, -0.9819627, 219.34254, 282.4741), Transform2D(-0.28858185, -0.068080425, 0.5472541, -0.9906292, 206.68323, 297.46002), Transform2D(-0.17018318, -0.2697587, 0.5946994, -0.9554386, 195.27193, 308.7901), Transform2D(-0.042402744, -0.46277046, 0.6167412, -0.87765455, 184.99103, 316.44934), Transform2D(0.087189674, -0.63545704, 0.61175823, -0.7614374, 176.58443, 320.03955), Transform2D(0.2149105, -0.78235865, 0.57924986, -0.60925484, 170.21687, 319.32443), Transform2D(0.33119917, -0.8924484, 0.521636, -0.43244362, 166.4372, 314.34857), Transform2D(0.43295622, -0.96343756, 0.44118166, -0.23669004, 165.3, 305.48306), Transform2D(0.515759, -0.9921789, 0.34136772, -0.030565262, 166.8072, 293.03967), Transform2D(0.5757928, -0.977242, 0.22656918, 0.17682314, 170.93495, 277.61588), Transform2D(0.6099701, -0.91832876, 0.10153055, 0.37635565, 177.49164, 259.8265), Transform2D(0.61740875, -0.81915855, -0.0279665, 0.5593777, 186.28323, 240.5381), Transform2D(0.5972624, -0.6817341, -0.15819073, 0.7201314, 196.9032, 220.18764), Transform2D(0.551033, -0.5162597, -0.2794385, 0.8466244, 208.74884, 200.5512), Transform2D(0.48068762, -0.32821894, -0.38843155, 0.9360075, 221.27975, 182.01411), Transform2D(0.38923025, -0.12574196, -0.48043728, 0.9843826, 234.0129, 165.47102), Transform2D(0.2789259, 0.08550882, -0.5522728, 0.98934174, 246.55513, 151.50177), Transform2D(0.15968084, 0.2864957, -0.5975723, 0.95050335, 257.93933, 141.19977), Transform2D(0.03157854, 0.47810078, -0.61736107, 0.8693576, 268.0333, 134.47409), Transform2D(-0.09795427, 0.6487608, -0.6101012, 0.7500887, 276.3467, 131.92099), Transform2D(-0.22509098, 0.7929802, -0.57536364, 0.59535503, 282.51413, 133.67378), Transform2D(-0.34034252, 0.8999586, -0.5157232, 0.4166603, 286.0406, 139.5814), Transform2D(-0.44068098, 0.9675026, -0.43349266, 0.2196908, 286.97348, 149.4713), Transform2D(-0.5227804, 0.9926677, -0.33057928, 0.009906292, 285.19818, 163.03642), Transform2D(-0.5796552, 0.97390413, -0.2163887, -0.19396544, 280.93417, 179.05247), Transform2D(-0.6116271, 0.91149807, -0.090777874, -0.3924489, 274.0837, 197.82492), Transform2D(-0.61678886, 0.809145, 0.038826466, -0.5737066, 265.15588, 217.87845), Transform2D(-0.59438944, 0.66895485, 0.1686573, -0.7319927, 254.40933, 238.8247), Transform2D(-0.5460501, 0.5013108, 0.28908253, -0.855577, 242.54723, 259.1898), Transform2D(-0.47377348, 0.3116846, 0.39685965, -0.94168186, 229.90984, 278.23987), Transform2D(-0.38074255, 0.10839701, 0.4872203, -0.9864807, 217.23357, 295.2288), Transform2D(-0.2691865, -0.10288954, 0.5571246, -0.9877324, 204.65833, 309.62976), Transform2D(-0.14916658, -0.30312538, 0.60025454, -0.94527006, 193.40274, 320.1032), Transform2D(-0.020694733, -0.49331188, 0.6177902, -0.8607626, 183.49506, 326.84515), Transform2D(0.110685825, -0.66429377, 0.6079078, -0.73634386, 175.30252, 329.40753), Transform2D(0.235188, -0.8033395, 0.5713105, -0.58128834, 169.40926, 327.62094), Transform2D(0.34936666, -0.90715885, 0.50969124, -0.40078163, 166.03566, 321.53217), Transform2D(0.44825077, -0.97124577, 0.4257083, -0.20267963, 165.35716, 311.41928), Transform2D(0.52787066, -0.9932041, 0.32297373, 0.004780293, 167.31644, 297.74905), Transform2D(0.5675554, -0.9829521, 0.24666786, 0.14243126, 170.03581, 286.89008), Transform2D(0.60608387, -0.93108416, 0.1229167, 0.34387112, 176.30316, 268.57126), Transform2D(0.6180525, -0.83839893, -0.006222725, 0.53025484, 184.66998, 248.46799), Transform2D(0.60293674, -0.70899725, -0.13506413, 0.69334507, 194.88863, 227.54483), Transform2D(0.5605459, -0.5457759, -0.2598405, 0.8278847, 206.64203, 206.29292), Transform2D(0.49402714, -0.36092997, -0.37124157, 0.9238124, 219.11008, 186.43243), Transform2D(0.40584803, -0.16025305, -0.46639442, 0.9792447, 231.90233, 168.13542)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Point/anim/plantfood_trail_1x1_2:modulate")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Point/anim/plantfood_trail_1x1_2:visible")
+tracks/28/interp = 0
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Point/anim/plantfood_trail_1x1_2:z_index")
+tracks/29/interp = 0
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Point/anim/plantfood_trail_1x1_3:texture")
+tracks/30/interp = 0
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01"), ExtResource("Texture01")]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Point/anim/plantfood_trail_1x1_3:transform")
+tracks/31/interp = 0
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Transform2D(-0.60385466, -0.9370327, 0.13357401, -0.327456, 257.65283, 313.82056), Transform2D(-0.563097, -0.98524094, 0.256598, -0.12512207, 246.05652, 301.94028), Transform2D(-0.4969597, -0.9890318, 0.36803484, 0.082826614, 233.64354, 286.68777), Transform2D(-0.409019, -0.94947815, 0.4633546, 0.2871871, 220.90178, 268.84995), Transform2D(-0.30316114, -0.86830854, 0.5383849, 0.47895908, 208.36713, 249.16988), Transform2D(-0.18208027, -0.7469535, 0.5903959, 0.6521821, 196.43074, 228.02968), Transform2D(-0.054764748, -0.5944252, 0.615561, 0.7940054, 185.99886, 207.15341), Transform2D(0.0748992, -0.41587353, 0.6137371, 0.9009719, 177.33255, 187.0827), Transform2D(0.203228, -0.21589994, 0.584352, 0.9692192, 170.69788, 168.30843), Transform2D(0.3186941, -0.012528896, 0.5301595, 0.99270344, 166.71709, 152.51385), Transform2D(0.42198896, 0.19462109, 0.45177937, 0.9729028, 165.26826, 139.61583), Transform2D(0.5067587, 0.39319992, 0.35362244, 0.9104967, 166.56511, 130.43745), Transform2D(0.57013035, 0.57724714, 0.23807287, 0.8062601, 170.5066, 125.25401), Transform2D(0.60733557, 0.7329941, 0.113749504, 0.66797733, 176.85448, 124.52811), Transform2D(0.6179452, 0.85662603, -0.015556812, 0.5004287, 185.39484, 128.02838), Transform2D(0.6014466, 0.94270706, -0.14419556, 0.31092167, 195.73051, 135.70097), Transform2D(0.5584836, 0.98723173, -0.26640892, 0.1078248, 207.34496, 147.3508), Transform2D(0.49037933, 0.9873748, -0.37668943, -0.10021925, 219.76605, 162.20995), Transform2D(0.40078163, 0.94423294, -0.47047138, -0.30386448, 232.5542, 179.78847), Transform2D(0.29182434, 0.8580923, -0.5445957, -0.4970193, 245.26866, 199.66898), Transform2D(0.17163754, 0.7353425, -0.59353113, -0.66525936, 256.88452, 220.23766), Transform2D(0.043952465, 0.58039427, -0.6164551, -0.80435276, 267.18036, 240.99966), Transform2D(-0.08569956, 0.399971, -0.6123543, -0.9082079, 275.70422, 260.89078), Transform2D(-0.21348, 0.19882917, -0.58071613, -0.9729147, 282.08884, 279.5669), Transform2D(-0.32795668, -0.004923344, -0.52444935, -0.9927273, 285.81625, 295.19907), Transform2D(-0.42983294, -0.21166801, -0.44426918, -0.96930265, 287.06033, 308.07373), Transform2D(-0.51289797, -0.40917397, -0.34462214, -0.90339184, 285.56018, 317.32092), Transform2D(-0.57423115, -0.59137344, -0.22796392, -0.7959604, 281.41745, 322.5673), Transform2D(-0.60925484, -0.7446766, -0.10302067, -0.6549597, 274.92526, 323.456), Transform2D(-0.61758757, -0.86534023, 0.02644062, -0.48526525, 266.19778, 320.22125), Transform2D(-0.5983591, -0.9490371, 0.15667677, -0.29126406, 255.5914, 312.67938), Transform2D(-0.55366755, -0.98890066, 0.27616024, -0.09044409, 244.10162, 301.70172), Transform2D(-0.483644, -0.9854078, 0.38524866, 0.11757612, 231.52379, 287.13834), Transform2D(-0.39241314, -0.9387016, 0.47744513, 0.32043457, 218.74051, 269.9208), Transform2D(-0.28220415, -0.8491993, 0.54962635, 0.5120039, 206.14328, 250.76917), Transform2D(-0.16117096, -0.7235408, 0.59645176, 0.6780982, 194.55386, 230.74655), Transform2D(-0.033080578, -0.56614876, 0.6171584, 0.81448555, 184.39307, 210.74803), Transform2D(0.096452236, -0.38393736, 0.6107688, 0.9151459, 176.06349, 191.5393), Transform2D(0.22367239, -0.18171072, 0.57691336, 0.97631216, 169.87845, 173.76257), Transform2D(0.3370881, 0.02233982, 0.51857233, 0.99242926, 166.3055, 158.99452), Transform2D(0.43756962, 0.2286911, 0.43661594, 0.96538067, 165.36536, 147.14302), Transform2D(0.519979, 0.42797327, 0.33379793, 0.8946061, 167.13423, 138.85939), Transform2D(0.57815313, 0.605309, 0.2178073, 0.7853985, 171.41208, 134.61916), Transform2D(0.6110072, 0.75609684, 0.09229183, 0.641799, 178.14752, 134.76651), Transform2D(0.6170511, 0.87378025, -0.037300587, 0.4700184, 187.01186, 139.08481), Transform2D(0.59627295, 0.953722, -0.16559362, 0.2773404, 197.55547, 147.40858), Transform2D(0.5675554, 0.9829521, -0.24666786, 0.14243126, 205.29211, 154.92288), Transform2D(0.50337315, 0.9904027, -0.35926104, -0.0654459, 217.69716, 169.16902), Transform2D(0.4171133, 0.9544134, -0.45611858, -0.27047396, 230.44218, 186.11562), Transform2D(0.31261444, 0.87662935, -0.5329609, -0.4635811, 243.04004, 205.01956), Transform2D(0.19245148, 0.75832605, -0.58709383, -0.6389141, 255.05199, 225.25302), Transform2D(0.06561279, 0.6083131, -0.6144762, -0.78336, 265.56787, 245.39014), Transform2D(-0.064098835, 0.43162107, -0.6149292, -0.89348555, 274.42712, 264.99152), Transform2D(-0.1909852, 0.23605824, -0.588429, -0.9644389, 281.14365, 282.89966), Transform2D(-0.3093362, 0.030004978, -0.5357146, -0.9924054, 285.3953, 298.46777), Transform2D(-0.4139781, -0.17746687, -0.45915842, -0.9762287, 286.9982, 310.83792), Transform2D(-0.50047636, -0.37714243, -0.3624797, -0.9172678, 286.0048, 319.69672), Transform2D(-0.56585073, -0.5629778, -0.24805069, -0.8162856, 282.26422, 324.56744), Transform2D(-0.60522556, -0.7210851, -0.12443066, -0.6807804, 276.11203, 325.0304), Transform2D(-0.61808825, -0.84763765, 0.004661083, -0.5154133, 267.80954, 321.16455)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Point/anim/plantfood_trail_1x1_3:modulate")
+tracks/32/interp = 0
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.4, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666667, 0.7, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333, 1.1666666, 1.2, 1.2333333, 1.2666667, 1.3, 1.3333334, 1.3666667, 1.4, 1.4333333, 1.4666667, 1.5, 1.5333333, 1.5666667, 1.6, 1.6333333, 1.6666666, 1.7, 1.7333333, 1.7666667, 1.8, 1.8333334, 1.8666667, 1.9, 1.9333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Point/anim/plantfood_trail_1x1_3:visible")
+tracks/33/interp = 0
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Point/anim/plantfood_trail_1x1_3:z_index")
+tracks/34/interp = 0
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}

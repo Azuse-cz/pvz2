@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_tutorial/zombie_tutorial/idle.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_tutorial/zombie_tutorial/walk.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_tutorial/zombie_tutorial/eat.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_tutorial/zombie_tutorial/die.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/zombie_tutorial/zombie_tutorial/particles.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"idle": ExtResource("anim_0"),
+&"walk": ExtResource("anim_1"),
+&"eat": ExtResource("anim_2"),
+&"die": ExtResource("anim_3"),
+&"particles": ExtResource("anim_4")
+}

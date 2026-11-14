@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" load_steps=6 format=3]
+
+[ext_resource type="Animation" path="res://assets/anim/plant/cabbagepult/cabbagepult/idle.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://assets/anim/plant/cabbagepult/cabbagepult/idle2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://assets/anim/plant/cabbagepult/cabbagepult/attack.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://assets/anim/plant/cabbagepult/cabbagepult/plantfood.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://assets/anim/plant/cabbagepult/cabbagepult/water.tres" id="anim_4"]
+
+[resource]
+_data = {
+&"idle": ExtResource("anim_0"),
+&"idle2": ExtResource("anim_1"),
+&"attack": ExtResource("anim_2"),
+&"plantfood": ExtResource("anim_3"),
+&"water": ExtResource("anim_4")
+}

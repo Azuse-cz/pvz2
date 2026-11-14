@@ -1,0 +1,24 @@
+<DOMSymbolItem name="image_34" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="image_34">
+			<layers>
+				<DOMLayer>
+					<frames>
+						<DOMFrame index="0">
+							<elements>
+								<DOMBitmapInstance libraryItemName="zombie_modern_newspaper_27x30" symbolType="graphic">
+									<matrix>
+										<Matrix a="0.78125" b="0" c="0" d="0.78125" tx="-13.15" ty="-14.6"/>
+									</matrix>
+									<transformationPoint>
+										<Point x="13.15" y="14.6"/>
+									</transformationPoint>
+								</DOMBitmapInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>

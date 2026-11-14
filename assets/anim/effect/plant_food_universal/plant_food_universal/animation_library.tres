@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://c3iejmgc6iqsv"]
+
+[ext_resource type="Animation" uid="uid://dj5i5luab3pks" path="res://assets/anim/effect/plant_food_universal/plant_food_universal/animation.tres" id="anim_1"]
+[ext_resource type="Animation" uid="uid://dbuf3ykuvobq8" path="res://assets/anim/effect/plant_food_universal/plant_food_universal/animation2.tres" id="anim_2"]
+
+[resource]
+_data = {
+&"animation": ExtResource("anim_1"),
+&"animation2": ExtResource("anim_2")
+}

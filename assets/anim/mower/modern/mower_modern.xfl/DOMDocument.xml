@@ -1,0 +1,87 @@
+<DOMDocument frameRate="30" width="390" height="390" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="mower_modern_49x49" href="mower_modern_49x49.png"/>
+		<DOMBitmapItem name="mower_modern_46x45" href="mower_modern_46x45.png"/>
+		<DOMBitmapItem name="mower_modern_26x24" href="mower_modern_26x24.png"/>
+		<DOMBitmapItem name="mower_modern_65x103" href="mower_modern_65x103.png"/>
+		<DOMBitmapItem name="mower_modern_114x67" href="mower_modern_114x67.png"/>
+		<DOMBitmapItem name="mower_modern_30x23" href="mower_modern_30x23.png"/>
+		<DOMBitmapItem name="mower_modern_50x17" href="mower_modern_50x17.png"/>
+		<DOMBitmapItem name="mower_modern_64x50" href="mower_modern_64x50.png"/>
+		<DOMBitmapItem name="mower_modern_45x27" href="mower_modern_45x27.png"/>
+		<DOMBitmapItem name="mower_modern_16x23" href="mower_modern_16x23.png"/>
+		<DOMBitmapItem name="mower_modern_27x14" href="mower_modern_27x14.png"/>
+		<DOMBitmapItem name="mower_modern_67x52" href="mower_modern_67x52.png"/>
+		<DOMBitmapItem name="mower_modern_110x65" href="mower_modern_110x65.png"/>
+		<DOMBitmapItem name="mower_modern_29x22" href="mower_modern_29x22.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="image_3.xml"/>
+		<Include href="image_4.xml"/>
+		<Include href="image_5.xml"/>
+		<Include href="image_6.xml"/>
+		<Include href="image_7.xml"/>
+		<Include href="image_8.xml"/>
+		<Include href="image_9.xml"/>
+		<Include href="image_10.xml"/>
+		<Include href="image_11.xml"/>
+		<Include href="image_12.xml"/>
+		<Include href="image_13.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="sprite_2.xml"/>
+		<Include href="sprite_3.xml"/>
+		<Include href="sprite_4.xml"/>
+		<Include href="sprite_5.xml"/>
+		<Include href="sprite_6.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" name="idle"/>
+						<DOMFrame index="1" duration="8"/>
+						<DOMFrame index="9">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="10" name="transition"/>
+						<DOMFrame index="11" duration="5"/>
+						<DOMFrame index="16">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="17" name="attack"/>
+						<DOMFrame index="18" duration="10"/>
+						<DOMFrame index="28">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="29"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="29">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic" loop="loop"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>

@@ -1,0 +1,91 @@
+{
+  "animation_res_dir": "res://assets/anim/mower/egypt/egypt",
+  "animations": [
+    {
+      "file": "idle.tres",
+      "length": 0.3,
+      "name": "idle",
+      "node_paths": [
+        "anim/mower_egypt_40x39",
+        "anim/vacuum_backwheel_anim",
+        "anim/vacuum_bag_2_anim",
+        "anim/vacuum_bag_2_transition_anim",
+        "anim/vacuum_bag_top_anim",
+        "anim/vacuum_base_anim",
+        "anim/vacuum_handle_anim",
+        "anim/vacuum_mid_anim",
+        "anim/vacuum_top_anim",
+        "anim/vacuum_wheel_edge_outer",
+        "anim/vacuum_wheel_idle_anim",
+        "anim/vacuum_wheel_innerEdge",
+        "anim/vacuum_wheel_rim_shine_anim",
+        "anim/vacuum_wheel_shine_anim",
+        "anim/vacuum_wheel_spoke"
+      ],
+      "path": "res://assets/anim/mower/egypt/egypt/idle.tres",
+      "sha256": "3d41e4827293cfc34f964268584731413e721dd396dc54f369bcf4914fc60f3f",
+      "tracks": 68
+    },
+    {
+      "file": "transition.tres",
+      "length": 0.266666667,
+      "name": "transition",
+      "node_paths": [
+        "anim/mower_egypt_40x39",
+        "anim/vacuum_backwheel_anim",
+        "anim/vacuum_bag_2_anim",
+        "anim/vacuum_bag_2_transition_anim",
+        "anim/vacuum_bag_top_anim",
+        "anim/vacuum_base_anim",
+        "anim/vacuum_handle_anim",
+        "anim/vacuum_mid_anim",
+        "anim/vacuum_top_anim",
+        "anim/vacuum_wheel_edge_outer",
+        "anim/vacuum_wheel_idle_anim",
+        "anim/vacuum_wheel_innerEdge",
+        "anim/vacuum_wheel_rim_shine_anim",
+        "anim/vacuum_wheel_shine_anim",
+        "anim/vacuum_wheel_spoke"
+      ],
+      "path": "res://assets/anim/mower/egypt/egypt/transition.tres",
+      "sha256": "c10a810f058668fcdc3d26cb79f11c5deddfe265d210fc8476aa5062bf9bbd22",
+      "tracks": 73
+    },
+    {
+      "file": "attack.tres",
+      "length": 0.4,
+      "name": "attack",
+      "node_paths": [
+        "anim/mower_egypt_40x39",
+        "anim/vacuum_backwheel_anim",
+        "anim/vacuum_bag_2_anim",
+        "anim/vacuum_bag_2_transition_anim",
+        "anim/vacuum_bag_top_anim",
+        "anim/vacuum_base_anim",
+        "anim/vacuum_handle_anim",
+        "anim/vacuum_mid_anim",
+        "anim/vacuum_top_anim",
+        "anim/vacuum_wheel_edge_outer",
+        "anim/vacuum_wheel_idle_anim",
+        "anim/vacuum_wheel_innerEdge",
+        "anim/vacuum_wheel_rim_shine_anim",
+        "anim/vacuum_wheel_shine_anim",
+        "anim/vacuum_wheel_spoke"
+      ],
+      "path": "res://assets/anim/mower/egypt/egypt/attack.tres",
+      "sha256": "40be1e50af79991dfb3122766fa942f52593583278e824c1017d1dc86ddc12e0",
+      "tracks": 73
+    }
+  ],
+  "asset": "mower_egypt",
+  "library": {
+    "file": "animation_library.tres",
+    "path": "res://assets/anim/mower/egypt/egypt/animation_library.tres",
+    "sha256": "e592e27fff96ab2c15ed073372aa147d0392c5d7d609e5339948a67c8b3e74f3"
+  },
+  "mode": "auto",
+  "scene": {
+    "file": "mower_egypt.tscn",
+    "sha256": "4f67f61c76d7389153d92c91c7070927b9d19a519b90b1e6289775c650326817"
+  }
+}

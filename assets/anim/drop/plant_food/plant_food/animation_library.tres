@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://b1706y27sd8ox"]
+
+[ext_resource type="Animation" uid="uid://bplaru6v7tdbm" path="res://assets/anim/drop/plant_food/plant_food/idle.tres" id="anim_0"]
+
+[resource]
+_data = {
+&"idle": ExtResource("anim_0")
+}

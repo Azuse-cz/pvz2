@@ -1,0 +1,246 @@
+<DOMDocument frameRate="30" width="390" height="390" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="zombie_modern_newspaper_28x33" href="zombie_modern_newspaper_28x33.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_27x42" href="zombie_modern_newspaper_27x42.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_21x48" href="zombie_modern_newspaper_21x48.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_27x42_2" href="zombie_modern_newspaper_27x42_2.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_30x25" href="zombie_modern_newspaper_30x25.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_36x24" href="zombie_modern_newspaper_36x24.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_29x40" href="zombie_modern_newspaper_29x40.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_43x25" href="zombie_modern_newspaper_43x25.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_16x38" href="zombie_modern_newspaper_16x38.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_37x27" href="zombie_modern_newspaper_37x27.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_36x26" href="zombie_modern_newspaper_36x26.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_28x46" href="zombie_modern_newspaper_28x46.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_52x95" href="zombie_modern_newspaper_52x95.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_52x31" href="zombie_modern_newspaper_52x31.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_82x69" href="zombie_modern_newspaper_82x69.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_7x7" href="zombie_modern_newspaper_7x7.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_90x42" href="zombie_modern_newspaper_90x42.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_74x47" href="zombie_modern_newspaper_74x47.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_82x69_2" href="zombie_modern_newspaper_82x69_2.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_70x71" href="zombie_modern_newspaper_70x71.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_31x44" href="zombie_modern_newspaper_31x44.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_24x58" href="zombie_modern_newspaper_24x58.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_22x49" href="zombie_modern_newspaper_22x49.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_107x119" href="zombie_modern_newspaper_107x119.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_117x133" href="zombie_modern_newspaper_117x133.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_117x138" href="zombie_modern_newspaper_117x138.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_28x36" href="zombie_modern_newspaper_28x36.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_46x51" href="zombie_modern_newspaper_46x51.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_135x8" href="zombie_modern_newspaper_135x8.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_6x6" href="zombie_modern_newspaper_6x6.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_60x32" href="zombie_modern_newspaper_60x32.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_34x29" href="zombie_modern_newspaper_34x29.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_36x39" href="zombie_modern_newspaper_36x39.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_19x24" href="zombie_modern_newspaper_19x24.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_27x30" href="zombie_modern_newspaper_27x30.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_27x21" href="zombie_modern_newspaper_27x21.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_77x69" href="zombie_modern_newspaper_77x69.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_37x46" href="zombie_modern_newspaper_37x46.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_36x45" href="zombie_modern_newspaper_36x45.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_30x37" href="zombie_modern_newspaper_30x37.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_80x72" href="zombie_modern_newspaper_80x72.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_91x97" href="zombie_modern_newspaper_91x97.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_96x97" href="zombie_modern_newspaper_96x97.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_82x82" href="zombie_modern_newspaper_82x82.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_80x83" href="zombie_modern_newspaper_80x83.png"/>
+		<DOMBitmapItem name="zombie_modern_newspaper_80x83_2" href="zombie_modern_newspaper_80x83_2.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="image_3.xml"/>
+		<Include href="image_4.xml"/>
+		<Include href="image_5.xml"/>
+		<Include href="image_6.xml"/>
+		<Include href="image_7.xml"/>
+		<Include href="image_8.xml"/>
+		<Include href="image_9.xml"/>
+		<Include href="image_10.xml"/>
+		<Include href="image_11.xml"/>
+		<Include href="image_12.xml"/>
+		<Include href="image_13.xml"/>
+		<Include href="image_14.xml"/>
+		<Include href="image_15.xml"/>
+		<Include href="image_16.xml"/>
+		<Include href="image_17.xml"/>
+		<Include href="image_18.xml"/>
+		<Include href="image_19.xml"/>
+		<Include href="image_20.xml"/>
+		<Include href="image_21.xml"/>
+		<Include href="image_22.xml"/>
+		<Include href="image_23.xml"/>
+		<Include href="image_24.xml"/>
+		<Include href="image_25.xml"/>
+		<Include href="image_26.xml"/>
+		<Include href="image_27.xml"/>
+		<Include href="image_28.xml"/>
+		<Include href="image_29.xml"/>
+		<Include href="image_30.xml"/>
+		<Include href="image_31.xml"/>
+		<Include href="image_32.xml"/>
+		<Include href="image_33.xml"/>
+		<Include href="image_34.xml"/>
+		<Include href="image_35.xml"/>
+		<Include href="image_36.xml"/>
+		<Include href="image_37.xml"/>
+		<Include href="image_38.xml"/>
+		<Include href="image_39.xml"/>
+		<Include href="image_40.xml"/>
+		<Include href="image_41.xml"/>
+		<Include href="image_42.xml"/>
+		<Include href="image_43.xml"/>
+		<Include href="image_44.xml"/>
+		<Include href="image_45.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="sprite_2.xml"/>
+		<Include href="sprite_3.xml"/>
+		<Include href="sprite_4.xml"/>
+		<Include href="sprite_5.xml"/>
+		<Include href="sprite_6.xml"/>
+		<Include href="sprite_7.xml"/>
+		<Include href="sprite_8.xml"/>
+		<Include href="sprite_9.xml"/>
+		<Include href="sprite_10.xml"/>
+		<Include href="sprite_11.xml"/>
+		<Include href="sprite_12.xml"/>
+		<Include href="sprite_13.xml"/>
+		<Include href="sprite_14.xml"/>
+		<Include href="sprite_15.xml"/>
+		<Include href="sprite_16.xml"/>
+		<Include href="sprite_17.xml"/>
+		<Include href="sprite_18.xml"/>
+		<Include href="sprite_19.xml"/>
+		<Include href="sprite_20.xml"/>
+		<Include href="sprite_21.xml"/>
+		<Include href="sprite_22.xml"/>
+		<Include href="sprite_23.xml"/>
+		<Include href="sprite_24.xml"/>
+		<Include href="sprite_25.xml"/>
+		<Include href="sprite_26.xml"/>
+		<Include href="sprite_27.xml"/>
+		<Include href="sprite_28.xml"/>
+		<Include href="sprite_29.xml"/>
+		<Include href="sprite_30.xml"/>
+		<Include href="sprite_31.xml"/>
+		<Include href="sprite_32.xml"/>
+		<Include href="sprite_33.xml"/>
+		<Include href="sprite_34.xml"/>
+		<Include href="sprite_35.xml"/>
+		<Include href="sprite_36.xml"/>
+		<Include href="sprite_37.xml"/>
+		<Include href="sprite_38.xml"/>
+		<Include href="sprite_39.xml"/>
+		<Include href="sprite_40.xml"/>
+		<Include href="sprite_41.xml"/>
+		<Include href="sprite_42.xml"/>
+		<Include href="sprite_43.xml"/>
+		<Include href="sprite_44.xml"/>
+		<Include href="sprite_45.xml"/>
+		<Include href="sprite_46.xml"/>
+		<Include href="sprite_47.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" name="idle_newspaper"/>
+						<DOMFrame index="1" duration="61"/>
+						<DOMFrame index="62">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="63" duration="1"/>
+						<DOMFrame index="64" name="walk_newspaper"/>
+						<DOMFrame index="65" duration="88"/>
+						<DOMFrame index="153">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="154" name="walk"/>
+						<DOMFrame index="155" duration="88"/>
+						<DOMFrame index="243">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="244" name="eat_newspaper"/>
+						<DOMFrame index="245" duration="257"/>
+						<DOMFrame index="502">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="503" name="newspaper_defeat"/>
+						<DOMFrame index="504" duration="40"/>
+						<DOMFrame index="544">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="545" name="eat"/>
+						<DOMFrame index="546" duration="257"/>
+						<DOMFrame index="803">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="804" name="die"/>
+						<DOMFrame index="805" duration="53"/>
+						<DOMFrame index="858">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="859" name="particles"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="88"/>
+						<DOMFrame index="88">
+							<Actionscript>
+								<script><![CDATA[fscommand("PlaySample", "Play_Zomb_Modern_Newspaper_Walk");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="89" duration="92"/>
+						<DOMFrame index="181">
+							<Actionscript>
+								<script><![CDATA[fscommand("PlaySample", "Play_Zomb_Modern_Newspaper_Walk");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="182" duration="322"/>
+						<DOMFrame index="504">
+							<Actionscript>
+								<script><![CDATA[fscommand("PlaySample", "Play_Zomb_Modern_Newspaper_DeathPaper");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="505" duration="300"/>
+						<DOMFrame index="805">
+							<Actionscript>
+								<script><![CDATA[fscommand("PlaySample", "Play_Zomb_Modern_Newspaper_Death");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="806" duration="54"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="860">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic" loop="loop"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>
