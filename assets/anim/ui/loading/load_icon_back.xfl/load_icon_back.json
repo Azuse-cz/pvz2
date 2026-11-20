@@ -1,0 +1,8064 @@
+{
+	"version": 6,
+	"frame_rate": 30,
+	"position": [
+		0.0,
+		0.0
+	],
+	"size": [
+		550.0,
+		400.0
+	],
+	"image": [
+		{
+			"name": "load_icon_back_80x129|IMAGE_EFFECTS_LOAD_ICON_BACK_LOAD_ICON_BACK_80X129",
+			"size": [
+				80,
+				129
+			],
+			"transform": [
+				1.0,
+				0.0,
+				0.0,
+				1.0,
+				-2.75,
+				-2.75
+			]
+		}
+	],
+	"sprite": [
+		{
+			"name": "petal_anim",
+			"description": "",
+			"frame_rate": 30.0,
+			"work_area": [
+				0,
+				1
+			],
+			"frame": [
+				{
+					"label": null,
+					"stop": false,
+					"command": [],
+					"remove": [],
+					"append": [
+						{
+							"index": 0,
+							"name": null,
+							"resource": 0,
+							"sprite": false,
+							"additive": false,
+							"preload_frames": 0,
+							"timescale": 1.0
+						}
+					],
+					"change": [
+						{
+							"index": 0,
+							"transform": [
+								0.0,
+								0.0
+							],
+							"color": null,
+							"src_rect": null,
+							"anim_frame_num": 0
+						}
+					]
+				}
+			]
+		}
+	],
+	"main_sprite": {
+		"name": "",
+		"description": "",
+		"frame_rate": 30.0,
+		"work_area": [
+			0,
+			125
+		],
+		"frame": [
+			{
+				"label": "animation",
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [
+					{
+						"index": 0,
+						"name": null,
+						"resource": 0,
+						"sprite": true,
+						"additive": false,
+						"preload_frames": 0,
+						"timescale": 1.0
+					}
+				],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.6528167724609375,
+							0.263153076171875,
+							-0.0947265625,
+							0.2349853515625,
+							262.35,
+							160.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.652374267578125,
+							0.262969970703125,
+							-0.09735107421875,
+							0.2415008544921875,
+							262.65,
+							159.8
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.6511383056640625,
+							0.2624664306640625,
+							-0.104736328125,
+							0.25982666015625,
+							263.7,
+							157.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.649261474609375,
+							0.2617034912109375,
+							-0.115936279296875,
+							0.287628173828125,
+							265.1,
+							154.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.6469268798828125,
+							0.260772705078125,
+							-0.12982177734375,
+							0.3220672607421875,
+							266.85,
+							150.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [
+					{
+						"index": 1,
+						"name": null,
+						"resource": 0,
+						"sprite": true,
+						"additive": false,
+						"preload_frames": 0,
+						"timescale": 1.0
+					}
+				],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.64434814453125,
+							0.259735107421875,
+							-0.1450958251953125,
+							0.3599395751953125,
+							268.75,
+							145.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2755584716796875,
+							0.6476898193359375,
+							-0.2331390380859375,
+							0.09918212890625,
+							293.2,
+							162.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.6417694091796875,
+							0.258697509765625,
+							-0.1603546142578125,
+							0.3978118896484375,
+							270.8,
+							140.75
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2753753662109375,
+							0.6472625732421875,
+							-0.2396087646484375,
+							0.1019439697265625,
+							294.0,
+							162.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.639434814453125,
+							0.25775146484375,
+							-0.1742401123046875,
+							0.4322509765625,
+							272.6,
+							136.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.27484130859375,
+							0.6460113525390625,
+							-0.2577972412109375,
+							0.10968017578125,
+							296.25,
+							161.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.637542724609375,
+							0.256988525390625,
+							-0.1854400634765625,
+							0.460052490234375,
+							274.05,
+							133.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2740478515625,
+							0.6441497802734375,
+							-0.285369873046875,
+							0.12139892578125,
+							299.7,
+							160.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.6363067626953125,
+							0.2564849853515625,
+							-0.1928253173828125,
+							0.478363037109375,
+							274.95,
+							131.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2730560302734375,
+							0.6418304443359375,
+							-0.3195343017578125,
+							0.1359405517578125,
+							303.85,
+							158.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [
+					{
+						"index": 2,
+						"name": null,
+						"resource": 0,
+						"sprite": true,
+						"additive": false,
+						"preload_frames": 0,
+						"timescale": 1.0
+					}
+				],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.6358642578125,
+							0.256317138671875,
+							-0.195465087890625,
+							0.484893798828125,
+							275.3,
+							130.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.27197265625,
+							0.6392822265625,
+							-0.35711669921875,
+							0.1519317626953125,
+							308.6,
+							156.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2631378173828125,
+							0.6528472900390625,
+							-0.2349853515625,
+							-0.0947113037109375,
+							313.45,
+							186.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.596649169921875,
+							0.240509033203125,
+							-0.2913665771484375,
+							0.722808837890625,
+							288.6,
+							101.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2708892822265625,
+							0.6367340087890625,
+							-0.394683837890625,
+							0.16790771484375,
+							313.2,
+							154.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.262969970703125,
+							0.65240478515625,
+							-0.24151611328125,
+							-0.09735107421875,
+							314.25,
+							186.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.5574493408203125,
+							0.2247161865234375,
+							-0.38726806640625,
+							0.960723876953125,
+							301.65,
+							73.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2698974609375,
+							0.6343994140625,
+							-0.428863525390625,
+							0.1824493408203125,
+							317.45,
+							153.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2624664306640625,
+							0.651153564453125,
+							-0.2598419189453125,
+							-0.104736328125,
+							316.4,
+							187.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.5404815673828125,
+							0.217864990234375,
+							-0.4287567138671875,
+							1.0636444091796875,
+							307.5,
+							60.75
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.26910400390625,
+							0.632537841796875,
+							-0.4564361572265625,
+							0.194183349609375,
+							320.8,
+							151.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2617034912109375,
+							0.6492767333984375,
+							-0.2876434326171875,
+							-0.115936279296875,
+							319.85,
+							189.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.6158599853515625,
+							0.2482452392578125,
+							-0.41424560546875,
+							1.0276641845703125,
+							302.9,
+							64.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.268585205078125,
+							0.6313018798828125,
+							-0.4745941162109375,
+							0.2019195556640625,
+							323.05,
+							150.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2607574462890625,
+							0.646942138671875,
+							-0.32208251953125,
+							-0.12982177734375,
+							324.1,
+							190.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [
+					{
+						"index": 3,
+						"name": null,
+						"resource": 0,
+						"sprite": true,
+						"additive": false,
+						"preload_frames": 0,
+						"timescale": 1.0
+					}
+				],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.790130615234375,
+							0.3184967041015625,
+							-0.380706787109375,
+							0.9444732666015625,
+							292.3,
+							71.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.268402099609375,
+							0.630859375,
+							-0.4810791015625,
+							0.204681396484375,
+							323.85,
+							150.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2597198486328125,
+							0.6443634033203125,
+							-0.359954833984375,
+							-0.14508056640625,
+							328.65,
+							192.75
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.647705078125,
+							0.27557373046875,
+							-0.0991973876953125,
+							-0.2331390380859375,
+							311.15,
+							217.25
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9643707275390625,
+							0.38873291015625,
+							-0.34716796875,
+							0.86126708984375,
+							281.7,
+							79.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2518463134765625,
+							0.5919647216796875,
+							-0.717132568359375,
+							0.3050994873046875,
+							353.5,
+							139.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2586822509765625,
+							0.64178466796875,
+							-0.3978271484375,
+							-0.1603546142578125,
+							333.3,
+							194.8
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.64727783203125,
+							0.275390625,
+							-0.1019439697265625,
+							-0.2396240234375,
+							311.5,
+							218.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							1.039764404296875,
+							0.41912841796875,
+							-0.3326568603515625,
+							0.8252716064453125,
+							277.15,
+							82.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.23529052734375,
+							0.5530548095703125,
+							-0.9531707763671875,
+							0.405517578125,
+							383.0,
+							128.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.25775146484375,
+							0.6394500732421875,
+							-0.4322662353515625,
+							-0.174224853515625,
+							337.4,
+							196.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.646026611328125,
+							0.274871826171875,
+							-0.10968017578125,
+							-0.2577972412109375,
+							312.3,
+							220.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							1.0230560302734375,
+							0.412384033203125,
+							-0.3387908935546875,
+							0.8404693603515625,
+							278.5,
+							80.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2281341552734375,
+							0.5362396240234375,
+							-1.0552825927734375,
+							0.4489593505859375,
+							395.7,
+							124.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.256988525390625,
+							0.6375732421875,
+							-0.4600677490234375,
+							-0.1854400634765625,
+							340.85,
+							198.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.6441802978515625,
+							0.2740631103515625,
+							-0.1214141845703125,
+							-0.285369873046875,
+							313.7,
+							223.75
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9845428466796875,
+							0.3968658447265625,
+							-0.3529052734375,
+							0.8755035400390625,
+							281.65,
+							77.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.25994873046875,
+							0.6110076904296875,
+							-1.01959228515625,
+							0.43377685546875,
+							390.15,
+							123.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2564849853515625,
+							0.636322021484375,
+							-0.4783782958984375,
+							-0.19281005859375,
+							343.05,
+							198.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.6418609619140625,
+							0.2730865478515625,
+							-0.135955810546875,
+							-0.319549560546875,
+							315.4,
+							227.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [
+					{
+						"index": 4,
+						"name": null,
+						"resource": 0,
+						"sprite": true,
+						"additive": false,
+						"preload_frames": 0,
+						"timescale": 1.0
+					}
+				],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9451904296875,
+							0.381011962890625,
+							-0.367340087890625,
+							0.9113006591796875,
+							284.85,
+							73.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.3335113525390625,
+							0.7839202880859375,
+							-0.937042236328125,
+							0.398651123046875,
+							377.3,
+							121.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2563018798828125,
+							0.635894775390625,
+							-0.4849090576171875,
+							-0.1954498291015625,
+							343.85,
+							199.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.6392974853515625,
+							0.272003173828125,
+							-0.151947021484375,
+							-0.35711669921875,
+							317.35,
+							232.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.652862548828125,
+							-0.2631378173828125,
+							0.0947113037109375,
+							-0.2350006103515625,
+							287.65,
+							237.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							286.35,
+							71.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.4070587158203125,
+							0.956787109375,
+							-0.8544921875,
+							0.363525390625,
+							364.5,
+							119.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2404937744140625,
+							0.5966644287109375,
+							-0.72283935546875,
+							-0.291351318359375,
+							372.45,
+							212.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.636749267578125,
+							0.2709197998046875,
+							-0.1679229736328125,
+							-0.3946990966796875,
+							319.15,
+							237.25
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.6524200439453125,
+							-0.262969970703125,
+							0.09735107421875,
+							-0.24151611328125,
+							287.35,
+							238.25
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 1,
+						"transform": [
+							0.438873291015625,
+							1.031585693359375,
+							-0.81878662109375,
+							0.3483428955078125,
+							358.95,
+							118.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.224700927734375,
+							0.557464599609375,
+							-0.96075439453125,
+							-0.3872528076171875,
+							401.05,
+							225.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.6344146728515625,
+							0.269927978515625,
+							-0.182464599609375,
+							-0.4288787841796875,
+							320.85,
+							241.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.65118408203125,
+							-0.2624664306640625,
+							0.104736328125,
+							-0.259857177734375,
+							286.3,
+							240.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 1,
+						"transform": [
+							0.4318389892578125,
+							1.0150146484375,
+							-0.8338623046875,
+							0.3547515869140625,
+							361.0,
+							117.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.217864990234375,
+							0.540496826171875,
+							-1.063690185546875,
+							-0.4287261962890625,
+							413.3,
+							231.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.6325531005859375,
+							0.269134521484375,
+							-0.1941986083984375,
+							-0.456451416015625,
+							322.15,
+							244.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.6492919921875,
+							-0.2617034912109375,
+							0.115936279296875,
+							-0.2876434326171875,
+							284.9,
+							243.8
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [
+					{
+						"index": 5,
+						"name": null,
+						"resource": 0,
+						"sprite": true,
+						"additive": false,
+						"preload_frames": 0,
+						"timescale": 1.0
+					}
+				],
+				"change": [
+					{
+						"index": 1,
+						"transform": [
+							0.415557861328125,
+							0.9767913818359375,
+							-0.8686065673828125,
+							0.3695526123046875,
+							365.85,
+							117.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.24822998046875,
+							0.615875244140625,
+							-1.0277099609375,
+							-0.4142303466796875,
+							410.05,
+							226.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.631317138671875,
+							0.2686004638671875,
+							-0.201934814453125,
+							-0.474609375,
+							323.15,
+							247.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.64697265625,
+							-0.2607574462890625,
+							0.12982177734375,
+							-0.3220977783203125,
+							283.15,
+							248.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.2755889892578125,
+							-0.6477203369140625,
+							0.233154296875,
+							-0.0991973876953125,
+							256.8,
+							235.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 1,
+						"transform": [
+							0.398956298828125,
+							0.9377593994140625,
+							-0.9041290283203125,
+							0.3846435546875,
+							370.85,
+							117.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.3184814453125,
+							0.7901458740234375,
+							-0.9445037841796875,
+							-0.3806915283203125,
+							402.4,
+							216.25
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.630889892578125,
+							0.2684173583984375,
+							-0.2046966552734375,
+							-0.4810943603515625,
+							323.45,
+							247.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.6443939208984375,
+							-0.2597198486328125,
+							0.14508056640625,
+							-0.3599700927734375,
+							281.25,
+							252.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.2754058837890625,
+							-0.6472930908203125,
+							0.2396240234375,
+							-0.1019439697265625,
+							256.0,
+							235.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							373.1,
+							116.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.3887176513671875,
+							0.96441650390625,
+							-0.861297607421875,
+							-0.3471527099609375,
+							394.85,
+							205.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.59197998046875,
+							0.251861572265625,
+							-0.3051300048828125,
+							-0.7171478271484375,
+							334.35,
+							277.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.641815185546875,
+							-0.2586822509765625,
+							0.1603546142578125,
+							-0.3978424072265625,
+							279.2,
+							257.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.274871826171875,
+							-0.6460418701171875,
+							0.2577972412109375,
+							-0.10968017578125,
+							253.75,
+							236.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 2,
+						"transform": [
+							-0.419097900390625,
+							1.039794921875,
+							-0.8253021240234375,
+							-0.3326416015625,
+							391.6,
+							201.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.5530853271484375,
+							0.235321044921875,
+							-0.405548095703125,
+							-0.9532012939453125,
+							345.2,
+							307.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.63946533203125,
+							-0.25775146484375,
+							0.174224853515625,
+							-0.432281494140625,
+							277.4,
+							261.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.274078369140625,
+							-0.6441802978515625,
+							0.2853851318359375,
+							-0.1214141845703125,
+							250.3,
+							237.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [
+					{
+						"index": 6,
+						"name": null,
+						"resource": 0,
+						"sprite": true,
+						"additive": false,
+						"preload_frames": 0,
+						"timescale": 1.0
+					}
+				],
+				"change": [
+					{
+						"index": 2,
+						"transform": [
+							-0.4123687744140625,
+							1.0230865478515625,
+							-0.840484619140625,
+							-0.338775634765625,
+							393.2,
+							202.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.5362548828125,
+							0.2281494140625,
+							-0.449005126953125,
+							-1.055328369140625,
+							349.85,
+							319.75
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.6375885009765625,
+							-0.256988525390625,
+							0.1854400634765625,
+							-0.4600830078125,
+							275.95,
+							264.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.2730865478515625,
+							-0.6418609619140625,
+							0.319549560546875,
+							-0.135955810546875,
+							246.15,
+							239.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2631378173828125,
+							-0.6528778076171875,
+							0.2350006103515625,
+							0.0947113037109375,
+							236.5,
+							211.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 2,
+						"transform": [
+							-0.3968505859375,
+							0.9845733642578125,
+							-0.8755340576171875,
+							-0.3528900146484375,
+							396.85,
+							205.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.61102294921875,
+							0.259979248046875,
+							-0.433807373046875,
+							-1.019622802734375,
+							350.8,
+							314.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.6363372802734375,
+							-0.2564849853515625,
+							0.19281005859375,
+							-0.4783935546875,
+							275.05,
+							267.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.272003173828125,
+							-0.639312744140625,
+							0.3571319580078125,
+							-0.151947021484375,
+							241.4,
+							241.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.262969970703125,
+							-0.652435302734375,
+							0.2415313720703125,
+							0.09735107421875,
+							235.7,
+							211.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 2,
+						"transform": [
+							-0.3809967041015625,
+							0.9452056884765625,
+							-0.9113311767578125,
+							-0.3673248291015625,
+							400.7,
+							208.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.783935546875,
+							0.3335418701171875,
+							-0.398681640625,
+							-0.93707275390625,
+							352.85,
+							301.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.6359100341796875,
+							-0.2563018798828125,
+							0.1954498291015625,
+							-0.48492431640625,
+							274.7,
+							267.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.2709197998046875,
+							-0.6367645263671875,
+							0.3946990966796875,
+							-0.167938232421875,
+							236.8,
+							243.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2624664306640625,
+							-0.65118408203125,
+							0.259857177734375,
+							0.104736328125,
+							233.55,
+							210.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							402.4,
+							210.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.956817626953125,
+							0.4070892333984375,
+							-0.363555908203125,
+							-0.854522705078125,
+							355.0,
+							288.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.5966949462890625,
+							-0.2404937744140625,
+							0.291351318359375,
+							-0.7228546142578125,
+							261.4,
+							296.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.269927978515625,
+							-0.634429931640625,
+							0.4288787841796875,
+							-0.1824798583984375,
+							232.6,
+							244.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2617034912109375,
+							-0.6493072509765625,
+							0.28765869140625,
+							0.115936279296875,
+							230.15,
+							208.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 3,
+						"transform": [
+							-1.0316162109375,
+							0.4389190673828125,
+							-0.3483734130859375,
+							-0.8188018798828125,
+							355.9,
+							283.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.5574798583984375,
+							-0.224700927734375,
+							0.3872528076171875,
+							-0.960784912109375,
+							248.35,
+							325.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.269134521484375,
+							-0.632568359375,
+							0.456451416015625,
+							-0.1942138671875,
+							229.15,
+							246.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2607574462890625,
+							-0.64697265625,
+							0.3220977783203125,
+							0.12982177734375,
+							225.85,
+							207.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [
+					{
+						"index": 7,
+						"name": null,
+						"resource": 0,
+						"sprite": true,
+						"additive": false,
+						"preload_frames": 0,
+						"timescale": 1.0
+					}
+				],
+				"change": [
+					{
+						"index": 3,
+						"transform": [
+							-1.015045166015625,
+							0.4318695068359375,
+							-0.35479736328125,
+							-0.833892822265625,
+							356.05,
+							285.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.54052734375,
+							-0.217864990234375,
+							0.4287261962890625,
+							-1.063720703125,
+							242.5,
+							337.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.26861572265625,
+							-0.6313323974609375,
+							0.4746246337890625,
+							-0.201934814453125,
+							226.95,
+							247.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2597198486328125,
+							-0.6443939208984375,
+							0.3599700927734375,
+							0.14508056640625,
+							221.3,
+							205.25
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.6503143310546875,
+							-0.269378662109375,
+							0.0969696044921875,
+							0.2340850830078125,
+							239.0,
+							180.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 3,
+						"transform": [
+							-0.9768218994140625,
+							0.4156036376953125,
+							-0.3695831298828125,
+							-0.86865234375,
+							356.45,
+							289.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.6158905029296875,
+							-0.24822998046875,
+							0.4142303466796875,
+							-1.027740478515625,
+							247.1,
+							334.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.2684326171875,
+							-0.6309051513671875,
+							0.481109619140625,
+							-0.2046966552734375,
+							226.15,
+							247.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2586822509765625,
+							-0.641815185546875,
+							0.3978424072265625,
+							0.1603546142578125,
+							216.65,
+							203.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.649871826171875,
+							-0.269195556640625,
+							0.0996551513671875,
+							0.2405853271484375,
+							238.7,
+							179.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 3,
+						"transform": [
+							-0.9377899169921875,
+							0.39898681640625,
+							-0.3846893310546875,
+							-0.9041748046875,
+							356.85,
+							294.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.7901763916015625,
+							-0.3184814453125,
+							0.3806915283203125,
+							-0.9445343017578125,
+							257.75,
+							326.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.2518768310546875,
+							-0.5919952392578125,
+							0.7171630859375,
+							-0.3051300048828125,
+							196.5,
+							258.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.25775146484375,
+							-0.6394805908203125,
+							0.4322967529296875,
+							0.174224853515625,
+							212.55,
+							201.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.6486358642578125,
+							-0.2686767578125,
+							0.1072235107421875,
+							0.2588348388671875,
+							237.85,
+							177.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							357.05,
+							297.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9644317626953125,
+							-0.3887176513671875,
+							0.3471527099609375,
+							-0.8613128662109375,
+							268.3,
+							318.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.235321044921875,
+							-0.5531005859375,
+							0.953216552734375,
+							-0.4055633544921875,
+							167.0,
+							269.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.256988525390625,
+							-0.637603759765625,
+							0.4600830078125,
+							0.1854400634765625,
+							209.1,
+							199.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.646759033203125,
+							-0.2678985595703125,
+							0.118682861328125,
+							0.286529541015625,
+							236.5,
+							173.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 4,
+						"transform": [
+							-1.039825439453125,
+							-0.419097900390625,
+							0.3326416015625,
+							-0.8253173828125,
+							272.85,
+							315.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.2281646728515625,
+							-0.5362548828125,
+							1.0553436279296875,
+							-0.4490203857421875,
+							154.3,
+							273.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2564849853515625,
+							-0.6363525390625,
+							0.4783935546875,
+							0.19281005859375,
+							206.9,
+							199.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.644439697265625,
+							-0.266937255859375,
+							0.132904052734375,
+							0.320831298828125,
+							234.8,
+							169.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 4,
+						"transform": [
+							-1.0231170654296875,
+							-0.4123687744140625,
+							0.338775634765625,
+							-0.84051513671875,
+							271.5,
+							317.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.259979248046875,
+							-0.611053466796875,
+							1.0196380615234375,
+							-0.4338226318359375,
+							159.85,
+							274.8
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2563018798828125,
+							-0.63592529296875,
+							0.4849395751953125,
+							0.1954498291015625,
+							206.1,
+							198.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.641876220703125,
+							-0.265869140625,
+							0.148529052734375,
+							0.3585662841796875,
+							233.0,
+							165.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 4,
+						"transform": [
+							-0.984588623046875,
+							-0.3968505859375,
+							0.3528900146484375,
+							-0.8755645751953125,
+							268.35,
+							320.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3335418701171875,
+							-0.7839508056640625,
+							0.9370880126953125,
+							-0.3986968994140625,
+							172.7,
+							276.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2404937744140625,
+							-0.5966949462890625,
+							0.722869873046875,
+							0.291351318359375,
+							177.5,
+							185.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.639312744140625,
+							-0.2648162841796875,
+							0.164154052734375,
+							0.3962860107421875,
+							231.2,
+							160.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 4,
+						"transform": [
+							-0.94525146484375,
+							-0.3809967041015625,
+							0.3673248291015625,
+							-0.9113616943359375,
+							265.15,
+							324.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.4071044921875,
+							-0.9568328857421875,
+							0.854522705078125,
+							-0.36358642578125,
+							185.5,
+							279.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.224700927734375,
+							-0.5574951171875,
+							0.9608001708984375,
+							0.3872528076171875,
+							148.9,
+							172.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.6369781494140625,
+							-0.26385498046875,
+							0.1783599853515625,
+							0.43060302734375,
+							229.5,
+							156.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							263.65,
+							326.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.438934326171875,
+							-1.0316314697265625,
+							0.818817138671875,
+							-0.348388671875,
+							191.05,
+							279.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.217864990234375,
+							-0.54052734375,
+							1.0637359619140625,
+							0.4287261962890625,
+							136.65,
+							166.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.6351165771484375,
+							-0.2630767822265625,
+							0.1898345947265625,
+							0.458282470703125,
+							228.15,
+							152.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 5,
+						"transform": [
+							-0.431884765625,
+							-1.0150604248046875,
+							0.8339080810546875,
+							-0.3548126220703125,
+							189.0,
+							280.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.24822998046875,
+							-0.61590576171875,
+							1.0277557373046875,
+							0.4142303466796875,
+							139.9,
+							171.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.6338653564453125,
+							-0.2625579833984375,
+							0.1973876953125,
+							0.476531982421875,
+							227.3,
+							150.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 5,
+						"transform": [
+							-0.415618896484375,
+							-0.976837158203125,
+							0.8686676025390625,
+							-0.369598388671875,
+							184.15,
+							280.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3184814453125,
+							-0.790191650390625,
+							0.944549560546875,
+							0.3806915283203125,
+							147.55,
+							181.75
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.6334228515625,
+							-0.2623748779296875,
+							0.2000885009765625,
+							0.4830474853515625,
+							226.95,
+							149.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 5,
+						"transform": [
+							-0.3990020751953125,
+							-0.93780517578125,
+							0.9041900634765625,
+							-0.38470458984375,
+							179.15,
+							280.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3887176513671875,
+							-0.964447021484375,
+							0.861328125,
+							0.3471527099609375,
+							155.1,
+							192.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.5943603515625,
+							-0.2462005615234375,
+							0.298248291015625,
+							0.7200469970703125,
+							216.4,
+							119.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							176.9,
+							281.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.419097900390625,
+							-1.03985595703125,
+							0.8253326416015625,
+							0.3326416015625,
+							158.35,
+							196.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.5553131103515625,
+							-0.2300262451171875,
+							0.3964385986328125,
+							0.9570465087890625,
+							205.8,
+							90.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 6,
+						"transform": [
+							0.4123687744140625,
+							-1.02313232421875,
+							0.8405303955078125,
+							0.338775634765625,
+							156.75,
+							195.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.538421630859375,
+							-0.2230224609375,
+							0.43890380859375,
+							1.0595703125,
+							201.25,
+							77.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 6,
+						"transform": [
+							0.3968505859375,
+							-0.9846038818359375,
+							0.875579833984375,
+							0.3528900146484375,
+							153.1,
+							192.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.613494873046875,
+							-0.254119873046875,
+							0.4240570068359375,
+							1.0237274169921875,
+							200.3,
+							83.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 6,
+						"transform": [
+							0.3809967041015625,
+							-0.9452667236328125,
+							0.911376953125,
+							0.3673248291015625,
+							149.25,
+							189.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.787109375,
+							-0.3260345458984375,
+							0.3897247314453125,
+							0.94085693359375,
+							198.1,
+							95.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							147.55,
+							187.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9606781005859375,
+							-0.3979339599609375,
+							0.3553924560546875,
+							0.8579559326171875,
+							195.75,
+							108.75
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 7,
+						"transform": [
+							1.0357818603515625,
+							-0.429046630859375,
+							0.3405303955078125,
+							0.822113037109375,
+							194.85,
+							114.25
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 7,
+						"transform": [
+							1.019134521484375,
+							-0.422149658203125,
+							0.3468017578125,
+							0.837249755859375,
+							194.7,
+							112.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 7,
+						"transform": [
+							0.9807586669921875,
+							-0.40625,
+							0.36126708984375,
+							0.8721466064453125,
+							194.35,
+							107.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 7,
+						"transform": [
+							0.9415740966796875,
+							-0.3900299072265625,
+							0.37603759765625,
+							0.907806396484375,
+							193.95,
+							102.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							193.85,
+							100.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": []
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.93756103515625,
+							0.3779296875,
+							-0.36962890625,
+							0.9169921875,
+							285.5,
+							72.8
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.967987060546875,
+							0.3901824951171875,
+							-0.35699462890625,
+							0.885650634765625,
+							282.8,
+							76.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							1.0186614990234375,
+							0.410614013671875,
+							-0.3359527587890625,
+							0.8334503173828125,
+							278.3,
+							81.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							1.089630126953125,
+							0.4392242431640625,
+							-0.306488037109375,
+							0.760345458984375,
+							272.05,
+							89.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							1.13006591796875,
+							0.4555206298828125,
+							-0.298980712890625,
+							0.741729736328125,
+							269.6,
+							91.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							1.158935546875,
+							0.4671478271484375,
+							-0.2936248779296875,
+							0.7284393310546875,
+							267.85,
+							92.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.3957366943359375,
+							0.9301910400390625,
+							-0.9097747802734375,
+							0.387054443359375,
+							371.65,
+							117.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							1.1762542724609375,
+							0.474151611328125,
+							-0.2904205322265625,
+							0.7204742431640625,
+							266.8,
+							93.25
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.4085845947265625,
+							0.9603729248046875,
+							-0.878692626953125,
+							0.3738250732421875,
+							367.4,
+							117.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							1.1820220947265625,
+							0.476470947265625,
+							-0.2893524169921875,
+							0.7178192138671875,
+							266.5,
+							93.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.4299774169921875,
+							1.010650634765625,
+							-0.8268890380859375,
+							0.3517913818359375,
+							360.3,
+							118.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							1.0821685791015625,
+							0.43621826171875,
+							-0.3392333984375,
+							0.841583251953125,
+							276.35,
+							79.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.459930419921875,
+							1.0810699462890625,
+							-0.754364013671875,
+							0.3209381103515625,
+							350.25,
+							119.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9909515380859375,
+							0.3994598388671875,
+							-0.384796142578125,
+							0.9546051025390625,
+							285.3,
+							67.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.47698974609375,
+							1.1211700439453125,
+							-0.73590087890625,
+							0.313079833984375,
+							347.35,
+							118.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9084625244140625,
+							0.3661956787109375,
+							-0.425994873046875,
+							1.0568389892578125,
+							293.45,
+							56.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.4891815185546875,
+							1.149810791015625,
+							-0.7227325439453125,
+							0.3074798583984375,
+							345.25,
+							118.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.3779144287109375,
+							0.937591552734375,
+							-0.917022705078125,
+							-0.3696136474609375,
+							401.25,
+							209.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.8346405029296875,
+							0.33642578125,
+							-0.4628753662109375,
+							1.1483154296875,
+							300.7,
+							46.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.4965057373046875,
+							1.1670074462890625,
+							-0.714813232421875,
+							0.304107666015625,
+							344.05,
+							118.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.390167236328125,
+							0.968017578125,
+							-0.88568115234375,
+							-0.3569793701171875,
+							397.9,
+							206.8
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.7694854736328125,
+							0.3101654052734375,
+							-0.49542236328125,
+							1.2290496826171875,
+							307.1,
+							37.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.498931884765625,
+							1.1727294921875,
+							-0.7121734619140625,
+							0.3029937744140625,
+							343.65,
+							118.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.4105987548828125,
+							1.0186920166015625,
+							-0.8334808349609375,
+							-0.3359375,
+							392.35,
+							202.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.7130279541015625,
+							0.28741455078125,
+							-0.5236053466796875,
+							1.2989959716796875,
+							312.7,
+							29.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.4567718505859375,
+							1.073638916015625,
+							-0.8349761962890625,
+							0.3552398681640625,
+							360.25,
+							115.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.439208984375,
+							1.0896759033203125,
+							-0.7603607177734375,
+							-0.3064727783203125,
+							384.4,
+							196.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.6652679443359375,
+							0.268157958984375,
+							-0.5474853515625,
+							1.3582000732421875,
+							317.35,
+							22.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.41827392578125,
+							0.983154296875,
+							-0.94708251953125,
+							0.4029388427734375,
+							375.4,
+							113.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.45550537109375,
+							1.130096435546875,
+							-0.74176025390625,
+							-0.2989654541015625,
+							382.7,
+							193.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.6261749267578125,
+							0.252410888671875,
+							-0.5670013427734375,
+							1.4066162109375,
+							321.2,
+							17.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.383453369140625,
+							0.90130615234375,
+							-1.04852294921875,
+							0.4460906982421875,
+							389.1,
+							110.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.467132568359375,
+							1.1589813232421875,
+							-0.7284698486328125,
+							-0.293609619140625,
+							381.55,
+							191.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.9302215576171875,
+							0.3957672119140625,
+							-0.3870849609375,
+							-0.9098052978515625,
+							356.85,
+							295.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.595794677734375,
+							0.2401580810546875,
+							-0.582183837890625,
+							1.4443206787109375,
+							324.15,
+							13.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.352294921875,
+							0.82806396484375,
+							-1.1392822265625,
+							0.4846954345703125,
+							401.4,
+							108.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.47412109375,
+							1.176300048828125,
+							-0.7205047607421875,
+							-0.2904205322265625,
+							380.8,
+							190.8
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.9604034423828125,
+							0.4086151123046875,
+							-0.3738555908203125,
+							-0.87872314453125,
+							356.35,
+							291.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.5740814208984375,
+							0.231414794921875,
+							-0.593017578125,
+							1.47119140625,
+							326.3,
+							10.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.324798583984375,
+							0.7634429931640625,
+							-1.2193756103515625,
+							0.5187835693359375,
+							412.25,
+							107.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.4764404296875,
+							1.18206787109375,
+							-0.71783447265625,
+							-0.289337158203125,
+							380.6,
+							190.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-1.01068115234375,
+							0.4300079345703125,
+							-0.3518218994140625,
+							-0.8269195556640625,
+							355.6,
+							284.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.561065673828125,
+							0.2261505126953125,
+							-0.5995330810546875,
+							1.4873504638671875,
+							327.65,
+							8.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.30096435546875,
+							0.707427978515625,
+							-1.2887725830078125,
+							0.5482940673828125,
+							421.6,
+							105.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.436187744140625,
+							1.0821990966796875,
+							-0.84161376953125,
+							-0.3392181396484375,
+							394.2,
+							200.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-1.0811004638671875,
+							0.4599609375,
+							-0.3209686279296875,
+							-0.75439453125,
+							354.45,
+							274.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.55670166015625,
+							0.2244110107421875,
+							-0.601715087890625,
+							1.49273681640625,
+							328.05,
+							7.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2808074951171875,
+							0.6600341796875,
+							-1.3475189208984375,
+							0.5732879638671875,
+							429.55,
+							104.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.3994293212890625,
+							0.990966796875,
+							-0.9546356201171875,
+							-0.384765625,
+							406.65,
+							209.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-1.1212005615234375,
+							0.4770355224609375,
+							-0.3131103515625,
+							-0.735931396484375,
+							355.05,
+							271.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.649383544921875,
+							0.2617645263671875,
+							-0.54473876953125,
+							1.3513946533203125,
+							325.05,
+							5.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.264312744140625,
+							0.6212615966796875,
+							-1.39556884765625,
+							0.5937347412109375,
+							435.95,
+							103.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.366180419921875,
+							0.908477783203125,
+							-1.0568695068359375,
+							-0.425994873046875,
+							418.0,
+							217.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-1.1498565673828125,
+							0.489227294921875,
+							-0.3074951171875,
+							-0.7227325439453125,
+							355.4,
+							269.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9376220703125,
+							-0.3779144287109375,
+							0.3696136474609375,
+							-0.91705322265625,
+							264.5,
+							325.25
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							316.25,
+							-2.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2514801025390625,
+							0.5911102294921875,
+							-1.432952880859375,
+							0.6096343994140625,
+							441.0,
+							102.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.33642578125,
+							0.83465576171875,
+							-1.1483612060546875,
+							-0.462860107421875,
+							428.1,
+							224.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-1.1670379638671875,
+							0.4965362548828125,
+							-0.30413818359375,
+							-0.7148284912109375,
+							355.6,
+							268.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.968048095703125,
+							-0.390167236328125,
+							0.3569793701171875,
+							-0.885711669921875,
+							267.2,
+							321.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							325.2,
+							-20.95
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.8470588235294118
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2423248291015625,
+							0.5695648193359375,
+							-1.459625244140625,
+							0.6209869384765625,
+							444.65,
+							101.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.310150146484375,
+							0.769500732421875,
+							-1.229095458984375,
+							-0.495391845703125,
+							437.0,
+							231.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-1.1727752685546875,
+							0.49896240234375,
+							-0.303009033203125,
+							-0.7122039794921875,
+							355.7,
+							267.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-1.01873779296875,
+							-0.4105987548828125,
+							0.3359375,
+							-0.8335113525390625,
+							271.7,
+							316.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							333.35,
+							-37.9
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.7019607843137254
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.23681640625,
+							0.5566558837890625,
+							-1.4756622314453125,
+							0.6278076171875,
+							446.85,
+							101.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2873992919921875,
+							0.713043212890625,
+							-1.299041748046875,
+							-0.5236053466796875,
+							444.6,
+							236.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-1.0736846923828125,
+							0.4568023681640625,
+							-0.355255126953125,
+							-0.834991455078125,
+							358.35,
+							284.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-1.0897064208984375,
+							-0.439208984375,
+							0.3064727783203125,
+							-0.7603912353515625,
+							278.0,
+							308.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							340.75,
+							-53.15
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.5686274509803921
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.2349853515625,
+							0.5523223876953125,
+							-1.4810028076171875,
+							0.6300811767578125,
+							447.65,
+							101.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.268157958984375,
+							0.665283203125,
+							-1.358245849609375,
+							-0.547454833984375,
+							451.2,
+							241.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.9832000732421875,
+							0.4183197021484375,
+							-0.4029541015625,
+							-0.9471282958984375,
+							360.85,
+							299.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-1.130126953125,
+							-0.45550537109375,
+							0.2989654541015625,
+							-0.7417755126953125,
+							280.4,
+							306.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.395782470703125,
+							-0.93023681640625,
+							0.909820556640625,
+							-0.3871002197265625,
+							178.35,
+							280.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							347.3,
+							-66.9
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.45098039215686275
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.27410888671875,
+							0.6442718505859375,
+							-1.340789794921875,
+							0.5704193115234375,
+							447.4,
+							97.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2523956298828125,
+							0.626220703125,
+							-1.4066619873046875,
+							-0.566986083984375,
+							456.55,
+							245.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.901336669921875,
+							0.38348388671875,
+							-0.4461212158203125,
+							-1.048553466796875,
+							363.1,
+							313.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-1.1590118408203125,
+							-0.467132568359375,
+							0.293609619140625,
+							-0.7285003662109375,
+							282.15,
+							305.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.40863037109375,
+							-0.960418701171875,
+							0.8787384033203125,
+							-0.373870849609375,
+							182.6,
+							280.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							353.1,
+							-79.05
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.34901960784313724
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							446.55,
+							85.75
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2401580810546875,
+							0.5958099365234375,
+							-1.444366455078125,
+							-0.5821685791015625,
+							460.65,
+							248.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.828094482421875,
+							0.3523101806640625,
+							-0.4847412109375,
+							-1.1393280029296875,
+							365.05,
+							325.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-1.17633056640625,
+							-0.47412109375,
+							0.2904205322265625,
+							-0.72052001953125,
+							283.2,
+							304.8
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.430023193359375,
+							-1.0106964111328125,
+							0.826934814453125,
+							-0.351837158203125,
+							189.7,
+							279.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							358.2,
+							-89.5
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.25882352941176473
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							466.0,
+							78.95
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.8470588235294118
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.23138427734375,
+							0.5740966796875,
+							-1.4712371826171875,
+							-0.5930023193359375,
+							463.65,
+							250.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.763458251953125,
+							0.3248138427734375,
+							-0.5188140869140625,
+							-1.21942138671875,
+							366.8,
+							336.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-1.182098388671875,
+							-0.4764404296875,
+							0.289337158203125,
+							-0.717864990234375,
+							283.5,
+							304.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.4599761962890625,
+							-1.08111572265625,
+							0.75439453125,
+							-0.3209686279296875,
+							199.75,
+							278.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							362.45,
+							-98.35
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.1843137254901961
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							483.7,
+							72.75
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.7019607843137254
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.2261505126953125,
+							0.561065673828125,
+							-1.487396240234375,
+							-0.599517822265625,
+							465.4,
+							251.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.7074432373046875,
+							0.300994873046875,
+							-0.54833984375,
+							-1.288818359375,
+							368.35,
+							345.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-1.0822296142578125,
+							-0.436187744140625,
+							0.3392181396484375,
+							-0.841644287109375,
+							273.65,
+							318.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.47705078125,
+							-1.1212158203125,
+							0.735931396484375,
+							-0.3131256103515625,
+							202.65,
+							279.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3779144287109375,
+							-0.9376373291015625,
+							0.9170684814453125,
+							0.3696136474609375,
+							148.7,
+							188.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							365.95,
+							-105.6
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.12156862745098039
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							499.75,
+							67.15
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.5686274509803921
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.224395751953125,
+							0.5567169189453125,
+							-1.4927825927734375,
+							-0.6016845703125,
+							466.15,
+							252.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.6600494384765625,
+							0.28082275390625,
+							-0.573333740234375,
+							-1.3475494384765625,
+							369.6,
+							353.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9910125732421875,
+							-0.3994293212890625,
+							0.384765625,
+							-0.95465087890625,
+							264.7,
+							330.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.4892425537109375,
+							-1.149871826171875,
+							0.722747802734375,
+							-0.3075103759765625,
+							204.75,
+							279.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.390167236328125,
+							-0.9680633544921875,
+							0.8857269287109375,
+							0.3569793701171875,
+							152.05,
+							191.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							368.65,
+							-111.25
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.07450980392156863
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							514.15,
+							62.1
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.45098039215686275
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.261749267578125,
+							0.6493988037109375,
+							-1.3514404296875,
+							-0.544708251953125,
+							468.65,
+							249.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.62127685546875,
+							0.2643280029296875,
+							-0.593780517578125,
+							-1.395599365234375,
+							370.7,
+							360.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9085235595703125,
+							-0.366180419921875,
+							0.425994873046875,
+							-1.056915283203125,
+							256.55,
+							342.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.496551513671875,
+							-1.1670684814453125,
+							0.71484375,
+							-0.3041534423828125,
+							205.95,
+							279.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.4105987548828125,
+							-1.0187530517578125,
+							0.8335113525390625,
+							0.3359375,
+							157.6,
+							195.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							370.6,
+							-115.35
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0392156862745098
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							526.75,
+							57.65
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.34901960784313724
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							476.45,
+							240.25
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.59112548828125,
+							0.251495361328125,
+							-0.60968017578125,
+							-1.4329986572265625,
+							371.45,
+							365.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.834686279296875,
+							-0.33642578125,
+							0.462860107421875,
+							-1.1483917236328125,
+							249.3,
+							352.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.498992919921875,
+							-1.17279052734375,
+							0.7122039794921875,
+							-0.3030242919921875,
+							206.35,
+							279.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.439208984375,
+							-1.0897216796875,
+							0.760406494140625,
+							0.3064727783203125,
+							165.55,
+							202.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							371.8,
+							-117.7
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0196078431372549
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							537.8,
+							53.85
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.25882352941176473
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							495.0,
+							249.2
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.8470588235294118
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.569580078125,
+							0.242340087890625,
+							-0.62103271484375,
+							-1.4596710205078125,
+							372.1,
+							368.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.7695465087890625,
+							-0.310150146484375,
+							0.495391845703125,
+							-1.2291412353515625,
+							242.9,
+							361.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.456817626953125,
+							-1.073699951171875,
+							0.8350067138671875,
+							-0.3552703857421875,
+							189.75,
+							282.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.45550537109375,
+							-1.1301422119140625,
+							0.741790771484375,
+							0.2989654541015625,
+							167.25,
+							204.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 0,
+						"transform": [
+							0.9275476968496869,
+							0.37370478999986273,
+							-0.37370478999986273,
+							0.9275476968496869,
+							372.2,
+							-118.45
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.011764705882352941
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							547.05,
+							50.6
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.1843137254901961
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							511.95,
+							257.35
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.7019607843137254
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.556671142578125,
+							0.2368316650390625,
+							-0.6278533935546875,
+							-1.4757080078125,
+							372.45,
+							370.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.71307373046875,
+							-0.2873992919921875,
+							0.5236053466796875,
+							-1.2990875244140625,
+							237.3,
+							368.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.4183197021484375,
+							-0.98321533203125,
+							0.9471282958984375,
+							-0.402984619140625,
+							174.6,
+							284.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.467132568359375,
+							-1.159027099609375,
+							0.7285003662109375,
+							0.293609619140625,
+							168.4,
+							206.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9339599609375,
+							-0.386871337890625,
+							0.378387451171875,
+							0.9134674072265625,
+							194.05,
+							101.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [
+					{
+						"index": 0
+					}
+				],
+				"append": [],
+				"change": [
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							554.65,
+							47.9
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.12156862745098039
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							527.2,
+							264.75
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.5686274509803921
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.552337646484375,
+							0.2350006103515625,
+							-0.630126953125,
+							-1.481048583984375,
+							372.65,
+							371.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.6652984619140625,
+							-0.268157958984375,
+							0.547454833984375,
+							-1.3582916259765625,
+							232.65,
+							375.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.383514404296875,
+							-0.9013519287109375,
+							1.0485687255859375,
+							-0.446136474609375,
+							160.9,
+							287.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.47412109375,
+							-1.1763458251953125,
+							0.7205352783203125,
+							0.2904205322265625,
+							169.15,
+							207.2
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9642791748046875,
+							-0.3994293212890625,
+							0.365447998046875,
+							0.88226318359375,
+							194.45,
+							105.8
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							560.55,
+							45.8
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.07450980392156863
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							540.95,
+							271.3
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.45098039215686275
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.644287109375,
+							0.2741241455078125,
+							-0.570465087890625,
+							-1.3408050537109375,
+							376.55,
+							371.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.6262359619140625,
+							-0.2523956298828125,
+							0.566986083984375,
+							-1.406707763671875,
+							228.8,
+							380.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.352325439453125,
+							-0.828094482421875,
+							1.13934326171875,
+							-0.4847564697265625,
+							148.6,
+							289.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.4764404296875,
+							-1.18212890625,
+							0.7178802490234375,
+							0.289337158203125,
+							169.35,
+							207.5
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							1.0147552490234375,
+							-0.4203338623046875,
+							0.3439178466796875,
+							0.83026123046875,
+							195.2,
+							112.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							564.8,
+							44.35
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0392156862745098
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							553.1,
+							277.1
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.34901960784313724
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							388.25,
+							370.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.5958404541015625,
+							-0.2401580810546875,
+							0.5821685791015625,
+							-1.4444122314453125,
+							225.85,
+							384.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3248291015625,
+							-0.7634735107421875,
+							1.2194366455078125,
+							-0.5188446044921875,
+							137.75,
+							290.8
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.436187744140625,
+							-1.082244873046875,
+							0.8416595458984375,
+							0.3392181396484375,
+							155.75,
+							197.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							1.08544921875,
+							-0.449615478515625,
+							0.313751220703125,
+							0.7574310302734375,
+							196.25,
+							122.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							567.35,
+							43.5
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0196078431372549
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							563.55,
+							282.2
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.25882352941176473
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							395.05,
+							390.1
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.8470588235294118
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.5741119384765625,
+							-0.23138427734375,
+							0.5930023193359375,
+							-1.4712982177734375,
+							223.7,
+							387.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3010101318359375,
+							-0.7074737548828125,
+							1.288848876953125,
+							-0.548370361328125,
+							128.4,
+							292.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3994293212890625,
+							-0.99102783203125,
+							0.954681396484375,
+							0.384765625,
+							143.3,
+							188.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							1.1257171630859375,
+							-0.4662933349609375,
+							0.306060791015625,
+							0.7388916015625,
+							195.65,
+							125.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 1,
+						"transform": [
+							0.39199240397292684,
+							0.9199684533871396,
+							-0.9199684533871396,
+							0.39199240397292684,
+							568.25,
+							43.15
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.011764705882352941
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							572.4,
+							286.45
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.1843137254901961
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							401.25,
+							407.8
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.7019607843137254
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.5610809326171875,
+							-0.2261505126953125,
+							0.599517822265625,
+							-1.487457275390625,
+							222.35,
+							389.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.2808380126953125,
+							-0.6600799560546875,
+							1.3475799560546875,
+							-0.5733642578125,
+							120.45,
+							293.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.366180419921875,
+							-0.908538818359375,
+							1.056915283203125,
+							0.425994873046875,
+							131.95,
+							180.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							1.1544952392578125,
+							-0.47821044921875,
+							0.3005828857421875,
+							0.72564697265625,
+							195.25,
+							127.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [
+					{
+						"index": 1
+					}
+				],
+				"append": [],
+				"change": [
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							579.65,
+							289.95
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.12156862745098039
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							406.85,
+							423.85
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.5686274509803921
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.5567474365234375,
+							-0.224395751953125,
+							0.6016845703125,
+							-1.492828369140625,
+							222.0,
+							390.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.2643280029296875,
+							-0.6212921142578125,
+							1.3956298828125,
+							-0.5937957763671875,
+							114.0,
+							294.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.33642578125,
+							-0.834686279296875,
+							1.148406982421875,
+							0.462860107421875,
+							121.9,
+							173.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							1.1717376708984375,
+							-0.4853668212890625,
+							0.2972869873046875,
+							0.7177276611328125,
+							195.0,
+							129.15
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							585.3,
+							292.65
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.07450980392156863
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							411.9,
+							438.25
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.45098039215686275
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.6494293212890625,
+							-0.261749267578125,
+							0.544708251953125,
+							-1.35150146484375,
+							224.95,
+							392.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.2515106201171875,
+							-0.59112548828125,
+							1.4330291748046875,
+							-0.609710693359375,
+							109.0,
+							295.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.310150146484375,
+							-0.7695465087890625,
+							1.2291412353515625,
+							0.495391845703125,
+							112.95,
+							166.9
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							1.177490234375,
+							-0.4877471923828125,
+							0.29620361328125,
+							0.7150726318359375,
+							195.0,
+							129.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							589.4,
+							294.6
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0392156862745098
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							416.35,
+							450.9
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.34901960784313724
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							233.75,
+							400.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.242340087890625,
+							-0.569580078125,
+							1.459686279296875,
+							-0.621063232421875,
+							105.35,
+							296.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2873992919921875,
+							-0.7130889892578125,
+							1.299102783203125,
+							0.5236053466796875,
+							105.35,
+							161.3
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							1.0780181884765625,
+							-0.446533203125,
+							0.347259521484375,
+							0.8383636474609375,
+							192.45,
+							112.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							591.75,
+							295.8
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0196078431372549
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							420.15,
+							461.9
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.25882352941176473
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							224.8,
+							419.0
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.8470588235294118
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.236846923828125,
+							-0.556671142578125,
+							1.475738525390625,
+							-0.6278839111328125,
+							103.15,
+							296.45
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.268157958984375,
+							-0.6653289794921875,
+							1.3583221435546875,
+							0.547454833984375,
+							98.75,
+							156.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9871368408203125,
+							-0.408905029296875,
+							0.3939056396484375,
+							0.9509429931640625,
+							190.05,
+							97.75
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 2,
+						"transform": [
+							-0.37296604050349,
+							0.9278449938600462,
+							-0.9278449938600462,
+							-0.37296604050349,
+							592.55,
+							296.15
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.011764705882352941
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							423.4,
+							471.15
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.1843137254901961
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							216.65,
+							435.95
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.7019607843137254
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.235015869140625,
+							-0.5523529052734375,
+							1.4810638427734375,
+							-0.630157470703125,
+							102.35,
+							296.65
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2523956298828125,
+							-0.6262359619140625,
+							1.40673828125,
+							0.566986083984375,
+							93.4,
+							152.8
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9049835205078125,
+							-0.374847412109375,
+							0.4360809326171875,
+							1.05279541015625,
+							188.0,
+							84.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [
+					{
+						"index": 2
+					}
+				],
+				"append": [],
+				"change": [
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							426.1,
+							478.75
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.12156862745098039
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							209.25,
+							451.2
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.5686274509803921
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.2741241455078125,
+							-0.6443023681640625,
+							1.3408355712890625,
+							-0.57049560546875,
+							102.6,
+							300.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2401580810546875,
+							-0.5958404541015625,
+							1.444427490234375,
+							0.5821685791015625,
+							89.25,
+							149.85
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.8314208984375,
+							-0.344390869140625,
+							0.4738311767578125,
+							1.1439208984375,
+							186.1,
+							71.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							428.2,
+							484.7
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.07450980392156863
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							202.7,
+							464.95
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.45098039215686275
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							103.4,
+							312.25
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.23138427734375,
+							-0.574127197265625,
+							1.4713134765625,
+							0.5930023193359375,
+							86.3,
+							147.7
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.7665252685546875,
+							-0.3175201416015625,
+							0.5071563720703125,
+							1.224334716796875,
+							184.45,
+							60.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							429.65,
+							488.9
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0392156862745098
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							196.9,
+							477.1
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.34901960784313724
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							83.95,
+							319.05
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.8470588235294118
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.2261505126953125,
+							-0.56109619140625,
+							1.48748779296875,
+							0.599517822265625,
+							84.55,
+							146.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.7103118896484375,
+							-0.294219970703125,
+							0.5360107421875,
+							1.2940216064453125,
+							183.05,
+							51.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							430.5,
+							491.45
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0196078431372549
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							191.8,
+							487.55
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.25882352941176473
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							66.25,
+							325.25
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.7019607843137254
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.224395751953125,
+							-0.5567474365234375,
+							1.49285888671875,
+							0.6016845703125,
+							83.8,
+							146.0
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.6627197265625,
+							-0.2745208740234375,
+							0.5604400634765625,
+							1.3529815673828125,
+							181.8,
+							43.55
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 3,
+						"transform": [
+							-0.9200482726544591,
+							0.39180502292026076,
+							-0.39180502292026076,
+							-0.9200482726544591,
+							430.85,
+							492.3
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.011764705882352941
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							187.55,
+							496.4
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.1843137254901961
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							50.2,
+							330.85
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.5686274509803921
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.261749267578125,
+							-0.6494293212890625,
+							1.3515167236328125,
+							0.544708251953125,
+							81.3,
+							148.95
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.623779296875,
+							-0.2583770751953125,
+							0.580413818359375,
+							1.4012298583984375,
+							180.8,
+							37.1
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [
+					{
+						"index": 3
+					}
+				],
+				"append": [],
+				"change": [
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							184.05,
+							503.65
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.12156862745098039
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							35.8,
+							335.9
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.45098039215686275
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							73.5,
+							157.75
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.593505859375,
+							-0.2458343505859375,
+							0.595977783203125,
+							1.43878173828125,
+							180.05,
+							32.05
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							181.35,
+							509.3
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.07450980392156863
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							23.15,
+							340.35
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.34901960784313724
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							54.95,
+							148.8
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.8470588235294118
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.5718841552734375,
+							-0.2368927001953125,
+							0.6070556640625,
+							1.465545654296875,
+							179.5,
+							28.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							179.4,
+							513.4
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0392156862745098
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							12.15,
+							344.15
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.25882352941176473
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							38.0,
+							140.65
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.7019607843137254
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.55889892578125,
+							-0.23150634765625,
+							0.613739013671875,
+							1.481658935546875,
+							179.15,
+							26.25
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							178.2,
+							515.75
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0196078431372549
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							2.9,
+							347.4
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.1843137254901961
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							22.75,
+							133.25
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.5686274509803921
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.5545654296875,
+							-0.2297210693359375,
+							0.6159515380859375,
+							1.4870147705078125,
+							178.95,
+							25.4
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 4,
+						"transform": [
+							-0.9273260564822128,
+							-0.3742544388102136,
+							0.3742544388102136,
+							-0.9273260564822128,
+							177.85,
+							516.55
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.011764705882352941
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							-4.75,
+							350.1
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.12156862745098039
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							9.0,
+							126.7
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.45098039215686275
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.646881103515625,
+							-0.2679595947265625,
+							0.5576324462890625,
+							1.3462066650390625,
+							175.0,
+							25.6
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [
+					{
+						"index": 4
+					}
+				],
+				"append": [],
+				"change": [
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							-10.65,
+							352.2
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.07450980392156863
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							-3.15,
+							120.9
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.34901960784313724
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							163.35,
+							26.35
+						],
+						"color": null,
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							-14.85,
+							353.65
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0392156862745098
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							-13.6,
+							115.8
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.25882352941176473
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							156.75,
+							6.85
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.8470588235294118
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							-17.4,
+							354.5
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0196078431372549
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							-22.45,
+							111.55
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.1843137254901961
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							150.7,
+							-10.95
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.7019607843137254
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 5,
+						"transform": [
+							-0.3914471125570812,
+							-0.9202006075148634,
+							0.9202006075148634,
+							-0.3914471125570812,
+							-18.25,
+							354.85
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.011764705882352941
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							-29.7,
+							108.05
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.12156862745098039
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							145.2,
+							-27.0
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.5686274509803921
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							-35.35,
+							105.35
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.07450980392156863
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							140.35,
+							-41.45
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.45098039215686275
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [
+					{
+						"index": 5
+					}
+				],
+				"append": [],
+				"change": [
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							-39.45,
+							103.4
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0392156862745098
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							136.05,
+							-54.15
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.34901960784313724
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							-41.8,
+							102.2
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0196078431372549
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							132.3,
+							-65.2
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.25882352941176473
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 6,
+						"transform": [
+							0.3744433025164511,
+							-0.9272498116476344,
+							0.9272498116476344,
+							0.3744433025164511,
+							-42.6,
+							101.85
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.011764705882352941
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					},
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							129.15,
+							-74.5
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.1843137254901961
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							126.55,
+							-82.1
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.12156862745098039
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							124.5,
+							-88.0
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.07450980392156863
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [
+					{
+						"index": 6
+					}
+				],
+				"append": [],
+				"change": [
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							123.1,
+							-92.35
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0392156862745098
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							122.25,
+							-94.85
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.0196078431372549
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": [
+					{
+						"index": 7,
+						"transform": [
+							0.9241468337164814,
+							-0.38203747163308743,
+							0.38203747163308743,
+							0.9241468337164814,
+							121.95,
+							-95.75
+						],
+						"color": [
+							1.0,
+							1.0,
+							1.0,
+							0.011764705882352941
+						],
+						"src_rect": null,
+						"anim_frame_num": 0
+					}
+				]
+			},
+			{
+				"label": null,
+				"stop": false,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": []
+			},
+			{
+				"label": null,
+				"stop": true,
+				"command": [],
+				"remove": [],
+				"append": [],
+				"change": []
+			}
+		]
+	}
+}

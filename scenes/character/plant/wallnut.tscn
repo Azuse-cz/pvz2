@@ -1,0 +1,409 @@
+[gd_scene format=3 uid="uid://c1rietjxrfmqm"]
+
+[ext_resource type="PackedScene" uid="uid://sbxal3yuftlw" path="res://scenes/core/hurt_box.tscn" id="1_ynlnl"]
+[ext_resource type="Texture2D" uid="uid://cl6yphkbotbcx" path="res://assets/art/Base/Shadow.png" id="2_5ke1m"]
+[ext_resource type="PackedScene" uid="uid://cx7grb4bguisp" path="res://scenes/effects/plant_food_fx.tscn" id="3_n5275"]
+[ext_resource type="Texture2D" uid="uid://g3q26khklfmg" path="res://assets/art/plant/wallnut/wallnut_169x187.png" id="36_folt8"]
+[ext_resource type="Texture2D" uid="uid://dhqdpy55t7alx" path="res://assets/art/plant/wallnut/wallnut_1x1.png" id="37_eanta"]
+[ext_resource type="AnimationLibrary" path="res://assets/anim/plant/wallnut/wallnut/animation_library.tres" id="AnimationLibrary_Main"]
+[ext_resource type="Script" uid="uid://cbpa8hwjwhi0t" path="res://script/components/armor_component.gd" id="comp_armor"]
+[ext_resource type="Script" uid="uid://cmrmrypgtanj5" path="res://script/components/buff_component.gd" id="comp_buff"]
+[ext_resource type="Script" uid="uid://do5vk15auqrvw" path="res://script/framework/state_chart.gd" id="comp_chart"]
+[ext_resource type="Script" uid="uid://ckdavqhwxa8x3" path="res://script/components/health_component.gd" id="comp_health"]
+[ext_resource type="Script" uid="uid://cyk3lxcy17jk0" path="res://script/components/visual_component.gd" id="comp_visual"]
+[ext_resource type="Script" uid="uid://dup6qf8gemktp" path="res://script/framework/state_node.gd" id="node_state"]
+[ext_resource type="Script" uid="uid://xh87rtsqq2co" path="res://script/entities/wallnut.gd" id="script_wallnut"]
+[ext_resource type="Texture2D" uid="uid://brp0h1oedef1c" path="res://assets/art/plant/wallnut/wallnut_40x111.png" id="Texture00"]
+[ext_resource type="Texture2D" uid="uid://dny6iyyjn7v7b" path="res://assets/art/plant/wallnut/wallnut_70x137.png" id="Texture01"]
+[ext_resource type="Texture2D" uid="uid://ba062p07gyar2" path="res://assets/art/plant/wallnut/wallnut_93x135.png" id="Texture02"]
+[ext_resource type="Texture2D" uid="uid://vnevr0khdc7k" path="res://assets/art/plant/wallnut/wallnut_20x14.png" id="Texture03"]
+[ext_resource type="Texture2D" uid="uid://bdskgq4bpxgbp" path="res://assets/art/plant/wallnut/wallnut_31x35.png" id="Texture04"]
+[ext_resource type="Texture2D" uid="uid://bv3eoqpy50atv" path="res://assets/art/plant/wallnut/wallnut_13x13.png" id="Texture05"]
+[ext_resource type="Texture2D" uid="uid://b2sokqw38m3kx" path="res://assets/art/plant/wallnut/wallnut_14x13.png" id="Texture06"]
+[ext_resource type="Texture2D" uid="uid://c2t128tapnx7b" path="res://assets/art/plant/wallnut/wallnut_108x92.png" id="Texture07"]
+[ext_resource type="Texture2D" uid="uid://c5bf54gruuvsm" path="res://assets/art/plant/wallnut/wallnut_55x60.png" id="Texture08"]
+[ext_resource type="Texture2D" uid="uid://ipq7d0b5v1a5" path="res://assets/art/plant/wallnut/wallnut_50x33.png" id="Texture09"]
+[ext_resource type="Texture2D" uid="uid://c84fticdjrcph" path="res://assets/art/plant/wallnut/wallnut_54x33.png" id="Texture10"]
+[ext_resource type="Texture2D" uid="uid://2ksjjcr57h42" path="res://assets/art/plant/wallnut/wallnut_56x38.png" id="Texture11"]
+[ext_resource type="Texture2D" uid="uid://cflcuahpp0qmk" path="res://assets/art/plant/wallnut/wallnut_114x134.png" id="Texture12"]
+[ext_resource type="Texture2D" uid="uid://bnkt0nx28of0q" path="res://assets/art/plant/wallnut/wallnut_115x75.png" id="Texture13"]
+[ext_resource type="Texture2D" uid="uid://bjiaoe8stxxhs" path="res://assets/art/plant/wallnut/wallnut_118x61.png" id="Texture14"]
+[ext_resource type="Texture2D" uid="uid://dmuhjl85ftis8" path="res://assets/art/plant/wallnut/wallnut_120x139.png" id="Texture15"]
+[ext_resource type="Texture2D" uid="uid://ia5k0tqrne2m" path="res://assets/art/plant/wallnut/wallnut_120x100.png" id="Texture16"]
+[ext_resource type="Texture2D" uid="uid://c4kpi8tjc6boh" path="res://assets/art/plant/wallnut/wallnut_110x51.png" id="Texture17"]
+[ext_resource type="Texture2D" uid="uid://bx6dm3qji4utq" path="res://assets/art/plant/wallnut/wallnut_21x13.png" id="Texture21"]
+[ext_resource type="Texture2D" uid="uid://cw7v2ersll2yu" path="res://assets/art/plant/wallnut/wallnut_93x135_2.png" id="Texture24"]
+[ext_resource type="Texture2D" uid="uid://csaj8qseauinf" path="res://assets/art/plant/wallnut/wallnut_17x15.png" id="Texture25"]
+[ext_resource type="Texture2D" uid="uid://dburmfp63fhdl" path="res://assets/art/plant/wallnut/wallnut_93x135_3.png" id="Texture26"]
+[ext_resource type="Texture2D" uid="uid://bmf1ntmarmvxc" path="res://assets/art/plant/wallnut/wallnut_14x17.png" id="Texture27"]
+[ext_resource type="Texture2D" uid="uid://cxsty4axabmqe" path="res://assets/art/plant/wallnut/wallnut_93x127.png" id="Texture28"]
+[ext_resource type="Texture2D" uid="uid://xs332tfl3mhw" path="res://assets/art/plant/wallnut/wallnut_14x18.png" id="Texture29"]
+[ext_resource type="Texture2D" uid="uid://bau7s4ynn2opl" path="res://assets/art/plant/wallnut/wallnut_22x19.png" id="Texture30"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6226p"]
+radius = 69.0
+height = 196.0
+
+[node name="Wallnut" type="Node2D" unique_id=1735886870]
+script = ExtResource("script_wallnut")
+
+[node name="Health" type="Node" parent="." unique_id=1839000001]
+script = ExtResource("comp_health")
+max_hp = 3000.0
+
+[node name="Visual" type="Node" parent="." unique_id=1839000002]
+script = ExtResource("comp_visual")
+body_size = Vector2(102, 148)
+art_path = NodePath(".")
+
+[node name="Buff" type="Node" parent="." unique_id=1839000003]
+script = ExtResource("comp_buff")
+
+[node name="Armor" type="Node" parent="." unique_id=1839000004]
+script = ExtResource("comp_armor")
+
+[node name="StateChart" type="Node" parent="." unique_id=1839000005]
+script = ExtResource("comp_chart")
+initial_state = &"idle"
+
+[node name="Idle" type="Node" parent="StateChart" unique_id=1839000006]
+script = ExtResource("node_state")
+state_name = &"idle"
+anim = &"idle"
+
+[node name="HurtBox" parent="." unique_id=2129689161 instance=ExtResource("1_ynlnl")]
+z_index = 4096
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=433620936]
+position = Vector2(-1, -88)
+shape = SubResource("CapsuleShape2D_6226p")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1444946016]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_5ke1m")
+offset = Vector2(0, 12)
+
+[node name="PlantFoodFx" parent="." unique_id=383359795 instance=ExtResource("3_n5275")]
+visible = false
+scale = Vector2(1.6, 1.6)
+
+[node name="Point" type="Node2D" parent="." unique_id=187028866]
+scale = Vector2(1.4, 1.4)
+
+[node name="anim" type="Node2D" parent="Point" unique_id=2009145569]
+position = Vector2(-197.14285, -231.42856)
+
+[node name="gate_skin_custom_01" type="Node2D" parent="Point/anim" unique_id=1519506311]
+visible = false
+
+[node name="custom_01" type="Sprite2D" parent="Point/anim/gate_skin_custom_01" unique_id=1161308194]
+z_index = 12
+position = Vector2(189.5489, 168.12695)
+rotation = 0.004
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture09")
+centered = false
+
+[node name="gate_skin_custom_02" type="Node2D" parent="Point/anim" unique_id=553045982]
+visible = false
+
+[node name="custom_02" type="Sprite2D" parent="Point/anim/gate_skin_custom_02" unique_id=357028223]
+z_index = 14
+position = Vector2(184.98654, 168.48164)
+rotation = -0.13
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture11")
+centered = false
+
+[node name="gate_skin_custom_03" type="Node2D" parent="Point/anim" unique_id=1695701011]
+visible = false
+
+[node name="custom_03" type="Sprite2D" parent="Point/anim/gate_skin_custom_03" unique_id=1790570143]
+z_index = 13
+position = Vector2(186.74742, 175.95064)
+rotation = -0.22500001
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture10")
+centered = false
+
+[node name="gate_skin_custom_04" type="Node2D" parent="Point/anim" unique_id=1497686334]
+visible = false
+
+[node name="custom_04" type="Sprite2D" parent="Point/anim/gate_skin_custom_04" unique_id=547125435]
+z_index = 11
+position = Vector2(189.2989, 168.12595)
+rotation = 0.004
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture08")
+centered = false
+
+[node name="gate_skin_custom_halloween" type="Node2D" parent="Point/anim" unique_id=1763274450]
+visible = false
+
+[node name="custom_halloween" type="Sprite2D" parent="Point/anim/gate_skin_custom_halloween" unique_id=1972329506]
+z_index = 15
+position = Vector2(137.68456, 109.15216)
+rotation = -0.030000001
+scale = Vector2(0.78124994, 0.78124994)
+texture = ExtResource("Texture12")
+centered = false
+
+[node name="gate_skin_custom_holiday" type="Node2D" parent="Point/anim" unique_id=1874568760]
+visible = false
+
+[node name="custom_holiday" type="Sprite2D" parent="Point/anim/gate_skin_custom_holiday" unique_id=384555065]
+z_index = 16
+position = Vector2(138.91504, 155.00389)
+rotation = 0.004
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture13")
+centered = false
+
+[node name="gate_skin_custom_thingsandstuff" type="Node2D" parent="Point/anim" unique_id=727992351]
+visible = false
+
+[node name="custom_thingsandstuff" type="Sprite2D" parent="Point/anim/gate_skin_custom_thingsandstuff" unique_id=998018780]
+z_index = 17
+position = Vector2(135.21014, 174.98927)
+rotation = -0.13
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture14")
+centered = false
+
+[node name="gate_skin_custom_valentines" type="Node2D" parent="Point/anim" unique_id=428798720]
+visible = false
+
+[node name="custom_valentines" type="Sprite2D" parent="Point/anim/gate_skin_custom_valentines" unique_id=1150534358]
+z_index = 10
+position = Vector2(141.04698, 150.98003)
+rotation = -0.13
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture07")
+centered = false
+
+[node name="wallnut_armor_norm" type="Node2D" parent="Point/anim" unique_id=1556219100]
+visible = false
+
+[node name="wallnut_plantfood_armor_01" type="Sprite2D" parent="Point/anim/wallnut_armor_norm" unique_id=1834514190]
+z_index = 18
+position = Vector2(137.8, 102.25)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture15")
+centered = false
+
+[node name="wallnut_armor_damage_01" type="Node2D" parent="Point/anim" unique_id=961056557]
+visible = false
+
+[node name="wallnut_plantfood_armor_02" type="Sprite2D" parent="Point/anim/wallnut_armor_damage_01" unique_id=1413369566]
+z_index = 19
+position = Vector2(137.9, 140.5)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture16")
+centered = false
+
+[node name="wallnut_armor_damage_02" type="Node2D" parent="Point/anim" unique_id=241316921]
+visible = false
+
+[node name="wallnut_plantfood_armor_03" type="Sprite2D" parent="Point/anim/wallnut_armor_damage_02" unique_id=2016338199]
+z_index = 20
+position = Vector2(143.7, 190.75)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture17")
+centered = false
+
+[node name="wallnut_140x159" type="Sprite2D" parent="Point/anim" unique_id=2109290793]
+visible = false
+z_index = -4088
+centered = false
+
+[node name="wallnut_body_edge" type="Sprite2D" parent="Point/anim" unique_id=1690528469]
+z_index = 1
+position = Vector2(153.3, 103.15)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture01")
+centered = false
+
+[node name="wallnut_body_front" type="Sprite2D" parent="Point/anim" unique_id=649584286]
+z_index = 2
+position = Vector2(160.05, 105.6)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture02")
+centered = false
+
+[node name="wallnut_body_front_damage_01" type="Sprite2D" parent="Point/anim" unique_id=2134340153]
+visible = false
+z_index = -4085
+texture = ExtResource("Texture24")
+centered = false
+
+[node name="wallnut_body_front_damage_02" type="Sprite2D" parent="Point/anim" unique_id=2002902750]
+visible = false
+z_index = -4084
+texture = ExtResource("Texture26")
+centered = false
+
+[node name="wallnut_body_front_damage_03" type="Sprite2D" parent="Point/anim" unique_id=1423266665]
+visible = false
+z_index = -4083
+texture = ExtResource("Texture28")
+centered = false
+
+[node name="wallnut_body_rear" type="Sprite2D" parent="Point/anim" unique_id=1206042507]
+position = Vector2(140.9, 122.05)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture00")
+centered = false
+
+[node name="wallnut_brow" type="Sprite2D" parent="Point/anim" unique_id=72658269]
+z_index = 8
+position = Vector2(234.16032, 128.42195)
+rotation = 3.1415925
+scale = Vector2(0.5704403, -0.44064522)
+texture = ExtResource("Texture06")
+centered = false
+
+[node name="wallnut_brow_2" type="Sprite2D" parent="Point/anim" unique_id=811921344]
+z_index = 9
+position = Vector2(179.3, 123.7)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture06")
+centered = false
+
+[node name="wallnut_eye" type="Sprite2D" parent="Point/anim" unique_id=1130235039]
+z_index = 5
+position = Vector2(177.9, 136.7)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture04")
+centered = false
+
+[node name="wallnut_eye_2" type="Sprite2D" parent="Point/anim" unique_id=1979022765]
+z_index = 4
+position = Vector2(214.81334, 139.46205)
+rotation = -0.110411
+scale = Vector2(0.5721, 0.6248789)
+skew = -0.040103316
+texture = ExtResource("Texture04")
+centered = false
+
+[node name="wallnut_eye_closed" type="Sprite2D" parent="Point/anim" unique_id=1298074652]
+visible = false
+z_index = -4077
+centered = false
+
+[node name="wallnut_eye_closed_2" type="Sprite2D" parent="Point/anim" unique_id=1279084191]
+visible = false
+z_index = -4076
+centered = false
+
+[node name="wallnut_eye_lid2_mad" type="Sprite2D" parent="Point/anim" unique_id=53285628]
+visible = false
+z_index = -4075
+centered = false
+
+[node name="wallnut_eye_lid_01" type="Sprite2D" parent="Point/anim" unique_id=857485207]
+visible = false
+z_index = -4074
+centered = false
+
+[node name="wallnut_eye_lid_01_2" type="Sprite2D" parent="Point/anim" unique_id=1206834189]
+visible = false
+z_index = -4073
+centered = false
+
+[node name="wallnut_eye_lid_02" type="Sprite2D" parent="Point/anim" unique_id=68588134]
+visible = false
+z_index = -4072
+centered = false
+
+[node name="wallnut_eye_lid_02_2" type="Sprite2D" parent="Point/anim" unique_id=30470005]
+visible = false
+z_index = -4071
+centered = false
+
+[node name="wallnut_mouth_closed" type="Sprite2D" parent="Point/anim" unique_id=1248938768]
+z_index = 3
+position = Vector2(203.5, 160)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture03")
+centered = false
+
+[node name="wallnut_mouth_closed_mad" type="Sprite2D" parent="Point/anim" unique_id=1028206115]
+visible = false
+z_index = -4069
+texture = ExtResource("Texture21")
+centered = false
+
+[node name="wallnut_mouth_damage_01" type="Sprite2D" parent="Point/anim" unique_id=378112772]
+visible = false
+z_index = -4068
+texture = ExtResource("Texture25")
+centered = false
+
+[node name="wallnut_mouth_damage_02" type="Sprite2D" parent="Point/anim" unique_id=287825639]
+visible = false
+z_index = -4067
+texture = ExtResource("Texture27")
+centered = false
+
+[node name="wallnut_mouth_damage_03" type="Sprite2D" parent="Point/anim" unique_id=1238214292]
+visible = false
+z_index = -4066
+texture = ExtResource("Texture29")
+centered = false
+
+[node name="wallnut_mouth_open" type="Sprite2D" parent="Point/anim" unique_id=718467318]
+visible = false
+z_index = -4065
+centered = false
+
+[node name="wallnut_mouth_open_wide" type="Sprite2D" parent="Point/anim" unique_id=1011878269]
+visible = false
+z_index = -4064
+texture = ExtResource("Texture30")
+centered = false
+
+[node name="wallnut_plantfood_fx_lightning_filtered" type="Sprite2D" parent="Point/anim" unique_id=1589695465]
+visible = false
+z_index = -4060
+centered = false
+
+[node name="wallnut_plantfood_fx_lightning_filtered_2" type="Sprite2D" parent="Point/anim" unique_id=50040792]
+visible = false
+z_index = -4059
+centered = false
+
+[node name="wallnut_plantfood_fx_lightning_filtered_3" type="Sprite2D" parent="Point/anim" unique_id=245698482]
+visible = false
+z_index = -4058
+centered = false
+
+[node name="wallnut_plantfood_silhouette_filtered_169x187" type="Sprite2D" parent="Point/anim" unique_id=1694656442]
+visible = false
+z_index = -4057
+texture = ExtResource("36_folt8")
+centered = false
+
+[node name="wallnut_plantfood_silhouette_filtered_1x1" type="Sprite2D" parent="Point/anim" unique_id=1289921484]
+visible = false
+z_index = -4056
+texture = ExtResource("37_eanta")
+centered = false
+
+[node name="wallnut_pupil" type="Sprite2D" parent="Point/anim" unique_id=1730210239]
+z_index = 6
+position = Vector2(225.40112, 147.90112)
+scale = Vector2(0.23393631, 0.23393631)
+texture = ExtResource("Texture05")
+centered = false
+
+[node name="wallnut_pupil_2" type="Sprite2D" parent="Point/anim" unique_id=647631156]
+z_index = 7
+position = Vector2(191.61801, 148.86801)
+scale = Vector2(0.2859354, 0.2859354)
+texture = ExtResource("Texture05")
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1775893902]
+callback_mode_discrete = 2
+libraries/ = ExtResource("AnimationLibrary_Main")
+autoplay = &"plantfood_off"

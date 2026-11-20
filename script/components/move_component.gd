@@ -1,0 +1,317 @@
+class_name MoveComponent
+extends ComponentBase
+
+## 直线移动（僵尸 / 载具 / 弹跳类都可用）。
+##
+## 参考项目的 GroundMoveComponent 是“按动画位移反推进位置”：
+## 每帧比较 {@code groundNode.position} 的差值来推主角色的 global_position。
+## 好处是自动和动画同步；坏处是：动画暂停/切剪辑时位移会跳变，
+## 而且没有动画就没有移动，逻辑与美术强耦合。
+##
+## 本项目**两级驱动**（对齐 PvZ2 根运动，见 pvz2逆向结论/文档/07_僵尸移动与根运动.md）：
+##   1) 有地面层（美术里的 Ground/ground_swatch，walk 动画里它逐帧前进）
+##      → 用它的**逐帧位移差**映射成角色前进（根运动：位置读轨道，不滑步）；
+##        **数据速度不直接加位移**，而是反推"动画推进倍率"（visual.walk_scale =
+##        数据速度 ÷ 动画自然轨道速度）——这就是原版"速度喂推进速率、位置读轨道"，
+##        也让数据表里的速度成为权威值（对齐 Gardendless 的可填 WalkSPS）。
+##   2) 没有地面层（植物、其它角色）
+##      → 退回速度驱动（speed × `VisualComponent.motion_scale()`）。
+##
+## **两种驱动都不在这里读 buff**：减速 / 加速只有一个入口 ——
+## `VisualComponent.motion_scale()`（内含 host.motion_rate() = buff 位移倍率）。
+## 地面驱动时动画慢下来、轨道推进变慢，位移自然跟着慢；速度驱动时直接乘这个倍率。
+## 这样"给僵尸上减速"不需要区分它走的是哪条驱动，也不会出现"减速平方"。
+##
+## 两者的切换是自动的：start() 时探测一次，有 Ground 就用它。
+
+## 移动速度（像素/逻辑秒）。**由数据表灌入**（zombies_all 的 move_speed_cells × 格宽）。
+## 它现在是**权威速度**（对齐 PvZ2 的 WalkSPS / Gardendless 的可填速度）：
+##   有 Ground 层：位移仍读轨道（根运动），但这个速度决定**动画推进倍率**
+##                 （visual.walk_scale = 数据速度 ÷ 动画自然轨道速度）——
+##                 即原版"速度喂推进速率、位置读轨道"（见逆向文档 07）。
+##   没有 Ground 层：直接按它做速度驱动。
+@export var speed: float = 0.0
+## 方向：-1 向左，1 向右。
+@export var direction: float = -1.0
+## 是否在越过草坪左边界时通知 ctx（僵尸用）。
+@export var report_home: bool = true
+
+## 有地面层时是否用它驱动位移（关掉就强制走 speed）。
+@export var use_ground_motion: bool = true
+## 地面位移 → 角色位移的映射系数（美术整体缩放时补偿，一般 1.0）。
+@export var ground_motion_scale: float = 1.0
+## 单帧位移差的异常阈值：动画循环回跳那一帧会突然反向，超过就丢弃。
+@export var ground_jump_threshold: float = 40.0
+
+## 是否在移动。
+var moving: bool = false
+
+## 击退：剩余待位移像素 / 方向。**独立于 `moving`** —— 正在啃食（`stop()` 之后
+## `moving = false`）的僵尸也会被推，这正是上勾拳想要的"把它从植物身上打下来"。
+## 速度固定（不走 `speed` / `motion_scale`）：击退是一记冲量，不该被减速 buff 拉长。
+const KNOCKBACK_SPEED := 320.0
+var _knock_left: float = 0.0
+var _knock_dir: float = 0.0
+
+## **最近一帧的实际前进速度**（像素/逻辑秒，指数平滑）。
+## 地面驱动时 = 动画轨道逐帧位移换算（比数据表 speed 更接近真实观感，
+## 数据里的 speed 只是"没配 Ground 时"的兜底值）；速度驱动时 = speed × 表观倍率。
+## 停止时归零。投手的落点预测读这个，而不是数据 speed ——
+## 否则预测会按 44px/s 算、僵尸实际只走 33px/s，僵尸一停下啃植物
+## 预测落点就固定偏 48px，正好擦着命中容差（49px）的边 → "有概率打不中"。
+var actual_speed_px: float = 0.0
+
+## 草坪外（还没走上草地那一段）的移动倍率 —— 数值在 `tuning_all.gd`
+## 的 `off_lawn_speed_boost`（全局调参，不在这里写死）。
+## 通过 `visual.speed_boost` 抬高**动画播放倍率**：地面驱动的位移读的是动画位移，
+## 所以动画和位移一起变快，永远不会滑步（不要用 Engine.time_scale）。
+
+var _home_reported: bool = false
+## 地面位移参考节点（有就用它驱动，没有就退回 speed）。
+var _ground_node: Node2D = null
+var _ground_prev: Vector2 = Vector2.ZERO
+## 步幅标定当前值（收敛后的 visual.walk_scale）。
+var _walk_scale: float = 1.0
+## 步幅标定：累计**一个完整动画周期**内的地面位移 / 动画时间。
+## 按整周期平均，避免被动画里的"快段/慢段"单帧带偏（这会导致 walk_scale 一路掉到 0.n，
+## 表现就是走得比数据慢、动画一轮远超 3 秒）。
+var _cal_dx: float = 0.0
+var _cal_anim_time: float = 0.0
+## 上一帧的动画名：切换动画（walk_newspaper → walk）时立刻重新标定。
+var _last_anim: StringName = &""
+
+
+func _init() -> void:
+	component_id = &"move"
+
+
+func tick(delta: float) -> void:
+	# 击退优先：啃食中（moving=false）也要能被打退，所以放在 moving 判断之前。
+	if _knock_left > 0.0:
+		_step_knockback(delta)
+	if not moving:
+		return
+
+	# 草坪外加速：只抬高动画倍率（speed_boost），位移两种驱动都靠它生效
+	var boost := _off_lawn_boost()
+	_sync_visual_boost(boost)
+
+	# 动画一换（读报碎纸 walk_newspaper → walk）就按新轨道瞬时重标定，
+	# 否则第一轮会沿用旧 walk_scale：狂暴后看起来"先慢慢走一轮再正常"。
+	var visual := host.get_component(&"visual") as VisualComponent
+	if visual != null:
+		var anim := visual.current_animation()
+		if anim != _last_anim:
+			_last_anim = anim
+			calibrate_current_animation()
+
+	if _ground_node != null and is_instance_valid(_ground_node):
+		# 地面层驱动（僵尸走这条）：读 ground_swatch 的逐帧位移，映射成角色前进。
+		var cur := _ground_node.position
+		# 地面层在动画里向前走（x 递增），角色据此朝 direction（-1 = 向左）前进。
+		var d := cur - _ground_prev
+		_ground_prev = cur
+		if absf(d.x) > ground_jump_threshold:
+			d.x = 0.0                    # 动画循环回跳那一帧，丢弃
+		# 这里不乘任何**速率**倍率：动画播得快，d.x 自己就大；再乘一次就是"加速平方"。
+		# buff 减速通过 Visual 的动画速率生效（动作慢 → 轨道推进慢 → 位移慢），
+		# 这条正是原版做法，见 pvz2逆向结论/文档/07_僵尸移动与根运动.md。
+		# 只乘**美术缩放**（Point 原生 × data visual_scale）：根节点和可见动画在同一个世界尺度，
+		# 否则美术放大后脚和身体会互相打滑（0.204 看起来比 1× 动画慢就是这个原因）。
+		# 数据速度仍是权威值：美术倍率变化由 walk_scale 标定反推（见 _cal_accumulate）。
+		var art_scale: float = 1.0
+		if host.visual != null:
+			art_scale = maxf(host.visual.art_scale(), 0.01)
+		# **步幅标定**：数据速度是权威值，这里反推"动画应该播多快"，
+		# 使轨道推进速率 = 数据速度（原版：速度喂推进速率、位置读轨道）。
+		# 每个地面帧都要累计时间（包括轨道静止的帧），只在有位移的帧累计会漏掉"速度 0"的时间，
+		# 把自然速度算高，walk_scale 越标越小 —— 表现就是越走越慢。
+		if speed > 0.0 and delta > 0.0:
+			_cal_accumulate(d.x, delta, art_scale)
+		host.global_position.x += direction * d.x * ground_motion_scale * art_scale
+		_update_actual_speed(absf(d.x) * ground_motion_scale * art_scale, delta)
+	else:
+		# 没有地面层：速度驱动。
+		# 只乘**一个**倍率 —— Visual.motion_scale()（个体差异 × 区域加成 × buff 位移倍率）。
+		# 不要在这里再单独读 buff / 再乘 speed_boost：那是两条路，会变成"减速平方"。
+		var step := speed * _motion_scale() * delta
+		host.global_position.x += direction * step
+		_update_actual_speed(step, delta)
+
+	# 同步格位（只动 x，行不变）。
+	_sync_grid_pos()
+
+	if report_home and not _home_reported and host.global_position.x <= host.ctx.grid.defeat_x():
+		# 只有**真的判负**才标记已上报：推车救场时返回 false，僵尸继续走还得能再报。
+		if host.ctx.on_zombie_reached_home(host):
+			_home_reported = true
+
+
+## 击退一记（像素，正 = 向右）：匀速滑完，不是瞬移。
+## 调用方是近战组件（菜问上勾拳）；位置推完由下一帧正常逻辑接手。
+func push(px: float) -> void:
+	if is_zero_approx(px) or host == null:
+		return
+	_knock_left = absf(px)
+	_knock_dir = signf(px)
+
+
+## 击退是否还在推（调试 / 测试用）。
+func is_knockback_active() -> bool:
+	return _knock_left > 0.0
+
+
+func _step_knockback(delta: float) -> void:
+	var step: float = minf(_knock_left, KNOCKBACK_SPEED * delta)
+	_knock_left -= step
+	host.global_position.x += _knock_dir * step
+	if _knock_left <= 0.0:
+		_knock_dir = 0.0
+	_sync_grid_pos()
+
+
+## 位置变化后把格位同步一次（x 可能跨格；行不变）。
+func _sync_grid_pos() -> void:
+	if host == null or host.ctx == null or host.ctx.grid == null:
+		return
+	var cell := host.ctx.grid.cell_at(host.global_position)
+	if cell.x != host.grid_pos.x:
+		host.set_grid_pos(Vector2i(cell.x, host.grid_pos.y))
+
+
+func start() -> void:
+	moving = true
+	_home_reported = false
+	_cal_dx = 0.0
+	_cal_anim_time = 0.0
+	_bind_ground_motion()
+
+## 探测地面层：有 Ground 位移节点就切到"地面驱动"，否则保持 speed 驱动。
+func _bind_ground_motion() -> void:
+	if not use_ground_motion:
+		_ground_node = null
+		return
+	var v := host.get_component(&"visual") as VisualComponent
+	if v == null or not v.has_ground_motion():
+		_ground_node = null
+		return
+	_ground_node = v.ground_motion_node()
+	_ground_prev = _ground_node.position
+
+
+func stop() -> void:
+	moving = false
+	actual_speed_px = 0.0     # 停下（啃食/被定住）时预测落点就该用 0
+
+
+## 数据速度变化时**立即重算步幅标定**（读报僵尸狂暴 ×4）。
+## 只改 speed 不改 walk_scale 的话，第一轮动画仍按旧推进倍率播 ——
+## 表现就是"狂暴后第一轮走得很慢，走完一轮才正常"。
+## 能从动画数据算出自然速度就一次算准；算不出来才退回按倍率乘。
+func scale_speed(factor: float) -> void:
+	if factor <= 0.0:
+		return
+	var old_scale: float = _walk_scale
+	speed *= factor
+	if calibrate_current_animation():
+		return
+	_walk_scale = clampf(old_scale * factor, 0.2, 5.0)
+	var v := host.get_component(&"visual") as VisualComponent
+	if v != null:
+		v.walk_scale = _walk_scale
+
+
+## 按**当前动画**的地面轨道算一次 walk_scale。
+## 直接读 Animation 的 transform 轨道首尾差，不用等动画播完一轮。
+## 返回 false = 当前动画没有地面位移（吃/死亡/过渡），保持原标定。
+func calibrate_current_animation() -> bool:
+	if _ground_node == null or speed <= 0.0:
+		return false
+	var v := host.get_component(&"visual") as VisualComponent
+	if v == null:
+		return false
+	var natural: float = v.natural_ground_speed(v.current_animation())
+	if natural <= 0.01:
+		return false
+	var natural_world: float = natural * maxf(v.art_scale(), 0.01)
+	_walk_scale = clampf(speed / natural_world, 0.2, 5.0)
+	v.walk_scale = _walk_scale
+	_cal_dx = 0.0
+	_cal_anim_time = 0.0
+	return true
+
+
+## 指数平滑：单帧位移/delta 噪声大（动画循环回跳已被丢弃），平滑后再给预测用。
+func _update_actual_speed(step_px: float, delta: float) -> void:
+	if delta <= 0.0:
+		return
+	var inst := step_px / delta
+	actual_speed_px = lerpf(actual_speed_px, inst, 0.25)
+
+
+## 步幅标定（对齐 PvZ2 根运动模型，见 pvz2逆向结论/文档/07）：
+##   位移永远读地面轨道（不滑步），速度只用来改"动画推进速率"。
+##   核心：**累计一个完整动画周期**的轨道位移 ÷ 动画时间 = 动画在倍率 1 时的自然速度，
+##   再用 数据速度 ÷ 自然速度 得到 walk_scale。
+##
+## 为什么不能按单帧算：walk 轨道的逐帧位移很不均匀（有 0.45px 的慢段、也有 4.7px 的快段），
+## 按单帧 measured/delta 会让 walk_scale 被快段带低，收敛到 0.n，动画一轮远超 3 秒。
+## 按整周期累计后，快慢段相互抵消，得到真正的自然速度。
+##
+## 注意：`_cal_anim_time` 累加的是**动画时间**（art_speed × 真实 delta），不是逻辑时间，
+## 所以草坪外 2×、冰冻减速、个体 time_scale 都不会污染自然速度。
+##
+## **必须用真实 delta，不能用传进来的逻辑 delta**：逻辑 delta 已经乘过 clock.speed，
+## 而 `art_speed_scale()` 里也含 clock.speed；两者再相乘会把倍速平方 ——
+## 2× 时测出的自然速度只有一半，walk_scale 被反推到 2×，僵尸实际跑成 4×。
+func _cal_accumulate(dx: float, delta: float, art_scale: float) -> void:
+	var v := host.get_component(&"visual") as VisualComponent
+	if v == null:
+		return
+	var rate: float = v.art_speed_scale()
+	if rate <= 0.0001:
+		return
+	var clock_speed: float = 1.0
+	if host.ctx != null and host.ctx.clock != null:
+		clock_speed = maxf(host.ctx.clock.speed, 0.0001)
+	_cal_dx += dx
+	_cal_anim_time += rate * (delta / clock_speed)
+	var window: float = v.current_animation_length()
+	if window <= 0.0:
+		window = 3.0
+	if _cal_anim_time < window:
+		return
+	# 地面局部位移 × 美术缩放 = 肉眼看到的自然位移；数据速度要和它对齐
+	var natural_move: float = (_cal_dx / _cal_anim_time) * ground_motion_scale * art_scale
+	if natural_move > 0.5 and speed > 0.0:
+		_walk_scale = clampf(speed / natural_move, 0.2, 5.0)
+		if not is_equal_approx(v.walk_scale, _walk_scale):
+			v.walk_scale = _walk_scale
+	_cal_dx = 0.0
+	_cal_anim_time = 0.0
+
+
+## 表观倍率：优先问 Visual（它把个体差异 / 区域加成 / buff 三样乘齐了）；
+## 没有 Visual 的单位退回 EntityBase.motion_rate()（buff 位移倍率）。
+func _motion_scale() -> float:
+	var v := host.get_component(&"visual") as VisualComponent
+	if v != null:
+		return v.motion_scale()
+	return host.motion_rate()
+
+
+## 草坪外倍率：还没走进草坪就加速通过（走上草地立刻恢复）。
+func _off_lawn_boost() -> float:
+	if host == null or host.ctx == null or host.ctx.grid == null:
+		return 1.0
+	if host.global_position.x <= host.ctx.grid.lawn_right():
+		return 1.0
+	var t := GameData.get_tuning()
+	return t.off_lawn_speed_boost if t != null else 1.0
+
+
+## 把倍率交给视觉层（它统一算动画 speed_scale，业务代码不直接碰 AnimationPlayer）。
+func _sync_visual_boost(boost: float) -> void:
+	var v := host.get_component(&"visual") as VisualComponent
+	if v != null and not is_equal_approx(v.speed_boost, boost):
+		v.speed_boost = boost

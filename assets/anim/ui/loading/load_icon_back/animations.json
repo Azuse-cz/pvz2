@@ -1,0 +1,34 @@
+{
+  "animation_res_dir": "res://assets/anim/ui/loading/load_icon_back",
+  "animations": [
+    {
+      "file": "animation.tres",
+      "length": 4.166666667,
+      "name": "animation",
+      "node_paths": [
+        "anim/petal_anim",
+        "anim/petal_anim_2",
+        "anim/petal_anim_3",
+        "anim/petal_anim_4",
+        "anim/petal_anim_5",
+        "anim/petal_anim_6",
+        "anim/petal_anim_7",
+        "anim/petal_anim_8"
+      ],
+      "path": "res://assets/anim/ui/loading/load_icon_back/animation.tres",
+      "sha256": "48ec23deaf075821551c1d25444c2dfa904fd0647cfadfe4d126601509457e69",
+      "tracks": 40
+    }
+  ],
+  "asset": "load_icon_back",
+  "library": {
+    "file": "animation_library.tres",
+    "path": "res://assets/anim/ui/loading/load_icon_back/animation_library.tres",
+    "sha256": "e54d88b85f0650bb4827b3c880029f277d61c54267ba18c34ee7d31fe472d7bb"
+  },
+  "mode": "auto",
+  "scene": {
+    "file": "load_icon_back.tscn",
+    "sha256": "02f937802752435884e89fba17df3dc5718925f5f1875eb67965291e0dbaea75"
+  }
+}

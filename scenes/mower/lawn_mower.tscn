@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cofluoesuphqk"]
+
+[ext_resource type="Script" uid="uid://38c6saoclwud" path="res://script/entities/lawn_mower.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://23crinxcxnv0" path="res://scenes/mower/mower_modern.tscn" id="2_uvwho"]
+
+[sub_resource type="RectangleShape2D" id="TriggerRect"]
+size = Vector2(137, 150)
+
+[sub_resource type="RectangleShape2D" id="HitRect"]
+size = Vector2(144, 150)
+
+[node name="lawn_mower" type="Node2D" unique_id=1405194559]
+script = ExtResource("1_script")
+
+[node name="Mower" type="Node2D" parent="." unique_id=1171604029]
+
+[node name="MowerModern" parent="Mower" unique_id=2027359075 instance=ExtResource("2_uvwho")]
+
+[node name="TriggerArea" type="Area2D" parent="." unique_id=1582504271]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea" unique_id=836948177]
+position = Vector2(-1.5, -75)
+shape = SubResource("TriggerRect")
+
+[node name="HitArea" type="Area2D" parent="." unique_id=47913752]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=1343513004]
+position = Vector2(-2, -75)
+shape = SubResource("HitRect")

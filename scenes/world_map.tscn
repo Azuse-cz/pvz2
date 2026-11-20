@@ -1,0 +1,214 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://script/ui/world_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://script/ui/world_map_backdrop.gd" id="2_backdrop"]
+[ext_resource type="Script" path="res://script/ui/world_path.gd" id="3_path"]
+
+[sub_resource type="SystemFont" id="SystemFont_ui"]
+font_names = PackedStringArray("Microsoft YaHei", "SimHei", "Noto Sans CJK SC")
+
+[sub_resource type="Theme" id="Theme_map"]
+default_font = SubResource("SystemFont_ui")
+default_font_size = 15
+
+[node name="WorldMap" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = SubResource("Theme_map")
+script = ExtResource("1_map")
+
+[node name="Backdrop" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_backdrop")
+
+[node name="Path" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3_path")
+
+[node name="Nodes" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="."]
+anchor_right = 1.0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = 88.0
+
+[node name="Margin" type="MarginContainer" parent="TopBar"]
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="TopBar/Margin"]
+theme_override_constants/separation = 10
+
+[node name="Back" type="Button" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 42)
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 14
+text = "← 主菜单"
+
+[node name="SpacerLeft" type="Control" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(20, 0)
+size_flags_horizontal = 3
+
+[node name="WorldSwitch" type="HBoxContainer" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="Prev" type="Button" parent="TopBar/Margin/HBox/WorldSwitch"]
+custom_minimum_size = Vector2(42, 46)
+theme_override_font_sizes/font_size = 24
+text = "‹"
+
+[node name="WorldBox" type="VBoxContainer" parent="TopBar/Margin/HBox/WorldSwitch"]
+custom_minimum_size = Vector2(220, 0)
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="WorldName" type="Label" parent="TopBar/Margin/HBox/WorldSwitch/WorldBox"]
+theme_override_colors/font_color = Color(0.96, 0.97, 0.92, 1)
+theme_override_font_sizes/font_size = 24
+text = "摩登世界"
+horizontal_alignment = 1
+
+[node name="WorldMeta" type="Label" parent="TopBar/Margin/HBox/WorldSwitch/WorldBox"]
+theme_override_colors/font_color = Color(0.66, 0.72, 0.65, 1)
+theme_override_font_sizes/font_size = 12
+text = "世界 1 / 2 · 2 个关卡"
+horizontal_alignment = 1
+
+[node name="Next" type="Button" parent="TopBar/Margin/HBox/WorldSwitch"]
+custom_minimum_size = Vector2(42, 46)
+theme_override_font_sizes/font_size = 24
+text = "›"
+
+[node name="SpacerRight" type="Control" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(20, 0)
+size_flags_horizontal = 3
+
+[node name="Progress" type="Label" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 0)
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.82, 0.86, 0.79, 1)
+theme_override_font_sizes/font_size = 14
+text = "已通关 0 / 2"
+vertical_alignment = 1
+horizontal_alignment = 2
+
+[node name="PopupLayer" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="PopupLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.03, 0.02, 0.62)
+
+[node name="Popup" type="PanelContainer" parent="PopupLayer"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -250.0
+offset_right = 380.0
+offset_bottom = 250.0
+
+[node name="Margin" type="MarginContainer" parent="PopupLayer/Popup"]
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="PopupLayer/Popup/Margin"]
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="PopupLayer/Popup/Margin/VBox"]
+theme_override_constants/separation = 14
+
+[node name="Badge" type="PanelContainer" parent="PopupLayer/Popup/Margin/VBox/Header"]
+custom_minimum_size = Vector2(64, 64)
+
+[node name="BadgeLabel" type="Label" parent="PopupLayer/Popup/Margin/VBox/Header/Badge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.1, 0.06, 1)
+theme_override_font_sizes/font_size = 30
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleBox" type="VBoxContainer" parent="PopupLayer/Popup/Margin/VBox/Header"]
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="WorldLabel" type="Label" parent="PopupLayer/Popup/Margin/VBox/Header/TitleBox"]
+theme_override_colors/font_color = Color(0.66, 0.72, 0.65, 1)
+theme_override_font_sizes/font_size = 13
+text = "摩登世界"
+
+[node name="LevelName" type="Label" parent="PopupLayer/Popup/Margin/VBox/Header/TitleBox"]
+theme_override_colors/font_color = Color(0.96, 0.97, 0.92, 1)
+theme_override_font_sizes/font_size = 30
+text = "前院 · 白天"
+
+[node name="Spacer" type="Control" parent="PopupLayer/Popup/Margin/VBox/Header"]
+size_flags_horizontal = 3
+
+[node name="Close" type="Button" parent="PopupLayer/Popup/Margin/VBox/Header"]
+custom_minimum_size = Vector2(40, 40)
+theme_override_font_sizes/font_size = 22
+text = "×"
+
+[node name="Divider" type="ColorRect" parent="PopupLayer/Popup/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+color = Color(1, 1, 1, 0.12)
+
+[node name="WinHint" type="Label" parent="PopupLayer/Popup/Margin/VBox"]
+theme_override_colors/font_color = Color(0.84, 0.88, 0.81, 1)
+theme_override_font_sizes/font_size = 15
+text = "胜利条件：撑过全部波次"
+autowrap_mode = 3
+
+[node name="Meta" type="Label" parent="PopupLayer/Popup/Margin/VBox"]
+theme_override_colors/font_color = Color(0.62, 0.68, 0.61, 1)
+theme_override_font_sizes/font_size = 13
+text = "初始阳光 800 · 波次 5 · 预置植物 4"
+
+[node name="Zombies" type="VBoxContainer" parent="PopupLayer/Popup/Margin/VBox"]
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="PopupLayer/Popup/Margin/VBox/Zombies"]
+theme_override_colors/font_color = Color(0.62, 0.68, 0.61, 1)
+theme_override_font_sizes/font_size = 13
+text = "出场僵尸"
+
+[node name="Slots" type="HBoxContainer" parent="PopupLayer/Popup/Margin/VBox/Zombies"]
+theme_override_constants/separation = 12
+
+[node name="Spacer" type="Control" parent="PopupLayer/Popup/Margin/VBox"]
+size_flags_vertical = 3
+
+[node name="Footer" type="HBoxContainer" parent="PopupLayer/Popup/Margin/VBox"]
+
+[node name="Spacer" type="Control" parent="PopupLayer/Popup/Margin/VBox/Footer"]
+size_flags_horizontal = 3
+
+[node name="Start" type="Button" parent="PopupLayer/Popup/Margin/VBox/Footer"]
+custom_minimum_size = Vector2(200, 50)
+theme_override_font_sizes/font_size = 20
+text = "开始游戏"

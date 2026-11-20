@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://script/battle/sandstorm_event.gd" id="1_storm"]
+
+[sub_resource type="Gradient" id="Gradient_dust"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.97, 0.88, 0.9, 0.93, 0.82, 0.6, 0.42, 0.88, 0.74, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dust"]
+gradient = SubResource("Gradient_dust")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Sandstorm" type="Node2D"]
+script = ExtResource("1_storm")
+
+[node name="Tint" type="ColorRect" parent="."]
+z_index = 4050
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+color = Color(0.86, 0.67, 0.4, 0)
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+z_index = 4051
+emitting = false
+amount = 260
+lifetime = 2.4
+preprocess = 0.6
+texture = SubResource("GradientTexture2D_dust")
+emission_shape = 3
+emission_rect_extents = Vector2(900, 620)
+direction = Vector2(-1, 0.12)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 700.0
+initial_velocity_max = 1200.0
+scale_amount_min = 0.35
+scale_amount_max = 1.1
+color = Color(0.88, 0.72, 0.45, 0.55)
+
+[node name="Gust" type="CPUParticles2D" parent="."]
+z_index = 4052
+emitting = false
+amount = 60
+lifetime = 3.2
+preprocess = 1.0
+texture = SubResource("GradientTexture2D_dust")
+emission_shape = 3
+emission_rect_extents = Vector2(900, 620)
+direction = Vector2(-1, 0.05)
+spread = 5.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 350.0
+initial_velocity_max = 650.0
+scale_amount_min = 1.2
+scale_amount_max = 2.6
+color = Color(0.84, 0.68, 0.42, 0.32)

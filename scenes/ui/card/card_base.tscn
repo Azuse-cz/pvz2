@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://b5x0qdvsrxjpu"]
+
+[ext_resource type="Script" uid="uid://be1otttav5hr" path="res://script/ui/card_base.gd" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://5do82wuisnp0" path="res://assets/art/ui/card/modernday.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://ddf7ta14kofc6" path="res://assets/art/ui/card/ready.png" id="3_ready"]
+[ext_resource type="Texture2D" uid="uid://dpofe2m2o0ay3" path="res://assets/art/ui/card/boost.png" id="4_boost"]
+[ext_resource type="Texture2D" uid="uid://bgcm7kje53li3" path="res://assets/art/ui/plant_icon/peashooter.png" id="5_icon"]
+[ext_resource type="Texture2D" uid="uid://c3rbvxy2d5c5o" path="res://assets/art/ui/card/select.png" id="6_select"]
+
+[node name="CardBase" type="Control" unique_id=1751965159]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 119.0
+offset_bottom = 75.0
+mouse_filter = 2
+script = ExtResource("1_card")
+
+[node name="Zoom" type="Control" parent="." unique_id=1047291555]
+layout_mode = 0
+anchors_preset = 0
+offset_right = 119.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="CardBG" type="Node2D" parent="Zoom" unique_id=2100374146]
+
+[node name="Packet" type="Sprite2D" parent="Zoom/CardBG" unique_id=149322318]
+position = Vector2(59.5, 37.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_bg")
+
+[node name="Ready" type="Sprite2D" parent="Zoom/CardBG" unique_id=1396729049]
+visible = false
+position = Vector2(59.5, 37.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ready")
+
+[node name="Boost" type="Sprite2D" parent="Zoom/CardBG" unique_id=970157236]
+visible = false
+position = Vector2(59.5, 37.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_boost")
+
+[node name="Frame" type="Sprite2D" parent="Zoom" unique_id=596330075]
+visible = false
+position = Vector2(59.5, 37.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_select")
+
+[node name="IconClip" type="Control" parent="Zoom" unique_id=833109934]
+clip_contents = true
+anchors_preset = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 110.0
+offset_bottom = 68.0
+mouse_filter = 2
+
+[node name="IconPos" type="Marker2D" parent="Zoom/IconClip" unique_id=589184439]
+position = Vector2(30, 61)
+
+[node name="Icon" type="Sprite2D" parent="Zoom/IconClip/IconPos" unique_id=1069419543]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_icon")
+offset = Vector2(9.090912, -63.636368)
+
+[node name="Cost" type="Label" parent="Zoom" unique_id=1569595191]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 40.0
+offset_right = 110.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.85)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cooldown" type="ColorRect" parent="Zoom" unique_id=1895966389]
+visible = false
+layout_mode = 0
+offset_right = 119.0
+offset_bottom = 75.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Click" type="Button" parent="." unique_id=64787713]
+layout_mode = 0
+offset_right = 119.0
+offset_bottom = 75.0
+focus_mode = 0
+flat = true

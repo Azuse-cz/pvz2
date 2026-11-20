@@ -1,0 +1,37 @@
+{
+  "id": "level_1",
+  "name": "前院 · 白天",
+  "map_id": "modern",
+  "initial_sun": 800,
+  "wave_count": 5,
+  "flag_wave_interval": 3,
+  "modules": [
+    {"id": "sun_rain"},
+    {"id": "seed_bank", "params": {"max_pick": 6}},
+    {"id": "lawn_mowers"},
+    {"id": "flag_zombie", "params": {"zombie_id": "zombie_flag", "double_chance": 0.5}}
+  ],
+  "pre_plants": [
+    ["sunflower", 2, 3],
+    ["peashooter", 3, 2],
+    ["peashooter", 3, 4],
+    ["snow_pea", 4, 3]
+  ],
+  "waves": {
+    "wave_1": [
+      {"at": 3.0, "zombie": "zombie_basic", "row": 3}
+    ],
+    "wave_2": [
+      {"at": 18.0, "zombie": "zombie_cone", "row": 2}
+    ],
+    "wave_3": [
+      {"at": 32.0, "zombie": "zombie_bucket", "row": 3}
+    ],
+    "wave_4": [
+      {"at": 46.0, "zombie": "zombie_basic", "row": 4}
+    ],
+    "wave_5": [
+      {"at": 60.0, "zombie": "zombie_cone", "row": 5}
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c3fun7jtr00tn"]
 
+[ext_resource type="Texture2D" uid="uid://cl6yphkbotbcx" path="res://assets/art/Base/Shadow.png" id="10_6vnhu"]
 [ext_resource type="AnimationLibrary" path="res://assets/anim/plant/cabbagepult/cabbagepult/animation_library.tres" id="AnimationLibrary_Main"]
-[ext_resource type="PackedScene" uid="uid://cx7grb4bguisp" path="res://scenes/effects/plant_food_fx.tscn" id="fx_plantfood"]
 [ext_resource type="Script" uid="uid://cmrmrypgtanj5" path="res://script/components/buff_component.gd" id="comp_buff"]
 [ext_resource type="Script" uid="uid://do5vk15auqrvw" path="res://script/framework/state_chart.gd" id="comp_chart"]
 [ext_resource type="Script" uid="uid://6y3qad7jum2x" path="res://script/components/fire_component.gd" id="comp_fire"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cyk3lxcy17jk0" path="res://script/components/visual_component.gd" id="comp_visual"]
 [ext_resource type="PackedScene" uid="uid://nsiwcmt0s5xr" path="res://scenes/core/hit_box.tscn" id="core_hit"]
 [ext_resource type="PackedScene" uid="uid://sbxal3yuftlw" path="res://scenes/core/hurt_box.tscn" id="core_hurt"]
+[ext_resource type="PackedScene" uid="uid://cx7grb4bguisp" path="res://scenes/effects/plant_food_fx.tscn" id="fx_plantfood"]
 [ext_resource type="Script" uid="uid://dup6qf8gemktp" path="res://script/framework/state_node.gd" id="node_state"]
 [ext_resource type="Script" uid="uid://d3x7rmupb6vdj" path="res://script/entities/plant_base.gd" id="script_plant"]
 [ext_resource type="Texture2D" uid="uid://btu04urly8ab3" path="res://assets/art/plant/cabbagepult/cabbagepult_46x24.png" id="Texture00"]
@@ -47,22 +48,20 @@ max_hp = 300.0
 script = ExtResource("comp_visual")
 body_size = Vector2(100, 120)
 art_path = NodePath(".")
-visual_scale = 1.0
 
 [node name="Buff" type="Node" parent="." unique_id=57932596]
 script = ExtResource("comp_buff")
 
 [node name="Fire" type="Node" parent="." unique_id=1611102956]
 script = ExtResource("comp_fire")
-interval = 3.0
-range_cells = 0
 projectile_id = &"cabbage"
 motion = 1
 arc_range_cells = 6.0
 arc_height = 160.0
 arc_time = 1.1
-same_lane_only = true
 predict_landing = true
+interval = 2.7
+interval_extra = 0.15
 
 [node name="StateChart" type="Node" parent="." unique_id=110423872]
 script = ExtResource("comp_chart")
@@ -99,6 +98,14 @@ shape = SubResource("Segment_cabbage")
 
 [node name="FireMarker" type="Marker2D" parent="." unique_id=1077070929]
 position = Vector2(97, -205)
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=420126467]
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("10_6vnhu")
+offset = Vector2(0, 12)
+
+[node name="PlantFoodFx" parent="." unique_id=2080000004 instance=ExtResource("fx_plantfood")]
+visible = false
 
 [node name="Point" type="Node2D" parent="." unique_id=1022551149]
 scale = Vector2(1.4, 1.4)
@@ -398,9 +405,6 @@ visible = false
 z_index = -4062
 texture = ExtResource("Texture00")
 centered = false
-
-[node name="PlantFoodFx" parent="." unique_id=2080000004 instance=ExtResource("fx_plantfood")]
-visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1459154565]
 callback_mode_discrete = 2

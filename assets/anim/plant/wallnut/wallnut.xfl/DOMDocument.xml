@@ -1,0 +1,213 @@
+<DOMDocument frameRate="30" width="390" height="390" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="wallnut_40x111" href="wallnut_40x111.png"/>
+		<DOMBitmapItem name="wallnut_70x137" href="wallnut_70x137.png"/>
+		<DOMBitmapItem name="wallnut_93x135" href="wallnut_93x135.png"/>
+		<DOMBitmapItem name="wallnut_20x14" href="wallnut_20x14.png"/>
+		<DOMBitmapItem name="wallnut_31x35" href="wallnut_31x35.png"/>
+		<DOMBitmapItem name="wallnut_13x13" href="wallnut_13x13.png"/>
+		<DOMBitmapItem name="wallnut_14x13" href="wallnut_14x13.png"/>
+		<DOMBitmapItem name="wallnut_108x92" href="wallnut_108x92.png"/>
+		<DOMBitmapItem name="wallnut_55x60" href="wallnut_55x60.png"/>
+		<DOMBitmapItem name="wallnut_50x33" href="wallnut_50x33.png"/>
+		<DOMBitmapItem name="wallnut_54x33" href="wallnut_54x33.png"/>
+		<DOMBitmapItem name="wallnut_56x38" href="wallnut_56x38.png"/>
+		<DOMBitmapItem name="wallnut_114x134" href="wallnut_114x134.png"/>
+		<DOMBitmapItem name="wallnut_115x75" href="wallnut_115x75.png"/>
+		<DOMBitmapItem name="wallnut_118x61" href="wallnut_118x61.png"/>
+		<DOMBitmapItem name="wallnut_120x139" href="wallnut_120x139.png"/>
+		<DOMBitmapItem name="wallnut_120x100" href="wallnut_120x100.png"/>
+		<DOMBitmapItem name="wallnut_110x51" href="wallnut_110x51.png"/>
+		<DOMBitmapItem name="wallnut_34x33" href="wallnut_34x33.png"/>
+		<DOMBitmapItem name="wallnut_34x33_2" href="wallnut_34x33_2.png"/>
+		<DOMBitmapItem name="wallnut_33x20" href="wallnut_33x20.png"/>
+		<DOMBitmapItem name="wallnut_21x13" href="wallnut_21x13.png"/>
+		<DOMBitmapItem name="wallnut_35x33" href="wallnut_35x33.png"/>
+		<DOMBitmapItem name="wallnut_21x17" href="wallnut_21x17.png"/>
+		<DOMBitmapItem name="wallnut_93x135_2" href="wallnut_93x135_2.png"/>
+		<DOMBitmapItem name="wallnut_17x15" href="wallnut_17x15.png"/>
+		<DOMBitmapItem name="wallnut_93x135_3" href="wallnut_93x135_3.png"/>
+		<DOMBitmapItem name="wallnut_14x17" href="wallnut_14x17.png"/>
+		<DOMBitmapItem name="wallnut_93x127" href="wallnut_93x127.png"/>
+		<DOMBitmapItem name="wallnut_14x18" href="wallnut_14x18.png"/>
+		<DOMBitmapItem name="wallnut_22x19" href="wallnut_22x19.png"/>
+		<DOMBitmapItem name="wallnut_169x187" href="wallnut_169x187.png"/>
+		<DOMBitmapItem name="wallnut_1x1" href="wallnut_1x1.png"/>
+		<DOMBitmapItem name="wallnut_140x159" href="wallnut_140x159.png"/>
+		<DOMBitmapItem name="wallnut_100x106" href="wallnut_100x106.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="image_3.xml"/>
+		<Include href="image_4.xml"/>
+		<Include href="image_5.xml"/>
+		<Include href="image_6.xml"/>
+		<Include href="image_7.xml"/>
+		<Include href="image_8.xml"/>
+		<Include href="image_9.xml"/>
+		<Include href="image_10.xml"/>
+		<Include href="image_11.xml"/>
+		<Include href="image_12.xml"/>
+		<Include href="image_13.xml"/>
+		<Include href="image_14.xml"/>
+		<Include href="image_15.xml"/>
+		<Include href="image_16.xml"/>
+		<Include href="image_17.xml"/>
+		<Include href="image_18.xml"/>
+		<Include href="image_19.xml"/>
+		<Include href="image_20.xml"/>
+		<Include href="image_21.xml"/>
+		<Include href="image_22.xml"/>
+		<Include href="image_23.xml"/>
+		<Include href="image_24.xml"/>
+		<Include href="image_25.xml"/>
+		<Include href="image_26.xml"/>
+		<Include href="image_27.xml"/>
+		<Include href="image_28.xml"/>
+		<Include href="image_29.xml"/>
+		<Include href="image_30.xml"/>
+		<Include href="image_31.xml"/>
+		<Include href="image_32.xml"/>
+		<Include href="image_33.xml"/>
+		<Include href="image_34.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="sprite_2.xml"/>
+		<Include href="sprite_3.xml"/>
+		<Include href="sprite_4.xml"/>
+		<Include href="sprite_5.xml"/>
+		<Include href="sprite_6.xml"/>
+		<Include href="sprite_7.xml"/>
+		<Include href="sprite_8.xml"/>
+		<Include href="sprite_9.xml"/>
+		<Include href="sprite_10.xml"/>
+		<Include href="sprite_11.xml"/>
+		<Include href="sprite_12.xml"/>
+		<Include href="sprite_13.xml"/>
+		<Include href="sprite_14.xml"/>
+		<Include href="sprite_15.xml"/>
+		<Include href="sprite_16.xml"/>
+		<Include href="sprite_17.xml"/>
+		<Include href="sprite_18.xml"/>
+		<Include href="sprite_19.xml"/>
+		<Include href="sprite_20.xml"/>
+		<Include href="sprite_21.xml"/>
+		<Include href="sprite_22.xml"/>
+		<Include href="sprite_23.xml"/>
+		<Include href="sprite_24.xml"/>
+		<Include href="sprite_25.xml"/>
+		<Include href="sprite_26.xml"/>
+		<Include href="sprite_27.xml"/>
+		<Include href="sprite_28.xml"/>
+		<Include href="sprite_29.xml"/>
+		<Include href="sprite_30.xml"/>
+		<Include href="sprite_31.xml"/>
+		<Include href="sprite_32.xml"/>
+		<Include href="sprite_33.xml"/>
+		<Include href="sprite_34.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" name="idle"/>
+						<DOMFrame index="1" duration="268"/>
+						<DOMFrame index="269">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="270" name="idle2"/>
+						<DOMFrame index="271" duration="298"/>
+						<DOMFrame index="569">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="570" name="damage"/>
+						<DOMFrame index="571" duration="98"/>
+						<DOMFrame index="669">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="670" name="damage2"/>
+						<DOMFrame index="671" duration="98"/>
+						<DOMFrame index="769">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="770" name="damage3"/>
+						<DOMFrame index="771" duration="198"/>
+						<DOMFrame index="969">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="970" name="plantfood_on"/>
+						<DOMFrame index="971" duration="18"/>
+						<DOMFrame index="989">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="990" name="plantfood"/>
+						<DOMFrame index="991" duration="3"/>
+						<DOMFrame index="994">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="995" name="plantfood2"/>
+						<DOMFrame index="996" duration="2"/>
+						<DOMFrame index="998">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="999" name="plantfood3"/>
+						<DOMFrame index="1000" duration="4"/>
+						<DOMFrame index="1004">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="1005" name="plantfood_off"/>
+						<DOMFrame index="1006" duration="6"/>
+						<DOMFrame index="1012">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="1013" name="water"/>
+						<DOMFrame index="1014" duration="59"/>
+						<DOMFrame index="1073">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="1074"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="1074">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic" loop="loop"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>

@@ -1,4 +1,4 @@
-[gd_resource type="Animation" format=3 uid="uid://b2gwcwu4ybmm6"]
+[gd_resource type="Animation" format=3 uid="uid://cva5etapq7kmc"]
 
 [ext_resource type="Texture2D" uid="uid://cnv7p8oq0ir4s" path="res://assets/art/zombie/modern/zombie_modern_newspaper/zombie_modern_newspaper_52x31.png" id="Texture13"]
 [ext_resource type="Texture2D" uid="uid://nyjkerryneh6" path="res://assets/art/zombie/modern/zombie_modern_newspaper/zombie_modern_newspaper_82x69.png" id="Texture14"]
@@ -20,7 +20,7 @@ length = 0.033333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Point/anim/zombie_glasses:texture")
+tracks/0/path = NodePath("Point/anim/part_head/zombie_glasses:texture")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -32,19 +32,19 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Point/anim/zombie_glasses:transform")
+tracks/1/path = NodePath("Point/anim/part_head/zombie_glasses:transform")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Transform2D(0.7175565, 0, 0, 0.7175565, 94.70626, 104.50393)]
+"values": [Transform2D(0.71755624, 0, 0, 0.71755624, 94.706276, 104.50394)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Point/anim/zombie_glasses:modulate")
+tracks/2/path = NodePath("Point/anim/part_head/zombie_glasses:modulate")
 tracks/2/interp = 0
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -56,7 +56,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Point/anim/zombie_glasses:visible")
+tracks/3/path = NodePath("Point/anim/part_head/zombie_glasses:visible")
 tracks/3/interp = 0
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -68,7 +68,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Point/anim/zombie_glasses:z_index")
+tracks/4/path = NodePath("Point/anim/part_head/zombie_glasses:z_index")
 tracks/4/interp = 0
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -80,7 +80,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Point/anim/zombie_hair:texture")
+tracks/5/path = NodePath("Point/anim/part_head/zombie_hair:texture")
 tracks/5/interp = 0
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -92,7 +92,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Point/anim/zombie_hair:transform")
+tracks/6/path = NodePath("Point/anim/part_head/zombie_hair:transform")
 tracks/6/interp = 0
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -104,7 +104,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Point/anim/zombie_hair:modulate")
+tracks/7/path = NodePath("Point/anim/part_head/zombie_hair:modulate")
 tracks/7/interp = 0
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -116,7 +116,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Point/anim/zombie_hair:visible")
+tracks/8/path = NodePath("Point/anim/part_head/zombie_hair:visible")
 tracks/8/interp = 0
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -128,7 +128,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Point/anim/zombie_hair:z_index")
+tracks/9/path = NodePath("Point/anim/part_head/zombie_hair:z_index")
 tracks/9/interp = 0
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -927,7 +927,7 @@ tracks/75/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Transform2D(0.7695881, 0.13448307, -0.13448307, 0.7695881, 179.44392, 161.01155)]
+"values": [Transform2D(0.7695883, 0.13448282, -0.13448282, 0.7695883, 179.44392, 161.01155)]
 }
 tracks/76/type = "value"
 tracks/76/imported = false
@@ -1083,7 +1083,7 @@ tracks/88/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Transform2D(0.7737149, 0.1082444, -0.1082444, 0.7737149, 229.91588, 116.33162)]
+"values": [Transform2D(0.77371484, 0.10824453, -0.10824453, 0.77371484, 229.91588, 116.33162)]
 }
 tracks/89/type = "value"
 tracks/89/imported = false
@@ -1143,7 +1143,7 @@ tracks/93/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Transform2D(0.7737149, 0.1082444, -0.1082444, 0.7737149, 240.44061, 119.48307)]
+"values": [Transform2D(0.77371484, 0.10824453, -0.10824453, 0.77371484, 240.44061, 119.48307)]
 }
 tracks/94/type = "value"
 tracks/94/imported = false
@@ -1203,7 +1203,7 @@ tracks/98/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Transform2D(0.7737149, 0.1082444, -0.1082444, 0.7737149, 225.40128, 117.1049)]
+"values": [Transform2D(0.77371484, 0.10824453, -0.10824453, 0.77371484, 225.40128, 117.10489)]
 }
 tracks/99/type = "value"
 tracks/99/imported = false
@@ -1263,7 +1263,7 @@ tracks/103/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Transform2D(0.75479096, 0.20159908, -0.20159908, 0.75479096, 200.11736, 31.772299)]
+"values": [Transform2D(0.7547906, 0.20159923, -0.20159923, 0.7547906, 200.11736, 31.772299)]
 }
 tracks/104/type = "value"
 tracks/104/imported = false
@@ -1323,7 +1323,7 @@ tracks/108/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Transform2D(0.75479096, 0.20159908, -0.20159908, 0.75479096, 200.11736, 31.772299)]
+"values": [Transform2D(0.7547906, 0.20159923, -0.20159923, 0.7547906, 200.11736, 31.772299)]
 }
 tracks/109/type = "value"
 tracks/109/imported = false
@@ -1383,7 +1383,7 @@ tracks/113/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Transform2D(0.75479096, 0.20159908, -0.20159908, 0.75479096, 200.11736, 31.772299)]
+"values": [Transform2D(0.7547906, 0.20159923, -0.20159923, 0.7547906, 200.11736, 31.772299)]
 }
 tracks/114/type = "value"
 tracks/114/imported = false
@@ -1827,7 +1827,7 @@ tracks/150/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Transform2D(0.75479096, -0.20159908, 0.20159908, 0.75479096, 163.76103, 198.21477)]
+"values": [Transform2D(0.7547906, -0.20159923, 0.20159923, 0.7547906, 163.76103, 198.21478)]
 }
 tracks/151/type = "value"
 tracks/151/imported = false
@@ -1964,7 +1964,7 @@ tracks/161/keys = {
 tracks/162/type = "value"
 tracks/162/imported = false
 tracks/162/enabled = true
-tracks/162/path = NodePath("Point/anim/zombie_jaw:texture")
+tracks/162/path = NodePath("Point/anim/part_head/zombie_jaw:texture")
 tracks/162/interp = 0
 tracks/162/loop_wrap = true
 tracks/162/keys = {
@@ -1976,7 +1976,7 @@ tracks/162/keys = {
 tracks/163/type = "value"
 tracks/163/imported = false
 tracks/163/enabled = true
-tracks/163/path = NodePath("Point/anim/zombie_jaw:transform")
+tracks/163/path = NodePath("Point/anim/part_head/zombie_jaw:transform")
 tracks/163/interp = 0
 tracks/163/loop_wrap = true
 tracks/163/keys = {
@@ -1988,7 +1988,7 @@ tracks/163/keys = {
 tracks/164/type = "value"
 tracks/164/imported = false
 tracks/164/enabled = true
-tracks/164/path = NodePath("Point/anim/zombie_jaw:modulate")
+tracks/164/path = NodePath("Point/anim/part_head/zombie_jaw:modulate")
 tracks/164/interp = 0
 tracks/164/loop_wrap = true
 tracks/164/keys = {
@@ -2000,7 +2000,7 @@ tracks/164/keys = {
 tracks/165/type = "value"
 tracks/165/imported = false
 tracks/165/enabled = true
-tracks/165/path = NodePath("Point/anim/zombie_jaw:visible")
+tracks/165/path = NodePath("Point/anim/part_head/zombie_jaw:visible")
 tracks/165/interp = 0
 tracks/165/loop_wrap = true
 tracks/165/keys = {
@@ -2012,7 +2012,7 @@ tracks/165/keys = {
 tracks/166/type = "value"
 tracks/166/imported = false
 tracks/166/enabled = true
-tracks/166/path = NodePath("Point/anim/zombie_jaw:z_index")
+tracks/166/path = NodePath("Point/anim/part_head/zombie_jaw:z_index")
 tracks/166/interp = 0
 tracks/166/loop_wrap = true
 tracks/166/keys = {
@@ -2792,7 +2792,7 @@ tracks/230/keys = {
 tracks/231/type = "value"
 tracks/231/imported = false
 tracks/231/enabled = true
-tracks/231/path = NodePath("Point/anim/zombie_pupil:texture")
+tracks/231/path = NodePath("Point/anim/part_head/zombie_pupil:texture")
 tracks/231/interp = 0
 tracks/231/loop_wrap = true
 tracks/231/keys = {
@@ -2804,19 +2804,19 @@ tracks/231/keys = {
 tracks/232/type = "value"
 tracks/232/imported = false
 tracks/232/enabled = true
-tracks/232/path = NodePath("Point/anim/zombie_pupil:transform")
+tracks/232/path = NodePath("Point/anim/part_head/zombie_pupil:transform")
 tracks/232/interp = 0
 tracks/232/loop_wrap = true
 tracks/232/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Transform2D(0.8994341, 0, 0, 0.8994341, 150.49745, 118.59745)]
+"values": [Transform2D(0.8994344, 0, 0, 0.8994344, 150.49745, 118.59745)]
 }
 tracks/233/type = "value"
 tracks/233/imported = false
 tracks/233/enabled = true
-tracks/233/path = NodePath("Point/anim/zombie_pupil:modulate")
+tracks/233/path = NodePath("Point/anim/part_head/zombie_pupil:modulate")
 tracks/233/interp = 0
 tracks/233/loop_wrap = true
 tracks/233/keys = {
@@ -2828,7 +2828,7 @@ tracks/233/keys = {
 tracks/234/type = "value"
 tracks/234/imported = false
 tracks/234/enabled = true
-tracks/234/path = NodePath("Point/anim/zombie_pupil:visible")
+tracks/234/path = NodePath("Point/anim/part_head/zombie_pupil:visible")
 tracks/234/interp = 0
 tracks/234/loop_wrap = true
 tracks/234/keys = {
@@ -2840,7 +2840,7 @@ tracks/234/keys = {
 tracks/235/type = "value"
 tracks/235/imported = false
 tracks/235/enabled = true
-tracks/235/path = NodePath("Point/anim/zombie_pupil:z_index")
+tracks/235/path = NodePath("Point/anim/part_head/zombie_pupil:z_index")
 tracks/235/interp = 0
 tracks/235/loop_wrap = true
 tracks/235/keys = {
@@ -2852,7 +2852,7 @@ tracks/235/keys = {
 tracks/236/type = "value"
 tracks/236/imported = false
 tracks/236/enabled = true
-tracks/236/path = NodePath("Point/anim/zombie_pupil_2:texture")
+tracks/236/path = NodePath("Point/anim/part_head/zombie_pupil_2:texture")
 tracks/236/interp = 0
 tracks/236/loop_wrap = true
 tracks/236/keys = {
@@ -2864,19 +2864,19 @@ tracks/236/keys = {
 tracks/237/type = "value"
 tracks/237/imported = false
 tracks/237/enabled = true
-tracks/237/path = NodePath("Point/anim/zombie_pupil_2:transform")
+tracks/237/path = NodePath("Point/anim/part_head/zombie_pupil_2:transform")
 tracks/237/interp = 0
 tracks/237/loop_wrap = true
 tracks/237/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Transform2D(0.6327987, 0, 0, 0.6327987, 112.83003, 121.880035)]
+"values": [Transform2D(0.63279843, 0, 0, 0.63279843, 112.83003, 121.880035)]
 }
 tracks/238/type = "value"
 tracks/238/imported = false
 tracks/238/enabled = true
-tracks/238/path = NodePath("Point/anim/zombie_pupil_2:modulate")
+tracks/238/path = NodePath("Point/anim/part_head/zombie_pupil_2:modulate")
 tracks/238/interp = 0
 tracks/238/loop_wrap = true
 tracks/238/keys = {
@@ -2888,7 +2888,7 @@ tracks/238/keys = {
 tracks/239/type = "value"
 tracks/239/imported = false
 tracks/239/enabled = true
-tracks/239/path = NodePath("Point/anim/zombie_pupil_2:visible")
+tracks/239/path = NodePath("Point/anim/part_head/zombie_pupil_2:visible")
 tracks/239/interp = 0
 tracks/239/loop_wrap = true
 tracks/239/keys = {
@@ -2900,7 +2900,7 @@ tracks/239/keys = {
 tracks/240/type = "value"
 tracks/240/imported = false
 tracks/240/enabled = true
-tracks/240/path = NodePath("Point/anim/zombie_pupil_2:z_index")
+tracks/240/path = NodePath("Point/anim/part_head/zombie_pupil_2:z_index")
 tracks/240/interp = 0
 tracks/240/loop_wrap = true
 tracks/240/keys = {
@@ -2912,7 +2912,7 @@ tracks/240/keys = {
 tracks/241/type = "value"
 tracks/241/imported = false
 tracks/241/enabled = true
-tracks/241/path = NodePath("Point/anim/zombie_skull_82x69:texture")
+tracks/241/path = NodePath("Point/anim/part_head/zombie_skull_82x69:texture")
 tracks/241/interp = 0
 tracks/241/loop_wrap = true
 tracks/241/keys = {
@@ -2924,7 +2924,7 @@ tracks/241/keys = {
 tracks/242/type = "value"
 tracks/242/imported = false
 tracks/242/enabled = true
-tracks/242/path = NodePath("Point/anim/zombie_skull_82x69:transform")
+tracks/242/path = NodePath("Point/anim/part_head/zombie_skull_82x69:transform")
 tracks/242/interp = 0
 tracks/242/loop_wrap = true
 tracks/242/keys = {
@@ -2936,7 +2936,7 @@ tracks/242/keys = {
 tracks/243/type = "value"
 tracks/243/imported = false
 tracks/243/enabled = true
-tracks/243/path = NodePath("Point/anim/zombie_skull_82x69:modulate")
+tracks/243/path = NodePath("Point/anim/part_head/zombie_skull_82x69:modulate")
 tracks/243/interp = 0
 tracks/243/loop_wrap = true
 tracks/243/keys = {
@@ -2948,7 +2948,7 @@ tracks/243/keys = {
 tracks/244/type = "value"
 tracks/244/imported = false
 tracks/244/enabled = true
-tracks/244/path = NodePath("Point/anim/zombie_skull_82x69:visible")
+tracks/244/path = NodePath("Point/anim/part_head/zombie_skull_82x69:visible")
 tracks/244/interp = 0
 tracks/244/loop_wrap = true
 tracks/244/keys = {
@@ -2960,7 +2960,7 @@ tracks/244/keys = {
 tracks/245/type = "value"
 tracks/245/imported = false
 tracks/245/enabled = true
-tracks/245/path = NodePath("Point/anim/zombie_skull_82x69:z_index")
+tracks/245/path = NodePath("Point/anim/part_head/zombie_skull_82x69:z_index")
 tracks/245/interp = 0
 tracks/245/loop_wrap = true
 tracks/245/keys = {

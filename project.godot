@@ -11,13 +11,16 @@ config_version=5
 [application]
 
 config/name="PVZ2同人"
-run/main_scene="res://scenes/main_menu.tscn"
+run/main_scene="res://scenes/boot.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-Services="*res://framework/service_locator.gd"
+Services="*res://script/framework/service_locator.gd"
+GameData="*res://script/autoload/game_data.gd"
+GameProgress="*res://script/autoload/game_progress.gd"
+AudioManager="*res://script/autoload/audio_manager.gd"
 
 [display]
 

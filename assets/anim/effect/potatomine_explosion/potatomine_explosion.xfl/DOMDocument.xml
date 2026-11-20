@@ -1,0 +1,150 @@
+<DOMDocument frameRate="30" width="390" height="390" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="potatomine_explosion_147x54" href="potatomine_explosion_147x54.png"/>
+		<DOMBitmapItem name="potatomine_explosion_16x15" href="potatomine_explosion_16x15.png"/>
+		<DOMBitmapItem name="potatomine_explosion_57x50" href="potatomine_explosion_57x50.png"/>
+		<DOMBitmapItem name="potatomine_explosion_105x99" href="potatomine_explosion_105x99.png"/>
+		<DOMBitmapItem name="potatomine_explosion_88x119" href="potatomine_explosion_88x119.png"/>
+		<DOMBitmapItem name="potatomine_explosion_86x124" href="potatomine_explosion_86x124.png"/>
+		<DOMBitmapItem name="potatomine_explosion_64x122" href="potatomine_explosion_64x122.png"/>
+		<DOMBitmapItem name="potatomine_explosion_76x124" href="potatomine_explosion_76x124.png"/>
+		<DOMBitmapItem name="potatomine_explosion_129x123" href="potatomine_explosion_129x123.png"/>
+		<DOMBitmapItem name="potatomine_explosion_112x95" href="potatomine_explosion_112x95.png"/>
+		<DOMBitmapItem name="potatomine_explosion_95x73" href="potatomine_explosion_95x73.png"/>
+		<DOMBitmapItem name="potatomine_explosion_104x99" href="potatomine_explosion_104x99.png"/>
+		<DOMBitmapItem name="potatomine_explosion_14x15" href="potatomine_explosion_14x15.png"/>
+		<DOMBitmapItem name="potatomine_explosion_19x17" href="potatomine_explosion_19x17.png"/>
+		<DOMBitmapItem name="potatomine_explosion_116x101" href="potatomine_explosion_116x101.png"/>
+		<DOMBitmapItem name="potatomine_explosion_61x81" href="potatomine_explosion_61x81.png"/>
+		<DOMBitmapItem name="potatomine_explosion_144x54" href="potatomine_explosion_144x54.png"/>
+		<DOMBitmapItem name="potatomine_explosion_122x83" href="potatomine_explosion_122x83.png"/>
+		<DOMBitmapItem name="potatomine_explosion_32x27" href="potatomine_explosion_32x27.png"/>
+		<DOMBitmapItem name="potatomine_explosion_21x17" href="potatomine_explosion_21x17.png"/>
+		<DOMBitmapItem name="potatomine_explosion_24x18" href="potatomine_explosion_24x18.png"/>
+		<DOMBitmapItem name="potatomine_explosion_21x29" href="potatomine_explosion_21x29.png"/>
+		<DOMBitmapItem name="potatomine_explosion_14x15_2" href="potatomine_explosion_14x15_2.png"/>
+		<DOMBitmapItem name="potatomine_explosion_95x73_2" href="potatomine_explosion_95x73_2.png"/>
+		<DOMBitmapItem name="potatomine_explosion_220x209" href="potatomine_explosion_220x209.png"/>
+		<DOMBitmapItem name="potatomine_explosion_89x81" href="potatomine_explosion_89x81.png"/>
+		<DOMBitmapItem name="potatomine_explosion_1x1" href="potatomine_explosion_1x1.png"/>
+		<DOMBitmapItem name="potatomine_explosion_102x249" href="potatomine_explosion_102x249.png"/>
+		<DOMBitmapItem name="potatomine_explosion_1x1_2" href="potatomine_explosion_1x1_2.png"/>
+		<DOMBitmapItem name="potatomine_explosion_116x101_2" href="potatomine_explosion_116x101_2.png"/>
+		<DOMBitmapItem name="potatomine_explosion_238x226" href="potatomine_explosion_238x226.png"/>
+		<DOMBitmapItem name="potatomine_explosion_25x64" href="potatomine_explosion_25x64.png"/>
+		<DOMBitmapItem name="potatomine_explosion_104x259" href="potatomine_explosion_104x259.png"/>
+		<DOMBitmapItem name="potatomine_explosion_184x176" href="potatomine_explosion_184x176.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="image_3.xml"/>
+		<Include href="image_4.xml"/>
+		<Include href="image_5.xml"/>
+		<Include href="image_6.xml"/>
+		<Include href="image_7.xml"/>
+		<Include href="image_8.xml"/>
+		<Include href="image_9.xml"/>
+		<Include href="image_10.xml"/>
+		<Include href="image_11.xml"/>
+		<Include href="image_12.xml"/>
+		<Include href="image_13.xml"/>
+		<Include href="image_14.xml"/>
+		<Include href="image_15.xml"/>
+		<Include href="image_16.xml"/>
+		<Include href="image_17.xml"/>
+		<Include href="image_18.xml"/>
+		<Include href="image_19.xml"/>
+		<Include href="image_20.xml"/>
+		<Include href="image_21.xml"/>
+		<Include href="image_22.xml"/>
+		<Include href="image_23.xml"/>
+		<Include href="image_24.xml"/>
+		<Include href="image_25.xml"/>
+		<Include href="image_26.xml"/>
+		<Include href="image_27.xml"/>
+		<Include href="image_28.xml"/>
+		<Include href="image_29.xml"/>
+		<Include href="image_30.xml"/>
+		<Include href="image_31.xml"/>
+		<Include href="image_32.xml"/>
+		<Include href="image_33.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="sprite_2.xml"/>
+		<Include href="sprite_3.xml"/>
+		<Include href="sprite_4.xml"/>
+		<Include href="sprite_5.xml"/>
+		<Include href="sprite_6.xml"/>
+		<Include href="sprite_7.xml"/>
+		<Include href="sprite_8.xml"/>
+		<Include href="sprite_9.xml"/>
+		<Include href="sprite_10.xml"/>
+		<Include href="sprite_11.xml"/>
+		<Include href="sprite_12.xml"/>
+		<Include href="sprite_13.xml"/>
+		<Include href="sprite_14.xml"/>
+		<Include href="sprite_15.xml"/>
+		<Include href="sprite_16.xml"/>
+		<Include href="sprite_17.xml"/>
+		<Include href="sprite_18.xml"/>
+		<Include href="sprite_19.xml"/>
+		<Include href="sprite_20.xml"/>
+		<Include href="sprite_21.xml"/>
+		<Include href="sprite_22.xml"/>
+		<Include href="sprite_23.xml"/>
+		<Include href="sprite_24.xml"/>
+		<Include href="sprite_25.xml"/>
+		<Include href="sprite_26.xml"/>
+		<Include href="sprite_27.xml"/>
+		<Include href="sprite_28.xml"/>
+		<Include href="sprite_29.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" name="animation"/>
+						<DOMFrame index="1" duration="33"/>
+						<DOMFrame index="34">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="35" name="animation2"/>
+						<DOMFrame index="36" duration="33"/>
+						<DOMFrame index="69">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="70" name="animation3"/>
+						<DOMFrame index="71" duration="33"/>
+						<DOMFrame index="104">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="105"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="105">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic" loop="loop"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>

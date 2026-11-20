@@ -1,0 +1,24 @@
+<DOMSymbolItem name="image_20" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="image_20">
+			<layers>
+				<DOMLayer>
+					<frames>
+						<DOMFrame index="0">
+							<elements>
+								<DOMBitmapInstance libraryItemName="wallnut_33x20" symbolType="graphic">
+									<matrix>
+										<Matrix a="0.78125" b="0" c="0" d="0.78125" tx="-2.5" ty="-1.05"/>
+									</matrix>
+									<transformationPoint>
+										<Point x="2.5" y="1.05"/>
+									</transformationPoint>
+								</DOMBitmapInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>

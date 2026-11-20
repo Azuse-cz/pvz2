@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://bbawj7fbybppi"]
+
+[ext_resource type="AnimationLibrary" path="res://assets/anim/drop/sun/sun/animation_library.tres" id="AnimationLibrary_Main"]
+[ext_resource type="Script" uid="uid://db70g8b71rvrv" path="res://script/drop/sun_drop.gd" id="Script_Drop"]
+[ext_resource type="Texture2D" uid="uid://dgty1hj1qmrvw" path="res://assets/art/drop/sun/sun_1x1.png" id="Texture00"]
+[ext_resource type="Texture2D" uid="uid://hmpvi7kjylvb" path="res://assets/art/drop/sun/sun_166x166.png" id="Texture01"]
+[ext_resource type="Texture2D" uid="uid://dkb157sh4vpbr" path="res://assets/art/drop/sun/sun_1x1_2.png" id="Texture02"]
+[ext_resource type="Texture2D" uid="uid://dj3plqtbj7e7n" path="res://assets/art/drop/sun/sun_78x78.png" id="Texture03"]
+[ext_resource type="Texture2D" uid="uid://l2gy1oed0h7g" path="res://assets/art/drop/sun/sun_203x203.png" id="Texture04"]
+[ext_resource type="Texture2D" uid="uid://57ac6lojfxss" path="res://assets/art/drop/sun/sun_110x110.png" id="Texture05"]
+[ext_resource type="Texture2D" uid="uid://c8cucwe6nyoet" path="res://assets/art/drop/sun/sun_203x203_2.png" id="Texture06"]
+[ext_resource type="Texture2D" uid="uid://um6m18dfc6tw" path="res://assets/art/drop/sun/sun_203x203_3.png" id="Texture07"]
+[ext_resource type="Texture2D" uid="uid://m2rajlb7xo4v" path="res://assets/art/drop/sun/sun_110x110_2.png" id="Texture08"]
+[ext_resource type="Script" path="res://script/drop/sun_hotspot.gd" id="Script_Hotspot"]
+[ext_resource type="Script" path="res://script/drop/sun_visual.gd" id="Script_Visual"]
+
+[node name="Sun" type="Node2D" unique_id=577813364]
+script = ExtResource("Script_Drop")
+
+[node name="anim" type="Node2D" parent="." unique_id=1736925193]
+position = Vector2(-100, -100)
+script = ExtResource("Script_Visual")
+
+[node name="sun_1x1" type="Sprite2D" parent="anim" unique_id=1474982159]
+position = Vector2(26, 27.1)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture00")
+centered = false
+
+[node name="sun_blue_orb" type="Sprite2D" parent="anim" unique_id=437705766]
+visible = false
+z_index = -4095
+texture = ExtResource("Texture08")
+centered = false
+
+[node name="sun_blue_rays" type="Sprite2D" parent="anim" unique_id=498768134]
+visible = false
+z_index = -4094
+texture = ExtResource("Texture07")
+centered = false
+
+[node name="sun_orb_1x1_2" type="Sprite2D" parent="anim" unique_id=721096903]
+z_index = 2
+position = Vector2(69.95, 67.95)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture02")
+centered = false
+
+[node name="sun_orb_78x78" type="Sprite2D" parent="anim" unique_id=2026746790]
+z_index = 3
+position = Vector2(61, 59.3)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture03")
+centered = false
+
+[node name="sun_rays" type="Sprite2D" parent="anim" unique_id=1301002359]
+z_index = 1
+position = Vector2(16.55, 14.9)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture01")
+centered = false
+
+[node name="sun_red_orb_110x110" type="Sprite2D" parent="anim" unique_id=684755386]
+visible = false
+z_index = -4090
+texture = ExtResource("Texture05")
+centered = false
+
+[node name="sun_red_orb_1x1_2" type="Sprite2D" parent="anim" unique_id=874610075]
+visible = false
+z_index = -4089
+texture = ExtResource("Texture02")
+centered = false
+
+[node name="sun_red_rays" type="Sprite2D" parent="anim" unique_id=1685738043]
+visible = false
+z_index = -4088
+texture = ExtResource("Texture04")
+centered = false
+
+[node name="sun_red_rays_fader" type="Sprite2D" parent="anim" unique_id=1778875461]
+visible = false
+z_index = -4087
+texture = ExtResource("Texture06")
+centered = false
+
+[node name="CollectButton" type="Button" parent="." unique_id=534810511]
+modulate = Color(1, 1, 1, 0)
+offset_left = -70.0
+offset_top = -70.0
+offset_right = 70.0
+offset_bottom = 70.0
+flat = true
+script = ExtResource("Script_Hotspot")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=443825721]
+callback_mode_discrete = 2
+libraries/ = ExtResource("AnimationLibrary_Main")
+autoplay = &"animation"

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://1wo58k4crnef"]
 
 [ext_resource type="Script" uid="uid://ddjll0koltb1d" path="res://script/core/hurt_box.gd" id="8_7l57q"]
-[ext_resource type="PackedScene" uid="uid://cx7grb4bguisp" path="res://scenes/effects/plant_food_fx.tscn" id="fx_plantfood"]
+[ext_resource type="Texture2D" uid="uid://cl6yphkbotbcx" path="res://assets/art/Base/Shadow.png" id="9_p1v1p"]
 [ext_resource type="Texture2D" uid="uid://grjbmab225pb" path="res://assets/art/plant/sunflower_twin/sunflower_twin_74x61_2.png" id="22_dxbo0"]
 [ext_resource type="Texture2D" uid="uid://bisklh7o1ypic" path="res://assets/art/plant/sunflower_twin/sunflower_twin_55x19.png" id="26_7l57q"]
 [ext_resource type="Texture2D" uid="uid://bv3quxntra7d" path="res://assets/art/plant/sunflower_twin/sunflower_twin_103x90.png" id="28_m38l8"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://ckdavqhwxa8x3" path="res://script/components/health_component.gd" id="comp_health"]
 [ext_resource type="Script" uid="uid://i1oqmgandwiw" path="res://script/components/produce_component.gd" id="comp_produce"]
 [ext_resource type="Script" uid="uid://cyk3lxcy17jk0" path="res://script/components/visual_component.gd" id="comp_visual"]
+[ext_resource type="PackedScene" uid="uid://cx7grb4bguisp" path="res://scenes/effects/plant_food_fx.tscn" id="fx_plantfood"]
 [ext_resource type="Script" uid="uid://dup6qf8gemktp" path="res://script/framework/state_node.gd" id="node_state"]
 [ext_resource type="Script" uid="uid://d3x7rmupb6vdj" path="res://script/entities/plant_base.gd" id="script_plant"]
 [ext_resource type="Texture2D" uid="uid://cu05v7c7ufgnk" path="res://assets/art/plant/sunflower_twin/sunflower_twin_34x19.png" id="Texture00"]
@@ -48,16 +49,18 @@ max_hp = 300.0
 script = ExtResource("comp_visual")
 body_size = Vector2(90, 95)
 art_path = NodePath(".")
-visual_scale = 1.0
 
 [node name="Buff" type="Node" parent="." unique_id=1817155981]
 script = ExtResource("comp_buff")
 
 [node name="Produce" type="Node" parent="." unique_id=285877366 node_paths=PackedStringArray("emit_points")]
 script = ExtResource("comp_produce")
+amount = 50
+interval = 23.5
+interval_extra = 1.5
+first_delay = 5.0
+first_delay_extra = 5.0
 emit_points = [NodePath("../ProduceMarker"), NodePath("../ProduceMarker2")]
-interval = 4.5
-amount = 25
 
 [node name="StateChart" type="Node" parent="." unique_id=1025065929]
 script = ExtResource("comp_chart")
@@ -89,6 +92,14 @@ metadata/_custom_type_script = "uid://ddjll0koltb1d"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1223222107]
 position = Vector2(0, -64)
 shape = SubResource("CapsuleShape2D_pvca7")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=315797354]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("9_p1v1p")
+offset = Vector2(0, 12)
+
+[node name="PlantFoodFx" parent="." unique_id=2080000003 instance=ExtResource("fx_plantfood")]
+visible = false
 
 [node name="Point" type="Node2D" parent="." unique_id=476840666]
 scale = Vector2(1.42, 1.42)
@@ -628,9 +639,6 @@ visible = false
 z_index = -4049
 texture = ExtResource("Texture00")
 centered = false
-
-[node name="PlantFoodFx" parent="." unique_id=2080000003 instance=ExtResource("fx_plantfood")]
-visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=361526873]
 callback_mode_discrete = 2

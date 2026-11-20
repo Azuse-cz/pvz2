@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cx7grb4bguisp"]
+
+[ext_resource type="Script" path="res://script/effects/plant_food_fx.gd" id="script_fx"]
+[ext_resource type="AnimationLibrary" path="res://assets/anim/effect/plant_food_fx/plant_food_fx/animation_library.tres" id="AnimationLibrary_Main"]
+[ext_resource type="Texture2D" uid="uid://fwv4pp3db6a7" path="res://assets/art/effect/plant_food_fx/plantfood_fx_column_filtered.png" id="Texture00"]
+[ext_resource type="Texture2D" uid="uid://xhtdkmw6jqi3" path="res://assets/art/effect/plant_food_fx/plantfood_fx_164x156.png" id="Texture02"]
+
+[node name="PlantFoodFx" type="Node2D" unique_id=383359795]
+script = ExtResource("script_fx")
+
+[node name="Point" type="Node2D" parent="." unique_id=1248475713]
+
+[node name="anim" type="Node2D" parent="Point" unique_id=1048436529]
+position = Vector2(-134, -324)
+
+[node name="plantfood_fx_164x156" type="Sprite2D" parent="Point/anim" unique_id=852168357]
+z_index = 1
+position = Vector2(54.45, 282.16205)
+scale = Vector2(0.78125, 0.42295456)
+texture = ExtResource("Texture02")
+centered = false
+
+[node name="plantfood_fx_column_filtered" type="Sprite2D" parent="Point/anim" unique_id=1656146502]
+position = Vector2(58.4, 148.75)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture00")
+centered = false
+
+[node name="plantfood_fx_ground_filtered" type="Sprite2D" parent="Point/anim" unique_id=1482695069]
+visible = false
+z_index = -4094
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1896685101]
+callback_mode_discrete = 2
+libraries/ = ExtResource("AnimationLibrary_Main")
+autoplay = &""

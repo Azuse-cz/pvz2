@@ -1,0 +1,49 @@
+{
+  "id": "level_2",
+  "name": "摩登世界 · 第二夜",
+  "map_id": "modern",
+  "initial_sun": 700,
+  "wave_count": 9,
+  "flag_wave_interval": 4,
+  "win_hint": "撑过最后一波（两波大的），场上清空即胜利。",
+  "modules": [
+    {"id": "sun_rain"},
+    {"id": "seed_bank", "params": {"max_pick": 3}},
+    {"id": "lawn_mowers"},
+    {"id": "flag_zombie", "params": {"zombie_id": "zombie_flag", "double_chance": 0.5}}
+  ],
+  "pre_plants": [
+    ["sunflower", 2, 2],
+    ["sunflower", 2, 4],
+    ["peashooter", 3, 3]
+  ],
+  "waves": {
+    "wave_1": [
+      {"at": 3.0, "zombie": "zombie_basic", "row": 2}
+    ],
+    "wave_2": [
+      {"at": 10.0, "zombie": "zombie_basic", "row": 4}
+    ],
+    "wave_3": [
+      {"at": 18.0, "zombie": "zombie_cone", "row": 3}
+    ],
+    "wave_4": [
+      {"at": 26.0, "zombie": "zombie_cone", "row": 5}
+    ],
+    "wave_5": [
+      {"at": 34.0, "zombie": "zombie_basic", "row": 1}
+    ],
+    "wave_6": [
+      {"at": 42.0, "zombie": "zombie_bucket", "row": 3}
+    ],
+    "wave_7": [
+      {"at": 50.0, "zombie": "zombie_bucket", "row": 2}
+    ],
+    "wave_8": [
+      {"at": 58.0, "zombie": "zombie_cone", "row": 4}
+    ],
+    "wave_9": [
+      {"at": 66.0, "zombie": "zombie_basic", "row": 3}
+    ]
+  }
+}

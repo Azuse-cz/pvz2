@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dd34uj1b66t33"]
+
+[ext_resource type="Script" uid="uid://opqbo40pda6o" path="res://script/ui/scene_loading.gd" id="1_kt4nx"]
+[ext_resource type="Texture2D" uid="uid://cih8x3n8vbp3t" path="res://assets/art/ui/loading/load_icon_front/load_icon_front_109x109_2.png" id="3_kieic"]
+[ext_resource type="Texture2D" uid="uid://dcptkoa7niuvt" path="res://assets/art/ui/loading/load_icon_front/load_icon_front_109x109.png" id="4_eisjc"]
+[ext_resource type="AnimationLibrary" path="res://assets/anim/ui/loading/load_icon_back/animation_library.tres" id="AnimationLibrary_Main"]
+[ext_resource type="Texture2D" uid="uid://di14usbwp4wbk" path="res://assets/art/ui/loading/load_icon_back/load_icon_back_80x129.png" id="Texture00"]
+
+[node name="SceneLoading" type="CanvasLayer" unique_id=13049354]
+script = ExtResource("1_kt4nx")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=2076016331]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Point" type="Node2D" parent="." unique_id=1481736041]
+unique_name_in_owner = true
+
+[node name="anim" type="Node2D" parent="Point" unique_id=564467891]
+position = Vector2(-276, -204)
+
+[node name="petal_anim" type="Sprite2D" parent="Point/anim" unique_id=102699054]
+position = Vector2(284.82693, 68.071556)
+rotation = 0.38300002
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture00")
+centered = false
+
+[node name="petal_anim_2" type="Sprite2D" parent="Point/anim" unique_id=1268590600]
+z_index = -4095
+z_as_relative = false
+position = Vector2(374.55194, 113.34211)
+rotation = 1.168
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture00")
+centered = false
+
+[node name="petal_anim_3" type="Sprite2D" parent="Point/anim" unique_id=1360305726]
+z_as_relative = false
+position = Vector2(405.97723, 208.82408)
+rotation = 1.953
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture00")
+centered = false
+
+[node name="petal_anim_4" type="Sprite2D" parent="Point/anim" unique_id=928421091]
+z_as_relative = false
+position = Vector2(360.6576, 298.60266)
+rotation = 2.739
+scale = Vector2(0.78125006, 0.78125006)
+texture = ExtResource("Texture00")
+centered = false
+
+[node name="petal_anim_5" type="Sprite2D" parent="Point/anim" unique_id=1585336060]
+z_as_relative = false
+position = Vector2(265.17096, 329.97934)
+rotation = -2.758
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture00")
+centered = false
+
+[node name="petal_anim_6" type="Sprite2D" parent="Point/anim" unique_id=1554127047]
+z_as_relative = false
+position = Vector2(175.44592, 284.65704)
+rotation = -1.973
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("Texture00")
+centered = false
+
+[node name="petal_anim_7" type="Sprite2D" parent="Point/anim" unique_id=972943183]
+z_as_relative = false
+position = Vector2(143.97034, 189.17021)
+rotation = -1.187
+scale = Vector2(0.78125006, 0.78125006)
+texture = ExtResource("Texture00")
+centered = false
+
+[node name="petal_anim_8" type="Sprite2D" parent="Point/anim" unique_id=1076129167]
+z_as_relative = false
+position = Vector2(190.32657, 100.876114)
+rotation = -0.39271462
+scale = Vector2(0.796218, 0.7676618)
+texture = ExtResource("Texture00")
+centered = false
+
+[node name="flower" type="Node2D" parent="Point" unique_id=2130359121]
+scale = Vector2(0.9, 0.9)
+
+[node name="LoadIconFront109x1092" type="Sprite2D" parent="Point/flower" unique_id=679576870]
+texture = ExtResource("3_kieic")
+
+[node name="LoadIconFront109x109" type="Sprite2D" parent="Point/flower" unique_id=898416893]
+texture = ExtResource("4_eisjc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1447652766]
+callback_mode_discrete = 2
+libraries/ = ExtResource("AnimationLibrary_Main")
+autoplay = &"animation"

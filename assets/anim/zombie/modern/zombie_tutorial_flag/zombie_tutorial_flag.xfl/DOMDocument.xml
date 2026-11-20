@@ -1,0 +1,163 @@
+<DOMDocument frameRate="30" width="390" height="390" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="zombie_tutorial_flag_34x30" href="zombie_tutorial_flag_34x30.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_123x95" href="zombie_tutorial_flag_123x95.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_23x194" href="zombie_tutorial_flag_23x194.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_31x30" href="zombie_tutorial_flag_31x30.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_22x40" href="zombie_tutorial_flag_22x40.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_21x48" href="zombie_tutorial_flag_21x48.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_30x21" href="zombie_tutorial_flag_30x21.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_36x47" href="zombie_tutorial_flag_36x47.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_36x23" href="zombie_tutorial_flag_36x23.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_20x40" href="zombie_tutorial_flag_20x40.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_43x25" href="zombie_tutorial_flag_43x25.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_14x35" href="zombie_tutorial_flag_14x35.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_37x32" href="zombie_tutorial_flag_37x32.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_40x25" href="zombie_tutorial_flag_40x25.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_28x46" href="zombie_tutorial_flag_28x46.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_60x86" href="zombie_tutorial_flag_60x86.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_52x31" href="zombie_tutorial_flag_52x31.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_82x69" href="zombie_tutorial_flag_82x69.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_79x69" href="zombie_tutorial_flag_79x69.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_70x71" href="zombie_tutorial_flag_70x71.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_36x39" href="zombie_tutorial_flag_36x39.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_23x41" href="zombie_tutorial_flag_23x41.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_24x58" href="zombie_tutorial_flag_24x58.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_22x49" href="zombie_tutorial_flag_22x49.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_135x8" href="zombie_tutorial_flag_135x8.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_6x6" href="zombie_tutorial_flag_6x6.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_56x30" href="zombie_tutorial_flag_56x30.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_37x46" href="zombie_tutorial_flag_37x46.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_36x45" href="zombie_tutorial_flag_36x45.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_34x31" href="zombie_tutorial_flag_34x31.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_30x31" href="zombie_tutorial_flag_30x31.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_28x33" href="zombie_tutorial_flag_28x33.png"/>
+		<DOMBitmapItem name="zombie_tutorial_flag_30x37" href="zombie_tutorial_flag_30x37.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="image_3.xml"/>
+		<Include href="image_4.xml"/>
+		<Include href="image_5.xml"/>
+		<Include href="image_6.xml"/>
+		<Include href="image_7.xml"/>
+		<Include href="image_8.xml"/>
+		<Include href="image_9.xml"/>
+		<Include href="image_10.xml"/>
+		<Include href="image_11.xml"/>
+		<Include href="image_12.xml"/>
+		<Include href="image_13.xml"/>
+		<Include href="image_14.xml"/>
+		<Include href="image_15.xml"/>
+		<Include href="image_16.xml"/>
+		<Include href="image_17.xml"/>
+		<Include href="image_18.xml"/>
+		<Include href="image_19.xml"/>
+		<Include href="image_20.xml"/>
+		<Include href="image_21.xml"/>
+		<Include href="image_22.xml"/>
+		<Include href="image_23.xml"/>
+		<Include href="image_24.xml"/>
+		<Include href="image_25.xml"/>
+		<Include href="image_26.xml"/>
+		<Include href="image_27.xml"/>
+		<Include href="image_28.xml"/>
+		<Include href="image_29.xml"/>
+		<Include href="image_30.xml"/>
+		<Include href="image_31.xml"/>
+		<Include href="image_32.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="sprite_2.xml"/>
+		<Include href="sprite_3.xml"/>
+		<Include href="sprite_4.xml"/>
+		<Include href="sprite_5.xml"/>
+		<Include href="sprite_6.xml"/>
+		<Include href="sprite_7.xml"/>
+		<Include href="sprite_8.xml"/>
+		<Include href="sprite_9.xml"/>
+		<Include href="sprite_10.xml"/>
+		<Include href="sprite_11.xml"/>
+		<Include href="sprite_12.xml"/>
+		<Include href="sprite_13.xml"/>
+		<Include href="sprite_14.xml"/>
+		<Include href="sprite_15.xml"/>
+		<Include href="sprite_16.xml"/>
+		<Include href="sprite_17.xml"/>
+		<Include href="sprite_18.xml"/>
+		<Include href="sprite_19.xml"/>
+		<Include href="sprite_20.xml"/>
+		<Include href="sprite_21.xml"/>
+		<Include href="sprite_22.xml"/>
+		<Include href="sprite_23.xml"/>
+		<Include href="sprite_24.xml"/>
+		<Include href="sprite_25.xml"/>
+		<Include href="sprite_26.xml"/>
+		<Include href="sprite_27.xml"/>
+		<Include href="sprite_28.xml"/>
+		<Include href="sprite_29.xml"/>
+		<Include href="sprite_30.xml"/>
+		<Include href="sprite_31.xml"/>
+		<Include href="sprite_32.xml"/>
+		<Include href="sprite_33.xml"/>
+		<Include href="sprite_34.xml"/>
+		<Include href="sprite_35.xml"/>
+		<Include href="sprite_36.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" name="idle"/>
+						<DOMFrame index="1" duration="61"/>
+						<DOMFrame index="62">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="63" name="walk"/>
+						<DOMFrame index="64" duration="88"/>
+						<DOMFrame index="152">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="153" name="eat"/>
+						<DOMFrame index="154" duration="119"/>
+						<DOMFrame index="273">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="274" name="die"/>
+						<DOMFrame index="275" duration="63"/>
+						<DOMFrame index="338">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="339" name="particles"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="340"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="340">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic" loop="loop"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>

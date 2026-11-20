@@ -1,0 +1,248 @@
+<DOMDocument frameRate="30" width="390" height="390" xflVersion="2.97" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<media>
+		<DOMBitmapItem name="bonkchoy_88x73" href="bonkchoy_88x73.png"/>
+		<DOMBitmapItem name="bonkchoy_68x136" href="bonkchoy_68x136.png"/>
+		<DOMBitmapItem name="bonkchoy_84x88" href="bonkchoy_84x88.png"/>
+		<DOMBitmapItem name="bonkchoy_36x40" href="bonkchoy_36x40.png"/>
+		<DOMBitmapItem name="bonkchoy_32x38" href="bonkchoy_32x38.png"/>
+		<DOMBitmapItem name="bonkchoy_49x52" href="bonkchoy_49x52.png"/>
+		<DOMBitmapItem name="bonkchoy_68x136_2" href="bonkchoy_68x136_2.png"/>
+		<DOMBitmapItem name="bonkchoy_75x133" href="bonkchoy_75x133.png"/>
+		<DOMBitmapItem name="bonkchoy_40x20" href="bonkchoy_40x20.png"/>
+		<DOMBitmapItem name="bonkchoy_19x31" href="bonkchoy_19x31.png"/>
+		<DOMBitmapItem name="bonkchoy_23x17" href="bonkchoy_23x17.png"/>
+		<DOMBitmapItem name="bonkchoy_46x35" href="bonkchoy_46x35.png"/>
+		<DOMBitmapItem name="bonkchoy_102x68" href="bonkchoy_102x68.png"/>
+		<DOMBitmapItem name="bonkchoy_77x171" href="bonkchoy_77x171.png"/>
+		<DOMBitmapItem name="bonkchoy_79x40" href="bonkchoy_79x40.png"/>
+		<DOMBitmapItem name="bonkchoy_105x134" href="bonkchoy_105x134.png"/>
+		<DOMBitmapItem name="bonkchoy_98x101" href="bonkchoy_98x101.png"/>
+		<DOMBitmapItem name="bonkchoy_55x60" href="bonkchoy_55x60.png"/>
+		<DOMBitmapItem name="bonkchoy_96x40" href="bonkchoy_96x40.png"/>
+		<DOMBitmapItem name="bonkchoy_97x37" href="bonkchoy_97x37.png"/>
+		<DOMBitmapItem name="bonkchoy_96x34" href="bonkchoy_96x34.png"/>
+		<DOMBitmapItem name="bonkchoy_103x67" href="bonkchoy_103x67.png"/>
+		<DOMBitmapItem name="bonkchoy_19x31_2" href="bonkchoy_19x31_2.png"/>
+		<DOMBitmapItem name="bonkchoy_19x31_3" href="bonkchoy_19x31_3.png"/>
+		<DOMBitmapItem name="bonkchoy_23x17_2" href="bonkchoy_23x17_2.png"/>
+		<DOMBitmapItem name="bonkchoy_56x39" href="bonkchoy_56x39.png"/>
+		<DOMBitmapItem name="bonkchoy_58x35" href="bonkchoy_58x35.png"/>
+		<DOMBitmapItem name="bonkchoy_36x40_2" href="bonkchoy_36x40_2.png"/>
+		<DOMBitmapItem name="bonkchoy_32x38_2" href="bonkchoy_32x38_2.png"/>
+		<DOMBitmapItem name="bonkchoy_49x52_2" href="bonkchoy_49x52_2.png"/>
+		<DOMBitmapItem name="bonkchoy_255x73" href="bonkchoy_255x73.png"/>
+		<DOMBitmapItem name="bonkchoy_88x20" href="bonkchoy_88x20.png"/>
+		<DOMBitmapItem name="bonkchoy_23x17_3" href="bonkchoy_23x17_3.png"/>
+	</media>
+	<symbols>
+		<Include href="image_0.xml"/>
+		<Include href="image_1.xml"/>
+		<Include href="image_2.xml"/>
+		<Include href="image_3.xml"/>
+		<Include href="image_4.xml"/>
+		<Include href="image_5.xml"/>
+		<Include href="image_6.xml"/>
+		<Include href="image_7.xml"/>
+		<Include href="image_8.xml"/>
+		<Include href="image_9.xml"/>
+		<Include href="image_10.xml"/>
+		<Include href="image_11.xml"/>
+		<Include href="image_12.xml"/>
+		<Include href="image_13.xml"/>
+		<Include href="image_14.xml"/>
+		<Include href="image_15.xml"/>
+		<Include href="image_16.xml"/>
+		<Include href="image_17.xml"/>
+		<Include href="image_18.xml"/>
+		<Include href="image_19.xml"/>
+		<Include href="image_20.xml"/>
+		<Include href="image_21.xml"/>
+		<Include href="image_22.xml"/>
+		<Include href="image_23.xml"/>
+		<Include href="image_24.xml"/>
+		<Include href="image_25.xml"/>
+		<Include href="image_26.xml"/>
+		<Include href="image_27.xml"/>
+		<Include href="image_28.xml"/>
+		<Include href="image_29.xml"/>
+		<Include href="image_30.xml"/>
+		<Include href="image_31.xml"/>
+		<Include href="image_32.xml"/>
+		<Include href="sprite_0.xml"/>
+		<Include href="sprite_1.xml"/>
+		<Include href="sprite_2.xml"/>
+		<Include href="sprite_3.xml"/>
+		<Include href="sprite_4.xml"/>
+		<Include href="sprite_5.xml"/>
+		<Include href="sprite_6.xml"/>
+		<Include href="sprite_7.xml"/>
+		<Include href="sprite_8.xml"/>
+		<Include href="sprite_9.xml"/>
+		<Include href="sprite_10.xml"/>
+		<Include href="sprite_11.xml"/>
+		<Include href="sprite_12.xml"/>
+		<Include href="sprite_13.xml"/>
+		<Include href="sprite_14.xml"/>
+		<Include href="sprite_15.xml"/>
+		<Include href="sprite_16.xml"/>
+		<Include href="sprite_17.xml"/>
+		<Include href="sprite_18.xml"/>
+		<Include href="sprite_19.xml"/>
+		<Include href="sprite_20.xml"/>
+		<Include href="sprite_21.xml"/>
+		<Include href="sprite_22.xml"/>
+		<Include href="sprite_23.xml"/>
+		<Include href="sprite_24.xml"/>
+		<Include href="sprite_25.xml"/>
+		<Include href="sprite_26.xml"/>
+		<Include href="sprite_27.xml"/>
+		<Include href="sprite_28.xml"/>
+		<Include href="sprite_29.xml"/>
+		<Include href="sprite_30.xml"/>
+		<Include href="sprite_31.xml"/>
+		<Include href="sprite_32.xml"/>
+		<Include href="sprite_33.xml"/>
+		<Include href="sprite_34.xml"/>
+		<Include href="sprite_35.xml"/>
+		<Include href="main_sprite.xml"/>
+	</symbols>
+	<timelines>
+		<DOMTimeline name="animation">
+			<layers>
+				<DOMLayer name="label">
+					<frames>
+						<DOMFrame index="0" name="idle"/>
+						<DOMFrame index="1" duration="28"/>
+						<DOMFrame index="29">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="30" name="idle2"/>
+						<DOMFrame index="31" duration="28"/>
+						<DOMFrame index="59">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="60" name="idle3"/>
+						<DOMFrame index="61" duration="29"/>
+						<DOMFrame index="90">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="91" name="attack"/>
+						<DOMFrame index="92" duration="8"/>
+						<DOMFrame index="100">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="101" name="attack2"/>
+						<DOMFrame index="102" duration="8"/>
+						<DOMFrame index="110">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="111" name="attack3"/>
+						<DOMFrame index="112" duration="18"/>
+						<DOMFrame index="130">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="131" name="attack4"/>
+						<DOMFrame index="132" duration="13"/>
+						<DOMFrame index="145">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="146" name="attack5"/>
+						<DOMFrame index="147" duration="13"/>
+						<DOMFrame index="160">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="161" name="plantfood_on"/>
+						<DOMFrame index="162" duration="28"/>
+						<DOMFrame index="190">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="191" name="plantfood"/>
+						<DOMFrame index="192" duration="28"/>
+						<DOMFrame index="220">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="221" name="plantfood_off"/>
+						<DOMFrame index="222" duration="8"/>
+						<DOMFrame index="230">
+							<Actionscript>
+								<script><![CDATA[stop();]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="231" name="water"/>
+						<DOMFrame index="232" duration="51"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="command">
+					<frames>
+						<DOMFrame index="0" duration="95"/>
+						<DOMFrame index="95">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_special", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="96" duration="9"/>
+						<DOMFrame index="105">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_special", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="106" duration="9"/>
+						<DOMFrame index="115">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_special", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="116" duration="9"/>
+						<DOMFrame index="125">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_special", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="126" duration="9"/>
+						<DOMFrame index="135">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_special", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="136" duration="14"/>
+						<DOMFrame index="150">
+							<Actionscript>
+								<script><![CDATA[fscommand("use_special", "");]]></script>
+							</Actionscript>
+						</DOMFrame>
+						<DOMFrame index="151" duration="132"/>
+					</frames>
+				</DOMLayer>
+				<DOMLayer name="sprite">
+					<frames>
+						<DOMFrame index="0" duration="283">
+							<elements>
+								<DOMSymbolInstance libraryItemName="main_sprite" symbolType="graphic" loop="loop"/>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timelines>
+</DOMDocument>

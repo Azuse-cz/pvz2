@@ -21,3 +21,6 @@ tests/_modes/
 
 # 三模式预览产物（可随时重建）
 preview_modes/
+
+# Agent 交付报告（tools/dev.ps1 report 生成）
+.agent-reports/

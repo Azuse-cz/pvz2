@@ -1,0 +1,30 @@
+[gd_resource type="AnimationLibrary" load_steps=13 format=3]
+
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/idle.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/idle2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/idle3.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/attack.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/attack2.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/attack3.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/attack4.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/attack5.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/plantfood_on.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/plantfood.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/plantfood_off.tres" id="anim_10"]
+[ext_resource type="Animation" path="res://assets/anim/plant/bonkchoy/bonkchoy/water.tres" id="anim_11"]
+
+[resource]
+_data = {
+&"idle": ExtResource("anim_0"),
+&"idle2": ExtResource("anim_1"),
+&"idle3": ExtResource("anim_2"),
+&"attack": ExtResource("anim_3"),
+&"attack2": ExtResource("anim_4"),
+&"attack3": ExtResource("anim_5"),
+&"attack4": ExtResource("anim_6"),
+&"attack5": ExtResource("anim_7"),
+&"plantfood_on": ExtResource("anim_8"),
+&"plantfood": ExtResource("anim_9"),
+&"plantfood_off": ExtResource("anim_10"),
+&"water": ExtResource("anim_11")
+}

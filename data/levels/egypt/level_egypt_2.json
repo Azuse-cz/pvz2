@@ -1,0 +1,43 @@
+{
+  "id": "level_egypt_2",
+  "name": "神秘埃及 · 第二关",
+  "map_id": "egypt",
+  "initial_sun": 650,
+  "wave_count": 7,
+  "flag_wave_interval": 3,
+  "win_hint": "沙漠夜风加急：铁桶开路，冰菜减速能救命。",
+  "modules": [
+    {"id": "sun_rain"},
+    {"id": "seed_bank", "params": {"max_pick": 3}},
+    {"id": "lawn_mowers"}
+  ],
+  "pre_plants": [
+    ["sunflower", 2, 2],
+    ["ice_cabbagepult", 4, 3],
+    ["peashooter", 3, 4]
+  ],
+  "waves": {
+    "wave_1": [
+      {"at": 3.0, "zombie": "zombie_basic", "row": 4}
+    ],
+    "wave_2": [
+      {"at": 12.0, "zombie": "zombie_cone", "row": 2}
+    ],
+    "wave_3": [
+      {"at": 20.0, "zombie": "zombie_basic", "row": 1}
+    ],
+    "wave_4": [
+      {"at": 28.0, "zombie": "zombie_bucket", "row": 5}
+    ],
+    "wave_5": [
+      {"at": 38.0, "zombie": "zombie_cone", "row": 3},
+      {"at": 44.0, "event": "sandstorm", "params": {"duration": 8.0, "zombie_count": 3, "spawn_interval": 1.0}}
+    ],
+    "wave_6": [
+      {"at": 48.0, "zombie": "zombie_bucket", "row": 1}
+    ],
+    "wave_7": [
+      {"at": 58.0, "zombie": "zombie_basic", "row": 3}
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://script/ui/world_level_node.gd" id="1_node"]
+
+[node name="LevelNode" type="Control"]
+custom_minimum_size = Vector2(120, 110)
+size = Vector2(120, 110)
+mouse_filter = 2
+script = ExtResource("1_node")
+
+[node name="Button" type="Button" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Number" type="Label" parent="."]
+position = Vector2(0, 38)
+size = Vector2(120, 42)
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 26
+
+[node name="StartTag" type="PanelContainer" parent="."]
+position = Vector2(23, -18)
+size = Vector2(74, 26)
+custom_minimum_size = Vector2(74, 26)
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="StartTag"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "开始"
+horizontal_alignment = 1
+vertical_alignment = 1

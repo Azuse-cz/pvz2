@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://b3u6obcri1nyj"]
 
 [ext_resource type="Script" uid="uid://ddjll0koltb1d" path="res://script/core/hurt_box.gd" id="8_n8og3"]
-[ext_resource type="PackedScene" uid="uid://cx7grb4bguisp" path="res://scenes/effects/plant_food_fx.tscn" id="fx_plantfood"]
+[ext_resource type="Texture2D" uid="uid://cl6yphkbotbcx" path="res://assets/art/Base/Shadow.png" id="9_3tre3"]
 [ext_resource type="AnimationLibrary" path="res://assets/anim/plant/sunflower/sunflower/animation_library.tres" id="AnimationLibrary_Main"]
 [ext_resource type="Script" uid="uid://cmrmrypgtanj5" path="res://script/components/buff_component.gd" id="comp_buff"]
 [ext_resource type="Script" uid="uid://do5vk15auqrvw" path="res://script/framework/state_chart.gd" id="comp_chart"]
 [ext_resource type="Script" uid="uid://ckdavqhwxa8x3" path="res://script/components/health_component.gd" id="comp_health"]
 [ext_resource type="Script" uid="uid://i1oqmgandwiw" path="res://script/components/produce_component.gd" id="comp_produce"]
 [ext_resource type="Script" uid="uid://cyk3lxcy17jk0" path="res://script/components/visual_component.gd" id="comp_visual"]
+[ext_resource type="PackedScene" uid="uid://cx7grb4bguisp" path="res://scenes/effects/plant_food_fx.tscn" id="fx_plantfood"]
 [ext_resource type="Script" uid="uid://dup6qf8gemktp" path="res://script/framework/state_node.gd" id="node_state"]
 [ext_resource type="Script" uid="uid://d3x7rmupb6vdj" path="res://script/entities/plant_base.gd" id="script_plant"]
 [ext_resource type="Texture2D" uid="uid://d2q5dhfokfklq" path="res://assets/art/plant/sunflower/sunflower_34x19.png" id="Texture00"]
@@ -48,15 +49,17 @@ max_hp = 300.0
 script = ExtResource("comp_visual")
 body_size = Vector2(90, 95)
 art_path = NodePath(".")
-visual_scale = 1.0
 
 [node name="Buff" type="Node" parent="." unique_id=792895995]
 script = ExtResource("comp_buff")
 
 [node name="Produce" type="Node" parent="." unique_id=1068621755]
 script = ExtResource("comp_produce")
-interval = 9.0
 amount = 50
+interval = 23.5
+interval_extra = 1.5
+first_delay = 5.0
+first_delay_extra = 5.0
 
 [node name="StateChart" type="Node" parent="." unique_id=1742024449]
 script = ExtResource("comp_chart")
@@ -85,6 +88,14 @@ metadata/_custom_type_script = "uid://ddjll0koltb1d"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=630989660]
 position = Vector2(1, -71)
 shape = SubResource("CapsuleShape2D_nt4np")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=760654692]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("9_3tre3")
+offset = Vector2(0, 12)
+
+[node name="PlantFoodFx" parent="." unique_id=2080000002 instance=ExtResource("fx_plantfood")]
+visible = false
 
 [node name="Point" type="Node2D" parent="." unique_id=374466417]
 scale = Vector2(1.4, 1.4)
@@ -412,9 +423,6 @@ position = Vector2(184.8, 176.06969)
 scale = Vector2(0.78125, 0.85181)
 texture = ExtResource("Texture01")
 centered = false
-
-[node name="PlantFoodFx" parent="." unique_id=2080000002 instance=ExtResource("fx_plantfood")]
-visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1209925914]
 callback_mode_discrete = 2

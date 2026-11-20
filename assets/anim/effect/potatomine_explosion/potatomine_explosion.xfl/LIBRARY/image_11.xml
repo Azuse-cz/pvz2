@@ -1,0 +1,24 @@
+<DOMSymbolItem name="image_11" symbolType="graphic" xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<timeline>
+		<DOMTimeline name="image_11">
+			<layers>
+				<DOMLayer>
+					<frames>
+						<DOMFrame index="0">
+							<elements>
+								<DOMBitmapInstance libraryItemName="potatomine_explosion_104x99" symbolType="graphic">
+									<matrix>
+										<Matrix a="1.2965810298919678" b="0" c="0" d="1.2965810298919678" tx="11.6" ty="-109.95"/>
+									</matrix>
+									<transformationPoint>
+										<Point x="-11.6" y="109.95"/>
+									</transformationPoint>
+								</DOMBitmapInstance>
+							</elements>
+						</DOMFrame>
+					</frames>
+				</DOMLayer>
+			</layers>
+		</DOMTimeline>
+	</timeline>
+</DOMSymbolItem>

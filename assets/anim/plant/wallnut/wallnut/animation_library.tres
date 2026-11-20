@@ -1,0 +1,28 @@
+[gd_resource type="AnimationLibrary" load_steps=12 format=3]
+
+[ext_resource type="Animation" path="res://assets/anim/plant/wallnut/wallnut/idle.tres" id="anim_0"]
+[ext_resource type="Animation" path="res://assets/anim/plant/wallnut/wallnut/idle2.tres" id="anim_1"]
+[ext_resource type="Animation" path="res://assets/anim/plant/wallnut/wallnut/damage.tres" id="anim_2"]
+[ext_resource type="Animation" path="res://assets/anim/plant/wallnut/wallnut/damage2.tres" id="anim_3"]
+[ext_resource type="Animation" path="res://assets/anim/plant/wallnut/wallnut/damage3.tres" id="anim_4"]
+[ext_resource type="Animation" path="res://assets/anim/plant/wallnut/wallnut/plantfood_on.tres" id="anim_5"]
+[ext_resource type="Animation" path="res://assets/anim/plant/wallnut/wallnut/plantfood.tres" id="anim_6"]
+[ext_resource type="Animation" path="res://assets/anim/plant/wallnut/wallnut/plantfood2.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://assets/anim/plant/wallnut/wallnut/plantfood3.tres" id="anim_8"]
+[ext_resource type="Animation" path="res://assets/anim/plant/wallnut/wallnut/plantfood_off.tres" id="anim_9"]
+[ext_resource type="Animation" path="res://assets/anim/plant/wallnut/wallnut/water.tres" id="anim_10"]
+
+[resource]
+_data = {
+&"idle": ExtResource("anim_0"),
+&"idle2": ExtResource("anim_1"),
+&"damage": ExtResource("anim_2"),
+&"damage2": ExtResource("anim_3"),
+&"damage3": ExtResource("anim_4"),
+&"plantfood_on": ExtResource("anim_5"),
+&"plantfood": ExtResource("anim_6"),
+&"plantfood2": ExtResource("anim_7"),
+&"plantfood3": ExtResource("anim_8"),
+&"plantfood_off": ExtResource("anim_9"),
+&"water": ExtResource("anim_10")
+}

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dthlobjb2vqgi"]
+
+[ext_resource type="Script" uid="uid://iusdak8qwalh" path="res://script/entities/projectile_base.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://crko23dhtajha" path="res://assets/art/bullet/cabbage.png" id="2_2gwsc"]
+[ext_resource type="PackedScene" uid="uid://nsiwcmt0s5xr" path="res://scenes/core/hit_box.tscn" id="3_hit"]
+
+[sub_resource type="CircleShape2D" id="Circle_cabbage"]
+radius = 32.06244
+
+[node name="cabbage" type="Node2D" unique_id=713480973]
+script = ExtResource("1_script")
+
+[node name="Art" type="Node2D" parent="." unique_id=1321602343]
+position = Vector2(2, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Art" unique_id=933861079]
+position = Vector2(-2, -2)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_2gwsc")
+
+[node name="HitBox" parent="." unique_id=1912499570 instance=ExtResource("3_hit")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1231868755]
+shape = SubResource("Circle_cabbage")

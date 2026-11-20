@@ -1,28 +1,79 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://biyiargbagq8"]
 
-[ext_resource type="Script" path="res://scenes/battle.gd" id="1_main"]
-[ext_resource type="Script" path="res://scenes/lawn.gd" id="2_lawn"]
-[ext_resource type="Script" path="res://game/battle/battle_context.gd" id="3_ctx"]
-[ext_resource type="PackedScene" path="res://scenes/battle_hud.tscn" id="4_hud"]
-[ext_resource type="Resource" path="res://game/data/levels/level_1.tres" id="5_level"]
-[ext_resource type="PackedScene" path="res://scenes/stage/modern/modern_stage.tscn" id="6_stage"]
+[ext_resource type="Script" uid="uid://2ysp6mmktgim" path="res://script/ui/battle.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://cglt7vygtdckd" path="res://script/ui/lawn.gd" id="2_lawn"]
+[ext_resource type="Script" uid="uid://dku1letsoc2p2" path="res://script/battle/battle_context.gd" id="3_ctx"]
+[ext_resource type="PackedScene" uid="uid://bcukbpfapfdaj" path="res://scenes/battle_hud.tscn" id="4_hud"]
+[ext_resource type="Script" uid="uid://hkxsx13vfndc" path="res://script/ui/stage_view.gd" id="5_stage"]
+[ext_resource type="Script" uid="uid://b18fhsfx3yint" path="res://script/ui/debug_overlay.gd" id="8_debug"]
+[ext_resource type="Script" uid="uid://b44asly44suls" path="res://script/drop/sun_field.gd" id="9_sunfield"]
+[ext_resource type="Script" path="res://script/drop/plant_food_field.gd" id="12_pff"]
+[ext_resource type="Texture2D" uid="uid://dsymwpss72vyo" path="res://assets/stage/modern/Modern.png" id="10_bg"]
+[ext_resource type="Texture2D" uid="uid://weogup6egayj" path="res://assets/stage/modern/Row 05.png" id="11_tiles"]
 
-[node name="Battle" type="Node2D"]
+[node name="Battle" type="Node2D" unique_id=1802213412]
 script = ExtResource("1_main")
-level = ExtResource("5_level")
+metadata/_edit_horizontal_guides_ = [1718.0]
 
-[node name="Stage" parent="." instance=ExtResource("6_stage")]
+[node name="Stage" type="Node2D" parent="." unique_id=243105484]
+z_index = -4096
+script = ExtResource("5_stage")
 
-[node name="Lawn" type="Node2D" parent="."]
+[node name="Background" type="Sprite2D" parent="Stage" unique_id=1212127600]
+texture = ExtResource("10_bg")
+metadata/_edit_lock_ = true
+
+[node name="LawnTiles" type="Sprite2D" parent="Stage" unique_id=2146315333]
+position = Vector2(-170, 130)
+texture = ExtResource("11_tiles")
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="Stage" unique_id=1298078778]
+position = Vector2(-296, 6)
+zoom = Vector2(0.5, 0.5)
+
+[node name="Lawn" type="Node2D" parent="." unique_id=1339525073]
+z_index = -4096
 script = ExtResource("2_lawn")
-origin = Vector2(-909.5, -358)
 cell_size = Vector2(164, 191.4)
-color_a = Color(0, 0, 0, 0)
-color_b = Color(0, 0, 0, 0)
+origin = Vector2(-909.5, -358)
+stand_ratio = 0.8
 
-[node name="Entities" type="Node2D" parent="."]
+[node name="Entities" type="Node2D" parent="." unique_id=1721316716]
 
-[node name="BattleContext" type="Node" parent="."]
+[node name="BattleContext" type="Node" parent="." unique_id=1459761015]
 script = ExtResource("3_ctx")
 
-[node name="Hud" parent="." instance=ExtResource("4_hud")]
+[node name="SunField" type="Node" parent="BattleContext" unique_id=1383833571]
+script = ExtResource("9_sunfield")
+
+[node name="PlantFoodField" type="Node" parent="BattleContext" unique_id=1383833572]
+script = ExtResource("12_pff")
+
+[node name="Hud" parent="." unique_id=1508656306 instance=ExtResource("4_hud")]
+
+[node name="DebugOverlay" type="Node2D" parent="." unique_id=1548099719]
+z_index = 4096
+script = ExtResource("8_debug")
+
+[node name="ZombieSpawnPoint" type="Node2D" parent="." unique_id=1402773645]
+
+[node name="Marker2D" type="Marker2D" parent="ZombieSpawnPoint" unique_id=867307911]
+position = Vector2(1107, -206)
+gizmo_extents = 20.0
+
+[node name="Marker2D2" type="Marker2D" parent="ZombieSpawnPoint" unique_id=1658856053]
+position = Vector2(1107, -13)
+gizmo_extents = 20.0
+
+[node name="Marker2D3" type="Marker2D" parent="ZombieSpawnPoint" unique_id=1380666874]
+position = Vector2(1106, 176)
+gizmo_extents = 20.0
+
+[node name="Marker2D4" type="Marker2D" parent="ZombieSpawnPoint" unique_id=683608417]
+position = Vector2(1106, 369)
+gizmo_extents = 20.0
+
+[node name="Marker2D5" type="Marker2D" parent="ZombieSpawnPoint" unique_id=1705806995]
+position = Vector2(1106, 563)
+gizmo_extents = 20.0

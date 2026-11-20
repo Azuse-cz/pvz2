@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b3eslkmfkfbjb"]
+
+[ext_resource type="Script" uid="uid://iusdak8qwalh" path="res://script/entities/projectile_base.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://diigcue05uhav" path="res://assets/art/bullet/pea.png" id="2_tex"]
+[ext_resource type="PackedScene" uid="uid://nsiwcmt0s5xr" path="res://scenes/core/hit_box.tscn" id="3_hit"]
+
+[sub_resource type="CircleShape2D" id="Circle_pea"]
+radius = 23.086792
+
+[node name="pea" type="Node2D" unique_id=657402161]
+script = ExtResource("1_script")
+
+[node name="Art" type="Node2D" parent="." unique_id=2000000003]
+position = Vector2(2, 1)
+
+[node name="Sprite" type="Sprite2D" parent="Art" unique_id=1095787478]
+texture = ExtResource("2_tex")
+
+[node name="HitBox" parent="." unique_id=1861695860 instance=ExtResource("3_hit")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=259423904]
+position = Vector2(0, -2)
+shape = SubResource("Circle_pea")

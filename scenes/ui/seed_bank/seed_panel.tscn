@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://jhc68bm75ei7"]
+
+[ext_resource type="Script" uid="uid://cqimpkkubhu42" path="res://script/ui/seed_panel.gd" id="1_panel"]
+[ext_resource type="Texture2D" uid="uid://pjj23e1c75pf" path="res://assets/art/ui/seed_slot/ChooseCard.png" id="2_card"]
+[ext_resource type="Texture2D" uid="uid://cqj7vmxx0dbai" path="res://assets/art/ui/seed_slot/CardPlant.png" id="3_plant"]
+[ext_resource type="Texture2D" uid="uid://da704cg6ktnv2" path="res://assets/art/ui/seed_slot/CardPlantBG.png" id="4_bg"]
+
+[node name="SeedPanel" type="Control" unique_id=1140147503]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_panel")
+
+[node name="Tip" type="Label" parent="." unique_id=880724573]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -314.0
+offset_top = 26.0
+offset_right = 310.0
+offset_bottom = 74.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.08, 0.04, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 34
+text = "选择你的植物"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Art" type="Control" parent="." unique_id=1624772046]
+anchors_preset = 0
+offset_left = 640.0
+offset_top = 340.0
+offset_right = 640.0
+offset_bottom = 340.0
+mouse_filter = 2
+
+[node name="BankBG" type="Node2D" parent="Art" unique_id=1955262599]
+scale = Vector2(0.78, 0.78)
+
+[node name="ChooseCard" type="Sprite2D" parent="Art/BankBG" unique_id=1815580040]
+position = Vector2(-8.583069e-06, 69.275635)
+scale = Vector2(1.016317, 1.2016758)
+texture = ExtResource("2_card")
+
+[node name="CardPlant" type="Sprite2D" parent="Art/BankBG" unique_id=1659710706]
+position = Vector2(-1.5, -141)
+scale = Vector2(1.0065445, 0.5127388)
+texture = ExtResource("3_plant")
+
+[node name="CardPlantBg" type="Sprite2D" parent="Art/BankBG" unique_id=1449090453]
+position = Vector2(-243.875, -117)
+scale = Vector2(0.59084874, 0.5)
+texture = ExtResource("4_bg")
+
+[node name="PlantName" type="Label" parent="Art/BankBG" unique_id=1571378404]
+offset_left = -370.0
+offset_top = -302.0
+offset_right = 362.0
+offset_bottom = -239.0
+theme_override_font_sizes/font_size = 45
+text = "豌豆射手"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlantIntro" type="Label" parent="Art/BankBG" unique_id=1281825145]
+offset_left = -126.25
+offset_top = -230.0
+offset_right = 360.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "豌豆射手"
+justification_flags = 227
+
+[node name="PlantDisplayPos" type="Marker2D" parent="Art" unique_id=1602563319]
+position = Vector2(-193, -41)
+scale = Vector2(0.65, 0.65)
+
+[node name="SeedBank" type="Control" parent="Art" unique_id=1213805684]
+clip_contents = true
+anchors_preset = 0
+offset_left = -350.0
+offset_top = 21.0
+offset_right = 350.0
+offset_bottom = 368.0
+mouse_filter = 2

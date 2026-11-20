@@ -1,4 +1,4 @@
-[gd_resource type="AnimationLibrary" load_steps=9 format=3]
+[gd_resource type="AnimationLibrary" load_steps=10 format=3]
 
 [ext_resource type="Animation" path="res://assets/anim/zombie/modern/tutorial_gargantuar/tutorial_gargantuar/idle.tres" id="anim_0"]
 [ext_resource type="Animation" path="res://assets/anim/zombie/modern/tutorial_gargantuar/tutorial_gargantuar/walk.tres" id="anim_1"]
@@ -8,6 +8,7 @@
 [ext_resource type="Animation" path="res://assets/anim/zombie/modern/tutorial_gargantuar/tutorial_gargantuar/cannon_fire.tres" id="anim_5"]
 [ext_resource type="Animation" path="res://assets/anim/zombie/modern/tutorial_gargantuar/tutorial_gargantuar/die.tres" id="anim_6"]
 [ext_resource type="Animation" path="res://assets/anim/zombie/modern/tutorial_gargantuar/tutorial_gargantuar/particles.tres" id="anim_7"]
+[ext_resource type="Animation" path="res://assets/anim/zombie/modern/tutorial_gargantuar/tutorial_gargantuar/stun.tres" id="anim_8"]
 
 [resource]
 _data = {
@@ -18,5 +19,6 @@ _data = {
 &"fire": ExtResource("anim_4"),
 &"cannon_fire": ExtResource("anim_5"),
 &"die": ExtResource("anim_6"),
-&"particles": ExtResource("anim_7")
+&"particles": ExtResource("anim_7"),
+&"stun": ExtResource("anim_8")
 }

@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://cfx24xmb5cma4"]
+
+[ext_resource type="Script" path="res://script/effects/plant_food_arc.gd" id="script_arc"]
+[ext_resource type="AnimationLibrary" path="res://assets/anim/effect/plant_food_universal/plant_food_universal/animation_library.tres" id="AnimationLibrary_Main"]
+[ext_resource type="Texture2D" uid="uid://blv11xvr1fwqf" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_74x53.png" id="Texture03"]
+[ext_resource type="Texture2D" uid="uid://kbg1tx7t00p8" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_1x1_2.png" id="Texture04"]
+[ext_resource type="Texture2D" uid="uid://cm4x4t2pnqlhf" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_124x56.png" id="Texture05"]
+[ext_resource type="Texture2D" uid="uid://djb7qx40vox4s" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_166x71.png" id="Texture06"]
+[ext_resource type="Texture2D" uid="uid://bk2jthyelfsw3" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_171x85.png" id="Texture07"]
+[ext_resource type="Texture2D" uid="uid://cudv18ftojmcc" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_121x64.png" id="Texture08"]
+
+[node name="PlantFoodUniversal" type="Node2D" unique_id=1201818963]
+script = ExtResource("script_arc")
+
+[node name="Point" type="Node2D" parent="." unique_id=119905585]
+
+[node name="anim" type="Node2D" parent="Point" unique_id=1936835743]
+position = Vector2(-216, -208)
+
+[node name="plantfood_portal_arc_small_frame_01_1x1_2" type="Sprite2D" parent="Point/anim" unique_id=1907953495]
+visible = false
+z_index = -4095
+texture = ExtResource("Texture04")
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_01_74x53" type="Sprite2D" parent="Point/anim" unique_id=1189700495]
+visible = false
+z_index = -4094
+texture = ExtResource("Texture03")
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_02_124x56" type="Sprite2D" parent="Point/anim" unique_id=66020209]
+visible = false
+z_index = -4093
+texture = ExtResource("Texture05")
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_02_1x1_2" type="Sprite2D" parent="Point/anim" unique_id=947599126]
+visible = false
+z_index = -4092
+texture = ExtResource("Texture04")
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_03_166x71" type="Sprite2D" parent="Point/anim" unique_id=1932404521]
+position = Vector2(207.28188, 115.35541)
+rotation = 1.3045638
+scale = Vector2(0.8143859, -0.7895613)
+skew = -2.1576881e-05
+texture = ExtResource("Texture06")
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_03_1x1_2" type="Sprite2D" parent="Point/anim" unique_id=1490567678]
+z_index = 1
+position = Vector2(192.07132, 97.3289)
+rotation = 1.3045638
+scale = Vector2(5.420372, -1.8941808)
+skew = -2.1576881e-05
+texture = ExtResource("Texture04")
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_04_171x85" type="Sprite2D" parent="Point/anim" unique_id=1450238822]
+visible = false
+z_index = -4089
+texture = ExtResource("Texture07")
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_04_1x1_2" type="Sprite2D" parent="Point/anim" unique_id=79548465]
+visible = false
+z_index = -4088
+texture = ExtResource("Texture04")
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_05_121x64" type="Sprite2D" parent="Point/anim" unique_id=840388867]
+z_index = 2
+position = Vector2(216.91656, 281.0286)
+rotation = -1.8637925
+scale = Vector2(0.6383022, -0.73194134)
+skew = -2.8252602e-05
+texture = ExtResource("Texture08")
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_05_1x1_2" type="Sprite2D" parent="Point/anim" unique_id=1763278612]
+z_index = 3
+position = Vector2(227.87254, 292.8409)
+rotation = -1.8637925
+scale = Vector2(3.1279557, -1.6274676)
+skew = -2.8133392e-05
+texture = ExtResource("Texture04")
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_06_108x77" type="Sprite2D" parent="Point/anim" unique_id=1026478494]
+visible = false
+z_index = -4085
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_06_1x1_2" type="Sprite2D" parent="Point/anim" unique_id=153356834]
+visible = false
+z_index = -4084
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_07_1x1_2" type="Sprite2D" parent="Point/anim" unique_id=1952011550]
+visible = false
+z_index = -4083
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_07_87x79" type="Sprite2D" parent="Point/anim" unique_id=1224361383]
+visible = false
+z_index = -4082
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_08_1x1_2" type="Sprite2D" parent="Point/anim" unique_id=1303083630]
+visible = false
+z_index = -4081
+centered = false
+
+[node name="plantfood_portal_arc_small_frame_08_58x85" type="Sprite2D" parent="Point/anim" unique_id=755432318]
+visible = false
+z_index = -4080
+centered = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1412266546]
+callback_mode_discrete = 2
+libraries/ = ExtResource("AnimationLibrary_Main")
+autoplay = &""
