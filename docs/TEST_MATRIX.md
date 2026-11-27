@@ -1,9 +1,12 @@
 # 测试场景 — 命令 — `all` 覆盖矩阵
 
-> 最后核实：**2026-11-27**（本地 HEAD `564a52e`，逐项读 `tests/*_test.tscn`、
-> `tests/*_test.gd` 头部、`config/dev-workflow.json` 与 `tools/dev.ps1`）。
-> 本表是**入口与分类**的权威；某次 PASS/FAIL 结果看 `docs/PROJECT_STATE.md` §5 与当次报告，
-> 本表"最近结果"列是**历史快照**，不代表本次实测。未测写 `NOT RUN`，不从旧报告推导当前 PASS。
+> 最后核实：**2026-11-27**。核对时的**历史基线快照**：本地 HEAD `564a52e7f633323c048f4cc56ca5e3a8c059aac2`
+> （**仅代表核对当时，不是当前 HEAD**）。来源：逐项读 `tests/*_test.tscn`、`tests/*_test.gd` 头部、
+> `config/dev-workflow.json` 与 `tools/dev.ps1`。
+> 本表是**入口与分类**的权威；测试入口结构可能随仓库变化，**每次改 `dev.ps1` / config / tests 时必须重新核对**
+> 场景文件、配置命令与 `all` 集合（现场跑 `ls tests/*_test.tscn` 与读分发逻辑，不靠本表旧值）。
+> 某次 PASS/FAIL 看 `docs/PROJECT_STATE.md` §5 与当次报告；本表"最近结果"列是**历史结果**，
+> **不是本次 PASS**。未测写 `NOT RUN`，不从旧报告推导当前 PASS，不为修文档而重跑测试。
 
 ## 1. 汇总
 

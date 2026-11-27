@@ -52,3 +52,32 @@ Skill 里**不允许**写：当前测试数字、HEAD、工作区条数、最新
 
 外部 Skill 只提供**工作方法**，不能覆盖 `AGENTS.md`、`docs/WORKFLOW.md`、
 `docs/ACCEPTANCE.md` 与数据/资源约定。冲突时以本项目文档为准，并在对应 Skill 里注明差异。
+
+## 5. 加载状态与兼容性（唯一口径）
+
+**Skill 文件规范正确 ≠ 客户端自动发现；AGENTS 路由存在 ≠ Skill 已被客户端注册；
+手动读取 Skill 文件 ≠ 自动发现。** 这三层是不同事实，分别记录，不能互相替代。
+
+| 字段 | 含义 / 取值 | 失败或未知时 |
+|---|---|---|
+| `SKILL_FILES` | 当前仓库实际检查到的 Skill 文件数与路径（`11/11` / 实际数量） | `UNKNOWN` |
+| `AGENT_ROUTING` | `AGENTS.md` §7 路由表存在且目标路径有效 | `FAIL` |
+| `AUTO_DISCOVERY` | 当前客户端**实际列出并成功调用**目标 Skill → `PASS` | `FAIL` / `NOT TESTABLE` |
+| `MANUAL_FILE_READ` | Agent 实际读取了目标 `SKILL.md` 全文 → `PASS` | `BLOCKED` |
+| `SKILL_EXECUTION` | 执行时遵守已读取 Skill 内容并列出证据 | `BLOCKED` / `NOT RUN` |
+
+`AUTO_DISCOVERY=FAIL` **不自动导致** `MANUAL_FILE_READ=FAIL`，两者分别验收。
+
+- 客户端发现失败只对**被测客户端 / 会话 / 配置**成立，**不能泛化**到所有 Agent 客户端。
+  不猜 Workbuddy / Codex / Claude Code 或其他客户端的目录扫描行为。
+- 在能读取仓库文件的 Agent 中，`AGENTS.md` §7 的**手动读取回退**可让流程继续
+  （读 `.agents/skills/<name>/SKILL.md`，记 `SKILL_LOAD=MANUAL_FILE_READ`）；
+  不能读取文件时标 `BLOCKED`，不得假称已加载。
+- 实测记录（2026-11-27）：客户端 = CodeBuddy Code（CLI）；版本 = `UNKNOWN`
+  （会话可确认模型 Tencent Hunyuan Hy，精确客户端版本号不可观察）。
+  - 第二轮独立 Agent 会话：真实 `Skill` 工具调用 `gpu-animation` / `audit` / `test`，三者均返回
+    `Can not find skill`；客户端 `<available_skills>` 只含 workbuddy 内置 + connector → `AUTO_DISCOVERY=FAIL`（0/11）。
+  - 本轮文档收尾会话：调用 `Skill("gpu-animation")` 仍返回 `Can not find skill` → `AUTO_DISCOVERY=FAIL`（复测确认）。
+    随后按回退协议手动读取 `.agents/skills/audit/SKILL.md` 全文 → `MANUAL_FILE_READ=PASS`
+    （`SKILL_LOAD=MANUAL_FILE_READ`）。两者分别成立，不互相覆盖。
+- 记录客户端测试时必须写：客户端名称、版本 / 日期、测试方式、结果；未知字段写 `UNKNOWN`。

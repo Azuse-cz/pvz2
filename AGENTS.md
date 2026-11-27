@@ -187,7 +187,37 @@ autoload 保持克制。
 边界：`audit` 查本仓库现状；`research` 查外部资料；`design` 定技术方案；
 `gameplay-review` 评玩家侧规则与体验；`review` 独立只读检查；`test` 执行验证；
 `gpu-animation` 只负责 GPU 表现层与烘焙数据；`godot-resources` 负责资源/场景/UID/缓存生命周期；
-`performance-profiling` 负责量化与 A/B，不代替专项实现。外部 Skill 只能补缺，不能覆盖本项目约束。
+`performance-profiling` 负责量化与 A/B（正确性验证口径见该 Skill），不代替专项实现。
+外部 Skill 只能补缺，不能覆盖本项目约束。
+
+### Skill 加载：两级执行协议
+
+**第一级 · 客户端自动发现**：若当前客户端明确提供项目 Skill 清单 / 调用能力，先检查本项目
+11 个 Skill 是否**真实出现在清单中**。只有客户端实际列出并成功调用后，才可报告
+`AUTO_DISCOVERY=PASS`。文件存在、YAML 合规、本路由表存在，**都不能代替**客户端发现测试。
+
+**第二级 · 手动读取回退**：当客户端未提供 Skill 能力、项目 Skill 不在可发现清单，或调用返回
+`not found` 时：
+1. 不要反复调用同一个失败的 Skill 工具。
+2. 按上面路由表选择需要的 Skill。
+3. 直接读取 `.agents/skills/<skill-name>/SKILL.md` 全文；正文引用了本地 references / 附属文件时按需继续读。
+4. 在执行记录中写明 `SKILL_LOAD=MANUAL_FILE_READ`，列出实际读取的文件。
+5. 按读到的内容执行，但明确这**不是**自动发现、不是客户端注册、也不是 `Skill()` 调用成功。
+6. 若当前 Agent 根本无法读取项目文件，标 `SKILL_LOAD=BLOCKED` 并说明缺少什么能力，不得假称已加载。
+
+**状态字段必须区分**（口径与 `docs/AI_SKILL_INTEGRATION.md` §5 一致）：
+
+| 字段 | 取值 |
+|---|---|
+| `SKILL_FILES` | `11/11` / 实际数量 / `UNKNOWN` |
+| `AGENT_ROUTING` | 配置存在 / 缺失 |
+| `AUTO_DISCOVERY` | `PASS` / `FAIL` / `NOT TESTABLE` |
+| `MANUAL_FILE_READ` | `PASS` / `BLOCKED` / `NOT NEEDED` |
+| `SKILL_EXECUTION` | 按已读取内容执行 / `BLOCKED` |
+
+> 第二轮真实客户端试验中"客户端发现 0/11"只证明**被测客户端、被测会话、当时配置**无法自动发现
+> 项目目录；不证明所有 Agent 客户端都不支持，也不证明 Skill 文件无效。准确表述：被测客户端未
+> 自动发现；在支持文件读取的 Agent 中可按路由手动读取。加载状态归 `docs/AI_SKILL_INTEGRATION.md` 管理。
 
 ## 8. 完成报告
 

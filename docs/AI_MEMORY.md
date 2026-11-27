@@ -49,7 +49,8 @@
 | 流程、命令、测试执行方式 | `WORKFLOW.md` + `ACCEPTANCE.md` + `TEST_MATRIX.md`，并确认 JSON 消费者 |
 | 发现/修复缺陷、债务状态变化 | `TECH_DEBT.md` |
 | GPU 烘焙/数据布局/渲染模式/AP 路径/缓存 | 对应 GPU 专题（+ `PROJECT_STATE.md` 摘要） |
-| Skill 工作方法 | 对应 `SKILL.md` + `AI_SKILL_INTEGRATION.md` |
+| Skill 工作方法 / 加载状态字段 | 对应 `SKILL.md` + `AI_SKILL_INTEGRATION.md`（状态口径 §5） |
+| Skill 加载状态（文件 / 路由 / 自动发现 / 手动读取 / 执行） | `docs/AI_SKILL_INTEGRATION.md` §5（状态字段唯一口径） | 不把单次客户端发现结果泛化到所有 Agent |
 | 单次压测/审计/任务输出 | `docs/reports/`；写进状态前必须重新核实 |
 
 ## 5. 反漂移规则（都是踩过的）

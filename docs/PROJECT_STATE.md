@@ -2,32 +2,44 @@
 
 > 只记**当前**状态：里程碑、活动任务、阻塞、最近实际验证。稳定架构见 `docs/PROJECT_PROFILE.md`，
 > 事实该写哪里见 `docs/AI_MEMORY.md`。**旧报告与历史快照不得覆盖本页**。
-> 最后核对：**2026-11-27 21:50（GMT+8）**。
+> 最后核对：**2026-11-27 21:50（GMT+8）**（仅指下方已记录快照的时间，不代表当前 Git 状态）。
 > 当前技术主线：**用户明确要求 GPU 动画 / 1000+ 单位性能**（`CONFIRMED`，2026-11-27）。
 > 性能硬约束见 `AGENTS.md` §0 规则 11——**不得降低逻辑计算频率换 FPS**。
 
-## 1. 本地基线（实测，与远程分开）
+## 1. Git 状态：最近一次**已记录快照**（历史，非当前）
 
-| 项 | 值 | 核对命令 / 时间 |
+> ⚠️ 下表是 **2026-11-27 21:47–21:50 的历史快照**，保留原值与原核对时间作为证据。
+> **本页不保证当前本地 HEAD / 工作区 / `origin/main` 与该快照一致**——远程已继续前进。
+> **每次新任务开工必须现场执行并报告以下四条命令**，不得把本表当当前状态，也不得从报告推断工作区干净：
+
+```powershell
+git rev-parse HEAD
+git branch --show-current
+git status --short
+git ls-remote origin refs/heads/main
+```
+
+| 项 | 快照值（2026-11-27 21:47–21:50） | 核对命令 / 时间 |
 |---|---|---|
 | 项目根 | `D:\godot\工程\pvz2同人gpu动画版` | `git rev-parse --show-toplevel` |
-| 本地分支 | `main` | `git branch --show-current` |
-| **本地 HEAD（完整 SHA）** | `564a52e7f633323c048f4cc56ca5e3a8c059aac2`（`文档规范`） | `git rev-parse HEAD`，21:47 |
-| 本地工作区 | **不干净：第二轮环境记忆整改在途改动未提交**（全部是文档 / Skill / 配置 / 验收 / backup 说明，无游戏代码；条数随时变动，以实测为准） | `git status --short` |
+| 本地分支（快照） | `main` | `git branch --show-current` |
+| **本地 HEAD（快照，完整 SHA）** | `564a52e7f633323c048f4cc56ca5e3a8c059aac2`（`文档规范`） | `git rev-parse HEAD`，21:47 |
+| 本地工作区（快照） | 当时不干净：第二轮环境记忆整改在途改动未提交（文档 / Skill / 配置 / 验收 / backup 说明，无游戏代码） | `git status --short`，21:50 |
 | Godot | `4.7.stable.official.5b4e0cb0f` | `dev.ps1 doctor` |
 | 执行策略提示 | 本机默认策略禁止直接跑 `.ps1`，需 `Set-ExecutionPolicy -Scope Process Bypass` | — |
 
-**远程状态（单列，不覆盖本地 HEAD）**
+**远程状态（快照，单列，不覆盖本地 HEAD）**
 
-| 项 | 值 | 核对命令 |
+| 项 | 快照值 | 核对命令 |
 |---|---|---|
-| `origin/main` SHA | `564a52e7f633323c048f4cc56ca5e3a8c059aac2` | `git ls-remote origin refs/heads/main`（成功） |
-| 本地与远程关系 | **同步**（本地 HEAD == `origin/main`，`HEAD -> main, origin/main`） | `git log -1 --oneline --decorate` + `git ls-remote` |
-| 提交状态 vs 工作区 | 已提交部分与远程一致；工作区未提交改动另行判断，不与提交状态混为一谈 | `git status --short` |
+| `origin/main` SHA（快照） | `564a52e7f633323c048f4cc56ca5e3a8c059aac2` | `git ls-remote origin refs/heads/main` |
+| 本地与远程关系（快照） | 当时同步（本地 HEAD == `origin/main`） | `git log -1 --oneline --decorate` + `git ls-remote` |
+| 提交状态 vs 工作区 | 已提交部分与未提交改动分开判断，不与提交状态混为一谈 | `git status --short` |
 
-> **动态事实声明**：本地 HEAD、工作区、`origin/main` 都是核对时刻的快照，任何时刻以对应 git 命令
-> 实测为准。远程不可访问时写 `UNKNOWN/BLOCKED`，不得 fetch/pull/reset 强行对齐。
-> 上一轮曾因本页写"工作区干净"与实测冲突导致冷启动 FAIL，故明确此处为动态事实。
+> **动态事实声明**：不得用远程 SHA 替代本地 HEAD；不得从报告推断当前工作区干净；不得自动
+> fetch/pull/reset 强行对齐。远程不可访问写 `UNKNOWN/BLOCKED`。若未来更新本快照，必须同时记录
+> **核对时间、完整 SHA、工作区摘要、远程读取是否成功**。
+> 上一轮曾因本页写"工作区干净"与实测冲突导致冷启动 FAIL，故明确此处为带时间戳的历史快照。
 
 ## 2. 当前阶段
 
