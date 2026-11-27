@@ -1,3 +1,8 @@
+---
+name: data-architecture
+description: Use when changing gameplay data definitions, script/data/packs.gd data packs, *_all.gd ROWS, GameData derived indexes, validation, or level JSON. Do not use for generic scene/resource lifecycle or GPU animation data.
+---
+
 # Skill: 集中式数据驱动架构
 
 目标：数据定义集中、可追踪、可校验，同时避免巨型数据文件与碎片化资源。

@@ -1,3 +1,8 @@
+---
+name: implement
+description: Use for minimal, safe implementation after audit has defined scope and acceptance. Do not use for independent review (use review) or for expanding task scope.
+---
+
 # Skill: 安全实施
 
 前置：已完成审计，改动范围与验收条件明确。

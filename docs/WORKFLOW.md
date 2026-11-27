@@ -3,8 +3,9 @@
 > 本文件是项目人类可读工作流程的权威来源。
 > `config/dev-workflow.json` 保存脚本或其他工具实际读取的机器配置。`tools/dev.ps1` 当前读取其中的 `environment` 与 `commands`；修改 JSON 其他字段前，必须先搜索并确认其消费者。两处只需在真实命令、参数和验收语义上保持一致，不要求重复维护整套流程。
 >
-> 配套：`AGENTS.md`（规则入口）、`docs/PROJECT_PROFILE.md`（项目档案与基线）、
-> `docs/ACCEPTANCE.md`（验收与报告模板）、`docs/TECH_DEBT.md`（技术债）。
+> 配套：`AGENTS.md`（规则入口）、`docs/PROJECT_PROFILE.md`（**稳定架构档案**，不记动态基线）、
+> `docs/PROJECT_STATE.md`（当前状态 / 动态基线）、`docs/ACCEPTANCE.md`（验收与报告模板）、
+> `docs/TECH_DEBT.md`（技术债）。
 
 ---
 
@@ -180,7 +181,7 @@ visible = animation_visible AND part_enabled
 ### 4.1 一场战斗的装配顺序
 
 ```
-GameData._init                     → 加载 catalog、建 5 个域索引、校验、打印报告
+GameData._init                     → 加载 catalog、建 12 个域索引（见 DataPacks.DIRS）、校验、打印报告
 Services                           → 空注册表，按需 register
 boot.tscn（启动画面）              → GpuUnitAnim.warm_up() 预热 → main_menu.tscn
 main_menu.tscn                     → StartButton（原生 pressed）→ change_scene(battle.tscn)

@@ -1,3 +1,8 @@
+---
+name: audit
+description: Use when auditing the current PVZ2 repository: implementation, call chains, dependencies, Git status, docs/TECH_DEBT consistency and risks. Read-only; do not use for external research (use research) or implementation (use implement).
+---
+
 # Skill: 项目只读审计
 
 目标：在不修改任何项目文件的前提下，建立可靠认知与改动基线。

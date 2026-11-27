@@ -374,7 +374,9 @@ try {
             if ($rc -eq 0) { Write-Status "PASS" "A2 + A4 + A3 全部通过（仅限命令覆盖的范围）" }
         }
         "help"     {
-            Write-Output "用法：.\tools\dev.ps1 <doctor|status|diff|check|validate|test|sun|stage|con|flow|events|cabbage|armor|giant|newspaper|nut|choy|flag|all|guard|report>"
+            Write-Output "用法：.\tools\dev.ps1 <doctor|status|diff|check|validate|test|sun|stage|con|flow|events|cabbage|armor|giant|newspaper|nut|choy|flag|world|all|guard|report>"
+            Write-Output "也可直接传 config.commands 中的命令名（例如 test_music、test_world）；完整测试入口见 docs/TEST_MATRIX.md。"
+            Write-Output "注意：world / test_music 不属于 all；all = 1 个 import 检查 + 14 个场景测试。"
             $rc = 0
         }
         default {

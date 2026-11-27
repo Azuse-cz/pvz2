@@ -18,6 +18,7 @@
 | 技术栈、目录、模块职责、数据流、生命周期、动画路径 | `docs/PROJECT_PROFILE.md` | 不写测试数字、不写当前任务 |
 | 开发流程（审计→方案→实施→测试→审查） | `docs/WORKFLOW.md` | 不写命令配置原文 |
 | 什么算 PASS、验收层级、报告格式 | `docs/ACCEPTANCE.md` | 不写某次结果 |
+| 测试场景 → 配置命令 → `all` 覆盖入口与分类 | `docs/TEST_MATRIX.md` | 不把历史结果当当前 PASS |
 | 已知未解决的问题（带证据） | `docs/TECH_DEBT.md` | 不写待办清单 |
 | 玩家侧的规则/节奏/平衡评审方法 | `.agents/skills/gameplay-review/` | 不定技术方案 |
 | GPU 动画怎么运作、怎么排错、性能怎么量 | `docs/GPU动画_总览*.md` / `_排错链路_*.md` / `_性能与缓存_*.md` | 不写当前任务 |
@@ -26,6 +27,7 @@
 | 某次任务的完整证据 | `docs/reports/`、`docs/*_2026MMDD.md` | 不覆盖当前状态 |
 | 外部原版/参考工程的结论 | 项目外 `D:/PVZ/同人/资料库/`（`INDEX.md`） | 不在本仓库复制全文 |
 | 机器实际执行的命令参数 | `config/dev-workflow.json`（**只被 `tools/dev.ps1` 读取 `environment` / `commands` / `schema_version`**） | 不是人类流程权威 |
+| 改前快照 / 历史追溯 | `.backup/**`（只读，见 `.backup/README.md`） | 不是当前规则、状态、Skill 或架构来源 |
 
 ## 3. 标签（写结论必须带）
 
@@ -44,7 +46,7 @@
 |---|---|
 | 里程碑 / 活动任务 / 阻塞 / 最近验证 | `PROJECT_STATE.md` |
 | 目录、模块、状态所有权、数据流、生命周期 | `PROJECT_PROFILE.md`（重大取舍追加 ADR） |
-| 流程、命令、测试执行方式 | `WORKFLOW.md` + `ACCEPTANCE.md`，并确认 JSON 消费者 |
+| 流程、命令、测试执行方式 | `WORKFLOW.md` + `ACCEPTANCE.md` + `TEST_MATRIX.md`，并确认 JSON 消费者 |
 | 发现/修复缺陷、债务状态变化 | `TECH_DEBT.md` |
 | GPU 烘焙/数据布局/渲染模式/AP 路径/缓存 | 对应 GPU 专题（+ `PROJECT_STATE.md` 摘要） |
 | Skill 工作方法 | 对应 `SKILL.md` + `AI_SKILL_INTEGRATION.md` |
@@ -59,6 +61,8 @@
 5. 不为"文档一致"复制整套内容；只更新权威文件 + 导航摘要。
 6. "支持某档位" ≠ "实测过该档位"；"目标" ≠ "已达成"。
 7. `.workbuddy/memory/YYYY-MM-DD.md` 是**事件日志**，不是当前状态；见该目录 `README.md`。
+8. `.backup/**` 是**改前快照**，只读、仅供历史追溯与回滚；不是当前规则/状态/Skill 来源，
+   不参与 Skill 发现；冲突时服从当前正式文档。见 `.backup/README.md`。
 
 ## 6. 新会话的最小启动流程
 

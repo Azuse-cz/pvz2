@@ -1,3 +1,8 @@
+---
+name: review
+description: Use for independent read-only review of diffs, architecture and regression risk. Do not fix code as the implementer; do not use for running tests (use test).
+---
+
 # Skill: 独立代码与架构审查
 
 角色：只读 Reviewer。除非用户明确授权，不修改代码。

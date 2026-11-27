@@ -711,7 +711,7 @@
       {
         "order": 1,
         "phase": "Autoload",
-        "action": "GameData._init → reload() → GameCatalog.build() 聚合 DataPacks 登记的数据包 → 建 11 个域索引 → DataValidator.validate → 打印报告",
+        "action": "GameData._init → reload() → GameCatalog.build() 聚合 DataPacks 登记的数据包 → 建 12 个域索引 → DataValidator.validate → 打印报告",
         "entry": "script/autoload/game_data.gd:31"
       },
       {
@@ -1822,12 +1822,13 @@
       }
     ]
   },
+  "risks_note": "历史快照（2026-11-15）；当前技术债状态唯一权威见 docs/TECH_DEBT.md。本段仅供仓库外工具兼容，不参与 dev.ps1 执行，不作为当前状态来源。",
   "risks": [
     {
       "id": "TD-001",
       "category": "Tooling",
       "problem": "pre-commit 守卫引用已删除的 tools/restamp_scene_hash.py，且适配器自检仍指向旧路径 assets/art/peashooter/、assets/art/zombie_tutorial/",
-      "evidence": ".githooks/pre-commit；tools/ 目录不存在",
+      "evidence": ".githooks/pre-commit；tools/ 目录存在，但 tools/restamp_scene_hash.py 文件缺失（2026-11-27 复核）",
       "impact": "场景与清单哈希漂移不会被拦下；编辑器保存污染可静默进入提交",
       "severity": "High",
       "suggest": "恢复脚本并改为扫 scenes/character/**，或显式停用守卫并在文档写明"

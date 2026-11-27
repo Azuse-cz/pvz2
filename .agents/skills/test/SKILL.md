@@ -1,3 +1,8 @@
+---
+name: test
+description: Use when selecting and running tests, collecting evidence and assigning PASS/FAIL/BLOCKED/NOT RUN status. Never write an unexecuted check as passed; headless start is not visual correctness.
+---
+
 # Skill: 测试与验收
 
 目标：用证据证明本次改动在明确范围内正确，而不是制造"测试通过"的印象。

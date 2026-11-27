@@ -1,3 +1,8 @@
+---
+name: design
+description: Use when comparing technical approaches, deciding architecture boundaries, costs and alternatives before coding. Do not use for player-facing balance review (use gameplay-review) or external research (use research).
+---
+
 # Skill: 架构设计与方案纠错
 
 目标：在写代码前判断需求与方案是否值得做，并给出最小可行改动。

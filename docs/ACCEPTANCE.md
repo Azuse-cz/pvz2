@@ -38,7 +38,12 @@
 | A0 | Git / 文件 / 引用结构 | `git status --short`、路径检查 | 状态与引用结果 | 代码可运行 |
 | A1 | 静态检查 | 由 A2 的 SCRIPT ERROR 覆盖（无独立 lint） | 无解析错误 | 运行时正确 |
 | A2 | 无头编辑器加载 | `dev.ps1 check` | 退出码 0 + 无 SCRIPT ERROR | 所有脚本路径都执行过 |
-| A3 | 场景冒烟与子系统回归 | `dev.ps1 test` / `sun` / `stage` / `con` / `flow` / `events` / `cabbage` / `armor` / `giant` / `newspaper` / `nut` / `choy` / `flag` / `world` | 见 §2 | 视觉正确 |
+| A3 | 场景冒烟与子系统回归 | `dev.ps1 test` / `sun` / `stage` / `con` / `flow` / `events` / `cabbage` / `armor` / `giant` / `newspaper` / `nut` / `choy` / `flag` / `world`；另 `dev.ps1 test_music`（直接传配置命令名，无 alias）| 见 §2 | 视觉正确 |
+
+> **独立可调用测试全表见 `docs/TEST_MATRIX.md`**（21 场景 / 16 配置测试 / 14 进 `all`）。
+> `world` 与 `test_music` 可单独运行，**不属于 `all`**；`all` = 1 个 `import` 检查 + 14 个场景测试。
+> 5 个未登记场景（`drop_collect` / `pam_anim` / `plant_food_fx` / `potatomine` / `shovel_fx`）
+> 只能直接用 Godot 跑 `.tscn`，见矩阵 §3。
 | A4 | 数据 / 集成 | `dev.ps1 validate` | 见 §2 | 未覆盖功能正确 |
 | A5 | 图形与人工验收 | 手动跑 `scenes/battle.tscn` | 场景 + 步骤 + 截图/观察记录 | 其它平台正确 |
 | A6 | 构建与回归 | 导出（`export_presets.cfg`） | 构建日志 + 目标平台 | 未测平台正确 |
