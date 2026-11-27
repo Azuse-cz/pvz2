@@ -1,0 +1,238 @@
+extends Node
+
+## 性能基准（开发期，不进游戏）。复现 "modern day 1（45 株向日葵）+ 100 只僵尸"。
+##
+## 运行：
+##   "D:/godot/本体/Godot_v4.7-stable_win64_console.exe" --path <项目> res://tools/_perf_bench.tscn
+##
+## 两种测法，回答两个不同的问题：
+##
+##  1) 帧时间（`_frame_probe`）：按真实渲染循环跑固定时间窗，报 fps。
+##     —— 回答"玩家看到的 200fps 是多少毫秒、减掉什么会变快"。
+##     缺点：渲染/调度抖动大，p50 比 avg 更能说明问题。
+##
+##  2) 单 tick 成本（`_tick_cost`）：关掉引擎驱动，手动同步调 `ctx._physics_process(1/60)`
+##     若干次，计时总和。
+##     —— 回答"一场战斗 145 个单位，一个 60Hz 逻辑帧要花多少 CPU、花在哪一段"。
+##     这是纯 CPU 测量，不受渲染/垂直同步/调度影响，重复性好。
+##
+## 规矩：**每一档都重建场景**。僵尸会走进草坪开始啃食、植物会被吃掉、档位排名会变，
+## 同一个场景连测几档会一路变慢（实测 220fps → 145fps 后稳定），不重建就不可比。
+
+const ZOMBIE_ID := &"zombie_basic"
+const ZOMBIE_COUNT := 100
+const PLANT_ID := &"sunflower"
+const PLANT_COUNT := 45
+const ZOMBIE_SPACING := 44.0
+const WINDOW_S := 1.5
+const WARMUP_S := 0.4
+const TICKS := 240
+
+var _battle: Node = null
+var _ctx: BattleContext = null
+var _gpu: GpuUnitAnim = null
+
+
+func _ready() -> void:
+	Engine.max_fps = 0
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	print("== perf bench %s ==" % Time.get_datetime_string_from_system())
+	print("   engine=%s  gpu=%s  window=%s" % [
+		Engine.get_version_info()["string"], RenderingServer.get_video_adapter_name(),
+		DisplayServer.window_get_size()])
+	_battle = load("res://scenes/battle.tscn").instantiate()
+	add_child(_battle)
+	_battle.set_process_unhandled_input(false)
+	await get_tree().process_frame
+	_ctx = _battle.ctx
+	_battle.start_battle([&"sunflower"] as Array[StringName])
+	await get_tree().process_frame
+	_battle.set_process(false)
+	for i in 20:
+		await get_tree().process_frame
+
+	print("\n---- 帧时间（真实渲染循环）----")
+	await _frame_probe("A · 只有 45 株向日葵", {"zombies": 0})
+	await _frame_probe("B · 45 向日葵 + 100 僵尸（草坪外排队）", {})
+	await _frame_probe("B2 · 同上，僵尸贴着植物（已在啃）", {"zombies": ZOMBIE_COUNT, "inside": true})
+	await _frame_probe("C · 同 B2，但隐藏 GPU 层（不画单位）", {"zombies": ZOMBIE_COUNT, "inside": true, "hide_gpu": true})
+
+	print("\n---- 单 tick 成本（手动同步 tick，纯 CPU）----")
+	await _tick_cost("A · 45 植物", {"zombies": 0})
+	await _tick_cost("B · 45 植物 + 100 僵尸", {})
+	await _tick_cost("B# · 同上 + 分段", {"probe": true})
+	await _tick_cost("C · 同上但僵尸原地不动", {"frozen": true})
+	await _tick_cost("D · 同上但删掉僵尸美术子树", {"no_art": true})
+	await _tick_cost("E · 同上但关掉全部 Area2D 碰撞", {"boxes": false})
+
+	print("\n== done ==")
+	get_tree().quit(0)
+
+
+# ------------------------------------------------------------------
+# 1) 帧时间
+# ------------------------------------------------------------------
+
+func _frame_probe(label: String, opt: Dictionary) -> void:
+	await _setup(opt)
+	var s := await _sample(WARMUP_S)
+	s = await _sample(WINDOW_S)
+	print("-- %-40s %5.2f ms  p50=%5.2f p95=%5.2f  -> %4.0f fps  (僵尸=%d 植物=%d 节点=%d draw=%d)" % [
+		label, float(s["avg"]) / 1000.0, float(s["p50"]) / 1000.0, float(s["p95"]) / 1000.0,
+		float(s["fps"]), _ctx.registry.count_kind(GameEnums.KIND_ZOMBIE),
+		_ctx.registry.count_kind(GameEnums.KIND_PLANT),
+		Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])
+
+
+func _sample(seconds: float) -> Dictionary:
+	var dt_us: Array = []
+	var t_end := Time.get_ticks_usec() + int(seconds * 1e6)
+	var prev := Time.get_ticks_usec()
+	while Time.get_ticks_usec() < t_end:
+		await get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		dt_us.append(float(now - prev))
+		prev = now
+	return {
+		"frames": dt_us.size(), "avg": _avg(dt_us),
+		"p50": _pct(dt_us, 0.5), "p95": _pct(dt_us, 0.95),
+		"fps": 1e6 / maxf(_avg(dt_us), 1.0),
+	}
+
+
+# ------------------------------------------------------------------
+# 2) 单 tick 成本
+# ------------------------------------------------------------------
+
+func _tick_cost(label: String, opt: Dictionary) -> void:
+	await _setup(opt)
+	var sections: bool = bool(opt.get("probe", false))
+	# 关掉引擎驱动：下面的 tick 完全由本循环同步推进，避免与渲染帧交错。
+	_ctx.set_physics_process(false)
+	for i in 4:
+		await get_tree().process_frame
+	PerfProbe.reset()
+	PerfProbe.enabled = sections
+	var t0 := Time.get_ticks_usec()
+	for i in TICKS:
+		_ctx._physics_process(1.0 / 60.0)
+	var total := Time.get_ticks_usec() - t0
+	PerfProbe.enabled = false
+	var sec_sum := PerfProbe.snapshot()
+	var per_tick := float(total) / float(TICKS) / 1000.0
+	print("-- %-40s %5.2f ms / tick   (僵尸=%d 植物=%d)  -> 60Hz 占 %.0f%% 一核" % [
+		label, per_tick, _ctx.registry.count_kind(GameEnums.KIND_ZOMBIE),
+		_ctx.registry.count_kind(GameEnums.KIND_PLANT), per_tick / 16.67 * 100.0])
+	if sections:
+		var rows: Array = []
+		for k in sec_sum.keys():
+			var r: Array = sec_sum[k]
+			rows.append([String(k), float(r[0]) / float(TICKS) / 1000.0, int(r[1]) / TICKS])
+		rows.sort_custom(func(a: Array, b: Array) -> bool: return a[1] > b[1])
+		var base := 0.0
+		for row in rows:
+			if String(row[0]) == "ctx 整个帧":
+				base = float(row[1])
+		for row in rows:
+			var pct := 0.0
+			if base > 0.0:
+				pct = float(row[1]) / base * 100.0
+			print("     %-24s %6.3f ms/tick  %5.1f%%  调用=%d" % [
+				row[0], float(row[1]), pct, int(row[2])])
+		# 计时器自身开销：同一场景再跑一遍关掉分段。
+		PerfProbe.reset()
+		var t1 := Time.get_ticks_usec()
+		for i in TICKS:
+			_ctx._physics_process(1.0 / 60.0)
+		var bare := float(Time.get_ticks_usec() - t1) / float(TICKS) / 1000.0
+		print("     （关掉分段计时 = %.2f ms/tick，计时器开销 %.2f ms/tick）" % [
+			bare, per_tick - bare])
+	_ctx.set_physics_process(true)
+
+
+# ------------------------------------------------------------------
+# 场景搭建
+# ------------------------------------------------------------------
+
+## 清场 -> 铺植物 -> 放僵尸 -> 应用该档的开关。
+func _setup(opt: Dictionary) -> void:
+	_ctx.set_physics_process(true)
+	_ctx.clear_sun_drops()
+	for e in _ctx.registry.all().duplicate():
+		if e != null and is_instance_valid(e):
+			_ctx._destroy(e)
+	_ctx.board.clear()
+	_ctx.result = GameEnums.MatchResult.ONGOING
+	_ctx.clock.paused = false
+	for i in 4:
+		await get_tree().process_frame
+
+	# 阵型用关卡数据本身（level_1 的 pre_plants：9 列 × 5 行，每格一株 = 45 株）。
+	var n := 0
+	var pre: Array = _ctx.level.pre_plants if _ctx.level != null else []
+	for entry in pre:
+		if entry == null:
+			continue
+		if _ctx.spawn_plant(entry.plant_id, entry.cell, false) != null:
+			n += 1
+	print("   预置植物 %d 株" % n)
+	for i in 3:
+		await get_tree().process_frame
+
+	var count := int(opt.get("zombies", ZOMBIE_COUNT))
+	var lines: int = _ctx.grid.rows
+	var right: float = _ctx.grid.lawn_right()
+	for i in count:
+		var line := (i % lines) + 1
+		var x := right + 60.0 + float(i / lines) * ZOMBIE_SPACING
+		if bool(opt.get("inside", false)):
+			# 直接站在植物身边（草坪内从右往左排），开测时已经在啃 —— 这是"打起来"的真实状态。
+			x = right - 20.0 - float(i / lines) * ZOMBIE_SPACING
+		var z := _ctx.spawn_zombie(ZOMBIE_ID, line, x)
+		if z == null:
+			continue
+		if bool(opt.get("frozen", false)):
+			z.move.stop()
+		if bool(opt.get("no_art", false)):
+			var pt := z.get_node_or_null("Point")
+			if pt != null:
+				pt.queue_free()
+	for i in 4:
+		await get_tree().process_frame
+
+	_gpu = _ctx.entity_root.get_node_or_null(GpuUnitAnim.LAYER_NAME) as GpuUnitAnim
+	if _gpu != null:
+		_gpu.visible = not bool(opt.get("hide_gpu", false))
+	if not bool(opt.get("boxes", true)):
+		_set_boxes(false)
+	else:
+		_set_boxes(true)
+
+
+## 一次性把场上所有 Area2D 的碰撞层/掩码清零（= 不再产生任何重叠对）。
+## 不能用 monitoring=false：那样 `get_overlapping_areas()` 会每帧刷错误。
+func _set_boxes(on: bool) -> void:
+	for e in _ctx.registry.all():
+		var c := e as CharacterBase
+		if c == null or not is_instance_valid(c):
+			continue
+		for node in c.find_children("*", "Area2D", true, false):
+			var a := node as Area2D
+			a.collision_layer = 1 if on else 0
+			a.collision_mask = 1 if on else 0
+
+
+func _avg(a: Array) -> float:
+	var s := 0.0
+	for v in a:
+		s += float(v)
+	return s / maxf(a.size(), 1)
+
+
+func _pct(a: Array, p: float) -> float:
+	var b := a.duplicate()
+	b.sort()
+	if b.is_empty():
+		return 0.0
+	return float(b[clampi(int(float(b.size()) * p), 0, b.size() - 1)])

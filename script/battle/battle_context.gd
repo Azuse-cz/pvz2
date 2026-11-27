@@ -88,6 +88,13 @@ var event_log: Array[String] = []
 var _remove_queue: Array[EntityBase] = []
 var _delayed_remove: Array[Dictionary] = []
 
+## Z 排序的跨帧状态（见 `refresh_zombie_depth`）：按行索引的数组，避免每帧 Dictionary
+## 查找/分配。索引 = line（0 不用），元素 = 该行按 x 降序的僵尸数组。
+var _depth_rows: Array = []
+var _depth_counts: PackedInt32Array = PackedInt32Array()
+var _depth_ranks: PackedInt32Array = PackedInt32Array()
+var _depth_cmp_callable: Callable = Callable()
+
 
 # ------------------------------------------------------------------
 # 初始化
@@ -133,22 +140,33 @@ func setup(p_entity_root: Node2D, p_level: LevelDefinition = null, p_columns: in
 func _physics_process(delta: float) -> void:
 	if clock == null:
 		return  # 还没 setup（例如作为场景节点时的第一帧）
+	PerfProbe.begin(&"ctx 整个帧")
 	_process_delayed_removals()
 
 	var dt := clock.tick(delta)
 	if dt <= 0.0:
+		PerfProbe.end()
 		return
 
 	_tick_entities(dt)
 	# 常驻模块（天降阳光等）先 tick，再跑时间轴事件；两者都跟随同一时钟。
 	if level_modules != null:
+		PerfProbe.begin(&"ctx 关卡模块")
 		level_modules.tick(dt)
+		PerfProbe.end()
 	# 关卡事件最后 tick：事件生成实体后，本帧仍走同一套刷新 / 帧末移除。
 	if level_events != null:
+		PerfProbe.begin(&"ctx 关卡事件")
 		level_events.tick(dt)
+		PerfProbe.end()
 	# 位置是本帧最终值，排完再画：僵尸之间的前后关系只看实际 x，不看格位。
+	PerfProbe.begin(&"ctx 僵尸深度排序")
 	refresh_zombie_depth()
+	PerfProbe.end()
+	PerfProbe.begin(&"ctx 帧末移除")
 	flush_removals()
+	PerfProbe.end()
+	PerfProbe.end()
 
 
 ## 固定更新顺序：植物（开火）-> 僵尸（移动/啃食）-> 投射物（飞行/命中）。
@@ -156,15 +174,24 @@ func _physics_process(delta: float) -> void:
 ## 同一个场景里换个节点顺序，战斗表现就可能变。
 func _tick_entities(dt: float) -> void:
 	_tick_sun_drops(dt)
-	for e in registry.of_kind(GameEnums.KIND_PLANT):
-		e.tick(dt)
-	for e in registry.of_kind(GameEnums.KIND_ZOMBIE):
-		e.tick(dt)
-	for e in registry.of_kind(GameEnums.KIND_PROJECTILE):
-		e.tick(dt)
+	_tick_kind(GameEnums.KIND_PLANT, dt)
+	_tick_kind(GameEnums.KIND_ZOMBIE, dt)
+	_tick_kind(GameEnums.KIND_PROJECTILE, dt)
 	# 场景物件（小推车这类）：碾压判定走物理信号，位移走统一 tick（可暂停/倍速）。
-	for e in registry.of_kind(GameEnums.KIND_ITEM):
-		e.tick(dt)
+	_tick_kind(GameEnums.KIND_ITEM, dt)
+
+
+## 按注册表内部桶直接遍历（不复制数组）。先取 size：本帧 tick 中新生成的实体
+## 留到下一帧，和旧实现「先取快照再遍历」的时机一致。
+func _tick_kind(kind: StringName, dt: float) -> void:
+	var bucket: Array = registry.bucket_of(kind)
+	var count: int = bucket.size()
+	PerfProbe.begin(kind)
+	for i in count:
+		var e: EntityBase = bucket[i]
+		if e != null:
+			e.tick(dt)
+	PerfProbe.end()
 
 
 ## 掉落物：规则全在各自的 Field（继承 DropFieldBase 共用收集链），
@@ -268,6 +295,22 @@ func spawn_zombie(zombie_id: StringName, line: int, start_x: float = NAN) -> Zom
 	return factory.create_zombie(zombie_id, line, start_x)
 
 
+## 画面右缘的世界坐标（含相机 transform）。
+## 取不到视口/相机（极端情况、单测）时退回"草坪右缘"，保证行为不比旧版更差。
+func _visible_world_right() -> float:
+	var lawn_right: float = grid.lawn_left() + float(grid.columns) * grid.cell_size.x
+	var vp: Viewport = entity_root.get_viewport() if entity_root != null else null
+	if vp == null:
+		return lawn_right
+	var inv: Transform2D = vp.get_canvas_transform().affine_inverse()
+	var screen: Rect2 = Rect2(Vector2.ZERO, vp.get_visible_rect().size)
+	# 相机不旋转，取对角线两个角就够（不做旋转矩形的包围盒）
+	var a: Vector2 = inv * screen.position
+	var b: Vector2 = inv * screen.end
+	var view_right: float = maxf(a.x, b.x)
+	return maxf(lawn_right, view_right)
+
+
 ## 每帧重排僵尸的绘制层次：**按行内实际 x 排名**，与格位无关。
 ##
 ## 为什么不能按格位算：一格只有 164px 宽，而一只僵尸的部件本身就占 64 个 z 单位，
@@ -278,44 +321,135 @@ func spawn_zombie(zombie_id: StringName, line: int, start_x: float = NAN) -> Zom
 ## x 越小（越靠前）rank 越大 → z 越大 → **整只**盖住后面那只，中途不会交错。
 ##
 ## 只在排名真的变了时写 z_index：改一次会往下传播到几十个部件精灵。
+##
+## **行内顺序跨帧复用**：同行的 x 相对次序极少变（只有超车才变），所以每帧只做一次
+## O(n) 的有序性校验；顺序没变就不排序、不分配数组。1000 只实测从 5.1ms 降到亚毫秒。
 func refresh_zombie_depth() -> void:
 	if grid == null or registry == null:
 		return
-	var by_row: Dictionary = {}
-	for e in registry.of_kind(GameEnums.KIND_ZOMBIE):
+	var zombies: Array = registry.of_kind(GameEnums.KIND_ZOMBIE)
+	# 按行索引的计数/数组：行数固定，跨帧复用，不再每帧建 Dictionary。
+	var rows_n: int = grid.rows + 1
+	if _depth_rows.size() != rows_n:
+		_depth_rows.resize(rows_n)
+	if _depth_counts.size() != rows_n:
+		_depth_counts.resize(rows_n)
+	_depth_counts.fill(0)
+	for e in zombies:
 		var z := e as ZombieBase
 		if z == null or not is_instance_valid(z):
 			continue
 		var line: int = z.line
-		var arr: Array = by_row.get(line, [])
+		if line <= 0 or line >= rows_n:
+			continue
+		_depth_counts[line] = _depth_counts[line] + 1
+
+	# —— 只让「**真正看得见**的僵尸」参与排名 ——
+	# 注意不能拿草坪边界当可视边界：僵尸从草坪右侧外面（`lawn_right + 40`）出生，
+	# 还没踩上草坪的那一段**在屏幕里是可见的**。只排除「完全在画面外」的那批，
+	# 它们不占档位（否则一条百只长队会把档位顶到上限、最前面几只全挤一档）；
+	# 一旦走进画面就重新参与排名。
+	var window_right: float = _visible_world_right() + grid.Z_SORT_GAP
+
+	for line in range(1, rows_n):
+		var want: int = int(_depth_counts[line])
+		if want <= 0:
+			continue
+		var raw: Variant = _depth_rows[line]
+		var arr: Array = raw if raw != null else []
+		if arr.is_empty() or arr.size() != want or not _depth_row_ordered(arr, line):
+			arr = _rebuild_depth_row(line, zombies)
+			_depth_rows[line] = arr
 		if arr.is_empty():
-			by_row[line] = arr
-		arr.append(z)
-	for key in by_row:
-		var line: int = int(key)
-		var arr: Array = by_row[key]
-		if arr.size() > 1:
-			arr.sort_custom(func(a: ZombieBase, b: ZombieBase) -> bool:
-				var dx: float = a.global_position.x - b.global_position.x
-				# x 相同的兜底：用实例 id 定死先后（sort_custom 不保证稳定，
-				# 不给兜底的话完全重叠的两只可能每帧换个上下，看着闪）
-				if is_zero_approx(dx):
-					return a.get_instance_id() < b.get_instance_id()
-				return dx > 0.0)
-		# 档位分配（C28 贪心复用）：从最靠后的往前扫，与前一只间距 ≥ Z_SORT_GAP
-		# 时「不可能互相遮挡」，直接复用最低档；只有真正挤在一起的链内才递增。
-		# 于是档位需求 = 本行**最大重叠链长度**，与累计生成数、行内总数都无关——
-		# 无尽模式里啃食群/行走群被空隙自然断链，10 个档位覆盖到不了 10 只的群。
+			continue
+
+		# 档位（C28 贪心复用）：从最靠后的往前扫，与前一只间距 ≥ Z_SORT_GAP 时
+		# 「不可能互相遮挡」，直接复用最低档；只有真正挤在一起的链内才递增。
+		_depth_ranks.resize(arr.size())
+		_depth_ranks.fill(-1)
 		var rank := 0
 		var prev_x := INF
 		for i in arr.size():
-			var z: ZombieBase = arr[i]
-			if prev_x - z.global_position.x >= grid.Z_SORT_GAP:
+			var z0: ZombieBase = arr[i]
+			var x0: float = z0.global_position.x
+			if x0 > window_right:
+				continue  # 屏幕外右侧排队：本次不占档
+			if prev_x - x0 >= grid.Z_SORT_GAP:
 				rank = 0
 			else:
 				rank += 1
-			prev_x = z.global_position.x
-			z.set_depth_z(grid.z_zombie(line, rank))
+			prev_x = x0
+			_depth_ranks[i] = rank
+
+		var max_rank: int = 0
+		for r in _depth_ranks:
+			max_rank = maxi(max_rank, int(r))
+
+		if max_rank <= grid.Z_MAX_RANK:
+			# 正常情形：每只独占一档，相邻两只整段错开（部件绝不交错）。
+			for i in arr.size():
+				var zz: int = grid.z_zombie(line, 0 if _depth_ranks[i] < 0 else int(_depth_ranks[i]))
+				(arr[i] as ZombieBase).set_depth_z(zz)
+		else:
+			# 溢出：可视区里真的挤了超过 30 只重叠。
+			# 旧写法 clampi(rank, 0, Z_MAX_RANK) 会把最前面那批**全压成一档**，
+			# 同档僵尸的部件互相穿插；这里把 [0, max_rank] 等比压进本行 30 档，
+			# 顺序仍单调、每只仍有独立 z。档距变小后相邻两只的部件区间会重叠，
+			# 那是 Z 空间的容量上限（见 battle_grid 文件头预算），不会再退化成同档。
+			var band: int = BattleGrid.Z_RANK_STEP * (BattleGrid.Z_MAX_RANK + 1)
+			var top: int = grid.z_row_top(line)
+			var base: int = grid.z_row_base(line) + 2 * BattleGrid.Z_RANK_STEP
+			for i in arr.size():
+				var zz2: int = base
+				if _depth_ranks[i] >= 0:
+					zz2 = base + roundi(float(_depth_ranks[i]) * float(band) / float(max_rank + 1))
+				(arr[i] as ZombieBase).set_depth_z(mini(zz2, top - 1))
+
+
+## 行内数组是否仍满足「按 x 降序，且全是本行活僵尸」。
+## 只做 O(n) 校验，不排序、不分配；任何一项不满足就整行重建（罕见）。
+func _depth_row_ordered(arr: Array, line: int) -> bool:
+	var prev_x := INF
+	for i in arr.size():
+		# 先做有效性检查再强转：跨帧缓存里可能还留着上一帧刚释放的僵尸，
+		# 直接 `as ZombieBase` 会报 "Trying to cast a freed object"。
+		var raw: Variant = arr[i]
+		if raw == null or not is_instance_valid(raw):
+			return false
+		var z := raw as ZombieBase
+		if z.line != line:
+			return false
+		var x: float = z.global_position.x
+		if x > prev_x + 0.001:
+			return false
+		prev_x = x
+	return true
+
+
+## 重建一行的顺序（只在出怪 / 死亡 / 超车那一帧发生）。
+func _rebuild_depth_row(line: int, zombies: Array) -> Array:
+	var raw: Variant = _depth_rows[line] if line < _depth_rows.size() else null
+	var arr: Array = raw if raw != null else []
+	arr.clear()
+	for e in zombies:
+		var z := e as ZombieBase
+		if z == null or not is_instance_valid(z) or z.line != line:
+			continue
+		arr.append(z)
+	if arr.size() > 1:
+		if not _depth_cmp_callable.is_valid():
+			_depth_cmp_callable = Callable(self, "_depth_cmp")
+		arr.sort_custom(_depth_cmp_callable)
+	return arr
+
+
+## x 降序；x 相同时用实例 id 定死先后（sort_custom 不保证稳定，
+## 不给兜底的话完全重叠的两只可能每帧换个上下，看着闪）。
+func _depth_cmp(a: ZombieBase, b: ZombieBase) -> bool:
+	var dx: float = a.global_position.x - b.global_position.x
+	if is_zero_approx(dx):
+		return a.get_instance_id() < b.get_instance_id()
+	return dx > 0.0
 
 
 ## 场景里配了出生点没有。
@@ -691,6 +825,9 @@ func reset() -> void:
 		level_events.reset()
 	_remove_queue.clear()
 	_delayed_remove.clear()
+	_depth_rows.clear()
+	_depth_counts.clear()
+	_depth_ranks.clear()
 	event_log.clear()
 	wallet.sun = level.initial_sun if level != null else 50
 	wallet.coins = 0

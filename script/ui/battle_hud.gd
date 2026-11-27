@@ -64,8 +64,8 @@ var _sun_highlight: float = 0.0
 var _fps_on: bool = false
 ## 性能采样：无限制帧率只能"临时关 vsync 跑一小段"实测出来，
 ## 所以显示 FPS 期间每隔 PERF_SAMPLE_EVERY 秒偷偷开一个 PERF_SAMPLE_WINDOW 秒的窗口。
-const PERF_SAMPLE_EVERY := 3.0
-const PERF_SAMPLE_WINDOW := 0.5
+const PERF_SAMPLE_EVERY := 1.0
+const PERF_SAMPLE_WINDOW := 0.25
 var _sampling: bool = false
 var _sample_elapsed: float = 0.0
 var _sample_frames: int = 0
@@ -189,7 +189,7 @@ func set_shovel_active(active: bool) -> void:
 
 ## FPS 显示开关（F3 / 指令栏 `debug fps`）。
 ##
-## 显示两个数：**无限制帧率 / 当前帧率**。
+## 显示：**无限制帧率 / 当前帧率**，后面跟单位数与上一帧 draw_call。
 ## 例：这台机器关掉 vsync 能跑 200，但显示器只有 120Hz → `200/120`。
 ## 前者是"性能潜力"，后者是"现在真正在跑多少"。
 ##
@@ -265,13 +265,16 @@ func _tick_perf_sample(delta: float) -> void:
 		_begin_perf_sample()
 
 
-## 帧率与单位统计：`无限制帧率/当前帧率 · 单位 N（植物 a / 僵尸 b）`。
+## 帧率与单位统计：`无限制帧率/当前帧率 · 单位 N（植物 a / 僵尸 b） · draw_call D`。
 ##
 ## 「无限制帧率」是采样窗口里自己数的帧数（不用 `Engine.get_frames_per_second()`，
 ## 那个是 1 秒滑动平均，0.5s 的窗口里根本反映不出来）。
 ## 还没测出来时显示 `—`。
 ##
 ## 单位数走注册表的 `count_kind`（不复制数组），每帧调用也不分配内存。
+##
+## `draw_call` 是**上一帧**提交的绘制批次数（`RenderingServer.get_rendering_info`），
+## 不取平均、不取峰值：调性能时看的就是这一帧到底画了多少批。headless 下恒为 0。
 func _update_fps_label() -> void:
 	var plants: int = 0
 	var zombies: int = 0
@@ -279,9 +282,11 @@ func _update_fps_label() -> void:
 		plants = ctx.registry.count_kind(GameEnums.KIND_PLANT)
 		zombies = ctx.registry.count_kind(GameEnums.KIND_ZOMBIE)
 	var unlimited: String = "—" if _unlimited_fps <= 0 else str(_unlimited_fps)
-	fps_label.text = "帧率 %s/%d · 单位 %d（植物 %d / 僵尸 %d）" % [
+	var draw_calls: int = int(RenderingServer.get_rendering_info(
+		RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+	fps_label.text = "帧率 %s/%d · 单位 %d（植物 %d / 僵尸 %d） · draw_call %d" % [
 		unlimited, roundi(_current_fps),
-		plants + zombies, plants, zombies]
+		plants + zombies, plants, zombies, draw_calls]
 
 
 ## 收集到阳光：SunDown 高亮图显示 0.5 秒，然后切回普通图。

@@ -34,6 +34,8 @@ var time_in_state: float = 0.0
 var enter_count: int = 0
 
 var _host: Node = null
+## 强类型宿主缓存：每帧都会走状态回调，避免 `has_method` + `call(name)` 的双重动态查表。
+var _host_entity: EntityBase = null
 var _states: Dictionary[StringName, StateNode] = {}
 var _inited: bool = false
 
@@ -55,6 +57,8 @@ func _ensure_initialized() -> void:
 		return
 	_inited = true
 	_host = get_parent()
+	if _host is EntityBase:
+		_host_entity = _host as EntityBase
 	for child in get_children():
 		if child is StateNode:
 			var s := child as StateNode
@@ -81,16 +85,25 @@ func change(to: StringName, force: bool = false) -> bool:
 		return false
 
 	if current != &"":
-		_call(&"state_exit", current)
+		if _host_entity != null:
+			_host_entity.state_exit(current)
+		else:
+			_call(&"state_exit", current)
 	previous = current
 	current = to
 	time_in_state = 0.0
 	enter_count += 1
-	_call(&"state_enter", current)
+	if _host_entity != null:
+		_host_entity.state_enter(current)
+	else:
+		_call(&"state_enter", current)
 	# 状态声明了动画（StateNode.anim）就通知宿主播放 —— 数据驱动，子类不用手写。
 	var node: StateNode = _states[current]
-	if node.anim != &"" and _host != null and _host.has_method(&"on_state_anim"):
-		_host.call(&"on_state_anim", node.anim)
+	if node.anim != &"":
+		if _host_entity != null:
+			_host_entity.on_state_anim(node.anim)
+		elif _host != null and _host.has_method(&"on_state_anim"):
+			_host.call(&"on_state_anim", node.anim)
 	return true
 
 
@@ -108,7 +121,10 @@ func update(delta: float) -> void:
 	if current == &"":
 		return
 	time_in_state += delta * state_time_scale()
-	_call(&"state_update", current, delta)
+	if _host_entity != null:
+		_host_entity.state_update(current, delta)
+	else:
+		_call(&"state_update", current, delta)
 
 	var s: StateNode = _states[current]
 	if s.auto_to != &"" and s.auto_after > 0.0 and time_in_state >= s.auto_after:
@@ -118,6 +134,8 @@ func update(delta: float) -> void:
 ## 状态时钟的倍率：问宿主要（`EntityBase.motion_rate()`）。
 ## 减速 → 状态停留时间同比变长，和动画长度保持一致；冻结 → 状态定格不再超时。
 func state_time_scale() -> float:
+	if _host_entity != null:
+		return maxf(0.0, _host_entity.motion_rate())
 	if _host == null or not is_instance_valid(_host):
 		return 1.0
 	if not _host.has_method(&"motion_rate"):

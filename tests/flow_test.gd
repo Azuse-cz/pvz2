@@ -151,6 +151,16 @@ func _test_pick_phase() -> void:
 	var pool_ids: Array = _hud.panel._cards.keys()
 	# 上限来自关卡数据（level_1 目前配 6；卡池只有 5 张时取 5），测试不写死 3。
 	var cap: int = mini(sb.max_pick, pool_ids.size())
+	# 假槽：数量 = 上限，位置/缩放与真卡一致（不是缩小版、也不是另起一套坐标）
+	var slots_aligned: bool = _hud.bank._slots.size() == cap
+	for i in _hud.bank._slots.size():
+		var slot: Node2D = _hud.bank._slots[i]
+		if not slot.visible \
+			or not is_equal_approx(slot.scale.x, _hud.bank.card_scale) \
+			or not is_equal_approx(slot.position.y, _hud.bank.slot_step.y * float(i)):
+			slots_aligned = false
+	_check(slots_aligned,
+		"选卡阶段铺 %d 个假槽且对齐卡槽（实际 %d）" % [cap, _hud.bank._slots.size()])
 	for i in cap:
 		_hud.panel._toggle(pool_ids[i])
 	_check(_hud.bank.count() == cap and _hud.panel.picked().size() == cap,
@@ -172,8 +182,21 @@ func _test_pick_phase() -> void:
 		"点出战卡槽里的卡可直接取消（槽 %d）" % _hud.bank.count())
 	_check(_hud.bank.card_of(pool_ids[1]).position.y == 0.0,
 		"取消后剩余卡立刻重排到第 1 格（y=%.0f）" % _hud.bank.card_of(pool_ids[1]).position.y)
-	# 取消后卡还在飞回动画里（_flying），同一张卡要等落地才能再选。
+	# 快速连点回归：取消时其它卡可能还在飞入。它们的 tween 目标在创建时已固定，
+	# 重排后如果继续跑会把卡拖回旧槽位（第 3 格空着 / 两张卡叠在一格）。
 	await get_tree().create_timer(0.35).timeout
+	var seen_y: Dictionary[float, bool] = {}
+	var slots_ok: bool = true
+	for id in _hud.bank.ids():
+		var y: float = _hud.bank.card_of(id).position.y
+		if seen_y.has(y):
+			slots_ok = false
+		seen_y[y] = true
+	_check(_hud.bank.count() == cap - 1 and slots_ok,
+		"取消时仍在飞入的卡收口到新槽位、互不重叠（槽 %d）" % _hud.bank.count())
+	_check(_visible_slots() == 1,
+		"取消后空出的槽露出假卡、其余仍被真卡盖住（可见 %d）" % _visible_slots())
+	# 取消后卡还在飞回动画里（_flying），同一张卡要等落地才能再选。
 	var readd_id: StringName = pool_ids[cap] if cap < pool_ids.size() else pool_ids[0]
 	_hud.panel._toggle(readd_id)
 	await get_tree().create_timer(0.35).timeout   # 等飞入动画落位
@@ -181,25 +204,49 @@ func _test_pick_phase() -> void:
 		_hud.bank.slot_step.y * float(cap - 1)),
 		"取消后新选的卡落在第 %d 格、不跳格（y=%.0f，期望 %.0f）" % [
 			cap, _hud.bank.card_of(readd_id).position.y, _hud.bank.slot_step.y * float(cap - 1)])
+	_check(_visible_slots() == 0,
+		"真卡落位后假槽被释放但节点保留（可见 %d / 共 %d）" % [
+			_visible_slots(), _hud.bank._slots.size()])
 
 	# 复原成空卡槽，后面的"开始游戏"流程照旧（遍历副本，_toggle 会改 _picked）
 	for id in _hud.panel.picked().duplicate():
 		_hud.panel._toggle(id)
 	_check(_hud.bank.count() == 0, "复原：卡槽清空（实际 %d）" % _hud.bank.count())
+	_check(_visible_slots() == cap,
+		"全部取消后假槽重新露满（可见 %d / 共 %d）" % [_visible_slots(), _hud.bank._slots.size()])
 	_check(_hud.start_button.visible and _hud.start_button.disabled, "右下开始按钮在选卡阶段禁用")
 	_check(not _hud.speed_group.visible, "选卡阶段加速按钮隐藏（开打才出现）")
 	_check(_hud.pause_button.visible, "选卡阶段暂停按钮可见")
 	_check(_hud.observe_button != null and _hud.observe_button.visible, "选卡时「观察场景」按钮可见")
 
-	# 观察场景：镜头摇回草坪（面板下沉），再点一次回右侧
+	# 观察场景：先等卡槽库下拉完再摇镜头；回来则先等镜头归位再拉起卡槽库。
 	var cam: Camera2D = _battle.stage_view.camera
+	var pick_cam_x: float = cam.position.x
+	var obs_panel: SeedPanel = _hud.panel
+	var panel_rest_y: float = obs_panel.position.y
+	var home_x: float = _battle._cam_home.x
 	_hud.observe_button.pressed.emit()
-	await get_tree().create_timer(1.5).timeout
-	_check(_battle.observing and absf(cam.position.x - _battle._cam_home.x) < 24.0,
-		"观察场景：镜头摇回草坪（x=%.0f / 原位 %.0f）" % [cam.position.x, _battle._cam_home.x])
+	await get_tree().create_timer(0.25).timeout
+	_check(obs_panel.position.y > panel_rest_y + 1.0 and absf(cam.position.x - pick_cam_x) < 2.0,
+		"看战场：卡槽库先下拉、镜头未动（面板 y=%.0f→%.0f，镜头 x=%.0f）" % [
+			panel_rest_y, obs_panel.position.y, cam.position.x])
+	await get_tree().create_timer(2.0).timeout
+	_check(_battle.observing and absf(cam.position.x - home_x) < 24.0,
+		"观察场景：镜头摇回草坪（x=%.0f / 原位 %.0f）" % [cam.position.x, home_x])
+	_check(obs_panel.position.y > panel_rest_y + 100.0,
+		"看战场完成时卡槽库已下拉（y=%.0f）" % obs_panel.position.y)
+
 	_hud.observe_button.pressed.emit()
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(0.4).timeout
+	_check(obs_panel.position.y > panel_rest_y + 100.0 \
+		and absf(cam.position.x - home_x) < absf(pick_cam_x - home_x) * 0.5,
+		"回选卡：镜头先归位、卡槽库仍下拉（镜头 x=%.0f，面板 y=%.0f）" % [
+			cam.position.x, obs_panel.position.y])
+	await get_tree().create_timer(2.0).timeout
 	_check(not _battle.observing, "再点一次退出观察（镜头回右侧）")
+	_check(is_equal_approx(obs_panel.position.y, panel_rest_y),
+		"回到选卡完成时卡槽库已拉起（y=%.0f / 原位 %.0f）" % [
+			obs_panel.position.y, panel_rest_y])
 
 	# 选卡运镜的"即将来袭"预览：草坪右侧摆僵尸，**不进注册表**（不 tick、不动）
 	var previews: Array[ZombieBase] = []
@@ -298,6 +345,8 @@ func _test_confirm_and_battle() -> void:
 	var driving := await _wait_until_sec(_mower_is_driving, 2.0, "mower_driving")
 	_check(_battle.phase == 1, "确认后阶段 = BATTLE（实际 %d）" % _battle.phase)
 	_check(not _hud.panel.visible, "选卡面板关闭")
+	_check(_hud.bank._slots.is_empty(),
+		"开战后假槽全部释放（残留 %d）" % _hud.bank._slots.size())
 	_check(_hud.bank.visible, "卡槽保持显示")
 	_check(not _hud.start_button.visible, "开打后开始按钮隐藏")
 	_check(_hud.speed_group.visible, "开打后加速按钮显示")
@@ -525,6 +574,14 @@ func _test_lose() -> void:
 	_check(_battle.phase == 2, "推车离场后判负 → 阶段 OVER（实际 %d）" % _battle.phase)
 	_check(_hud.result_panel.visible and _hud.result_title.text.contains("脑子"),
 		"标题为失败（实际 %s）" % _hud.result_title.text)
+
+
+func _visible_slots() -> int:
+	var n: int = 0
+	for slot in _hud.bank._slots:
+		if slot.visible:
+			n += 1
+	return n
 
 
 func _finish() -> void:

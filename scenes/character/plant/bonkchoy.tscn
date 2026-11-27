@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://bg473luxqabec" path="res://script/components/punch_component.gd" id="comp_punch"]
 [ext_resource type="Script" uid="uid://cyk3lxcy17jk0" path="res://script/components/visual_component.gd" id="comp_visual"]
 [ext_resource type="Script" uid="uid://dup6qf8gemktp" path="res://script/framework/state_node.gd" id="node_state"]
-[ext_resource type="Script" uid="uid://cegoxkp3sdwkq" path="res://script/entities/bonkchoy.gd" id="script_bonkchoy"]
+[ext_resource type="Script" uid="uid://cegoxkp3sdwkq" path="res://script/character/plant/bonkchoy.gd" id="script_bonkchoy"]
 [ext_resource type="Texture2D" uid="uid://cd0tm805umgre" path="res://assets/art/plant/bonkchoy/bonkchoy_88x73.png" id="Texture00"]
 [ext_resource type="Texture2D" uid="uid://dv8u14bsab2mb" path="res://assets/art/plant/bonkchoy/bonkchoy_68x136.png" id="Texture01"]
 [ext_resource type="Texture2D" uid="uid://bu7fucuuorv0g" path="res://assets/art/plant/bonkchoy/bonkchoy_84x88.png" id="Texture02"]

@@ -53,6 +53,14 @@ func of_kind(kind: StringName) -> Array:
 	return bucket.duplicate()
 
 
+## 某一类实体的**内部桶**（不复制）。只读遍历用：
+##   - 不要修改返回的数组；
+##   - 遍历前先取 `size()`，本帧新 add 的实体不会被本次遍历带到（等价于旧快照语义）。
+## 每帧 tick 用它，省掉 `of_kind` 的数组复制。
+func bucket_of(kind: StringName) -> Array:
+	return _by_kind.get(kind, [])
+
+
 ## 某一行上的实体快照。
 func on_line(line: int) -> Array:
 	var bucket: Array = _by_line.get(line, [])

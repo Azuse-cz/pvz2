@@ -75,7 +75,8 @@ func _process(delta: float) -> void:
 # SFX
 # ------------------------------------------------------------------
 
-## 播放一个**注册表 id**（僵尸 / 防具 / UI）。空 id / 缺资源 = 不发声。
+## 播放一个**注册表 id**（植物 / 子弹 / 僵尸 / 防具 / UI 统一走这里）。
+## 空 id / 缺资源 = 不发声。
 ## `pitch` 用于同一种音效的轻微个体差（例如僵尸啃食）。
 ## `cooldown` 不传 = 音频长度 × 0.5；传 0 = 不设冷却（同帧重复会合并音量）。
 ## `no_stack` = 同帧重复时直接丢弃，不叠音量。
@@ -86,15 +87,6 @@ func play(id: StringName, volume_db: float = 0.0, pitch: float = 1.0,
 	if GameData == null or not GameData.has_audio(id):
 		return
 	var def: AudioDefinition = GameData.get_audio(id)
-	if def == null or def.kind != AudioDefinition.Kind.SFX:
-		return
-	_play_definition(def, volume_db, pitch, cooldown, no_stack)
-
-
-## 播放一个**行内音效**（植物 / 子弹数据包里的 `preload`）。
-## 走同一条冷却 / 帧末队列 / 48 声道逻辑；`def.id` 是冷却键。
-func play_cue(def: AudioDefinition, volume_db: float = 0.0, pitch: float = 1.0,
-		cooldown: float = NAN, no_stack: bool = false) -> void:
 	if def == null or def.kind != AudioDefinition.Kind.SFX:
 		return
 	_play_definition(def, volume_db, pitch, cooldown, no_stack)

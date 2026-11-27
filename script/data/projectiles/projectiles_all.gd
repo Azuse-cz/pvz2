@@ -16,10 +16,8 @@ extends RefCounted
 ##
 ## 新增子弹：在 ROWS 里加一行 + 在 `scenes/bullet/` 建同名场景。
 ##
-## **音效自装配**：命中 / 破碎音效直接写在本行，不用去音频注册表另开一条：
-##   "hit_sfx": preload("res://assets/audios/game/pea_hit.ogg"),
-##   "break_sfx": preload("res://assets/audios/game/cabbage_break.ogg"),
-## 不写 = 静音。可加 `hit_sfx_cooldown` / `hit_sfx_volume_db`（break 同理）。
+## **音效只填键名**：`hit_sfx` / `break_sfx` 填 `sfx_all.gd` 的语义 id，空 = 静音。
+## 资源、音量、冷却都在中央注册表维护。
 
 const SCENE_PEA := preload("res://scenes/bullet/pea.tscn")
 ## 卷心菜子弹尚未有美术：暂时复用豌豆贴图（场景里只有 texture 一行不同）
@@ -121,12 +119,9 @@ static func create_entries() -> Array[ProjectileDefinition]:
 		d.spin_speed = row.get("spin_speed", 0.0)
 		d.armor_slots = row.get("armor_slots", d.armor_slots)
 		d.visual_scale = row.get("visual_scale", d.visual_scale)
-		d.hit_sfx = AudioDefinition.make(StringName("%s:hit" % String(row["id"])),
-			row.get("hit_sfx", null), row.get("hit_sfx_volume_db", 0.0),
-			row.get("hit_sfx_cooldown", -1.0))
-		d.break_sfx = AudioDefinition.make(StringName("%s:break" % String(row["id"])),
-			row.get("break_sfx", null), row.get("break_sfx_volume_db", 0.0),
-			row.get("break_sfx_cooldown", -1.0))
+		# 只存注册表键名；资源、音量、冷却归 sfx_all.gd。
+		d.hit_sfx = StringName(row.get("hit_sfx", ""))
+		d.break_sfx = StringName(row.get("break_sfx", ""))
 		d.scene = row["scene"]
 		out.append(d)
 	return out

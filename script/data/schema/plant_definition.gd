@@ -163,10 +163,15 @@ extends CharacterDefinition
 
 @export_group("音效")
 
-## 普攻开火/投掷音效。**直接在 plants_all.gd 的行里给 preload(...)**，
-## create_entries 会包成 AudioDefinition（音量/冷却/总线都跟着走）。
-## null = 不播。只在大招之外每次出手播一次；大招 60 连发不逐颗播。
-@export var fire_sfx: AudioDefinition = null
+## 普攻开火/投掷音效的注册表键名（sfx_all.gd）。空 = 不播。
+## 资源 / 音量 / 冷却都在注册表；这里只说"用哪条"。
+@export var fire_sfx: StringName = &""
 
-## 叶绿素大招开始音效。同样是行内 preload；null = 不播。
-@export var food_sfx: AudioDefinition = null
+## 叶绿素大招开始音效的注册表键名。空 = 不播。
+@export var food_sfx: StringName = &""
+
+## 近战**直拳**音效（菜问这类）的注册表键名。空 = 不播。
+@export var punch_sfx: StringName = &""
+
+## 近战**上勾拳 / 重拳**音效的注册表键名。空 = 不播。
+@export var punch_sfx_heavy: StringName = &""

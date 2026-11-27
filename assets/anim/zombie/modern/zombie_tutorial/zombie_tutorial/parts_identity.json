@@ -32,9 +32,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_108x113.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_damaged1/brick_damaged1_108x113",
+      "target_path": "Point/anim/gate_brick_armor_brick_damaged1/brick_damaged1_108x113",
       "parent_gate": "gate_brick_armor_brick_damaged1",
       "logical": {
         "slot": "brick_armor",
@@ -72,9 +72,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_76x98.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_damaged2/brick_damaged2_76x98",
+      "target_path": "Point/anim/gate_brick_armor_brick_damaged2/brick_damaged2_76x98",
       "parent_gate": "gate_brick_armor_brick_damaged2",
       "logical": {
         "slot": "brick_armor",
@@ -112,9 +112,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_115x115.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_undamaged/brick_undamaged_115x115",
+      "target_path": "Point/anim/gate_brick_armor_brick_undamaged/brick_undamaged_115x115",
       "parent_gate": "gate_brick_armor_brick_undamaged",
       "logical": {
         "slot": "brick_armor",
@@ -148,9 +148,9 @@
       ],
       "active_frame_count": 412,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_70x71.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_effect_butter/butter",
+      "target_path": "Point/anim/gate_effect_butter/butter",
       "parent_gate": "gate_effect_butter",
       "logical": {
         "slot": "effect",
@@ -184,9 +184,9 @@
       ],
       "active_frame_count": 412,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_7x7_2.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_damaged2/cement_hl2",
+      "target_path": "Point/anim/gate_brick_armor_brick_damaged2/cement_hl2",
       "parent_gate": "gate_brick_armor_brick_damaged2",
       "logical": {
         "slot": "brick_armor",
@@ -220,9 +220,9 @@
       ],
       "active_frame_count": 412,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_7x7_2.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_damaged1/cement_hl2_2",
+      "target_path": "Point/anim/gate_brick_armor_brick_damaged1/cement_hl2_2",
       "parent_gate": "gate_brick_armor_brick_damaged1",
       "logical": {
         "slot": "brick_armor",
@@ -256,9 +256,9 @@
       ],
       "active_frame_count": 412,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_7x7_2.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_undamaged/cement_hl2_3",
+      "target_path": "Point/anim/gate_brick_armor_brick_undamaged/cement_hl2_3",
       "parent_gate": "gate_brick_armor_brick_undamaged",
       "logical": {
         "slot": "brick_armor",
@@ -284,9 +284,9 @@
       ],
       "active_frame_count": 1,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_7x7_2.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_undamaged/cement_hl2__particles",
+      "target_path": "Point/anim/gate_brick_armor_brick_undamaged/cement_hl2__particles",
       "parent_gate": "gate_brick_armor_brick_undamaged",
       "logical": {
         "slot": "brick_armor",
@@ -312,9 +312,9 @@
       ],
       "active_frame_count": 1,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_7x7_2.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_damaged2/cement_hl2__particles_2",
+      "target_path": "Point/anim/gate_brick_armor_brick_damaged2/cement_hl2__particles_2",
       "parent_gate": "gate_brick_armor_brick_damaged2",
       "logical": {
         "slot": "brick_armor",
@@ -340,9 +340,9 @@
       ],
       "active_frame_count": 1,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_7x7_2.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_damaged1/cement_hl2__particles_3",
+      "target_path": "Point/anim/gate_brick_armor_brick_damaged1/cement_hl2__particles_3",
       "parent_gate": "gate_brick_armor_brick_damaged1",
       "logical": {
         "slot": "brick_armor",
@@ -376,9 +376,9 @@
       ],
       "active_frame_count": 412,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_8x7.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_damaged1/cementhl1",
+      "target_path": "Point/anim/gate_brick_armor_brick_damaged1/cementhl1",
       "parent_gate": "gate_brick_armor_brick_damaged1",
       "logical": {
         "slot": "brick_armor",
@@ -412,9 +412,9 @@
       ],
       "active_frame_count": 412,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_8x7.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_undamaged/cementhl1_2",
+      "target_path": "Point/anim/gate_brick_armor_brick_undamaged/cementhl1_2",
       "parent_gate": "gate_brick_armor_brick_undamaged",
       "logical": {
         "slot": "brick_armor",
@@ -440,9 +440,9 @@
       ],
       "active_frame_count": 1,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_8x7.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_undamaged/cementhl1__particles",
+      "target_path": "Point/anim/gate_brick_armor_brick_undamaged/cementhl1__particles",
       "parent_gate": "gate_brick_armor_brick_undamaged",
       "logical": {
         "slot": "brick_armor",
@@ -468,9 +468,9 @@
       ],
       "active_frame_count": 1,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_8x7.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_damaged1/cementhl1__particles_2",
+      "target_path": "Point/anim/gate_brick_armor_brick_damaged1/cementhl1__particles_2",
       "parent_gate": "gate_brick_armor_brick_damaged1",
       "logical": {
         "slot": "brick_armor",
@@ -496,9 +496,9 @@
       ],
       "active_frame_count": 90,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_135x8.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/Ground/ground_swatch",
+      "target_path": "Point/anim/Ground/ground_swatch",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -524,9 +524,9 @@
       ],
       "active_frame_count": 90,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_6x6.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/Ground/ground_swatch_plane",
+      "target_path": "Point/anim/Ground/ground_swatch_plane",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -560,9 +560,9 @@
       ],
       "active_frame_count": 412,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_79x69.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_effect_ink/ink",
+      "target_path": "Point/anim/gate_effect_ink/ink",
       "parent_gate": "gate_effect_ink",
       "logical": {
         "slot": "effect",
@@ -596,9 +596,9 @@
       ],
       "active_frame_count": 412,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_81x64_2.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_damaged1/trowel_base_wCement",
+      "target_path": "Point/anim/gate_brick_armor_brick_damaged1/trowel_base_wCement",
       "parent_gate": "gate_brick_armor_brick_damaged1",
       "logical": {
         "slot": "brick_armor",
@@ -632,9 +632,9 @@
       ],
       "active_frame_count": 412,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_81x64_2.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_undamaged/trowel_base_wCement_2",
+      "target_path": "Point/anim/gate_brick_armor_brick_undamaged/trowel_base_wCement_2",
       "parent_gate": "gate_brick_armor_brick_undamaged",
       "logical": {
         "slot": "brick_armor",
@@ -672,9 +672,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_81x64.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_damaged2/trowel_base_wCement2",
+      "target_path": "Point/anim/gate_brick_armor_brick_damaged2/trowel_base_wCement2",
       "parent_gate": "gate_brick_armor_brick_damaged2",
       "logical": {
         "slot": "brick_armor",
@@ -700,9 +700,9 @@
       ],
       "active_frame_count": 1,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_81x64_2.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_undamaged/trowel_base_wCement__particles",
+      "target_path": "Point/anim/gate_brick_armor_brick_undamaged/trowel_base_wCement__particles",
       "parent_gate": "gate_brick_armor_brick_undamaged",
       "logical": {
         "slot": "brick_armor",
@@ -728,9 +728,9 @@
       ],
       "active_frame_count": 1,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_81x64_2.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_brick_armor_brick_damaged1/trowel_base_wCement__particles_2",
+      "target_path": "Point/anim/gate_brick_armor_brick_damaged1/trowel_base_wCement__particles_2",
       "parent_gate": "gate_brick_armor_brick_damaged1",
       "logical": {
         "slot": "brick_armor",
@@ -768,9 +768,9 @@
       ],
       "active_frame_count": 467,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_22x40.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_arm_inner_lower",
+      "target_path": "Point/anim/zombie_arm_inner_lower",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -808,9 +808,9 @@
       ],
       "active_frame_count": 467,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_21x48.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_arm_inner_upper",
+      "target_path": "Point/anim/zombie_arm_inner_upper",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -848,9 +848,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_23x41.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_arm_outer_lower",
+      "target_path": "Point/anim/zombie_arm_outer_lower",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -884,9 +884,9 @@
       ],
       "active_frame_count": 412,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_22x49.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_arm_outer_upper",
+      "target_path": "Point/anim/zombie_arm_outer_upper",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -924,9 +924,9 @@
       ],
       "active_frame_count": 467,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_24x58.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_arm_outer_upper_bone",
+      "target_path": "Point/anim/zombie_arm_outer_upper_bone",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -964,9 +964,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_91x97.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_head_armor_bucket_damage_01/zombie_armor_bucket_damage_01",
+      "target_path": "Point/anim/gate_head_armor_bucket_damage_01/zombie_armor_bucket_damage_01",
       "parent_gate": "gate_head_armor_bucket_damage_01",
       "logical": {
         "slot": "head_armor",
@@ -1004,9 +1004,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_80x72.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_head_armor_bucket_damage_02/zombie_armor_bucket_damage_02",
+      "target_path": "Point/anim/gate_head_armor_bucket_damage_02/zombie_armor_bucket_damage_02",
       "parent_gate": "gate_head_armor_bucket_damage_02",
       "logical": {
         "slot": "head_armor",
@@ -1044,9 +1044,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_96x97.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_head_armor_bucket_norm/zombie_armor_bucket_norm",
+      "target_path": "Point/anim/gate_head_armor_bucket_norm/zombie_armor_bucket_norm",
       "parent_gate": "gate_head_armor_bucket_norm",
       "logical": {
         "slot": "head_armor",
@@ -1084,9 +1084,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_80x83.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_head_armor_cone_damage_01/zombie_armor_cone_damage_01",
+      "target_path": "Point/anim/gate_head_armor_cone_damage_01/zombie_armor_cone_damage_01",
       "parent_gate": "gate_head_armor_cone_damage_01",
       "logical": {
         "slot": "head_armor",
@@ -1124,9 +1124,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_82x82.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_head_armor_cone_damage_02/zombie_armor_cone_damage_02",
+      "target_path": "Point/anim/gate_head_armor_cone_damage_02/zombie_armor_cone_damage_02",
       "parent_gate": "gate_head_armor_cone_damage_02",
       "logical": {
         "slot": "head_armor",
@@ -1164,9 +1164,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_80x83_2.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/gate_head_armor_cone_norm/zombie_armor_cone_norm",
+      "target_path": "Point/anim/gate_head_armor_cone_norm/zombie_armor_cone_norm",
       "parent_gate": "gate_head_armor_cone_norm",
       "logical": {
         "slot": "head_armor",
@@ -1208,9 +1208,9 @@
       ],
       "active_frame_count": 458,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_30x21.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_foot_inner_heel",
+      "target_path": "Point/anim/zombie_foot_inner_heel",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1252,9 +1252,9 @@
       ],
       "active_frame_count": 462,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_36x23.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_foot_inner_toe_01",
+      "target_path": "Point/anim/zombie_foot_inner_toe_01",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1280,9 +1280,9 @@
       ],
       "active_frame_count": 5,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_56x30.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_foot_inner_toe_02",
+      "target_path": "Point/anim/zombie_foot_inner_toe_02",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1320,9 +1320,9 @@
       ],
       "active_frame_count": 467,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_37x32.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_foot_outer_heel",
+      "target_path": "Point/anim/zombie_foot_outer_heel",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1360,9 +1360,9 @@
       ],
       "active_frame_count": 467,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_40x25.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_foot_outer_toe",
+      "target_path": "Point/anim/zombie_foot_outer_toe",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1400,9 +1400,9 @@
       ],
       "active_frame_count": 436,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_28x33.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_hand_inner_01",
+      "target_path": "Point/anim/zombie_hand_inner_01",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1428,9 +1428,9 @@
       ],
       "active_frame_count": 31,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_30x37.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_hand_inner_02",
+      "target_path": "Point/anim/zombie_hand_inner_02",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1484,9 +1484,9 @@
       ],
       "active_frame_count": 295,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_36x39.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_hand_outer_01",
+      "target_path": "Point/anim/zombie_hand_outer_01",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1536,9 +1536,9 @@
       ],
       "active_frame_count": 48,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_36x45.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_hand_outer_02",
+      "target_path": "Point/anim/zombie_hand_outer_02",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1576,9 +1576,9 @@
       ],
       "active_frame_count": 70,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_37x46.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_hand_outer_03",
+      "target_path": "Point/anim/zombie_hand_outer_03",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1616,9 +1616,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_52x31.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_jaw",
+      "target_path": "Point/anim/zombie_jaw",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1656,9 +1656,9 @@
       ],
       "active_frame_count": 467,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_36x47.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_leg_inner_lower",
+      "target_path": "Point/anim/zombie_leg_inner_lower",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1696,9 +1696,9 @@
       ],
       "active_frame_count": 467,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_20x40.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_leg_inner_upper",
+      "target_path": "Point/anim/zombie_leg_inner_upper",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1736,9 +1736,9 @@
       ],
       "active_frame_count": 467,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_14x35.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_leg_outer_lower",
+      "target_path": "Point/anim/zombie_leg_outer_lower",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1776,9 +1776,9 @@
       ],
       "active_frame_count": 467,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_28x46.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_leg_upper_outer",
+      "target_path": "Point/anim/zombie_leg_upper_outer",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1816,9 +1816,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_7x7.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_pupil",
+      "target_path": "Point/anim/zombie_pupil",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1856,9 +1856,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_7x7.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_pupil_2",
+      "target_path": "Point/anim/zombie_pupil_2",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1896,9 +1896,9 @@
       ],
       "active_frame_count": 413,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_82x69.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_skull_82x69",
+      "target_path": "Point/anim/zombie_skull_82x69",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1936,9 +1936,9 @@
       ],
       "active_frame_count": 467,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_60x86.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_torso",
+      "target_path": "Point/anim/zombie_torso",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -1976,9 +1976,9 @@
       ],
       "active_frame_count": 467,
       "textures": [
-        "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_43x25.png"
+        "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG"
       ],
-      "target_path": "anim/zombie_waist",
+      "target_path": "Point/anim/zombie_waist",
       "parent_gate": null,
       "logical": {
         "slot": null,
@@ -2139,141 +2139,61 @@
     }
   ],
   "texture_index": {
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_108x113.png": [
-      "p_4576262835"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_115x115.png": [
-      "p_d89caea4ca"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_135x8.png": [
-      "p_f2b86fa5dc"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_14x35.png": [
-      "p_c623a432d5"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_20x40.png": [
-      "p_73044acded"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_21x48.png": [
-      "p_6e0bc8a6ea"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_22x40.png": [
-      "p_303bb815c3"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_22x49.png": [
-      "p_84525fb24c"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_23x41.png": [
-      "p_1b0f4bb61b"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_24x58.png": [
-      "p_d00ba873b4"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_28x33.png": [
-      "p_a9fc0ff81d"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_28x46.png": [
-      "p_4b64792951"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_30x21.png": [
-      "p_b8d774d470"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_30x37.png": [
-      "p_c68dd647cd"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_36x23.png": [
-      "p_4849e59473"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_36x39.png": [
-      "p_0b110aadef"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_36x45.png": [
-      "p_482a7d7b63"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_36x47.png": [
-      "p_e8be62d65f"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_37x32.png": [
-      "p_17319ebcc4"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_37x46.png": [
-      "p_65b442f3e9"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_40x25.png": [
-      "p_67112acbaa"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_43x25.png": [
-      "p_04cca296c5"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_52x31.png": [
-      "p_a7ba40949d"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_56x30.png": [
-      "p_b49977fda2"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_60x86.png": [
-      "p_47cb9be512"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_6x6.png": [
-      "p_d5c60f373a"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_70x71.png": [
-      "p_a040f33c60"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_76x98.png": [
-      "p_8c03c8d502"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_79x69.png": [
-      "p_327c720530"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_7x7.png": [
-      "p_296d52412b",
-      "p_9c28fb3904"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_7x7_2.png": [
+    "res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG": [
+      "p_04cca296c5",
+      "p_0b110aadef",
       "p_0bb4d24885",
+      "p_0e63eafe7e",
       "p_1338375894",
+      "p_17319ebcc4",
+      "p_17a03edc6d",
+      "p_1b0f4bb61b",
+      "p_296d52412b",
+      "p_303bb815c3",
+      "p_3048aced20",
+      "p_3225f07b00",
+      "p_327c720530",
+      "p_4576262835",
+      "p_47cb9be512",
+      "p_482a7d7b63",
+      "p_4849e59473",
+      "p_4b64792951",
       "p_4bef944f55",
       "p_53f37cdd68",
-      "p_9043360064",
-      "p_a9a4c40c5f"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_80x72.png": [
-      "p_edea76cf7f"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_80x83.png": [
-      "p_9f7d5d94b4"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_80x83_2.png": [
-      "p_6a54a32aa8"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_81x64.png": [
-      "p_3225f07b00"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_81x64_2.png": [
-      "p_0e63eafe7e",
-      "p_3048aced20",
+      "p_65b442f3e9",
+      "p_67112acbaa",
+      "p_6a54a32aa8",
       "p_6ad88a1ecd",
-      "p_a301fcb95e"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_82x69.png": [
-      "p_f6dd9d48ee"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_82x82.png": [
-      "p_c359b64695"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_8x7.png": [
       "p_6d15d2840c",
+      "p_6e0bc8a6ea",
+      "p_73044acded",
+      "p_84525fb24c",
+      "p_8c03c8d502",
+      "p_9043360064",
+      "p_9c28fb3904",
+      "p_9f7d5d94b4",
+      "p_a040f33c60",
+      "p_a301fcb95e",
+      "p_a7ba40949d",
+      "p_a9a4c40c5f",
+      "p_a9fc0ff81d",
+      "p_b49977fda2",
+      "p_b8d774d470",
+      "p_c359b64695",
+      "p_c623a432d5",
+      "p_c68dd647cd",
       "p_c6e10f4488",
+      "p_ca9ce153f8",
+      "p_d00ba873b4",
+      "p_d5c60f373a",
+      "p_d89caea4ca",
       "p_e728b37692",
+      "p_e8be62d65f",
+      "p_edea76cf7f",
+      "p_f2b86fa5dc",
+      "p_f6dd9d48ee",
       "p_f9020b1b4c"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_91x97.png": [
-      "p_ca9ce153f8"
-    ],
-    "res://assets/art/zombie/modern/zombie_tutorial/zombie_tutorial_96x97.png": [
-      "p_17a03edc6d"
     ]
   },
-  "scene_sha256": "c4b6a343ea4c062c6e406fdde3c900749045668190becd0c451595d2d53134be"
+  "scene_sha256": "703bdc23cfb3ba297d29f91bf2690267e8e337a608377d002b79a083a143c2da"
 }

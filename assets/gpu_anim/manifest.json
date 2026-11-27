@@ -1,0 +1,14 @@
+{
+  "res://scenes/character/plant/bonkchoy.tscn": "res://assets/anim/plant/bonkchoy/bonkchoy/gpu/data.json",
+  "res://scenes/character/plant/cabbagepult.tscn": "res://assets/anim/plant/cabbagepult/cabbagepult/gpu/data.json",
+  "res://scenes/character/plant/ice_cabbagepult.tscn": "res://assets/anim/plant/ice_cabbagepult/ice_cabbagepult/gpu/data.json",
+  "res://scenes/character/plant/peashooter.tscn": "res://assets/anim/plant/peashooter/peashooter/animations/gpu/data.json",
+  "res://scenes/character/plant/potatomine.tscn": "res://assets/anim/plant/potatomine/potatomine/gpu/data.json",
+  "res://scenes/character/plant/sunflower.tscn": "res://assets/anim/plant/sunflower/sunflower/gpu_xml/data.json",
+  "res://scenes/character/plant/sunflower_twin.tscn": "res://assets/anim/plant/sunflower_twin/sunflower_twin/gpu/data.json",
+  "res://scenes/character/plant/wallnut.tscn": "res://assets/anim/plant/wallnut/wallnut/gpu/data.json",
+  "res://scenes/character/zombie/tutorial_gargantuar.tscn": "res://assets/anim/zombie/modern/tutorial_gargantuar/tutorial_gargantuar/gpu/data.json",
+  "res://scenes/character/zombie/zombie_modern_newspaper.tscn": "res://assets/anim/zombie/modern/zombie_modern_newspaper/zombie_modern_newspaper/gpu/data.json",
+  "res://scenes/character/zombie/zombie_tutorial.tscn": "res://assets/anim/zombie/modern/zombie_tutorial/zombie_tutorial/gpu/data.json",
+  "res://scenes/character/zombie/zombie_tutorial_flag.tscn": "res://assets/anim/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag/gpu/data.json"
+}

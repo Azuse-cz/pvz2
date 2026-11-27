@@ -44,7 +44,7 @@
 | 关卡模块 | `script/modules/level_module.gd` + `level_module_runner.gd` + `script/data/modules/modules_all.gd` | 关卡 JSON `modules` 按 id 启用整局常驻系统（天降阳光 / 种子库 / 小推车开关）；模块跟随战斗时钟 tick、重开 reset；**不再由战斗场景节点决定系统有无** | `GameData`、`BattleContext`、`LevelDefinition.modules` | 模块相关断言 PASS（整套 `flow` 86/87 有既有红项，见 TD-015） |
 | 实体工厂 | `script/factory/entity_factory.gd` | 查表 → 实例化 → 注入 ctx → 登记 | `GameData`、`BattleContext` | PASS（间接覆盖） |
 | 战斗主循环 | `script/battle/battle_context.gd` | 唯一对外通道、固定 tick 顺序、伤害/生成/移除 | `framework/*`、`battle/*` | PASS（13/13 冒烟） |
-| 投射物与发射方式 | `script/entities/projectile_base.gd` + `script/battle/projectile_launch.gd` + `script/components/fire_component.gd` | **轨迹归攻击方**：植物数据配 `motion/arc_*/predict_landing`，出手帧 → `launch_spec()` → `spawn_projectile`；落点预测用 `MoveComponent.actual_speed_px`；ICE 命中挂 `chill` buff（减速+变蓝）；`max_flight_time` 时间制回收（出草坪继续飞）；**池复用必须重置 age** | `GameData`、`MoveComponent`、`BuffComponent` | PASS（cabbage 40/40） |
+| 投射物与发射方式 | `script/entities/projectile/projectile_base.gd` + `script/battle/projectile_launch.gd` + `script/components/fire_component.gd` | **轨迹归攻击方**：植物数据配 `motion/arc_*/predict_landing`，出手帧 → `launch_spec()` → `spawn_projectile`；落点预测用 `MoveComponent.actual_speed_px`；ICE 命中挂 `chill` buff（减速+变蓝）；`max_flight_time` 时间制回收（出草坪继续飞）；**池复用必须重置 age** | `GameData`、`MoveComponent`、`BuffComponent` | PASS（cabbage 40/40） |
 | 网格与坐标 | `script/battle/battle_grid.gd` + `script/ui/lawn.gd` | 格位换算、站立/地面/失败线、**z 层次（行基址 / 植物层 / 僵尸行内 x 排名 / 本行顶层）** | 舞台数据（`stages_all.gd`）→ Lawn | PASS（stage 56/56 含 z 断言） |
 | 舞台 / 世界 | `script/ui/stage_view.gd` + `script/data/stages/stages_all.gd` | 背景 / 草坪贴图 / 唯一相机 / 网格参数的**数据化装配**；玩法事件走独立 `LevelEvent`（关卡 `events` 调用） | `GameData`、`StageDefinition` | 人工验收（`docs/_stage_preview.png`） |
 | 伤害 | `script/battle/damage_system.gd` | 唯一伤害流程（模板方法） | Health / Armor / Buff | PASS（护甲链路） |
@@ -52,9 +52,9 @@
 | 状态机 | `script/framework/state_chart.gd`、`state_node.gd` | 场景节点式状态机 + 状态动画 | 宿主三个回调方法 | PASS（间接覆盖） |
 | 时钟 | `script/framework/game_clock.gd` | 暂停/倍速唯一开关 | — | PASS（间接覆盖） |
 | 对象池 | `script/framework/object_pool.gd` | 投射物复用 | 投射物场景 | PASS（`proj:pea` 已注册） |
-| 角色 | `script/entities/{character,plant,zombie,projectile}_base.gd` | 角色生命周期与状态逻辑；**根节点恒在原点，美术缩放/对齐收在 `Point` 层**；距离数据用格（`cells_to_px`），大小用 `visual_scale` 倍率 | 组件 + 碰撞盒 | PASS（间接覆盖 + data 64/64 的"绕原点放大"断言） |
+| 角色 | `script/character/character_base.gd`、`script/character/plant/plant_base.gd`、`script/character/zombie/zombie_base.gd`（子弹 `script/entities/projectile/`、车 `mower/`、掉落物 `drop/`） | 角色生命周期与状态逻辑；**根节点恒在原点，美术缩放/对齐收在 `Point` 层**；距离数据用格（`cells_to_px`），大小用 `visual_scale` 倍率 | 组件 + 碰撞盒 | PASS（间接覆盖 + data 64/64 的"绕原点放大"断言） |
 | 能力组件 | `script/components/*.gd` | 血量/演出/开火/啃食/位移/防具/增益/产出/天降 | `BattleContext` | PARTIAL（音效/音乐系统已接入，音频资源待补） |
-| 阳光 | `script/drop/*.gd` + `sun_field.gd` | 规则全在 SunField；阳光节点只做表现与点击面 | `BattleContext`、`SunSpawn`、`SunMotion` | PASS（40/40） |
+| 阳光 | `script/entities/drop/*.gd` + `sun_field.gd` | 规则全在 SunField；阳光节点只做表现与点击面 | `BattleContext`、`SunSpawn`、`SunMotion` | PASS（40/40） |
 | 关卡流程 | `script/ui/battle.gd` | 选卡 → 开始 → 战斗 → 结算的阶段门；**僵尸进场点读场景 `ZombieSpawnPoint/Marker*`（battle.tscn 里按行摆 5 个）**，缺则退回草坪右侧外 40px | `SeedPicker`、`SeedBank`、`BattleHud` | 流程断言 PASS（整套 `flow` 86/87，1 条既有红项见 TD-015） |
 | 选卡与卡槽 | `script/ui/{seed_picker,seed_panel,seed_bank}.gd` + `card_base.gd` | 选卡面板（预览+名字+介绍）/ 唯一卡片（图标裁剪+世界底图）/ 左侧竖排种子栏；**`BattleHud.ui_scale = 0.94`** 随相机 zoom（0.47→0.5）等比缩卡片，文字/按钮不缩 | `GameData`、`BattleContext` | PASS（flow 相关断言） |
 | 美术与动画 | `scenes/character/**`、`assets/anim/**`、`assets/art/**` | 部件 + AnimationPlayer 原生动画 | 外部转换器产物 | 人工验收（A5） |

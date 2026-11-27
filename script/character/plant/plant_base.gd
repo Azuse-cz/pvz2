@@ -142,8 +142,8 @@ func activate_plantfood() -> bool:
 	if chart != null and chart.has_state(&"idle"):
 		chart.change(&"idle", true)
 	_pf_active = true
-	# 叶绿素开始音效（参考 Plant.soundRes.playFood()）。行内 AudioDefinition，null 时静默。
-	AudioManager.play_cue(pd.food_sfx)
+	# 叶绿素开始音效（参考 Plant.soundRes.playFood()）。键名来自数据表，空 = 静默。
+	AudioManager.play(pd.food_sfx)
 	# PvZ2 Plant.food(): this.health = this.toughness —— 吃叶立刻回满血
 	if health != null:
 		health.heal(health.max_hp)

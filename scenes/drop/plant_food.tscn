@@ -2,7 +2,7 @@
 
 [ext_resource type="AnimationLibrary" uid="uid://b1706y27sd8ox" path="res://assets/anim/drop/plant_food/plant_food/animation_library.tres" id="AnimationLibrary_Main"]
 [ext_resource type="PackedScene" uid="uid://cfx24xmb5cma4" path="res://scenes/effects/plant_food_universal.tscn" id="fx_arc"]
-[ext_resource type="Script" uid="uid://bs0r11w1gl5ga" path="res://script/drop/plant_food_wander.gd" id="script_wander"]
+[ext_resource type="Script" uid="uid://bs0r11w1gl5ga" path="res://script/entities/drop/plant_food_wander.gd" id="script_wander"]
 [ext_resource type="Texture2D" uid="uid://qf6b8oheiy1o" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_146x146.png" id="Texture00"]
 [ext_resource type="Texture2D" uid="uid://bkwa0xxgi2ut3" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_1x1.png" id="Texture01"]
 [ext_resource type="Texture2D" uid="uid://detlxu672376k" path="res://assets/art/effect/plant_food_universal/plantfood_pickup_79x79.png" id="Texture02"]

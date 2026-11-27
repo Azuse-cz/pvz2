@@ -13,9 +13,10 @@ param(
 #   status    git status
 #   diff      改动摘要
 #   check     A2 无头编辑器加载 / 导入
-#   validate  A4 数据目录回归（15 项）
-#   test      A3 战斗冒烟（6 项）
-#   sun       A3 阳光流程回归（38 项）
+#   validate  A4 数据目录回归（断言数量以本次实际输出为准）
+#   test_music A4 音乐分层骨架（13 项：状态解析 / BGM 优先链 / 回退）
+#   test      A3 战斗冒烟（断言数量以本次实际输出为准）
+#   sun       A3 阳光流程回归（断言数量以本次实际输出为准）
 #   stage     A3 僵尸部件阶段回归（64 项：出生点 / 重叠遮挡排名 / 跨格不跳 / 完全重叠稳定 / 小推车层次与皮肤挂载 / 断臂容器 / 掉头 / 掉落（含整组尺寸）/ 防具三档）
 #   con       A3 调试指令栏回归（77 项：give sun|food / 叶绿素大招 / cd / spawn（僵尸/叶绿素/阳光）/ summon / planting / kill / slow / mower on|off / 补全 / 历史）
 #   flow      A3 关卡流程回归（选卡裁剪/飞入/运镜后拉 UI/观察场景/开场字幕/波次条（含最后一面旗升起）/整卡缩放/选卡面板下沉/小推车节流/胜负；断言数随运行条件浮动）
@@ -24,7 +25,7 @@ param(
 #   giant     A3 巨人僵尸回归（59 项：能被 spawn / 两段动作由动画结束驱动 / 砸击 / 投掷 / 0.5 隐藏手臂+头、整条手臂按组掉落、不流血 / imp 扔出后隐藏 / 轨道接口在组件上）
 #   nut       A3 坚果回归（38 项：3000 血 / 待机 idle+idle2 轮流 / 4 个损伤点 / 开大装 3000 铁甲三档 / 卡片）
 #   choy      A3 菜问回归（24 项：0.3 秒一拳 / 判定读 HitBox / 5 种招式 / 击退 / 开大范围连打）
-#   all       check + validate + test + sun + stage + flow
+#   all       import + test_data + test_smoke + test_sun + test_stage + test_console + test_flow + test_events + test_cabbage + test_armor + test_gargantuar + test_newspaper + test_wallnut + test_bonkchoy + test_flag（不含 world）
 #   guard     场景/清单哈希守卫（当前 NOT CONFIGURED）
 #   report    生成交付报告骨架到 .agent-reports/
 #
@@ -279,8 +280,8 @@ $fence
 不要因为本文件生成就推断任何检查通过。
 
 - [ ] check（A2 无头编辑器）：
-- [ ] validate（A4 数据 15 项）：
-- [ ] test（A3 冒烟 6 项）：
+- [ ] validate（A4 数据）：
+- [ ] test（A3 冒烟）：
 - [ ] 人工视觉（A5）：
 
 ## Changes

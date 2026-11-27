@@ -74,9 +74,11 @@ func set_shovel_mode(on: bool) -> void:
 	var hud: BattleHud = _battle.hud
 	shovel_mode = on
 	# 只在真正切换时播：初始化 / 每帧同步都会调 false->false，不能每次都响。
-	# 目前只有一个铲子录音，拿起和放下共用 `pick_up_shovel`。
+	# 拿起和放下目前共用调参表里的同一个槽位。
 	if changed:
-		AudioManager.play(&"pick_up_shovel")
+		var t: TuningDefinition = GameData.get_tuning()
+		if t != null:
+			AudioManager.play(t.shovel_pick_sfx)
 	hud.set_shovel_active(on)
 	var cursor: ShovelCursor = _battle.shovel_cursor
 	if cursor != null:
@@ -117,6 +119,7 @@ func on_food_pressed() -> void:
 func select_seed(id: StringName) -> void:
 	if _battle.phase != _battle.Phase.BATTLE:
 		return
+	var t: TuningDefinition = GameData.get_tuning()
 	if shovel_mode:
 		set_shovel_mode(false)
 	if hand == FOOD:
@@ -125,23 +128,27 @@ func select_seed(id: StringName) -> void:
 		hand = NONE
 		_battle.hud.bank.set_selected(&"")
 		sync_preview()
-		AudioManager.play(&"card_off")
+		if t != null:
+			AudioManager.play(t.card_off_sfx)
 		return
 	# 冷却中 / 阳光不足：直接不进入手持（不弹提示，卡槽本身会显示冷却与价格）
 	if _battle.hud.bank.is_cooling(id):
-		AudioManager.play(&"card_fail")
+		if t != null:
+			AudioManager.play(t.card_fail_sfx)
 		return
 	var card: CardDefinition = GameData.get_card_for_plant(id)
 	if card == null:
 		return
 	if not _battle.ctx.wallet.can_afford(card.sun_cost):
-		AudioManager.play(&"card_fail")
+		if t != null:
+			AudioManager.play(t.card_fail_sfx)
 		return
 	seed_id = id
 	hand = SEED
 	_battle.hud.bank.set_selected(id)
 	sync_preview()
-	AudioManager.play(&"card_on")
+	if t != null:
+		AudioManager.play(t.card_on_sfx)
 
 
 ## 点卡 / 取消时立刻同步预览，不用等下一帧（tick 里的 sync 是幂等兜底）。
@@ -259,7 +266,9 @@ func handle_pointer(event: InputEvent) -> void:
 		return
 	if not ctx.wallet.can_afford(card.sun_cost):
 		# 选卡时够、下种时被别的植物花掉了：同样属于「阳光不足」。
-		AudioManager.play(&"card_fail")
+		var t: TuningDefinition = GameData.get_tuning()
+		if t != null:
+			AudioManager.play(t.card_fail_sfx)
 		return
 
 	var planted: PlantBase = ctx.spawn_plant(seed_id, cell, true)

@@ -241,6 +241,8 @@ static func _validate_audios(entries: Array[AudioDefinition], r: Report) -> void
 		r.errors.append("音频注册表为空（检查 DataPacks.AUDIO / sfx_all.gd、music_all.gd）")
 		return
 	_check_ids("音频", entries, r)
+	# 音乐分层路由：同一个 (world, state) 只能有一条曲目，否则解析结果不稳定。
+	var music_keys: Dictionary = {}
 	for raw in entries:
 		var d: AudioDefinition = raw as AudioDefinition
 		if d == null:
@@ -252,6 +254,20 @@ static func _validate_audios(entries: Array[AudioDefinition], r: Report) -> void
 			r.errors.append("音频 %s 的 volume_db 不是有效数字" % d.id)
 		if d.bus == &"":
 			r.errors.append("音频 %s 的 bus 不能为空" % d.id)
+		if d.kind != AudioDefinition.Kind.MUSIC:
+			if d.world != &"" or d.state != &"" or d.loop_length != 0.0:
+				r.errors.append("音频 %s 是 SFX，不能填 world/state/loop_length" % d.id)
+			continue
+		if d.loop_length < 0.0 or not is_finite(d.loop_length):
+			r.errors.append("音乐 %s 的 loop_length 必须是 >= 0 的有限数字" % d.id)
+		if (d.world == &"") != (d.state == &""):
+			r.errors.append("音乐 %s 的 world 与 state 必须同时填写或同时留空" % d.id)
+		elif d.world != &"":
+			var key := "%s|%s" % [d.world, d.state]
+			if music_keys.has(key):
+				r.errors.append("音乐分层键 %s 重复（%s 与 %s）" % [key, music_keys[key], d.id])
+			else:
+				music_keys[key] = d.id
 
 
 ## 全局调参：**只能有一条**，且手感数值不能是 0/负数（0 会让碎片不动、阳光立刻过期）。
@@ -505,6 +521,10 @@ static func _validate_cross_refs(catalog: GameCatalog, r: Report) -> void:
 				r.errors.append("调参 intro_sfx 的 %s 在注册表里是 MUSIC" % cue_id)
 			else:
 				r.errors.append("调参 intro_sfx 的 %s 未在音效注册表登记" % cue_id)
+		for cue_id in [tuning.start_game_sfx, tuning.speed_on_sfx, tuning.speed_off_sfx,
+				tuning.shovel_pick_sfx, tuning.card_on_sfx, tuning.card_off_sfx,
+				tuning.card_fail_sfx, tuning.sun_collect_sfx]:
+			_check_sfx_ref("调参 UI 音效", cue_id, sfx_ids, music_ids, r)
 		for mid in [tuning.menu_music, tuning.world_map_music]:
 			if mid == &"":
 				continue
@@ -542,12 +562,15 @@ static func _validate_cross_refs(catalog: GameCatalog, r: Report) -> void:
 			r.errors.append("植物 %s 的大招子弹不存在：%s"
 				% [p.id, p.plantfood_projectile_id])
 
-	# 音效：植物 / 子弹是**行内 AudioDefinition**（数据包自己装配），僵尸 / 防具仍走注册表 id。
+	# 音效：所有实体统一只存注册表键名（空 = 不播），资源只在 sfx_all.gd。
 	for raw in catalog.plants:
 		var p: PlantDefinition = raw as PlantDefinition
 		if p != null:
-			_check_inline_sfx("植物 %s 的 fire_sfx" % p.id, p.fire_sfx, r)
-			_check_inline_sfx("植物 %s 的 food_sfx" % p.id, p.food_sfx, r)
+			_check_sfx_ref("植物 %s 的 fire_sfx" % p.id, p.fire_sfx, sfx_ids, music_ids, r)
+			_check_sfx_ref("植物 %s 的 food_sfx" % p.id, p.food_sfx, sfx_ids, music_ids, r)
+			_check_sfx_ref("植物 %s 的 punch_sfx" % p.id, p.punch_sfx, sfx_ids, music_ids, r)
+			_check_sfx_ref("植物 %s 的 punch_sfx_heavy" % p.id,
+				p.punch_sfx_heavy, sfx_ids, music_ids, r)
 	for raw in catalog.zombies:
 		var z: ZombieDefinition = raw as ZombieDefinition
 		if z != null:
@@ -560,8 +583,8 @@ static func _validate_cross_refs(catalog: GameCatalog, r: Report) -> void:
 	for raw in catalog.projectiles:
 		var pr: ProjectileDefinition = raw as ProjectileDefinition
 		if pr != null:
-			_check_inline_sfx("投射物 %s 的 hit_sfx" % pr.id, pr.hit_sfx, r)
-			_check_inline_sfx("投射物 %s 的 break_sfx" % pr.id, pr.break_sfx, r)
+			_check_sfx_ref("投射物 %s 的 hit_sfx" % pr.id, pr.hit_sfx, sfx_ids, music_ids, r)
+			_check_sfx_ref("投射物 %s 的 break_sfx" % pr.id, pr.break_sfx, sfx_ids, music_ids, r)
 
 	if catalog.levels.is_empty():
 		r.errors.append("关卡数据为空（检查 DataPacks.LEVEL_FILES 与 data/levels/）")
@@ -735,15 +758,8 @@ static func _check_resource_path(label: String, res: Resource, r: Report) -> voi
 		r.errors.append("%s 路径不存在：%s" % [label, path])
 
 
-## 行内音效（植物 / 子弹）：null 合法（未接资源）；有定义就必须是 SFX 且带 stream。
-static func _check_inline_sfx(label: String, cue: AudioDefinition, r: Report) -> void:
-	if cue == null:
-		return
-	if cue.kind != AudioDefinition.Kind.SFX or cue.stream == null:
-		r.errors.append("%s 的内联音效不合法（必须是带 stream 的 SFX）" % label)
-
-
 ## 一个 SFX 引用：登记了且 kind=SFX 才通过；登记成 MUSIC 是错误，完全没登记是警告。
+## 空 id = 不播，合法。
 static func _check_sfx_ref(label: String, id: StringName,
 		sfx_ids: Dictionary, music_ids: Dictionary, r: Report) -> void:
 	if id == &"":

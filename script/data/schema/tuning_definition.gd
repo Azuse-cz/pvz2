@@ -221,3 +221,14 @@ extends GameDefinition
 ## 主菜单 / 选关地图的 BGM id；空 = 不播。
 @export var menu_music: StringName = &""
 @export var world_map_music: StringName = &""
+
+## UI 音效槽位：只填 sfx_all.gd 的语义 id，空 = 不播。
+## 这些键名集中在这里，UI 代码不再出现音频 id 字面量。
+@export var start_game_sfx: StringName = &""
+@export var speed_on_sfx: StringName = &""
+@export var speed_off_sfx: StringName = &""
+@export var shovel_pick_sfx: StringName = &""
+@export var card_on_sfx: StringName = &""
+@export var card_off_sfx: StringName = &""
+@export var card_fail_sfx: StringName = &""
+@export var sun_collect_sfx: StringName = &""

@@ -78,7 +78,7 @@ func _emit_one(at: Vector2) -> void:
 	# 放在 _emit_one（只有普攻走这里），大招 60 连发不会逐颗刷屏。
 	var plant := host as PlantBase
 	if plant != null and plant.plant_data != null:
-		AudioManager.play_cue(plant.plant_data.fire_sfx)
+		AudioManager.play(plant.plant_data.fire_sfx)
 
 
 func _spawn_one(at: Vector2, line_override: int, shot_id: StringName = &"",

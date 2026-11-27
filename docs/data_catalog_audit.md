@@ -175,10 +175,10 @@ ArmorComponent -> ctx.factory.get_armor_data(id)
 | `script/factory/entity_factory.gd` | 删除目录扫描和 4 个运行时字典，改为 `GameData.get_*()` |
 | `script/battle/battle_context.gd` | 数据读取改 `GameData`；`level` 类型改 `LevelDefinition` |
 | `script/components/armor_component.gd` | 改 `GameData.get_armor()` / `ArmorDefinition` |
-| `script/entities/character_base.gd` | `CharacterData` → `CharacterDefinition` |
-| `script/entities/plant_base.gd` | `PlantData` → `PlantDefinition` |
-| `script/entities/zombie_base.gd` | `ZombieData` → `ZombieDefinition` |
-| `script/entities/projectile_base.gd` | `ProjectileData` → `ProjectileDefinition` |
+| `script/character/character_base.gd` | `CharacterData` → `CharacterDefinition` |
+| `script/character/plant/plant_base.gd` | `PlantData` → `PlantDefinition` |
+| `script/character/zombie/zombie_base.gd` | `ZombieData` → `ZombieDefinition` |
+| `script/entities/projectile/projectile_base.gd` | `ProjectileData` → `ProjectileDefinition` |
 | `script/ui/battle.gd` | `@export level` → `level_id` + `GameData.get_level()` |
 | `script/ui/battle_hud.gd` | `LevelConfig` → `LevelDefinition` |
 | `scenes/battle.tscn` | 删除 `level = ExtResource(level_1.tres)`，改为 `level_id = &"level_1"` |

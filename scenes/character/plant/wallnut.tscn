@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://ckdavqhwxa8x3" path="res://script/components/health_component.gd" id="comp_health"]
 [ext_resource type="Script" uid="uid://cyk3lxcy17jk0" path="res://script/components/visual_component.gd" id="comp_visual"]
 [ext_resource type="Script" uid="uid://dup6qf8gemktp" path="res://script/framework/state_node.gd" id="node_state"]
-[ext_resource type="Script" uid="uid://xh87rtsqq2co" path="res://script/entities/wallnut.gd" id="script_wallnut"]
+[ext_resource type="Script" uid="uid://xh87rtsqq2co" path="res://script/character/plant/wallnut.gd" id="script_wallnut"]
 [ext_resource type="Texture2D" uid="uid://brp0h1oedef1c" path="res://assets/art/plant/wallnut/wallnut_40x111.png" id="Texture00"]
 [ext_resource type="Texture2D" uid="uid://dny6iyyjn7v7b" path="res://assets/art/plant/wallnut/wallnut_70x137.png" id="Texture01"]
 [ext_resource type="Texture2D" uid="uid://ba062p07gyar2" path="res://assets/art/plant/wallnut/wallnut_93x135.png" id="Texture02"]

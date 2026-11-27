@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://script/entities/tutorial_gargantuar.gd" id="1_oo4wy"]
+[ext_resource type="Script" path="res://script/character/zombie/tutorial_gargantuar.gd" id="1_oo4wy"]
 [ext_resource type="Script" path="res://script/components/health_component.gd" id="2_wxxei"]
 [ext_resource type="Script" path="res://script/components/visual_component.gd" id="3_3f4jv"]
 [ext_resource type="Script" path="res://script/components/buff_component.gd" id="4_xk110"]

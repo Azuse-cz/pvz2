@@ -180,6 +180,9 @@ func create_plant(plant_id: StringName, cell: Vector2i) -> PlantBase:
 	p.global_position = ctx.grid.cell_plant_point(cell)
 
 	ctx.registry.add(p)
+	# 预置植物生成时时钟可能暂停（选卡 / 准备阶段）：先推一帧视觉，
+	# 否则 GPU 独立模式的植物在开打前是隐形的（CPU 美术已删）。
+	p.prime_visual()
 	ctx.stats.plants_planted += 1
 	return p
 
@@ -197,6 +200,10 @@ func create_zombie_preview(zombie_id: StringName) -> ZombieBase:
 		return null
 	z.data = data
 	z.ctx = ctx
+	# 预览虽然带着 ctx（供相机/网格读取），但它不进 tick。必须打上标记，
+	# 否则 VisualComponent._try_standalone 会把它当正式实体、删掉 AnimationPlayer 和
+	# Sprite2D，而 GPU 实例又没人 push —— 选卡界面就什么都看不见。
+	z.set_meta(&"is_preview", true)
 	_apply_zombie_data(z, data)   # 必须在 add_child 之前（组件 _on_bind 会读这些值）
 	return z
 
@@ -246,4 +253,6 @@ func create_zombie(zombie_id: StringName, line: int, start_x: float = NAN) -> Zo
 	ctx.stats.zombies_spawned += 1
 	# 立刻排一次：不然新僵尸这一帧会以 z=0 出现在植物下面。
 	ctx.refresh_zombie_depth()
+	# 位置 / z 都定下来后预推一帧，暂停中的预览 / 首帧也不空白。
+	z.prime_visual()
 	return z

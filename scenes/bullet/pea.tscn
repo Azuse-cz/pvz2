@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b3eslkmfkfbjb"]
 
-[ext_resource type="Script" uid="uid://iusdak8qwalh" path="res://script/entities/projectile_base.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://iusdak8qwalh" path="res://script/entities/projectile/projectile_base.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://diigcue05uhav" path="res://assets/art/bullet/pea.png" id="2_tex"]
 [ext_resource type="PackedScene" uid="uid://nsiwcmt0s5xr" path="res://scenes/core/hit_box.tscn" id="3_hit"]
 

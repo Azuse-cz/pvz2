@@ -1,13 +1,14 @@
 extends RefCounted
 
-## **音效（SFX）注册表** —— 只放**全局 / 跨实体**音效，不放音乐。
+## **音效（SFX）注册表** —— 全项目唯一的音效资源登记处，不放音乐。
 ##
-## 分工：
-##   - 植物开火 / 大招音效：直接写在 `plants_all.gd` 的行里（preload）；
-##   - 子弹命中 / 破碎音效：直接写在 `projectiles_all.gd` 的行里（preload）；
-##   - 僵尸 / 防具 / UI / 开场：在这里登记「id → preload 音频 + 播放属性」。
+## 所有 `preload("res://assets/audios/...")` 只出现在本文件和 `music_all.gd`。
+## 植物 / 子弹 / 僵尸 / 防具 / UI 的数据只存语义 id（StringName），
+## 由使用方在业务触发点调 `AudioManager.play(id)`。
+## 本表只描述"这条音效是什么、怎么放"（资源 / 音量 / 冷却 / 变体 / 总线），
+## 不描述"什么时候触发"——触发时机属于业务代码。
 ##
-## 加一条全局音效：
+## 加一条音效：
 ##   1. 把文件放进 `assets/audios/...`（本项目现有资源在 `assets/audios/game/`）；
 ##   2. 在 `SFX_ROWS` 里加一行；
 ##   3. 在 `SFX_STREAMS` 里加一行 `preload("res://...")` 绑定文件。
@@ -21,11 +22,6 @@ extends RefCounted
 ## id → preload 的音频。音效都是短音频，preload 只加载压缩流，
 ## OGG 解码由 Godot 在音频线程完成，不做显式 PCM 解码。
 const SFX_STREAMS := {
-	# 开场只有两段录音（PvZ 同款 Ready-Set / Plant），字幕却是三段。
-	# 每段用哪个 id 由 `tuning_all.gd` 的 `intro_sfx` 决定（数据表填值）：
-	#   ready  = SoundReady1（「好…」「准备…」各触发一次）
-	#   ready2 = SoundReady2（「开始！」）
-	# 补了第三段录音后，在这里加一条 id、把 intro_sfx 换成三个不同 id 即可。
 	&"ready": preload("res://assets/audios/game/SoundReady1.ogg"),
 	&"ready2": preload("res://assets/audios/game/SoundReady2.ogg"),
 	# UI 按钮（wav）：开始游戏 / 加速 / 取消加速 / 拿起·放下铲子。
@@ -37,8 +33,10 @@ const SFX_STREAMS := {
 	&"card_on": preload("res://assets/audios/card/SoundSeedOn.ogg"),
 	&"card_off": preload("res://assets/audios/card/SoundSeedOff.ogg"),
 	&"card_fail": preload("res://assets/audios/card/SoundSeedFail.ogg"),
-	# 拾取阳光：一个语义 id 配 4 个录音，播放时随机挑一个（`AudioDefinition.variants`）。
-	# 加第 5 个录音只改这个数组，调用点仍然是 play(&"sun_collect")。
+	# 植物近战（菜问）：直拳 / 上勾拳。
+	&"bonkchoy_punch": preload("res://assets/audios/plant/bonkchoy/BonkChoyAttack.mp3"),
+	&"bonkchoy_punch_heavy": preload("res://assets/audios/plant/bonkchoy/BonkChoyHeavyAttack.mp3"),
+	# 一个语义 id 配多个录音时，播放端随机挑一个（`AudioDefinition.variants`）。
 	&"sun_collect": [
 		preload("res://assets/audios/sun/collect.wav"),
 		preload("res://assets/audios/sun/collect2.wav"),
@@ -49,14 +47,12 @@ const SFX_STREAMS := {
 
 const SFX_ROWS := [
 	# ---------------- 开场 / UI ----------------
-	# 开场播报不设冷却：重开/连点时仍要能完整播出。
 	# OGG 开头 / 种子卡：本机没 ffmpeg，测不了响度，先统一 +1.0 dB 保守抬升
 	#（与 WAV 校准后的平均增益同量级）。装 ffmpeg 后重跑
 	# `python tools/audit_audio_loudness.py`，把精确 gain 替换掉这里的 1.0。
 	{"id": &"ready", "name": "开场 Ready-Set（好/准备）", "cooldown": 0.0, "volume_db": 1.0},
 	{"id": &"ready2", "name": "开场 Plant（开始）", "cooldown": 0.0, "volume_db": 1.0},
 
-	# UI 按钮：冷却是 0 —— 连点 / 反复开关都要能立刻响应。
 	# volume_db 由 `tools/audit_audio_loudness.py` 测出并校准：目标 RMS -24 dBFS、
 	# 峰值上限 -1 dBFS。换音频文件后重跑脚本、把新 gain 抄回这里即可。
 	{"id": &"start_game", "name": "开始游戏按钮", "cooldown": 0.0, "volume_db": -2.0},
@@ -68,12 +64,14 @@ const SFX_ROWS := [
 	{"id": &"card_off", "name": "取消选中种子卡", "cooldown": 0.0, "volume_db": 1.0},
 	{"id": &"card_fail", "name": "选卡失败（阳光/冷却/上限）", "cooldown": 0.0, "volume_db": 1.0},
 
-	# 拾取阳光：4 个变体共享一条冷却；同帧多颗合并成一条（音量叠加），不刷 4 条。
-	# 4 个变体的建议增益是 +1.4~+1.7，共用一个 volume_db，取 +1.6。
+	# 4 个变体共用一个 volume_db，取 +1.6（建议增益 +1.4~+1.7）。
 	{"id": &"sun_collect", "name": "拾取阳光（4 随机）", "cooldown": 0.0, "volume_db": 1.6},
 
+	# ---------------- SFX：植物 ----------------
+	{"id": &"bonkchoy_punch", "name": "菜问直拳"},
+	{"id": &"bonkchoy_punch_heavy", "name": "菜问上勾拳"},
+
 	# ---------------- SFX：僵尸 ----------------
-	# 啃食是高频事件：固定 0.5s，避免同一只僵尸每口都刷一条。
 	{"id": &"zombie_eat", "name": "僵尸啃食", "cooldown": 0.5},
 	{"id": &"zombie_die", "name": "僵尸死亡"},
 

@@ -1,0 +1,580 @@
+{
+  "id": "PlantSunflower_1536",
+  "type": "simple",
+  "parent": "PlantSunflower",
+  "res": "1536",
+  "resources": [
+    {
+      "slot": -12044,
+      "id": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "path": [
+        "atlases",
+        "PlantSunflower_1536_00"
+      ],
+      "type": "Image",
+      "atlas": true,
+      "width": 128,
+      "height": 256
+    },
+    {
+      "slot": 12044,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_107X90",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_107x90"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -1,
+      "ay": 75,
+      "aw": -69,
+      "ah": -58,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12045,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_10X9",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_10x9"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -119,
+      "ay": 123,
+      "aw": -7,
+      "ah": 6,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12045,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_11X10",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_11x10"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -119,
+      "ay": -116,
+      "aw": 7,
+      "ah": -7,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12046,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_12X16",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_12x16"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 116,
+      "ay": -97,
+      "aw": 8,
+      "ah": -11,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12046,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_132X115",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_132x115"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -1,
+      "ay": -1,
+      "aw": -85,
+      "ah": -74,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12047,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_13X22",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_13x22"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 116,
+      "ay": 71,
+      "aw": -9,
+      "ah": 14,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12047,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_14X10",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_14x10"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 116,
+      "ay": 108,
+      "aw": 9,
+      "ah": -7,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12048,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_17X15",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_17x15"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 116,
+      "ay": 86,
+      "aw": 11,
+      "ah": -10,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12048,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_19X47",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_19x47"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -113,
+      "ay": 28,
+      "aw": -13,
+      "ah": 30,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12049,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_20X11",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_20x11"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -111,
+      "ay": -183,
+      "aw": 13,
+      "ah": 7,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12049,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_20X16",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_20x16"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -111,
+      "ay": 162,
+      "aw": 13,
+      "ah": -11,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12050,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_20X17",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_20x17"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 112,
+      "ay": 59,
+      "aw": 13,
+      "ah": 11,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12050,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_26X12",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_26x12"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -111,
+      "ay": -174,
+      "aw": 17,
+      "ah": 8,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12051,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_28X15",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_28x15"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -74,
+      "ay": 225,
+      "aw": 18,
+      "ah": -10,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12051,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_34X19",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_34x19"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 100,
+      "ay": -217,
+      "aw": 22,
+      "ah": -13,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12052,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_37X21",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_37x21"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 100,
+      "ay": 202,
+      "aw": 24,
+      "ah": -14,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12052,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_39X35",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_39x35"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 86,
+      "ay": -52,
+      "aw": 25,
+      "ah": -23,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12053,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_40X35",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_40x35"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 86,
+      "ay": 28,
+      "aw": -26,
+      "ah": -23,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12053,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_55X15",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_55x15"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 37,
+      "ay": 225,
+      "aw": -36,
+      "ah": -10,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12054,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_55X19",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_55x19"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -1,
+      "ay": -222,
+      "aw": -36,
+      "ah": -13,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12054,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_55X41",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_55x41"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 86,
+      "ay": -1,
+      "aw": -36,
+      "ah": -27,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12055,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_70X72",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_70x72"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 70,
+      "ay": 75,
+      "aw": 45,
+      "ah": 46,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12055,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_71X34",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_71x34"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -54,
+      "ay": 202,
+      "aw": -46,
+      "ah": 22,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12056,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_74X61",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_74x61"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 70,
+      "ay": 122,
+      "aw": -48,
+      "ah": 39,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12056,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_74X61_2",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_74x61_2"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": 62,
+      "ay": 162,
+      "aw": -48,
+      "ah": 39,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12057,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_81X33",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_81x33"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -1,
+      "ay": -200,
+      "aw": 52,
+      "ah": 21,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12057,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_85X36",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_85x36"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -1,
+      "ay": -176,
+      "aw": -55,
+      "ah": 23,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12058,
+      "id": "IMAGE_PLANT_SUNFLOWER_SUNFLOWER_94X64",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "plant",
+        "sunflower",
+        "sunflower_94x64"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_PLANTSUNFLOWER_1536_00",
+      "ax": -1,
+      "ay": -134,
+      "aw": -61,
+      "ah": 41,
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

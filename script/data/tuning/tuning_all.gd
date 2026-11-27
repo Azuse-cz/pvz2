@@ -14,10 +14,19 @@ const ROWS := [
 		"name": "默认调参",
 
 		# —— 音频槽位：只填注册表的语义 id，不写路径 / 不写播放参数 ——
-		# 开场三段字幕各触发一次；只有两个 ogg 时前两段共用 ready。
+		# 开场三段字幕的槽位（按字幕 index 取）。
 		"intro_sfx": [&"ready", &"ready", &"ready2"],
 		"menu_music": &"menu",
 		"world_map_music": &"world_map",
+		# UI 音效：只填 sfx_all.gd 的键名，触发时机仍由各业务脚本决定。
+		"start_game_sfx": &"start_game",
+		"speed_on_sfx": &"speed",
+		"speed_off_sfx": &"cancel_speed",
+		"shovel_pick_sfx": &"pick_up_shovel",
+		"card_on_sfx": &"card_on",
+		"card_off_sfx": &"card_off",
+		"card_fail_sfx": &"card_fail",
+		"sun_collect_sfx": &"sun_collect",
 
 		# —— 阳光经济 ——
 		"sun_value": 50,          # PvZ2 同人的阳光基数（不是 PvZ1 的 25）

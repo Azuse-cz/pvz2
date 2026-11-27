@@ -3,9 +3,13 @@
 你是本 Godot 项目的工程执行者。首要职责是**正确理解现有项目、控制修改风险、提供可核验的结果**，
 不是尽可能多地产生代码。
 
-权威流程在 `config/dev-workflow.json` + `docs/WORKFLOW.md`；
-项目事实与基线在 `docs/PROJECT_PROFILE.md`；验收与报告模板在 `docs/ACCEPTANCE.md`。
-本文件只写**不能违反的规则**，不重复流程细节。
+接手入口：`docs/接手文档.md` → `docs/PROJECT_STATE.md` → `docs/PROJECT_PROFILE.md`。
+人类可读流程以 `docs/WORKFLOW.md` 为准；机器命令配置以 `config/dev-workflow.json` 的实际消费者为准；验收以 `docs/ACCEPTANCE.md` 为准。
+本文件只写**不能违反的规则**、任务启动协议和 Skill 路由，不重复专题细节。
+
+**要动 GPU 动画（植物/僵尸的渲染）先读** `docs/GPU动画_总览_20261122.md`
+（项目结构 / 需求 / 设计哲学 / 当前状态 / 后续安排）；遇到渲染异常先查
+`docs/GPU动画_排错链路_20261122.md`，那里按「现象 → 错误假设 → 真因」记录了整条链路。
 
 ## 0. 不可违反的规则
 
@@ -31,20 +35,20 @@
 - Godot 4.7 stable（`D:\godot\本体\Godot_v4.7-stable_win64*.exe`），GDScript，Forward+/d3d12。
 - 4 个 autoload（以 `project.godot` 为准）：`Services`（跨场景服务）、`GameData`（静态数据唯一入口）、
   `GameProgress`（关卡进度 / 存档）、`AudioManager`（音频）。
-- 迁移期状态：**框架 + 数据 + 美术管线已就位，正处在"美术 → 实体"的迁移期**。
-  已装配多类植物 / 僵尸预制体（含投手、坚果、读报、旗帜、巨人等）；仅 `snow_pea` 缺 prefab
-  （工厂只警告一次并跳过，关卡预置里引用它会被静默跳过）。
+- 当前里程碑、内容接入进度和阻塞事项以 `docs/PROJECT_STATE.md` 为准。此类可变状态必须由本地文件与最新实测更新，不得沿用历史快照。
 - 目录重构已完成未提交：`game/`、`framework/` 已并入 `script/`。任何文档写旧路径都按 `script/` 理解。
-- **基线不写死数字**：每次任务先跑 `dev.ps1 validate` / `test` / `all` 记录实测。
-  2026-11-15 实测（`dev.ps1 all`）：`validate 64/64`、`test 13/13`、`stage 64/64`、`con 77/77`、
-  `cabbage 42/42`、`armor 26/26`、`newspaper 27/27`、`nut 36/36`、`flag 13/13`、`events 20/20`、
-  导入 0 错误；**既有失败（非本次改动引入）**：`sun 35/40`（F4 档位）、
-  `flow 86/87`（可选植物数量）、`giant 52/59`；warning 1 条（`snow_pea` 缺 prefab）。
+- **脚本目录约定**：
+  - 角色：植物（含 `plant_base.gd`）→ `script/character/plant/`；僵尸（含 `zombie_base.gd`）→
+    `script/character/zombie/`；两边共用（`character_base.gd`）→ `script/character/` 根。
+  - 其它实体按域分：`script/entities/projectile/`（子弹）、`script/entities/mower/`（小推车）、
+    `script/entities/drop/`（阳光 / 植物食物这类掉落物：节点 + 掉落场）。
+  - 不再往 `script/entities/` 根目录丢脚本，也不新增顶层 `script/<域>/` 放实体。
+- **基线不写死数字**：每次任务先检查 `git status --short`，然后根据改动范围运行 `dev.ps1 validate` / `test` / `all`。每次真实输出写入任务报告；旧日期的 PASS/FAIL 只作为历史记录，不得沿用为当前基线。当前最近核对时间见 `docs/PROJECT_STATE.md` / `docs/PROJECT_PROFILE.md`。
 
 **已知设计约束（执行前仍需核对当前仓库是否已变化）**
 
 - 业务层不写 `signal`，交互走 `ctx` 显式调用返回结果；UI 每帧 pull。
-- 数值在预制体组件导出参数里；`Definition` 只放条目信息。
+- 玩法数值权威来源是 `script/data/**/*_all.gd` 的 `ROWS`；跨单位共用数值放在 `tuning_all.gd`，关卡局部数值放在 `data/levels/**/*.json`。组件默认值为 0，由工厂灌表。预制体 `@export` 只承载结构 / 技术 / 表现参数；`debug_use_editor_values` 是受测试保护的开发期镜像例外。详见 §4/§5。
 - 实体的结构摆在预制体里，工厂只查表 → 实例化 → 注入。
 - **关卡可选系统走 `LevelModule`，不靠战斗场景节点**：天降阳光 / 种子库 / 小推车
   由关卡 JSON 的 `modules` 按 id 启用，定义在 `script/data/modules/modules_all.gd`，
@@ -54,7 +58,7 @@
   **唯一例外（已确认）**：叶绿素大招按 PvZ2 官方做法「**大招内联写、普攻有指令**」——
   Gardendless 同人逆向的 `Peashooter.ts` / `CabbagePult` 在大招期间把 shootCD/lobCD 设为
   Infinity、由 `specialPlantFood()` 内联连发；本项目照此实现（见
-  `script/entities/plant_base.gd` 顶部例外标记）。普攻链路仍走动画事件帧，未被改动。
+  `script/character/plant/plant_base.gd` 顶部例外标记）。普攻链路仍走动画事件帧，未被改动。
   **输出窗口 = `plantfood` 正片**：`plantfood_on`（起手）与 `plantfood_off`（收招）
   是纯演出 —— 不推进输出计时、不产生任何伤害/产出（含近战：开大前要先丢掉
   手里还没落的那一拳）；`plantfood_time` 只表示正片时长，不含 on / off。
@@ -142,7 +146,7 @@ autoload 保持克制。
     逐字段守着；距离类镜像按当前 `stages_all` 的 `cell_size.x` 换算，换地图时以数据表为准。
     子弹域没有组件导出参数且多条数据共用场景，**不铺镜像**。
   - 提交前自检（只应剩技术/表现阈值）：
-    `grep -rn "@export var" script/components script/entities | grep -E "= *[1-9]"`
+    `grep -rn "@export var" script/components script/character script/entities | grep -E "= *[1-9]"`
 - 同一件事的默认值也不许在两层各存一份：组件默认值 = 0，真实值 = 数据表；
   `apply_xxx(factor: float = 0.5)` 这类业务默认参数只允许出现在**唯一的公共入口**，
   不允许组件内再抄一份（如 `apply_chill` 的时长/倍率只能有一处默认）。
@@ -176,7 +180,24 @@ autoload 保持克制。
 - 不删除 `assets/anim/**` 下的 `.xfl` / `animations.json`（转换器源文件）。
 - 修改角色美术后至少验证一个植物、一个僵尸、一个带防具的僵尸（当前仓库具备这三类样本）。
 
-## 7. 完成报告
+## 7. Skill 路由
+
+按任务读取必要的项目 Skill，不默认加载全部 Skills，也不要求为每个阶段启动独立 Agent：
+
+| 任务 | 必要 Skill | 按需附加 |
+|---|---|---|
+| 查清项目内部实现、依赖和影响范围 | `audit` | `data-architecture` |
+| 调查外部项目、原版机制、逆向资料或开源方案 | `research` + `audit` | `design` |
+| 设计植物 / 僵尸行为、游戏机制或关卡规则 | `design` + `gameplay-review` | `research`、`data-architecture` |
+| 修改数据定义、数据包、GameData 或关卡 JSON | `data-architecture` + `implement` + `test` | `audit`、`review` |
+| 修改 Godot 场景、组件、状态机或动画接线 | `audit` + `implement` + `test` | `design`、`review` |
+| 分析经济、节奏、难度或数值平衡 | `gameplay-review` | `data-architecture`、`test`、`research` |
+| 独立审查实现 | `review` | `test` |
+| 最终测试和验收 | `test` | 对应专项 Skill |
+
+边界：`audit` 查本项目当前实现；`research` 查外部资料；`design` 评估技术方案；`gameplay-review` 评估玩家侧规则与体验；`review` 独立检查改动；`test` 执行验证。外部 Skill 只能补缺，不能覆盖项目约束。
+
+## 8. 完成报告
 
 必须包含：修改摘要、修改文件列表、架构影响、实际执行的命令、每项检查的状态
 （`PASS` / `FAIL` / `BLOCKED` / `NOT RUN` / `NOT CONFIGURED`）、失败与未验证内容、

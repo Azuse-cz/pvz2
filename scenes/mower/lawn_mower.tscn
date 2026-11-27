@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cofluoesuphqk"]
 
-[ext_resource type="Script" uid="uid://38c6saoclwud" path="res://script/entities/lawn_mower.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://38c6saoclwud" path="res://script/entities/mower/lawn_mower.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://23crinxcxnv0" path="res://scenes/mower/mower_modern.tscn" id="2_uvwho"]
 
 [sub_resource type="RectangleShape2D" id="TriggerRect"]

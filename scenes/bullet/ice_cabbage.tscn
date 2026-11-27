@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://8eqgu3dt6ete"]
 
-[ext_resource type="Script" uid="uid://iusdak8qwalh" path="res://script/entities/projectile_base.gd" id="1_s0qe7"]
+[ext_resource type="Script" uid="uid://iusdak8qwalh" path="res://script/entities/projectile/projectile_base.gd" id="1_s0qe7"]
 [ext_resource type="Texture2D" uid="uid://cx783e04so2r2" path="res://assets/art/bullet/ice_cabbage.png" id="2_3bvg4"]
 [ext_resource type="PackedScene" uid="uid://nsiwcmt0s5xr" path="res://scenes/core/hit_box.tscn" id="3_u8okd"]
 

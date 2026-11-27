@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cl6yphkbotbcx" path="res://assets/art/Base/Shadow.png" id="10_5xifn"]
 [ext_resource type="AnimationLibrary" path="res://assets/anim/plant/ice_cabbagepult/ice_cabbagepult/animation_library.tres" id="AnimationLibrary_Main"]
 [ext_resource type="PackedScene" uid="uid://cx7grb4bguisp" path="res://scenes/effects/plant_food_fx.tscn" id="fx_plantfood"]
-[ext_resource type="Script" uid="uid://d3x7rmupb6vdj" path="res://script/entities/plant_base.gd" id="script_plant"]
+[ext_resource type="Script" uid="uid://d3x7rmupb6vdj" path="res://script/character/plant/plant_base.gd" id="script_plant"]
 [ext_resource type="Texture2D" uid="uid://cldkki0t3yj85" path="res://assets/art/plant/cabbagepult/cabbagepult_59x58.png" id="Texture08"]
 [ext_resource type="Texture2D" uid="uid://dc5tgpk0yghdd" path="res://assets/art/plant/cabbagepult/cabbagepult_84x110.png" id="Texture09"]
 [ext_resource type="Texture2D" uid="uid://c2bylnh87a4dl" path="res://assets/art/plant/cabbagepult/cabbagepult_77x99.png" id="Texture10"]

@@ -103,9 +103,19 @@ func _enter(st: BodyStage, dealt: float) -> void:
 		_set_visible(art, part_name, false)
 	for part_name in st.show_parts:
 		_set_visible(art, part_name, true)
+	_notify_variant()
 
 	# 2) 掉一片下来（可选）
 	_spawn_drop(art, st, dealt)
+
+
+## 容器显隐变了：让 GPU 视觉层重算变体（防具/断肢的 mesh 组合）。
+func _notify_variant() -> void:
+	if host == null:
+		return
+	var v = host.get_component(&"visual")
+	if v != null and v.has_method(&"invalidate_variant"):
+		v.call(&"invalidate_variant")
 
 
 func _spawn_drop(art: Node, st: BodyStage, dealt: float) -> void:
@@ -285,8 +295,12 @@ func _row_band() -> Rect2:
 	return Rect2(0.0, top, 0.0, bottom - top)
 
 
-## 切一个容器的显隐。找不到就报警一次 —— 改名会静默失效，不如吵一声。
+## 切一个容器的显隐。**先问视觉层**：预制体删掉 Point 后没有容器节点，
+## 但 data.json 的 groups 里仍有同名组，视觉层会据此换 GPU 变体 mesh。
+## 找不到任何目标才报警一次 —— 改名会静默失效，不如吵一声。
 func _set_visible(root: Node, target: StringName, value: bool) -> void:
+	if host != null and host.visual != null and host.visual.set_part_visible(target, value):
+		return
 	var node: Node2D = _find_named(root, target)
 	if node == null:
 		_warn_once(target, "DamageStage: 美术树里找不到容器 %s（改名了？）" % target)

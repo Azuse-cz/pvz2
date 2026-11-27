@@ -18,7 +18,7 @@
      （关卡是 `data/levels/**/*.json`，路径在 `DataPacks.LEVEL_FILES`）；项目内没有 `.tres` 数据文件
    - 生成：`script/factory/entity_factory.gd`
    - 规则：`script/battle/battle_context.gd` → `battle_grid` / `board` / `damage_system`
-   - 角色：`script/entities/*_base.gd` → `script/components/*.gd`
+   - 角色：`script/character/{plant,zombie}/*_base.gd`、`script/character/character_base.gd` → `script/components/*.gd`
    - 表现：`scenes/character/**/*.tscn` → `anim` 子树 + `AnimationPlayer`
 
 4. **三处对照**

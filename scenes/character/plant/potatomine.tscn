@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://ckdavqhwxa8x3" path="res://script/components/health_component.gd" id="comp_health"]
 [ext_resource type="Script" uid="uid://cyk3lxcy17jk0" path="res://script/components/visual_component.gd" id="comp_visual"]
 [ext_resource type="Script" uid="uid://dup6qf8gemktp" path="res://script/framework/state_node.gd" id="node_state"]
-[ext_resource type="Script" uid="uid://c11fqhwr4bxr6" path="res://script/entities/potatomine.gd" id="script_potatomine"]
+[ext_resource type="Script" uid="uid://c11fqhwr4bxr6" path="res://script/character/plant/potatomine.gd" id="script_potatomine"]
 [ext_resource type="Texture2D" uid="uid://bvucjxt60bldj" path="res://assets/art/plant/potatomine/potatomine_25x27.png" id="Texture00"]
 [ext_resource type="Texture2D" uid="uid://cybbptyl75s72" path="res://assets/art/plant/potatomine/potatomine_34x34.png" id="Texture01"]
 [ext_resource type="Texture2D" uid="uid://bfnb4cpkv6323" path="res://assets/art/plant/potatomine/potatomine_18x17.png" id="Texture02"]

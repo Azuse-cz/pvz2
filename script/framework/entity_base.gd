@@ -130,14 +130,53 @@ func tick(delta: float) -> void:
 	if not alive or is_removed:
 		return
 	# 复制一份再遍历：允许组件在 tick 中给自己加组件（少见但要防）。
+	PerfProbe.begin(&"ent 组件")
 	for c in _tick_order:
 		if c != null and is_instance_valid(c) and c.enabled:
 			c.tick(delta)
+	PerfProbe.end()
+	PerfProbe.begin(&"ent _on_tick")
 	_on_tick(delta)
+	PerfProbe.end()
+
+
+## 立刻把视觉推一帧（delta 0，不推进时间）。
+##
+## 给"生成时时钟还没跑"的单位用：预置植物在选卡 / "准备…" 阶段 ctx.clock 是暂停的，
+## 没人 tick；GPU 独立模式只在 tick 里写实例，不预推的话 CPU 美术已删 = 整片隐形。
+## 必须在**位置与 z 都摆好之后**调用（工厂负责），否则会以 (0,0) / z=0 入槽。
+func prime_visual() -> void:
+	var v := get_component(&"visual")
+	if v != null and v.enabled:
+		v.tick(0.0)
 
 
 ## 子类在此处理自身逻辑（须在 super._on_tick 之后或之前显式调用）。
 func _on_tick(_delta: float) -> void:
+	pass
+
+
+# ------------------------------------------------------------------
+# 状态机回调（默认空；CharacterBase 覆写）
+# ------------------------------------------------------------------
+#
+# **必须是显式虚方法，StateChart 不要再用 has_method + call**：
+# 这是每单位每帧都走的路径，动态查方法再按名字调用，在 1000 单位下就是几十毫秒。
+
+func state_enter(_state: StringName) -> void:
+	pass
+
+
+func state_update(_state: StringName, _delta: float) -> void:
+	pass
+
+
+func state_exit(_state: StringName) -> void:
+	pass
+
+
+## 状态切换要播的动画名（默认没有；CharacterBase 转给 VisualComponent）。
+func on_state_anim(_anim: StringName) -> void:
 	pass
 
 

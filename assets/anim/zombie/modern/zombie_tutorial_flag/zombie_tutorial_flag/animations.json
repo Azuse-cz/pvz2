@@ -41,7 +41,7 @@
         "anim/zombie_waist"
       ],
       "path": "res://assets/anim/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag/idle.tres",
-      "sha256": "f3e36884d06680b2788e2d36dc2985bd760879710d007d8c0c80bd9c2ce48037",
+      "sha256": "e54bda7aeb92f137295f704aeb20fb5e224b0ec8d209c56c603aa6d3161da6c5",
       "tracks": 156
     },
     {
@@ -84,7 +84,7 @@
         "anim/zombie_waist"
       ],
       "path": "res://assets/anim/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag/walk.tres",
-      "sha256": "762455194b6e2ceaaed3b11884cdf15fb4189faa525bee1627b2c31a2e680001",
+      "sha256": "ba71ff5e7c169b7fb7ad0f43b2cdf5381d2d41f154442b696ccb7873c8e137ac",
       "tracks": 159
     },
     {
@@ -127,7 +127,7 @@
         "anim/zombie_waist"
       ],
       "path": "res://assets/anim/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag/eat.tres",
-      "sha256": "982043672aa6a27a8396a26d0d59adfdc39ea786ec96f99b47d2050016ab51d0",
+      "sha256": "646110bb6f2c2fb2acd10a1160b039dfe7892bbd73ed989a8354ffce0019a860",
       "tracks": 158
     },
     {
@@ -170,7 +170,7 @@
         "anim/zombie_waist"
       ],
       "path": "res://assets/anim/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag/die.tres",
-      "sha256": "91f72687a09160bef1321060e25ccda2adc3f298d6a8a46445be7528ec616e1a",
+      "sha256": "0c605c7f55009540cfe1ad980f1f021beb85703ac93a54e438ec4844d2fe4dd0",
       "tracks": 153
     },
     {
@@ -213,7 +213,7 @@
         "anim/zombie_waist"
       ],
       "path": "res://assets/anim/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag/particles.tres",
-      "sha256": "e9556fd857872b0db862208c98acd19f30dbba8e404305ab1da318c092c7e5f2",
+      "sha256": "8a6ac59af5463ec7a6170c0bd13926e935e58f4e3a5ecef88b0c98c8a31daf46",
       "tracks": 136
     }
   ],
@@ -226,6 +226,6 @@
   "mode": "auto",
   "scene": {
     "file": "zombie_tutorial_flag.tscn",
-    "sha256": "b939108a5452b013ef70902d405b8d5cda742d6239b3f75f963f1d7897ab0cc1"
+    "sha256": "7aa956e020694db614c66ea832ecb7ca92a97355b6a3549879d488241a2b82b0"
   }
 }

@@ -16,11 +16,11 @@ extends RefCounted
 ## `plantfood_spread_cells` = 直线射手的纵向随机半幅 / 产出的阳光散布；
 ## `plantfood_speed_jitter` = 直线射手的每颗速度随机比例（对齐原版 8±1.5 px/帧）。
 ##
-## **音效自装配**：开火 / 大招音效直接写在本行，不用去音频注册表另开一条：
-##   "fire_sfx": preload("res://assets/audios/game/pea_shoot.ogg"),
-##   "food_sfx": preload("res://assets/audios/game/pea_food.ogg"),
-## 不写 = 静音。需要单独调冷却/音量时加 `fire_sfx_cooldown` / `fire_sfx_volume_db`
-## （`food_sfx_cooldown` / `food_sfx_volume_db` 同理）。
+## **音效只填键名**：`fire_sfx` / `food_sfx` / `punch_sfx` / `punch_sfx_heavy`
+## 都填 `sfx_all.gd` 里的语义 id，例如菜问：
+##   "punch_sfx": &"bonkchoy_punch",
+##   "punch_sfx_heavy": &"bonkchoy_punch_heavy",
+## 空 = 静音。资源、音量、冷却、变体全部在中央注册表维护。
 
 const PATH_PEASHOOTER := "res://scenes/character/plant/peashooter.tscn"
 const PATH_SUNFLOWER := "res://scenes/character/plant/sunflower.tscn"
@@ -148,6 +148,9 @@ const ROWS := [
 		"plantfood_rows": 1,
 		# 待机三段随机轮流
 		"idle_anims": [&"idle", &"idle2", &"idle3"],
+		# 出拳音效只填注册表键名；资源与音量/冷却在 sfx_all.gd 统一登记。
+		"punch_sfx": &"bonkchoy_punch",
+		"punch_sfx_heavy": &"bonkchoy_punch_heavy",
 	},
 	{
 		"id": &"ice_cabbagepult",
@@ -228,12 +231,11 @@ static func create_entries() -> Array[PlantDefinition]:
 		d.plantfood_speed_jitter = row.get("plantfood_speed_jitter", d.plantfood_speed_jitter)
 		d.plantfood_all_targets = row.get("plantfood_all_targets", d.plantfood_all_targets)
 		d.plantfood_projectile_id = row.get("plantfood_projectile_id", d.plantfood_projectile_id)
-		d.fire_sfx = AudioDefinition.make(StringName("%s:fire" % String(row["id"])),
-			row.get("fire_sfx", null), row.get("fire_sfx_volume_db", 0.0),
-			row.get("fire_sfx_cooldown", -1.0))
-		d.food_sfx = AudioDefinition.make(StringName("%s:food" % String(row["id"])),
-			row.get("food_sfx", null), row.get("food_sfx_volume_db", 0.0),
-			row.get("food_sfx_cooldown", -1.0))
+		# 音效字段一律是注册表键名（空 = 不播）；资源、音量、冷却归 sfx_all.gd。
+		d.fire_sfx = StringName(row.get("fire_sfx", ""))
+		d.food_sfx = StringName(row.get("food_sfx", ""))
+		d.punch_sfx = StringName(row.get("punch_sfx", ""))
+		d.punch_sfx_heavy = StringName(row.get("punch_sfx_heavy", ""))
 		# 损伤阶段 / 待机轮播 / 装甲（坚果这类有"裂开"表现的植物用；其余保持默认）
 		d.damage_stages.assign(row.get("damage_stages", d.damage_stages))
 		d.damage_anims.assign(row.get("damage_anims", d.damage_anims))

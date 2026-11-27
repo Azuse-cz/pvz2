@@ -40,7 +40,8 @@ var _flower: CanvasLayer = null
 
 
 func _ready() -> void:
-	AudioManager.play_music(&"menu")
+	var t: TuningDefinition = GameData.get_tuning()
+	AudioManager.play_music(t.menu_music if t != null else &"")
 	var packed := load(FLOWER_SCENE) as PackedScene
 	if packed != null:
 		_flower = packed.instantiate() as CanvasLayer
@@ -72,6 +73,13 @@ func _start() -> void:
 		push_error("Boot: GameData 没有就绪，无法预热资源")
 		await _finish()
 		return
+	# GPU 逐帧动画的烘焙数据（data.json + atlas）在这里一次性解析完。
+	# 它走的是**进程级缓存**（GpuUnitAnim._shared），所以只花这一次：
+	# 之后重开战斗 / 切关卡都是字典命中（实测 0.5µs/次）。
+	# 不预热的话，第一个巨人僵尸出场时会主线程卡 130ms 左右（逐帧数据解析 + 建图）。
+	_status.text = "正在编译动画数据"
+	await get_tree().process_frame
+	GpuUnitAnim.warm_up()
 	_queue = _collect_jobs()
 	_total = _queue.size()
 	_loading = true

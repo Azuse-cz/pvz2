@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbnut30qsr7dw"]
 
-[ext_resource type="Script" uid="uid://cggyyk7ymrrql" path="res://script/entities/newspaper_zombie.gd" id="1_dnpvg"]
+[ext_resource type="Script" uid="uid://cggyyk7ymrrql" path="res://script/character/zombie/newspaper_zombie.gd" id="1_dnpvg"]
 [ext_resource type="Script" uid="uid://ckdavqhwxa8x3" path="res://script/components/health_component.gd" id="2_2hkqt"]
 [ext_resource type="Script" uid="uid://cyk3lxcy17jk0" path="res://script/components/visual_component.gd" id="3_hdbmw"]
 [ext_resource type="Script" uid="uid://cmrmrypgtanj5" path="res://script/components/buff_component.gd" id="4_2fiwg"]

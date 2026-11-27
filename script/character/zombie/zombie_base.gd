@@ -15,6 +15,12 @@ var damage_stage: DamageStageComponent = null
 var buttered := false
 var inked := false
 
+## walk 状态索敌的节流间隔（逻辑帧，60Hz 下 3 = 50ms）。
+## **手感回退开关**：改回 1 即恢复"每帧 scan"的旧行为，不需要动其它任何代码。
+## 代价：啃食/索敌最多晚 (ATTACK_SCAN_EVERY-1) 帧才被发起。
+const ATTACK_SCAN_EVERY: int = 3
+var _scan_wait: int = 0
+
 ## ---------------- 叶绿素携带者（僵尸侧） ----------------
 ## 参考 Gardendless 的 plantFood.ts：携带者本身仍按普通僵尸行动，
 ## 表现上整体染绿 + 身上一直挂绿色电弧；死亡时把掉落请求交给
@@ -117,8 +123,14 @@ func _set_effect_visible(label: String, value: bool) -> void:
 	# （gate_effect_butter / gate_effect_ink；native 模式序列化默认 visible=false）。
 	# 逻辑只改 gate.visible；动画轨道只写 Sprite2D 自身 visible，两者作用在不同
 	# 节点上互不覆盖——与皮肤/防具 gate 同一架构，不再经过 PartsComponent。
-	var gate: Node = find_child("gate_effect_" + label, true, false)
+	#
+	# 预制体删掉 Point 后没有 gate 节点：改走视觉层的数据组（同名 group），
+	# GPU 变体 mesh 会按它换档，效果件依然能显隐。
+	var gate_name := StringName("gate_effect_" + label)
+	var gate: Node = find_child(gate_name, true, false)
 	if gate == null:
+		if visual != null and visual.set_part_visible(gate_name, value):
+			return
 		push_warning("ZombieBase: effect gate not found: " + label)
 		return
 	gate.visible = value
@@ -203,7 +215,15 @@ func state_update(state: StringName, delta: float) -> void:
 	_tick_critical_bleed(delta)
 	match state:
 		&"walk":
-			if attack != null and attack.scan():
+			# 索敌节流：炮灰数量上来后每帧对每只做物理重叠查询太贵；
+			# ATTACK_SCAN_EVERY = 1 即旧行为（每帧扫描）。
+			var found := false
+			if attack != null:
+				_scan_wait += 1
+				if _scan_wait >= ATTACK_SCAN_EVERY:
+					_scan_wait = 0
+					found = attack.scan()
+			if found:
 				chart.change(&"eat")
 			elif move != null and not move.moving:
 				# 啃完（或一开始）就把位移重新打开

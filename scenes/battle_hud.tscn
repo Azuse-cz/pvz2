@@ -99,7 +99,7 @@ offset_bottom = 704.0
 theme_override_colors/font_color = Color(0.85, 0.95, 0.8, 0.9)
 theme_override_fonts/font = SubResource("SystemFont_ui")
 theme_override_font_sizes/font_size = 14
-text = "帧率 60/60 · 单位 0（植物 0 / 僵尸 0）"
+text = "帧率 60/60 · 单位 0（植物 0 / 僵尸 0） · draw_call 0"
 
 [node name="SeedPanel" parent="Root" unique_id=631140120 instance=ExtResource("8_picker")]
 layout_mode = 1
@@ -216,34 +216,34 @@ process_mode = 3
 position = Vector2(1233, 47)
 
 [node name="PauseButton" type="TextureButton" parent="Root/Stop" unique_id=855263073]
-scale = Vector2(0.4, 0.4)
 offset_left = -27.8
 offset_top = -27.8
 offset_right = 111.2
 offset_bottom = 111.2
+scale = Vector2(0.4, 0.4)
+mouse_default_cursor_shape = 2
 toggle_mode = true
 texture_normal = ExtResource("7_m56mu")
 texture_pressed = ExtResource("8_fvhyn")
 ignore_texture_size = true
 stretch_mode = 5
-mouse_default_cursor_shape = 2
 
 [node name="Speed" type="Node2D" parent="Root" unique_id=1764793958]
 visible = false
 position = Vector2(1173, 47)
 
 [node name="SpeedButton" type="TextureButton" parent="Root/Speed" unique_id=334952804]
-scale = Vector2(0.45, 0.45)
 offset_left = -28.125
 offset_top = -28.125
 offset_right = 96.875
 offset_bottom = 96.875
+scale = Vector2(0.45, 0.45)
+mouse_default_cursor_shape = 2
 toggle_mode = true
 texture_normal = ExtResource("9_cq66s")
 texture_pressed = ExtResource("10_mdluv")
 ignore_texture_size = true
 stretch_mode = 5
-mouse_default_cursor_shape = 2
 
 [node name="WaveMeter" parent="Root" unique_id=847970267 instance=ExtResource("9_wavemeter")]
 position = Vector2(999, 680)
@@ -309,4 +309,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(1, 1, 1, 1)

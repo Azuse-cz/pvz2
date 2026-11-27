@@ -95,6 +95,8 @@ func open(ids: Array[StringName], max_pick: int, bank: SeedBank, world: StringNa
 	# 选卡阶段点"出战卡槽"里的卡也能取消（不用回右上角卡池里慢慢找）。
 	# 开战时 `bank.fill(ids, select_seed)` 会把它换成战斗用的手持回调。
 	_bank.set_on_press(_on_bank_card_pressed)
+	# 假槽铺在左侧出战栏：选中一张、真卡飞落进去才隐藏对应那格。
+	_bank.show_slots(_max)
 	visible = true
 	_play_panel_intro()
 
@@ -110,6 +112,7 @@ func close() -> void:
 		position = _rest_pos
 	if _bank != null:
 		_bank.set_on_press(Callable())
+		_bank.release_slots()
 	visible = false
 	_clear_cards()
 
@@ -155,6 +158,8 @@ func _finish_sink() -> void:
 	modulate.a = 1.0
 	position = _rest_pos
 	visible = false
+	if _bank != null:
+		_bank.release_slots()
 	_clear_cards()
 
 
@@ -172,7 +177,9 @@ func _play_panel_intro() -> void:
 
 
 ## 观察场景：面板往下沉，露出草坪（再点一次复原）。
-func set_observe(on: bool) -> void:
+## 返回 tween 供上层串行编排：观察战场必须先等面板下拉完再动镜头；
+## 回到选卡必须先等镜头回位再拉起面板。调用方 await `finished` 即可。
+func set_observe(on: bool) -> Tween:
 	_ensure_rest_pos()
 	if _panel_tw != null and _panel_tw.is_valid():
 		_panel_tw.kill()
@@ -182,6 +189,7 @@ func set_observe(on: bool) -> void:
 	_panel_tw = create_tween()
 	_panel_tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN if on else Tween.EASE_OUT)
 	_panel_tw.tween_property(self, "position", target, 0.5)
+	return _panel_tw
 
 
 func _ensure_rest_pos() -> void:
@@ -234,23 +242,27 @@ func show_plant(plant_id: StringName) -> void:
 
 func _toggle(id: StringName) -> void:
 	var pool_card: PlantCard = _cards.get(id)
+	var t: TuningDefinition = GameData.get_tuning()
 	if _picked.has(id):
 		# **取消优先，且能打断正在飞的动画**：飞入的那 0.28 秒里点它也得立刻生效，
 		# 否则玩家会连点几下都没反应（卡槽还停在上一次的状态）。
 		_stop_fly(id)
 		_picked.erase(id)
 		_fly_back(id, pool_card)
-		AudioManager.play(&"card_off")
+		if t != null:
+			AudioManager.play(t.card_off_sfx)
 	elif _picked.size() < _max:
 		# 正在飞回的卡要等落地再选（否则会同时存在新旧两份节点）
 		if _flying.has(id):
 			return
 		_picked.append(id)
 		_fly_in(id, pool_card)
-		AudioManager.play(&"card_on")
+		if t != null:
+			AudioManager.play(t.card_on_sfx)
 	else:
 		# 选卡阶段没有阳光/冷却，唯一的失败是「已经选满上限」。
-		AudioManager.play(&"card_fail")
+		if t != null:
+			AudioManager.play(t.card_fail_sfx)
 		return
 	show_plant(id)
 	_refresh()
@@ -276,6 +288,11 @@ func _on_bank_card_pressed(id: StringName) -> void:
 
 
 ## 从选卡池飞进出战卡槽：位置线性移动 + 大小线性缩到出战卡片的大小。
+##
+## 目标位置用**卡槽局部坐标**（slot_position），不用创建 tween 时抓的全局坐标：
+## 卡是 SeedBank 的子节点，槽位只由 `_cards` 的顺序决定；取消别的卡会立刻重排，
+## 观察场景还会整条平移卡槽 —— 绝对坐标目标都会在飞行途中过期。
+## Gardendless 同样是「先把卡挂进槽、位置动画归零」，不追绝对坐标。
 func _fly_in(id: StringName, pool_card: PlantCard) -> void:
 	if _bank == null:
 		return
@@ -285,19 +302,24 @@ func _fly_in(id: StringName, pool_card: PlantCard) -> void:
 		_picked.erase(id)
 		_refresh()
 		return
-	var target_pos: Vector2 = bank_card.global_position
-	var target_scale: Vector2 = bank_card.scale
-	bank_card.global_position = pool_card.global_position
+	var target_pos: Vector2 = _bank.slot_position(id)
+	var target_scale: Vector2 = Vector2(_bank.card_scale, _bank.card_scale)
+	bank_card.position = _bank.to_local(pool_card.global_position)
 	bank_card.scale = pool_card.scale
 	# 飞行中压在选卡面板之上（否则会被面板盖住）
 	bank_card.z_index = 100
 	_flying[id] = true
 	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_fly_tweens[id] = tw
-	tw.tween_property(bank_card, "global_position", target_pos, fly_time)
+	tw.tween_property(bank_card, "position", target_pos, fly_time)
 	tw.parallel().tween_property(bank_card, "scale", target_scale, fly_time)
 	tw.finished.connect(func() -> void:
-		bank_card.z_index = 0
+		if is_instance_valid(bank_card):
+			bank_card.position = _bank.slot_position(id)
+			bank_card.scale = target_scale
+			bank_card.z_index = 0
+		# 真卡确实落进槽了才释放占位：只隐藏节点，取消时还能露出来。
+		_bank.set_slot_filled(id, true)
 		_flying.erase(id)
 		_fly_tweens.erase(id))
 
@@ -310,21 +332,60 @@ func _fly_back(id: StringName, pool_card: PlantCard) -> void:
 	var bank_card: PlantCard = _bank.detach(id)
 	if bank_card == null:
 		return
+	# detach 已经让后面的卡立刻重排；还在飞入的卡必须先收口，
+	# 否则它们的 tween 仍会朝"旧槽位"写位置（第 3 格空着、卡落回第 4 格）。
+	_settle_flying()
 	if pool_card == null or not is_instance_valid(pool_card):
 		bank_card.queue_free()
 		return
 	_flying[id] = true
 	bank_card.z_index = 100
+	var target_pos: Vector2 = _bank.to_local(pool_card.global_position)
+	var target_scale: Vector2 = pool_card.scale
 	var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_fly_tweens[id] = tw
-	tw.tween_property(bank_card, "global_position", pool_card.global_position, fly_time)
-	tw.parallel().tween_property(bank_card, "scale", pool_card.scale, fly_time)
+	tw.tween_property(bank_card, "position", target_pos, fly_time)
+	tw.parallel().tween_property(bank_card, "scale", target_scale, fly_time)
 	tw.finished.connect(func() -> void:
-		bank_card.z_index = 0
 		if is_instance_valid(bank_card):
 			bank_card.queue_free()
 		_flying.erase(id)
 		_fly_tweens.erase(id))
+
+
+## 卡槽重排后，把仍在"飞入"的卡立刻收口到新槽位。
+##
+## 飞入 tween 的目标在创建时就固定了；重排（取消中间的卡）之后它已经过期，
+## 继续跑会把卡拖回旧槽位，而新选的卡又按 `_cards.size()` 占了同一格 ——
+## 表现就是"空一格 / 两张卡叠在一格"。这里杀掉动画并直接对齐逻辑槽位，
+## 位置以 `_cards` 的顺序为唯一权威（与 Gardendless 的 CFs + 槽节点同思路）。
+func _settle_flying() -> void:
+	for id in _flying.keys():
+		if not _bank.has(id):
+			continue  # 正在飞回卡池的那张，已经不归卡槽管
+		var card: PlantCard = _bank.card_of(id)
+		if card == null or not is_instance_valid(card):
+			continue
+		var tw: Tween = _fly_tweens.get(id)
+		if tw != null and tw.is_valid():
+			tw.kill()
+		_fly_tweens.erase(id)
+		_flying.erase(id)
+		card.position = _bank.slot_position(id)
+		card.scale = Vector2(_bank.card_scale, _bank.card_scale)
+		card.z_index = 0
+		# 收口 = 落位：占位假卡也要同步释放，否则取消重排后会露出多余的空槽。
+		_bank.set_slot_filled(id, true)
+
+
+## 清掉所有飞行 tween 与标记（关面板 / 重开时用）。
+## 不清的话 `_flying` 会跨局残留，下一局同一张卡会被"飞行中"永久挡住。
+func _clear_fly_state() -> void:
+	for tw in _fly_tweens.values():
+		if tw != null and tw.is_valid():
+			tw.kill()
+	_fly_tweens.clear()
+	_flying.clear()
 
 
 ## 单张卡的入场：从左 60px 外滑入 + 淡入，逐张错开 0.06s（参考"超级对决"
@@ -348,6 +409,7 @@ func _refresh() -> void:
 
 
 func _clear_cards() -> void:
+	_clear_fly_state()
 	for tw in _intro_tweens:
 		if tw != null and tw.is_valid():
 			tw.kill()

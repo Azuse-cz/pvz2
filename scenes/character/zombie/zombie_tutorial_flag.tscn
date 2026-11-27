@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dudly50wvj3ki"]
 
 [ext_resource type="Texture2D" uid="uid://cl6yphkbotbcx" path="res://assets/art/Base/Shadow.png" id="1_8njub"]
-[ext_resource type="Script" uid="uid://dkl8ua7bmkc2i" path="res://script/entities/zombie_base.gd" id="1_88cma"]
+[ext_resource type="Script" uid="uid://dkl8ua7bmkc2i" path="res://script/character/zombie/zombie_base.gd" id="1_88cma"]
 [ext_resource type="Script" uid="uid://ckdavqhwxa8x3" path="res://script/components/health_component.gd" id="1_o8gor"]
 [ext_resource type="Script" uid="uid://cyk3lxcy17jk0" path="res://script/components/visual_component.gd" id="2_2ngfl"]
 [ext_resource type="Script" uid="uid://cmrmrypgtanj5" path="res://script/components/buff_component.gd" id="3_56eo5"]
@@ -14,31 +14,8 @@
 [ext_resource type="Script" uid="uid://ddjll0koltb1d" path="res://script/core/hurt_box.gd" id="10_fk5nj"]
 [ext_resource type="Script" uid="uid://ko5chm0rjtxl" path="res://script/core/hit_box.gd" id="11_apk5s"]
 [ext_resource type="AnimationLibrary" path="res://assets/anim/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag/animation_library.tres" id="AnimationLibrary_Main"]
-[ext_resource type="Texture2D" uid="uid://blolct1dbqpu1" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_34x30.png" id="Texture00"]
-[ext_resource type="Texture2D" uid="uid://bkyu7u4epa3lx" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_123x95.png" id="Texture01"]
-[ext_resource type="Texture2D" uid="uid://dcm6wjxvxbkux" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_23x194.png" id="Texture02"]
-[ext_resource type="Texture2D" uid="uid://h77okvhry4c3" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_31x30.png" id="Texture03"]
-[ext_resource type="Texture2D" uid="uid://kxfyju0diisf" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_22x40.png" id="Texture04"]
-[ext_resource type="Texture2D" uid="uid://3gey1qhso8ot" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_21x48.png" id="Texture05"]
-[ext_resource type="Texture2D" uid="uid://bsj4jdjiigxhk" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_30x21.png" id="Texture06"]
-[ext_resource type="Texture2D" uid="uid://cxr14r1g14t2r" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_36x47.png" id="Texture07"]
-[ext_resource type="Texture2D" uid="uid://giauomx5rtlc" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_36x23.png" id="Texture08"]
-[ext_resource type="Texture2D" uid="uid://beoekjmkd462d" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_20x40.png" id="Texture09"]
-[ext_resource type="Texture2D" uid="uid://bauaxj7qf3vm8" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_43x25.png" id="Texture10"]
-[ext_resource type="Texture2D" uid="uid://b66kv1ahqeyq5" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_14x35.png" id="Texture11"]
-[ext_resource type="Texture2D" uid="uid://drf8b866s7l1e" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_37x32.png" id="Texture12"]
-[ext_resource type="Texture2D" uid="uid://cqwr8nl5gq2s0" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_40x25.png" id="Texture13"]
-[ext_resource type="Texture2D" uid="uid://co10csf6couah" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_28x46.png" id="Texture14"]
-[ext_resource type="Texture2D" uid="uid://q0jjaq0hpskn" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_60x86.png" id="Texture15"]
-[ext_resource type="Texture2D" uid="uid://cxt57avr4famr" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_52x31.png" id="Texture16"]
-[ext_resource type="Texture2D" uid="uid://b6hsiyjp5t3ba" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_82x69.png" id="Texture17"]
-[ext_resource type="Texture2D" uid="uid://doty33nldpov2" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_79x69.png" id="Texture18"]
-[ext_resource type="Texture2D" uid="uid://y35tpwmc804d" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_70x71.png" id="Texture19"]
-[ext_resource type="Texture2D" uid="uid://bph1n6i3ph1hf" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_36x39.png" id="Texture20"]
-[ext_resource type="Texture2D" uid="uid://d80u73imqq8o" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_23x41.png" id="Texture21"]
-[ext_resource type="Texture2D" uid="uid://ba8drik6nu2q4" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_24x58.png" id="Texture22"]
-[ext_resource type="Texture2D" uid="uid://cj1dw46vjt3ve" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_22x49.png" id="Texture23"]
 
+[ext_resource type="Texture2D" path="res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG" id="AtlasPage0"]
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_55mbl"]
 radius = 38.0
 height = 246.0
@@ -46,6 +23,127 @@ height = 246.0
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_wrahx"]
 a = Vector2(0.9999999, -107.000015)
 b = Vector2(-103.999985, -107.000015)
+
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_34x30"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(390, 626, 44, 39)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_123x95"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(290, 2, 158, 122)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_23x194"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(318, 542, 30, 249)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_31x30"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(466, 680, 40, 39)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_22x40"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(70, 692, 28, 51)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_21x48"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(350, 652, 27, 62)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_30x21"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(150, 424, 39, 27)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_36x47"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(102, 212, 46, 60)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_36x23"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(250, 694, 46, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_20x40"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(350, 716, 26, 51)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_43x25"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(250, 626, 55, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_14x35"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(494, 148, 18, 45)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_37x32"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(2, 610, 48, 41)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_40x25"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(256, 660, 51, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_28x46"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(436, 564, 36, 59)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_60x86"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(418, 360, 77, 110)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_52x31"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(108, 544, 67, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_82x69"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(2, 382, 105, 89)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_79x69"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(108, 452, 101, 89)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_70x71"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(414, 472, 90, 91)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_36x39"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(50, 558, 46, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_23x41"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(176, 680, 30, 53)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_24x58"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(176, 544, 31, 74)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_22x49"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(474, 614, 28, 63)
+filter_clip = true
 
 [node name="ZombieTutorialFlag" type="Node2D" unique_id=235479383]
 script = ExtResource("1_88cma")
@@ -133,13 +231,13 @@ position = Vector2(-207.299, -253.285)
 [node name="ground_swatch" type="Sprite2D" parent="Point/anim/Ground" unique_id=1354946839]
 visible = false
 z_index = -4093
-texture = ExtResource("Texture00")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_34x30")
 centered = false
 
 [node name="ground_swatch_plane" type="Sprite2D" parent="Point/anim/Ground" unique_id=277571539]
 visible = false
 z_index = -4092
-texture = ExtResource("Texture00")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_34x30")
 centered = false
 
 [node name="gate_effect_butter" type="Node2D" parent="Point/anim" unique_id=1297098075]
@@ -149,7 +247,7 @@ visible = false
 z_index = 19
 position = Vector2(128.25, 67.45)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture19")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_70x71")
 centered = false
 
 [node name="gate_effect_ink" type="Node2D" parent="Point/anim" unique_id=150682091]
@@ -159,7 +257,7 @@ visible = false
 z_index = 18
 position = Vector2(134.4, 66)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture18")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_79x69")
 centered = false
 
 [node name="part_arm_outer_break" type="Node2D" parent="Point/anim" unique_id=299294503]
@@ -170,7 +268,7 @@ z_index = 22
 position = Vector2(198.22511, 123.93519)
 rotation = 0.073
 scale = Vector2(0.78124994, 0.78124994)
-texture = ExtResource("Texture22")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_24x58")
 centered = false
 
 [node name="part_arm_outer" type="Node2D" parent="Point/anim" unique_id=786514236]
@@ -180,7 +278,7 @@ z_index = 21
 position = Vector2(197.78532, 156.24791)
 rotation = 0.17800003
 scale = Vector2(0.78124994, 0.78124994)
-texture = ExtResource("Texture21")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_23x41")
 centered = false
 
 [node name="zombie_arm_outer_upper" type="Sprite2D" parent="Point/anim/part_arm_outer" unique_id=1312278894]
@@ -188,7 +286,7 @@ z_index = 23
 position = Vector2(199.61044, 124.1869)
 rotation = 0.073
 scale = Vector2(0.78124994, 0.78124994)
-texture = ExtResource("Texture23")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_22x49")
 centered = false
 
 [node name="zombie_hand_outer_01" type="Sprite2D" parent="Point/anim/part_arm_outer" unique_id=22442895]
@@ -196,7 +294,7 @@ z_index = 20
 position = Vector2(180.71103, 193.11478)
 rotation = -0.26099998
 scale = Vector2(0.78125006, 0.78125006)
-texture = ExtResource("Texture20")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_36x39")
 centered = false
 
 [node name="zombie_hand_outer_02" type="Sprite2D" parent="Point/anim/part_arm_outer" unique_id=760215466]
@@ -215,21 +313,21 @@ centered = false
 z_index = 17
 position = Vector2(136, 62.65)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture17")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_82x69")
 centered = false
 
 [node name="zombie_jaw" type="Sprite2D" parent="Point/anim/part_head" unique_id=1636135183]
 z_index = 16
 position = Vector2(149.75, 116.6)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture16")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_52x31")
 centered = false
 
 [node name="flag_01" type="Sprite2D" parent="Point/anim" unique_id=949892223]
 z_index = 1
 position = Vector2(83.45, -13.85)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture01")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_123x95")
 centered = false
 
 [node name="flag_stick" type="Sprite2D" parent="Point/anim" unique_id=459901415]
@@ -237,7 +335,7 @@ z_index = 2
 position = Vector2(70.62586, 5.4712586)
 rotation = -0.35199994
 scale = Vector2(0.78125006, 0.78125006)
-texture = ExtResource("Texture02")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_23x194")
 centered = false
 
 [node name="zombie_arm_inner_lower" type="Sprite2D" parent="Point/anim" unique_id=1028292128]
@@ -245,7 +343,7 @@ z_index = 4
 position = Vector2(187.54178, 153.19768)
 rotation = 1.696
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture04")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_22x40")
 centered = false
 
 [node name="zombie_arm_inner_upper" type="Sprite2D" parent="Point/anim" unique_id=218830269]
@@ -253,41 +351,41 @@ z_index = 5
 position = Vector2(189.51138, 119.57693)
 rotation = 0.52299994
 scale = Vector2(0.78125006, 0.78125006)
-texture = ExtResource("Texture05")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_21x48")
 centered = false
 
 [node name="zombie_foot_inner_heel" type="Sprite2D" parent="Point/anim" unique_id=311090796]
 z_index = 7
 position = Vector2(179.6, 233.3)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture06")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_30x21")
 centered = false
 
 [node name="zombie_foot_inner_toe_01" type="Sprite2D" parent="Point/anim" unique_id=755363405]
 z_index = 8
 position = Vector2(190.4, 231.85)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture08")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_36x23")
 centered = false
 
 [node name="zombie_foot_inner_toe_02" type="Sprite2D" parent="Point/anim" unique_id=1221036616]
 visible = false
 z_index = -4083
-texture = ExtResource("Texture00")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_34x30")
 centered = false
 
 [node name="zombie_foot_outer_heel" type="Sprite2D" parent="Point/anim" unique_id=666445006]
 z_index = 12
 position = Vector2(219, 224.1)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture12")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_37x32")
 centered = false
 
 [node name="zombie_foot_outer_toe" type="Sprite2D" parent="Point/anim" unique_id=1880058646]
 z_index = 13
 position = Vector2(196.2, 235.4)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture13")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_40x25")
 centered = false
 
 [node name="zombie_hand_inner3b" type="Sprite2D" parent="Point/anim" unique_id=1524000429]
@@ -301,7 +399,7 @@ position = Vector2(140.26991, 134.43132)
 rotation = 0.8683557
 scale = Vector2(0.7240948, 0.7812326)
 skew = 1.4305115e-05
-texture = ExtResource("Texture03")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_31x30")
 centered = false
 
 [node name="zombie_hand_inner_01" type="Sprite2D" parent="Point/anim" unique_id=68104137]
@@ -324,21 +422,21 @@ position = Vector2(140.37091, 134.1637)
 rotation = 0.8683557
 scale = Vector2(0.7240948, 0.7812326)
 skew = 1.4305115e-05
-texture = ExtResource("Texture00")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_34x30")
 centered = false
 
 [node name="zombie_leg_inner_lower" type="Sprite2D" parent="Point/anim" unique_id=1044595960]
 z_index = 6
 position = Vector2(178, 199.95)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture07")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_36x47")
 centered = false
 
 [node name="zombie_leg_inner_upper" type="Sprite2D" parent="Point/anim" unique_id=1631615637]
 z_index = 9
 position = Vector2(197.25, 179.75)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture09")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_20x40")
 centered = false
 
 [node name="zombie_leg_outer_lower" type="Sprite2D" parent="Point/anim" unique_id=1379214263]
@@ -347,14 +445,14 @@ position = Vector2(218.93857, 212.83852)
 rotation = -0.523592
 scale = Vector2(0.78123534, 0.7812413)
 skew = -1.3232231e-05
-texture = ExtResource("Texture11")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_14x35")
 centered = false
 
 [node name="zombie_leg_upper_outer" type="Sprite2D" parent="Point/anim" unique_id=887524683]
 z_index = 14
 position = Vector2(214.8, 176.3)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture14")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_28x46")
 centered = false
 
 [node name="zombie_torso" type="Sprite2D" parent="Point/anim" unique_id=8564507]
@@ -363,14 +461,14 @@ position = Vector2(156.77516, 134.32521)
 rotation = -0.5235996
 scale = Vector2(0.781225, 0.78122663)
 skew = -3.4093857e-05
-texture = ExtResource("Texture15")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_60x86")
 centered = false
 
 [node name="zombie_waist" type="Sprite2D" parent="Point/anim" unique_id=2140003005]
 z_index = 10
 position = Vector2(197.95, 167.9)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture10")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_43x25")
 centered = false
 
 [node name="ParticleDrops" type="Node2D" parent="Point/anim" unique_id=1036357249]
@@ -382,14 +480,14 @@ visible = false
 z_index = 17
 position = Vector2(136, 62.65)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture17")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_82x69")
 centered = false
 
 [node name="zombie_jaw" type="Sprite2D" parent="Point/anim/ParticleDrops/head" unique_id=615956234]
 z_index = 16
 position = Vector2(149.75, 116.600006)
 scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("Texture16")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_52x31")
 centered = false
 
 [node name="arm" type="Node2D" parent="Point/anim/ParticleDrops" unique_id=267608012]
@@ -399,7 +497,7 @@ z_index = 21
 position = Vector2(197.78532, 156.24791)
 rotation = 0.17800003
 scale = Vector2(0.78124994, 0.78124994)
-texture = ExtResource("Texture21")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_23x41")
 centered = false
 
 [node name="zombie_hand_outer_01" type="Sprite2D" parent="Point/anim/ParticleDrops/arm" unique_id=238538406]
@@ -407,7 +505,7 @@ z_index = 20
 position = Vector2(180.71103, 193.11478)
 rotation = -0.26099998
 scale = Vector2(0.78125006, 0.78125006)
-texture = ExtResource("Texture20")
+texture = SubResource("AtlasTex_zombie_tutorial_flag_36x39")
 centered = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1116366834]

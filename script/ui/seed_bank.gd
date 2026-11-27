@@ -7,6 +7,9 @@ extends Node2D
 ## 选卡阶段由 SeedPanel 往里加/删；战斗阶段点卡选中，冷却用逻辑时间推进。
 
 const CARD_SCENE := preload("res://scenes/ui/card/card_base.tscn")
+## 选卡阶段的占位假卡：半透明 ready.png，尺寸与卡面贴图同为 238×151。
+## 数量随关卡 max_pick 变化，由这个模板场景实例化；不在代码里 new Sprite2D。
+const SLOT_SCENE := preload("res://scenes/ui/card/slot_placeholder.tscn")
 
 ## 卡间距：竖向。
 @export var slot_step: Vector2 = Vector2(0.0, 64.0)
@@ -18,6 +21,9 @@ const CARD_SCENE := preload("res://scenes/ui/card/card_base.tscn")
 var on_press: Callable = Callable()
 
 var _cards: Dictionary[StringName, PlantCard] = {}
+## 选卡阶段的假卡节点：真卡落位后只是隐藏（visible=false），取消时再露出来；
+## 开战后整体释放（remove_child + queue_free）。索引 = 卡槽序号。
+var _slots: Array[Node2D] = []
 ## 观察场景时卡槽左移的距离。
 const OBSERVE_SHIFT := 180.0
 var _rest_pos: Vector2 = Vector2.ZERO
@@ -53,6 +59,18 @@ func card_of(id: StringName) -> PlantCard:
 	return _cards.get(id)
 
 
+## 这张卡当前所在槽位的局部坐标（槽位只由 `_cards` 的插入顺序决定）。
+## 飞入动画的目标必须用它，而不是创建 tween 时抓的全局坐标 ——
+## 重排 / 卡槽平移之后旧坐标就过期了。
+func slot_position(id: StringName) -> Vector2:
+	var i: int = 0
+	for key in _cards:
+		if key == id:
+			return slot_step * float(i)
+		i += 1
+	return slot_step * float(_cards.size())
+
+
 ## 从卡槽摘掉一张卡：**只改逻辑记录 + 重排位置**，卡片节点原样返回给调用方。
 ##
 ## 为什么必须"先摘记录、后播动画"：`add()` 的槽位 = `_cards.size()`。
@@ -66,6 +84,8 @@ func detach(id: StringName) -> PlantCard:
 	if _selected == id:
 		_selected = &""
 	_reflow()
+	# 取消 = 槽位立刻空出来：对应假卡马上露出来（真卡还在飞回动画里）。
+	_sync_slots_after_remove()
 	return card
 
 
@@ -73,6 +93,59 @@ func remove(id: StringName) -> void:
 	var card: PlantCard = detach(id)
 	if card != null and is_instance_valid(card):
 		card.queue_free()
+
+
+# ------------------------------------------------------------------
+# 选卡阶段：预览假槽（真卡落位后才隐藏，取消时再露出；开战后彻底释放）
+# ------------------------------------------------------------------
+
+## 按 max_pick 摆出空槽。位置 / 缩放与 add() 里的真卡完全一致：
+## 根 position = slot_step * 序号，根 scale = card_scale，精灵在卡中心 (59.5, 37.5)。
+func show_slots(count: int) -> void:
+	release_slots()
+	for i in maxi(0, count):
+		var slot: Node2D = SLOT_SCENE.instantiate()
+		slot.scale = Vector2(card_scale, card_scale)
+		add_child(slot)
+		slot.position = slot_step * float(i)
+		_slots.append(slot)
+
+
+## 真卡落位后把对应假槽藏起来（**保留节点**，取消时还要用）。
+func set_slot_filled(id: StringName, filled: bool) -> void:
+	var index: int = _card_index(id)
+	if index < 0 or index >= _slots.size():
+		return
+	var slot: Node2D = _slots[index]
+	if is_instance_valid(slot):
+		slot.visible = not filled
+
+
+## 开战 / 重开：假槽不再需要，节点全部释放（不是隐藏）。
+func release_slots() -> void:
+	for slot in _slots:
+		if is_instance_valid(slot):
+			remove_child(slot)
+			slot.queue_free()
+	_slots.clear()
+
+
+## 摘卡后重排：前 n 格有真卡（假槽藏），后面的假槽重新露出。
+func _sync_slots_after_remove() -> void:
+	var filled: int = _cards.size()
+	for i in _slots.size():
+		var slot: Node2D = _slots[i]
+		if is_instance_valid(slot):
+			slot.visible = i >= filled
+
+
+func _card_index(id: StringName) -> int:
+	var i: int = 0
+	for key in _cards:
+		if key == id:
+			return i
+		i += 1
+	return -1
 
 
 # ------------------------------------------------------------------
@@ -84,7 +157,8 @@ func set_on_press(callable: Callable) -> void:
 
 
 func fill(ids: Array[StringName], press_callable: Callable) -> void:
-	clear()
+	# 立刻清空：同一帧下面就会 add 新卡，淡出的旧卡会和它们叠在同一格。
+	clear(true)
 	on_press = press_callable
 	for id in ids:
 		add(id)
@@ -159,7 +233,8 @@ func selected_id() -> StringName:
 ## 清空卡槽（重开 / 换关）。**先移除记录再播退场**：
 ## 逻辑上立刻为空（测试与输入分发都读 _cards），视觉上淡出上移一点再释放。
 ## 观察场景：整个卡槽向左让开（参考超级对决 种植容器 x → -200），再点复原。
-func set_observe(on: bool) -> void:
+## 返回 tween 供上层与选卡面板的下拉/拉起并行、但整体串在镜头之前/之后。
+func set_observe(on: bool) -> Tween:
 	if not _pos_ready:
 		_rest_pos = position
 		_pos_ready = true
@@ -169,9 +244,10 @@ func set_observe(on: bool) -> void:
 	_observe_tw = create_tween()
 	_observe_tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN if on else Tween.EASE_OUT)
 	_observe_tw.tween_property(self, "position", target, 0.3)
+	return _observe_tw
 
 
-func clear() -> void:
+func clear(instant: bool = false) -> void:
 	var left: Array[PlantCard] = []
 	for id in _cards:
 		var c: PlantCard = _cards[id]
@@ -179,8 +255,13 @@ func clear() -> void:
 			left.append(c)
 	_cards.clear()
 	_selected = &""
+	release_slots()
 	for c in left:
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if instant:
+			c.visible = false
+			c.queue_free()
+			continue
 		var tw := create_tween().set_parallel()
 		tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 		tw.tween_property(c, "modulate:a", 0.0, 0.12)

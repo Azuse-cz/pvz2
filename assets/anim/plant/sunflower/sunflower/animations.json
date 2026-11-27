@@ -49,7 +49,7 @@
         "anim/sunflower_stem"
       ],
       "path": "res://assets/anim/plant/sunflower/sunflower/idle.tres",
-      "sha256": "812f1c8b4828be597df431084a094adf1a9ab0e712e2960e5a90064b40f5ee1e",
+      "sha256": "f4a221cf8f0bbeb66bf9d93e796716952276d8ac3334c8aea05e65815439d82a",
       "tracks": 196
     },
     {
@@ -100,7 +100,7 @@
         "anim/sunflower_stem"
       ],
       "path": "res://assets/anim/plant/sunflower/sunflower/special.tres",
-      "sha256": "d38fb594d4b491517d1fa352154f9a10795ba93a0184580adadec48772db994a",
+      "sha256": "05086b3658c7780d1bc7875cc691c8411b2ad2e90a669118a98be0c38e9ffb8a",
       "tracks": 198
     },
     {
@@ -151,7 +151,7 @@
         "anim/sunflower_stem"
       ],
       "path": "res://assets/anim/plant/sunflower/sunflower/plantfood_on.tres",
-      "sha256": "1f552b27606c297d615be4380c33080cf0aab171a3276d9cf9a3bee5b8ddad26",
+      "sha256": "3c812540ffa77f995bfd2dae0520740507313da040f865f477375dcd1c2fe7a0",
       "tracks": 204
     },
     {
@@ -202,7 +202,7 @@
         "anim/sunflower_stem"
       ],
       "path": "res://assets/anim/plant/sunflower/sunflower/plantfood.tres",
-      "sha256": "b7b8077dc333fe770f7d07043f4992fbebec1f46c6b5f748d6fb0ecbc8db5815",
+      "sha256": "c91df4001ddd0d537a9d3fd953f6fa9537a98aed2c6571246208e7e98a14619c",
       "tracks": 198
     },
     {
@@ -253,7 +253,7 @@
         "anim/sunflower_stem"
       ],
       "path": "res://assets/anim/plant/sunflower/sunflower/plantfood_off.tres",
-      "sha256": "bf7a8eb03a7fea41080b43180e6e5d4f09dde420dbdddcf82adb85ab3a5fd1a3",
+      "sha256": "1fe37c98a991c5e75b574ebb5235505130a7b68e03d104961b27b2874f68c006",
       "tracks": 203
     },
     {
@@ -304,7 +304,7 @@
         "anim/sunflower_stem"
       ],
       "path": "res://assets/anim/plant/sunflower/sunflower/water.tres",
-      "sha256": "f68f401438dceb3b7f026d50063308929cb398fa2b7dc5a4ebc807f434195434",
+      "sha256": "8e593b791723d0e03439a916a71bebc5f1f36c4769cd057d97304aa1f4390cd4",
       "tracks": 199
     }
   ],
@@ -317,6 +317,6 @@
   "mode": "auto",
   "scene": {
     "file": "sunflower.tscn",
-    "sha256": "3370714e9b37628c112788c7844979c4fa470561d92623c8a8beadbfa779d909"
+    "sha256": "809edfd1cd6f31f0cf090ca10be6d84b3d1c25f9e3731451d0388f3a971904c8"
   }
 }

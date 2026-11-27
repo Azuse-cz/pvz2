@@ -1,9 +1,26 @@
 [gd_resource type="Animation" format=3 uid="uid://xufam7ghj1at"]
 
-[ext_resource type="Texture2D" uid="uid://cxt57avr4famr" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_52x31.png" id="Texture16"]
-[ext_resource type="Texture2D" uid="uid://b6hsiyjp5t3ba" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_82x69.png" id="Texture17"]
-[ext_resource type="Texture2D" uid="uid://bph1n6i3ph1hf" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_36x39.png" id="Texture20"]
-[ext_resource type="Texture2D" uid="uid://d80u73imqq8o" path="res://assets/art/zombie/modern/zombie_tutorial_flag/zombie_tutorial_flag_23x41.png" id="Texture21"]
+[ext_resource type="Texture2D" uid="uid://b561uky75xle5" path="res://assets/art/zombie/modern/zombie_tutorial/ZOMBIETUTORIALGROUP_1536_00.PNG" id="AtlasPage0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_52x31"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(108, 544, 67, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_82x69"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(2, 382, 105, 89)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_23x41"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(176, 680, 30, 53)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTex_zombie_tutorial_flag_36x39"]
+atlas = ExtResource("AtlasPage0")
+region = Rect2(50, 558, 46, 50)
+filter_clip = true
 
 [resource]
 resource_name = "particles"
@@ -402,7 +419,7 @@ tracks/32/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("Texture21")]
+"values": [SubResource("AtlasTex_zombie_tutorial_flag_23x41")]
 }
 tracks/33/type = "value"
 tracks/33/imported = false
@@ -1086,7 +1103,7 @@ tracks/89/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("Texture20")]
+"values": [SubResource("AtlasTex_zombie_tutorial_flag_36x39")]
 }
 tracks/90/type = "value"
 tracks/90/imported = false
@@ -1242,7 +1259,7 @@ tracks/102/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("Texture16")]
+"values": [SubResource("AtlasTex_zombie_tutorial_flag_52x31")]
 }
 tracks/103/type = "value"
 tracks/103/imported = false
@@ -1494,7 +1511,7 @@ tracks/123/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("Texture17")]
+"values": [SubResource("AtlasTex_zombie_tutorial_flag_82x69")]
 }
 tracks/124/type = "value"
 tracks/124/imported = false

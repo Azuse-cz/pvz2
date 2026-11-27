@@ -71,9 +71,9 @@ func _ready() -> void:
 
 	var missing_audio: Array[String] = []
 	for p: PlantDefinition in plants:
-		for cue in [p.fire_sfx, p.food_sfx]:
-			if cue != null and (cue.stream == null or cue.kind != AudioDefinition.Kind.SFX):
-				missing_audio.append("plant:%s" % p.id)
+		for cue_id in [p.fire_sfx, p.food_sfx, p.punch_sfx, p.punch_sfx_heavy]:
+			if cue_id != &"" and not gd.has_audio(cue_id):
+				missing_audio.append("plant:%s=%s" % [p.id, cue_id])
 	for z: ZombieDefinition in zombies:
 		for id in [z.eat_sfx, z.die_sfx]:
 			if id != &"" and not gd.has_audio(id):
@@ -82,9 +82,9 @@ func _ready() -> void:
 		if a.hit_sfx != &"" and not gd.has_audio(a.hit_sfx):
 			missing_audio.append(String(a.hit_sfx))
 	for pr: ProjectileDefinition in projectiles:
-		for cue in [pr.hit_sfx, pr.break_sfx]:
-			if cue != null and (cue.stream == null or cue.kind != AudioDefinition.Kind.SFX):
-				missing_audio.append("proj:%s" % pr.id)
+		for cue_id in [pr.hit_sfx, pr.break_sfx]:
+			if cue_id != &"" and not gd.has_audio(cue_id):
+				missing_audio.append("proj:%s=%s" % [pr.id, cue_id])
 	for lv: LevelDefinition in levels:
 		var mid: StringName = lv.music
 		if mid == &"" and lv.map_id != &"":
@@ -121,9 +121,13 @@ func _ready() -> void:
 	_check(sun_cue != null and sun_cue.stream != null and sun_cue.variants.size() == 3,
 		"拾取阳光有 4 个随机变体（1 主 + %d 变体）"
 		% (sun_cue.variants.size() if sun_cue != null else -1))
-	# UI 按钮音效：曾经只往 SFX_STREAMS 加了 wav、忘了补 SFX_ROWS，播放静默。
-	var ui_ids: Array[StringName] = [&"start_game", &"speed", &"cancel_speed",
-		&"pick_up_shovel", &"card_on", &"card_off", &"card_fail"]
+	# UI 按钮音效：键名从调参表读，代码里不再写字面量。
+	# 曾经只往 SFX_STREAMS 加了 wav、忘了补 SFX_ROWS，播放静默。
+	var ui_ids: Array[StringName] = []
+	if tune != null:
+		ui_ids = [tune.start_game_sfx, tune.speed_on_sfx, tune.speed_off_sfx,
+			tune.shovel_pick_sfx, tune.card_on_sfx, tune.card_off_sfx,
+			tune.card_fail_sfx, tune.sun_collect_sfx]
 	var ui_bad: Array[String] = []
 	for uid in ui_ids:
 		if not gd.has_audio(uid):
@@ -132,7 +136,24 @@ func _ready() -> void:
 			var ud: AudioDefinition = gd.get_audio(uid)
 			if ud == null or ud.stream == null:
 				ui_bad.append(String(uid) + "(无资源)")
-	_check(ui_bad.is_empty(), "UI 按钮音效已登记且有资源（缺失 %s）" % ", ".join(ui_bad))
+	_check(tune != null and ui_ids.size() == 8 and ui_bad.is_empty(),
+		"UI 音效槽位来自调参表且都已登记（缺失 %s）" % ", ".join(ui_bad))
+	# 菜问攻击音效：资源从 plants_all.gd 行内 preload 搬进 sfx_all.gd 后，
+	# 数据表只留键名，注册表必须能查到且真的有 stream。
+	var bonk_bad: Array[String] = []
+	for bid in [&"bonkchoy_punch", &"bonkchoy_punch_heavy"]:
+		if not gd.has_audio(bid):
+			bonk_bad.append(String(bid))
+		else:
+			var bd: AudioDefinition = gd.get_audio(bid)
+			if bd == null or bd.kind != AudioDefinition.Kind.SFX or bd.stream == null:
+				bonk_bad.append(String(bid) + "(无资源)")
+	var bonk: PlantDefinition = gd.get_plant(&"bonkchoy")
+	if bonk == null or bonk.punch_sfx != &"bonkchoy_punch" \
+			or bonk.punch_sfx_heavy != &"bonkchoy_punch_heavy":
+		bonk_bad.append("plants_all 未填键名")
+	_check(bonk_bad.is_empty(),
+		"菜问攻击音效已集中注册、数据表只填键名（缺失 %s）" % ", ".join(bonk_bad))
 	var st_modern: StageDefinition = gd.get_stage(&"modern")
 	_check(st_modern != null and st_modern.music == &"modern_battle"
 		and gd.has_audio(st_modern.music), "地图默认 BGM 由舞台数据表提供")

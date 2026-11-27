@@ -21,11 +21,15 @@ const HAND_ALPHA := 0.35
 const PREVIEW_Z := BattleGrid.Z_CURSOR_FIXED
 
 var _grid: BattleGrid = null
+## 预览需要 ctx 才能挂到战斗的 GPU 图层（向日葵等已没有 CPU 美术）。
+var _ctx: BattleContext = null
 ## 手头虚影：**始终**跟随鼠标（草坪外 / 格被占用也显示），不吸附、不删除。
 var _hand: PlantBase = null
 ## 吸附虚影：只有悬停在合法空格时**额外**出现，落在该格种植点。
 var _snap: PlantBase = null
 var _current_id: StringName = &""
+## 吸附虚影当前是否处于显示状态（GPU 实例显隐要显式摘槽，不能只看 Node2D.visible）
+var _snap_active: bool = false
 
 ## 当前预览的植物 id（测试 / 调试用）；空 = 没有预览。
 var current_id: StringName:
@@ -43,8 +47,9 @@ var snap_node: PlantBase:
 		return _snap
 
 
-func setup(p_grid: BattleGrid) -> void:
+func setup(p_grid: BattleGrid, p_ctx: BattleContext = null) -> void:
 	_grid = p_grid
+	_ctx = p_ctx
 
 
 ## 单点同步：只在 id 变化时重建 / 清除，可以每帧调用。
@@ -59,11 +64,14 @@ func sync(want_id: StringName) -> void:
 		return
 	_hand = _make_preview(d)
 	_snap = _make_preview(d)
+	_snap_active = false
 	if _hand != null:
 		_hand.modulate = Color(1, 1, 1, HAND_ALPHA)
 	if _snap != null:
 		_snap.modulate = Color(1, 1, 1, PREVIEW_ALPHA)
 		_snap.visible = false
+		# GPU 实例不跟 Node2D.visible：先摘掉，等悬停到合法空格再挂回来。
+		_set_preview_active(_snap, false)
 	_current_id = want_id
 
 
@@ -72,9 +80,27 @@ func _make_preview(d: PlantDefinition) -> PlantBase:
 	if node == null:
 		return null
 	node.set_meta(&"is_preview", true)
+	# 预览也要走 GPU：ctx 必须在 add_child 之前注入，`_on_bind` 才能识别战斗上下文。
+	node.ctx = _ctx
 	add_child(node)
 	node.z_index = PREVIEW_Z
+	var v := node.get_component(&"visual") as VisualComponent
+	if v != null:
+		# bind_for_preview 会按数据决定独立模式，并立刻 push 一帧静态 idle；
+		# 没有 CPU 美术的单位（向日葵 / 僵尸）就靠它显示。
+		v.bind_for_preview()
+	node.prime_visual()
 	return node
+
+
+## 预览的显隐：Node2D.visible 只管场景节点，GPU 实例要经过组件摘/挂。
+func _set_preview_active(node: PlantBase, active: bool) -> void:
+	if node == null:
+		return
+	node.visible = active
+	var v := node.get_component(&"visual") as VisualComponent
+	if v != null:
+		v.preview_set_active(active)
 
 
 func clear() -> void:
@@ -96,7 +122,16 @@ func follow(mouse_world: Vector2, cell: Vector2i, valid: bool) -> void:
 	if is_instance_valid(_hand):
 		_hand.visible = true
 		_hand.global_position = mouse_world
+		# 预览不 tick：每帧手动把 GPU 实例的 transform 写到现在的位置。
+		_hand.prime_visual()
 	if is_instance_valid(_snap):
-		_snap.visible = valid and _grid.is_inside(cell)
-		if _snap.visible:
+		var on: bool = valid and _grid.is_inside(cell)
+		if on:
 			_snap.global_position = _grid.cell_plant_point(cell)
+			if not _snap_active:
+				_snap_active = true
+				_set_preview_active(_snap, true)
+			_snap.prime_visual()
+		elif _snap_active:
+			_snap_active = false
+			_set_preview_active(_snap, false)

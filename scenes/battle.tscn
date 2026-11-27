@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bcukbpfapfdaj" path="res://scenes/battle_hud.tscn" id="4_hud"]
 [ext_resource type="Script" uid="uid://hkxsx13vfndc" path="res://script/ui/stage_view.gd" id="5_stage"]
 [ext_resource type="Script" uid="uid://b18fhsfx3yint" path="res://script/ui/debug_overlay.gd" id="8_debug"]
-[ext_resource type="Script" uid="uid://b44asly44suls" path="res://script/drop/sun_field.gd" id="9_sunfield"]
-[ext_resource type="Script" path="res://script/drop/plant_food_field.gd" id="12_pff"]
+[ext_resource type="Script" uid="uid://b44asly44suls" path="res://script/entities/drop/sun_field.gd" id="9_sunfield"]
+[ext_resource type="Script" path="res://script/entities/drop/plant_food_field.gd" id="12_pff"]
 [ext_resource type="Texture2D" uid="uid://dsymwpss72vyo" path="res://assets/stage/modern/Modern.png" id="10_bg"]
 [ext_resource type="Texture2D" uid="uid://weogup6egayj" path="res://assets/stage/modern/Row 05.png" id="11_tiles"]
 

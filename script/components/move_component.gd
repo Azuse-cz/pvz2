@@ -79,10 +79,25 @@ var _cal_dx: float = 0.0
 var _cal_anim_time: float = 0.0
 ## 上一帧的动画名：切换动画（walk_newspaper → walk）时立刻重新标定。
 var _last_anim: StringName = &""
+## Visual 组件缓存：每帧要用它算倍率/动画名/动画长度，不要每帧 `get_component`。
+var _visual_cache: VisualComponent = null
+## 当前动画长度缓存（动画名不变就不用再问 AnimationPlayer）。
+var _anim_len_cache: float = 0.0
+var _anim_len_for: StringName = &""
 
 
 func _init() -> void:
 	component_id = &"move"
+
+
+## 取 Visual（组件在预制体里固定存在；缓存失效只在解绑/释放时）。
+func _vis() -> VisualComponent:
+	if _visual_cache == null or not is_instance_valid(_visual_cache):
+		if host != null:
+			_visual_cache = host.get_component(&"visual") as VisualComponent
+		else:
+			_visual_cache = null
+	return _visual_cache
 
 
 func tick(delta: float) -> void:
@@ -98,9 +113,9 @@ func tick(delta: float) -> void:
 
 	# 动画一换（读报碎纸 walk_newspaper → walk）就按新轨道瞬时重标定，
 	# 否则第一轮会沿用旧 walk_scale：狂暴后看起来"先慢慢走一轮再正常"。
-	var visual := host.get_component(&"visual") as VisualComponent
+	var visual := _vis()
 	if visual != null:
-		var anim := visual.current_animation()
+		var anim: StringName = visual.current_anim_name
 		if anim != _last_anim:
 			_last_anim = anim
 			calibrate_current_animation()
@@ -191,12 +206,18 @@ func _bind_ground_motion() -> void:
 	if not use_ground_motion:
 		_ground_node = null
 		return
-	var v := host.get_component(&"visual") as VisualComponent
+	var v := _vis()
 	if v == null or not v.has_ground_motion():
 		_ground_node = null
 		return
 	_ground_node = v.ground_motion_node()
 	_ground_prev = _ground_node.position
+
+
+## 视觉层切到独立 GPU 后，地面参考节点会从 Sprite2D 换成纯 Node2D，
+## 需要重新绑定，否则还拿着已释放的旧节点。
+func rebind_ground_motion() -> void:
+	_bind_ground_motion()
 
 
 func stop() -> void:
@@ -216,7 +237,7 @@ func scale_speed(factor: float) -> void:
 	if calibrate_current_animation():
 		return
 	_walk_scale = clampf(old_scale * factor, 0.2, 5.0)
-	var v := host.get_component(&"visual") as VisualComponent
+	var v := _vis()
 	if v != null:
 		v.walk_scale = _walk_scale
 
@@ -227,10 +248,10 @@ func scale_speed(factor: float) -> void:
 func calibrate_current_animation() -> bool:
 	if _ground_node == null or speed <= 0.0:
 		return false
-	var v := host.get_component(&"visual") as VisualComponent
+	var v := _vis()
 	if v == null:
 		return false
-	var natural: float = v.natural_ground_speed(v.current_animation())
+	var natural: float = v.natural_ground_speed(v.current_anim_name)
 	if natural <= 0.01:
 		return false
 	var natural_world: float = natural * maxf(v.art_scale(), 0.01)
@@ -265,7 +286,7 @@ func _update_actual_speed(step_px: float, delta: float) -> void:
 ## 而 `art_speed_scale()` 里也含 clock.speed；两者再相乘会把倍速平方 ——
 ## 2× 时测出的自然速度只有一半，walk_scale 被反推到 2×，僵尸实际跑成 4×。
 func _cal_accumulate(dx: float, delta: float, art_scale: float) -> void:
-	var v := host.get_component(&"visual") as VisualComponent
+	var v := _vis()
 	if v == null:
 		return
 	var rate: float = v.art_speed_scale()
@@ -276,7 +297,10 @@ func _cal_accumulate(dx: float, delta: float, art_scale: float) -> void:
 		clock_speed = maxf(host.ctx.clock.speed, 0.0001)
 	_cal_dx += dx
 	_cal_anim_time += rate * (delta / clock_speed)
-	var window: float = v.current_animation_length()
+	if _anim_len_for != v.current_anim_name:
+		_anim_len_for = v.current_anim_name
+		_anim_len_cache = v.current_animation_length()
+	var window: float = _anim_len_cache
 	if window <= 0.0:
 		window = 3.0
 	if _cal_anim_time < window:
@@ -294,7 +318,7 @@ func _cal_accumulate(dx: float, delta: float, art_scale: float) -> void:
 ## 表观倍率：优先问 Visual（它把个体差异 / 区域加成 / buff 三样乘齐了）；
 ## 没有 Visual 的单位退回 EntityBase.motion_rate()（buff 位移倍率）。
 func _motion_scale() -> float:
-	var v := host.get_component(&"visual") as VisualComponent
+	var v := _vis()
 	if v != null:
 		return v.motion_scale()
 	return host.motion_rate()
@@ -312,6 +336,6 @@ func _off_lawn_boost() -> float:
 
 ## 把倍率交给视觉层（它统一算动画 speed_scale，业务代码不直接碰 AnimationPlayer）。
 func _sync_visual_boost(boost: float) -> void:
-	var v := host.get_component(&"visual") as VisualComponent
+	var v := _vis()
 	if v != null and not is_equal_approx(v.speed_boost, boost):
 		v.speed_boost = boost

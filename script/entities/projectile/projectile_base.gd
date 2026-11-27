@@ -148,10 +148,9 @@ func _blocked_by_armor(victim: CharacterBase) -> bool:
 	return victim.armor != null and victim.armor.blocks_penetration()
 
 
-## 音效接口：数据包行内 preload 的 AudioDefinition，直接交给 AudioManager。
-## null / 未接资源时静默跳过，不影响逻辑与测试。
-func _play_sfx(cue: AudioDefinition) -> void:
-	AudioManager.play_cue(cue)
+## 音效接口：数据表只给注册表键名，空键名 / 资源未接时静默跳过。
+func _play_sfx(id: StringName) -> void:
+	AudioManager.play(id)
 
 
 ## 破碎 / 消失（对应参考实现 `commonShot.pop()`）：

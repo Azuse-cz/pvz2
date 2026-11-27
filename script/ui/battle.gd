@@ -84,19 +84,26 @@ var _started: bool = false
 var _result_shown: bool = false
 
 
-## 本关 BGM：关卡 JSON 的 `music` > 舞台表的 `music`（地图背景音乐）> `<map_id>_battle`。
+## 本关 BGM：关卡 JSON 的 `music` > 舞台表的 `music`（地图背景音乐）
+## > `(地图, normal)` 分层曲目 > `<map_id>_battle`。
 ## 三处都只填注册表的语义 id，这里不写死任何曲目名。
 func _music_id_for(lv: LevelDefinition) -> StringName:
 	if lv == null:
 		return &""
-	if lv.music != &"":
-		return lv.music
-	if lv.map_id == &"":
-		return &""
-	var stage: StageDefinition = GameData.get_stage(lv.map_id)
-	if stage != null and stage.music != &"":
-		return stage.music
-	return StringName(String(lv.map_id) + "_battle")
+	var stage_music: StringName = &""
+	if lv.map_id != &"":
+		var stage: StageDefinition = GameData.get_stage(lv.map_id)
+		if stage != null:
+			stage_music = stage.music
+	return MusicDirector.battle_music_id(lv.music, lv.map_id, stage_music)
+
+
+## 按战斗状态切音乐：有对应分层曲目就播，没有就回退到本关 BGM。
+## `AudioManager.play_music` 对同一个 id 不会重启，所以未接曲目时听感完全不变；
+## 以后往 `music_all.gd` 补 `(world, state)` 行即可自动生效，不用再改战斗代码。
+func _play_state_music(state: StringName) -> void:
+	AudioManager.play_music(
+		MusicDirector.resolve_or(level.map_id, state, _music_id_for(level)))
 
 
 func _ready() -> void:
@@ -117,7 +124,7 @@ func _ready() -> void:
 	level = GameData.get_level(level_id)
 	assert(level != null, "找不到关卡：%s（检查 DataPacks.LEVEL_FILES 与 data/levels/）" % level_id)
 	_apply_stage()
-	AudioManager.play_music(_music_id_for(level))
+	_play_state_music(MusicDirector.STATE_CYS)
 
 	# 网格参数只有一个来源：舞台数据 → Lawn（Lawn 是渲染器 + 唯一真相）。
 	ctx.setup(entity_root, level, lawn.columns, lawn.rows, lawn.cell_size, lawn.origin)
@@ -144,7 +151,7 @@ func _ready() -> void:
 	plant_preview = PlantPreview.new()
 	plant_preview.name = "PlantPreview"
 	add_child(plant_preview)
-	plant_preview.setup(ctx.grid)
+	plant_preview.setup(ctx.grid, ctx)
 
 	shovel_cursor = ShovelCursor.new()
 	shovel_cursor.name = "ShovelCursor"
@@ -308,7 +315,9 @@ func _on_start_pressed() -> void:
 	if ids.is_empty():
 		return
 	# 选卡界面的「开始游戏」按钮；空选卡不播（上面已经 return）。
-	AudioManager.play(&"start_game")
+	var t: TuningDefinition = GameData.get_tuning()
+	if t != null:
+		AudioManager.play(t.start_game_sfx)
 	_begin_battle(ids)
 
 
@@ -336,7 +345,10 @@ func _begin_battle(ids: Array[StringName]) -> void:
 	start_battle(ids)
 
 
-## 「观察场景」：选卡时把镜头摇回草坪看战场（面板下沉、卡槽让开），再点一次回去。
+## 「观察场景」：选卡时把镜头摇回草坪看战场，再点一次回去。
+## 两段顺序不能反：
+##   看战场 = 先等种子库下拉完 → 再摇镜头（否则镜头先走，面板还挡在战场上）；
+##   回选卡 = 先等镜头回原位   → 再拉起种子库（否则面板在镜头还在路上就挡住草坪）。
 func _on_observe_pressed() -> void:
 	if phase != Phase.PICK or _observe_busy:
 		return
@@ -344,11 +356,28 @@ func _on_observe_pressed() -> void:
 	observing = not observing
 	hud.set_observe_visible(false)          # 演出期间先禁掉，防连点
 	hud.set_start_visible(not observing)
-	hud.panel.set_observe(observing)
-	hud.bank.set_observe(observing)
 	var target: Vector2 = _cam_home if observing else _cam_home + Vector2(BattleStagePresenter.PICK_PAN_PX, 0.0)
-	await _camera_pan_to(target)
+	if observing:
+		# 面板 0.5s / 卡槽左移 0.3s，两个一起动；等较长的面板收完再动镜头。
+		var sink_tw: Tween = hud.panel.set_observe(true)
+		hud.bank.set_observe(true)
+		if sink_tw != null and sink_tw.is_valid():
+			await sink_tw.finished
+		if not is_inside_tree() or phase != Phase.PICK:
+			_observe_busy = false
+			return
+		await _camera_pan_to(target)
+	else:
+		await _camera_pan_to(target)
+		if not is_inside_tree() or phase != Phase.PICK:
+			_observe_busy = false
+			return
+		var raise_tw: Tween = hud.panel.set_observe(false)
+		hud.bank.set_observe(false)
+		if raise_tw != null and raise_tw.is_valid():
+			await raise_tw.finished
 	if not is_inside_tree() or phase != Phase.PICK:
+		_observe_busy = false
 		return
 	hud.set_observe_visible(true)
 	_observe_busy = false
@@ -359,6 +388,7 @@ func _on_observe_pressed() -> void:
 func start_battle(ids: Array[StringName]) -> void:
 	picked = ids
 	phase = Phase.BATTLE
+	_play_state_music(MusicDirector.STATE_NORMAL)
 	hud.set_wave_meter_visible(true)      # 开打才显示波次进度条（并从头开始）
 	# 清掉预览僵尸；镜头回位只在"绕过演出直连开战"时补一次（正常流程已在 _begin_battle 里摇回）。
 	_clear_preview_zombies()
@@ -495,6 +525,8 @@ func _show_result() -> void:
 	if _result_shown:
 		return
 	_result_shown = true
+	_play_state_music(MusicDirector.STATE_VICTORY
+		if ctx.result == GameEnums.MatchResult.WIN else MusicDirector.STATE_LOSE)
 	set_shovel_mode(false)
 	_hand.clear()
 	hud.show_result_panel(ctx.result == GameEnums.MatchResult.WIN, _restart, _to_menu)
@@ -530,7 +562,9 @@ func _on_speed_toggled(active: bool) -> void:
 	if phase != Phase.BATTLE:
 		hud.set_speed_active(false)
 		return
-	AudioManager.play(&"speed" if active else &"cancel_speed")
+	var t: TuningDefinition = GameData.get_tuning()
+	if t != null:
+		AudioManager.play(t.speed_on_sfx if active else t.speed_off_sfx)
 	ctx.set_speed(2.0 if active else 1.0)
 	hud.flash_white(0.75 if active else 0.45)
 
@@ -627,6 +661,7 @@ func _restart() -> void:
 	hud.snap_values()
 	_result_shown = false
 	phase = Phase.BATTLE
+	_play_state_music(MusicDirector.STATE_NORMAL)
 	hud.set_wave_meter_visible(true)      # 重开：波次条从头开始
 	ctx.set_paused(false)
 	_plant_starting_defense()

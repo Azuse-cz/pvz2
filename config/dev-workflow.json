@@ -56,6 +56,12 @@
         "scope": "Catalog 加载 / 数据校验 / ID 查询 / 跨域引用 / 关卡 JSON 加载 / 关卡波次与预置"
       },
       {
+        "id": "music",
+        "scene": "res://tests/music_director_test.tscn",
+        "checks": 13,
+        "scope": "音乐分层骨架：(world, state) 曲目解析 / 战斗 BGM 优先链 / 未登记状态回退 / loop_length"
+      },
+      {
         "id": "smoke",
         "scene": "res://tests/smoke_test.tscn",
         "checks": 13,
@@ -146,6 +152,26 @@
         "Failed to load script"
       ],
       "expect": "=== 64/64 ==="
+    },
+    "test_music": {
+      "argv": [
+        "{GODOT}",
+        "--headless",
+        "--path",
+        "{PROJECT}",
+        "res://tests/music_director_test.tscn"
+      ],
+      "purpose": "A4 层级：音乐分层骨架（world+state 解析 / 战斗优先链 / 未登记状态回退 / loop_length）",
+      "pass": "退出码 0 且 `=== 13/13 ===`",
+      "evidence": "终端输出中的 OK/FAIL 行",
+      "timeout_sec": 60,
+      "fail_on": [
+        "SCRIPT ERROR",
+        "Parse Error",
+        "USER ERROR",
+        "Failed to load script"
+      ],
+      "expect": "=== 13/13 ==="
     },
     "test_smoke": {
       "argv": [
@@ -405,6 +431,7 @@
           "modules": [
             "scenes/character/**/*.tscn",
             "script/components/*.gd",
+            "script/character/**/*.gd",
             "script/entities/*.gd",
             "script/data/**/*_all.gd"
           ],
@@ -568,8 +595,8 @@
             "发射口摆 Marker2D（FireMarker / ProduceMarker），多发与多行只加动画事件帧，不加代码。"
           ],
           "modules": [
-            "script/entities/plant_base.gd",
-            "script/entities/zombie_base.gd",
+            "script/character/plant/plant_base.gd",
+            "script/character/zombie/zombie_base.gd",
             "script/framework/state_chart.gd",
             "script/components/fire_component.gd"
           ],
@@ -751,7 +778,7 @@
         "order": 12,
         "phase": "实体生成",
         "action": "CharacterBase._on_spawn：取 Health/Buff/Visual/Armor → HurtBox/HitBox 配层 → 找 StateChart → 子类绑定可选组件 → chart.start()",
-        "entry": "script/entities/character_base.gd:51"
+        "entry": "script/character/character_base.gd:51"
       },
       {
         "order": 13,
@@ -968,7 +995,7 @@
       {
         "order": 1,
         "action": "生成方只构造描述：天降 → SunSpawn.falling（值 25）；向日葵 → SunSpawn.popping（值 = Produce.amount）",
-        "entry": "script/drop/sun_spawn.gd"
+        "entry": "script/entities/drop/sun_spawn.gd"
       },
       {
         "order": 2,
@@ -978,7 +1005,7 @@
       {
         "order": 3,
         "action": "SunField 实例化 sun.tscn（纯表现 + 点击面），建 Entry{node, motion, phase, timer}，按 spec.mode 起 FALL/POP 轨迹，并把「被点击」回调 bind 到该 Entry",
-        "entry": "script/drop/sun_field.gd:spawn"
+        "entry": "script/entities/drop/sun_field.gd:spawn"
       },
       {
         "order": 4,
@@ -998,7 +1025,7 @@
       {
         "order": 7,
         "action": "阳光节点全程只接收三条指令：place_at / set_alpha / set_interactive；没有状态、没有计时、没有轨迹代码",
-        "entry": "script/drop/sun_drop.gd"
+        "entry": "script/entities/drop/sun_drop.gd"
       },
       {
         "order": 8,
@@ -1194,7 +1221,7 @@
       "note": "despawn 不摘树，实体必须自己隐藏"
     },
     {
-      "path": "script/entities/character_base.gd",
+      "path": "script/character/character_base.gd",
       "role": "有血有阵营有状态机的角色基类",
       "owns_state": "faction/age/死亡流程",
       "depends": [
@@ -1205,7 +1232,7 @@
       "risk": "high"
     },
     {
-      "path": "script/entities/plant_base.gd",
+      "path": "script/character/plant/plant_base.gd",
       "role": "植物：站桩 + 开火/产出状态",
       "owns_state": "fire/produce 引用",
       "depends": [
@@ -1214,7 +1241,7 @@
       "risk": "high"
     },
     {
-      "path": "script/entities/zombie_base.gd",
+      "path": "script/character/zombie/zombie_base.gd",
       "role": "僵尸：walk/eat/die + 效果 gate",
       "owns_state": "move/attack 引用、buttered/inked",
       "depends": [
@@ -1223,7 +1250,7 @@
       "risk": "high"
     },
     {
-      "path": "script/entities/projectile_base.gd",
+      "path": "script/entities/projectile/projectile_base.gd",
       "role": "投射物：直线/抛物线 + 命中",
       "owns_state": "age/direction/_arc_*",
       "depends": [
@@ -1388,7 +1415,7 @@
       "note": "坐标参考线由 Lawn.show_debug 落地，本节点只负责切"
     },
     {
-      "path": "script/drop/sun_drop.gd",
+      "path": "script/entities/drop/sun_drop.gd",
       "role": "阳光表现节点（价值 + 外观 + 点击面），规则一无所知",
       "owns_state": "sun_value / 显示",
       "depends": [
@@ -1399,7 +1426,7 @@
       "note": "没有状态机/计时/轨迹；由 SunField 写 place_at/set_alpha/set_interactive"
     },
     {
-      "path": "script/drop/sun_field.gd",
+      "path": "script/entities/drop/sun_field.gd",
       "role": "阳光系统：下落/弹出/过期/收集/回收的全部规则",
       "owns_state": "_entries（phase + timer + motion）",
       "depends": [
@@ -1411,7 +1438,7 @@
       "note": "改阳光行为只改这里；场景里是 BattleContext 的子节点，参数可在 Inspector 调"
     },
     {
-      "path": "script/drop/sun_spawn.gd",
+      "path": "script/entities/drop/sun_spawn.gd",
       "role": "一次阳光生成的描述（纯数据）",
       "owns_state": "无（构造后只读）",
       "depends": [],
@@ -1419,7 +1446,7 @@
       "note": "生成方与阳光之间的契约"
     },
     {
-      "path": "script/drop/sun_motion.gd",
+      "path": "script/entities/drop/sun_motion.gd",
       "role": "阳光轨迹（下落 / 弹出 / 飞向 HUD）",
       "owns_state": "position / 当前轨迹",
       "depends": [],
@@ -1427,7 +1454,7 @@
       "note": "纯运动学，不认识状态与 ctx"
     },
     {
-      "path": "script/drop/sun_visual.gd",
+      "path": "script/entities/drop/sun_visual.gd",
       "role": "阳光表现（价值→尺寸、悬停、淡出）",
       "owns_state": "scale / modulate",
       "depends": [],
@@ -1435,7 +1462,7 @@
       "note": "缩放时补偿 position，视觉中心不动"
     },
     {
-      "path": "script/drop/sun_hotspot.gd",
+      "path": "script/entities/drop/sun_hotspot.gd",
       "role": "收集热区（点击 / 悬停回调注入）",
       "owns_state": "热区启用状态",
       "depends": [],

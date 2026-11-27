@@ -58,11 +58,13 @@ func _collect_target() -> Vector2:
 
 
 ## 拾取阳光：点击 / 自动收集**真正开始飞行**时播一次。
-## 4 个录音由注册表 `sun_collect` 的变体随机挑，调用点不需要知道有几个。
+## 键名来自调参表；几个变体由注册表决定，调用点不需要知道。
 func begin_collect(e: Entry) -> void:
 	super(e)
 	if e != null and e.collecting:
-		AudioManager.play(&"sun_collect")
+		var t: TuningDefinition = GameData.get_tuning()
+		if t != null:
+			AudioManager.play(t.sun_collect_sfx)
 
 
 func _grant(e: Entry) -> void:

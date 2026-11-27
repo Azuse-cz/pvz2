@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://cyk3lxcy17jk0" path="res://script/components/visual_component.gd" id="comp_visual"]
 [ext_resource type="PackedScene" uid="uid://cx7grb4bguisp" path="res://scenes/effects/plant_food_fx.tscn" id="fx_plantfood"]
 [ext_resource type="Script" uid="uid://dup6qf8gemktp" path="res://script/framework/state_node.gd" id="node_state"]
-[ext_resource type="Script" uid="uid://d3x7rmupb6vdj" path="res://script/entities/plant_base.gd" id="script_plant"]
+[ext_resource type="Script" uid="uid://d3x7rmupb6vdj" path="res://script/character/plant/plant_base.gd" id="script_plant"]
 [ext_resource type="Texture2D" uid="uid://cu05v7c7ufgnk" path="res://assets/art/plant/sunflower_twin/sunflower_twin_34x19.png" id="Texture00"]
 [ext_resource type="Texture2D" uid="uid://b4axs160u8pst" path="res://assets/art/plant/sunflower_twin/sunflower_twin_19x47.png" id="Texture01"]
 [ext_resource type="Texture2D" uid="uid://b4fbuadi422ek" path="res://assets/art/plant/sunflower_twin/sunflower_twin_17x15.png" id="Texture02"]

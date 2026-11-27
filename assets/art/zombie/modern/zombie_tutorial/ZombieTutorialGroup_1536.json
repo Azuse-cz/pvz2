@@ -1,0 +1,1500 @@
+{
+  "id": "ZombieTutorialGroup_1536",
+  "type": "simple",
+  "parent": "ZombieTutorialGroup",
+  "res": "1536",
+  "resources": [
+    {
+      "slot": 12910,
+      "id": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "path": [
+        "atlases",
+        "ZombieTutorialGroup_1536_00"
+      ],
+      "type": "Image",
+      "atlas": true,
+      "width": 256,
+      "height": 512
+    },
+    {
+      "slot": -12911,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_123X95",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_123x95"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 145,
+      "ay": -1,
+      "aw": 79,
+      "ah": 61,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12911,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_135X8",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_135x8"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -1,
+      "ay": -340,
+      "aw": -87,
+      "ah": 5,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12912,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_14X35",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_14x35"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 247,
+      "ay": 74,
+      "aw": 9,
+      "ah": -23,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12912,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_20X40",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_20x40"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -175,
+      "ay": -358,
+      "aw": 13,
+      "ah": -26,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12913,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_21X48",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_21x48"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -175,
+      "ay": -326,
+      "aw": -14,
+      "ah": 31,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12913,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_22X40",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_22x40"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -35,
+      "ay": -346,
+      "aw": 14,
+      "ah": -26,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12914,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_22X49",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_22x49"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -237,
+      "ay": 307,
+      "aw": 14,
+      "ah": -32,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12914,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_23X41",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_23x41"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 88,
+      "ay": -340,
+      "aw": 15,
+      "ah": -27,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12915,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_23X194",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_23x194"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -159,
+      "ay": -271,
+      "aw": 15,
+      "ah": -125,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12915,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_24X58",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_24x58"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 88,
+      "ay": -272,
+      "aw": -16,
+      "ah": 37,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12916,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_28X33",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_28x33"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -1,
+      "ay": -346,
+      "aw": 18,
+      "ah": 21,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12916,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_28X46",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_28x46"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -218,
+      "ay": 282,
+      "aw": 18,
+      "ah": -30,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12917,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_30X21",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_30x21"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -75,
+      "ay": -212,
+      "aw": -20,
+      "ah": -14,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12917,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_30X31",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_30x31"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 104,
+      "ay": -340,
+      "aw": -20,
+      "ah": 20,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12918,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_30X37",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_30x37"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -175,
+      "ay": -301,
+      "aw": -20,
+      "ah": 24,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12918,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_31X30",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_31x30"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -233,
+      "ay": -340,
+      "aw": 20,
+      "ah": -20,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12919,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_34X30",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_34x30"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 195,
+      "ay": -313,
+      "aw": 22,
+      "ah": -20,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12919,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_34X31",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_34x31"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 102,
+      "ay": -313,
+      "aw": 22,
+      "ah": 20,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12920,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_36X23",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_36x23"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -125,
+      "ay": -347,
+      "aw": 23,
+      "ah": 15,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12920,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_36X39",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_36x39"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -25,
+      "ay": -279,
+      "aw": 23,
+      "ah": 25,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12921,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_36X45",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_36x45"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -175,
+      "ay": -271,
+      "aw": 23,
+      "ah": 29,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12921,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_36X47",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_36x47"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -51,
+      "ay": 106,
+      "aw": 23,
+      "ah": 30,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12922,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_37X32",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_37x32"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -1,
+      "ay": -305,
+      "aw": 24,
+      "ah": -21,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12922,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_37X46",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_37x46"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 225,
+      "ay": 31,
+      "aw": 24,
+      "ah": -30,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12923,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_40X25",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_40x25"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 128,
+      "ay": -330,
+      "aw": -26,
+      "ah": 16,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12923,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_43X25",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_43x25"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 125,
+      "ay": -313,
+      "aw": -28,
+      "ah": 16,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12924,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_52X31",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_52x31"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -54,
+      "ay": -272,
+      "aw": -34,
+      "ah": 20,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12924,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_56X30",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_56x30"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -106,
+      "ay": 226,
+      "aw": 36,
+      "ah": -20,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12925,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_60X86",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_60x86"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 209,
+      "ay": -180,
+      "aw": -39,
+      "ah": 55,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12925,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_6X6",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_6x6"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 250,
+      "ay": 22,
+      "aw": 4,
+      "ah": 4,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12926,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_70X71",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_70x71"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 207,
+      "ay": -236,
+      "aw": 45,
+      "ah": -46,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12926,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_79X69",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_79x69"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 54,
+      "ay": 226,
+      "aw": -51,
+      "ah": -45,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12927,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_FLAG_ZOMBIE_TUTORIAL_FLAG_82X69",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial_flag",
+        "zombie_tutorial_flag_82x69"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -1,
+      "ay": 191,
+      "aw": -53,
+      "ah": -45,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12927,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_108X113",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_108x113"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 75,
+      "ay": -1,
+      "aw": 69,
+      "ah": -73,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12928,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_115X115",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_115x115"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -1,
+      "ay": -1,
+      "aw": -74,
+      "ah": -74,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12928,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_135X8",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_135x8"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -41,
+      "ay": -334,
+      "aw": -87,
+      "ah": 5,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12929,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_14X35",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_14x35"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -135,
+      "ay": 74,
+      "aw": 9,
+      "ah": -23,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12929,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_20X40",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_20x40"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -74,
+      "ay": -346,
+      "aw": 13,
+      "ah": -26,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12930,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_21X48",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_21x48"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 218,
+      "ay": -313,
+      "aw": -14,
+      "ah": 31,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12930,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_22X40",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_22x40"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -20,
+      "ay": -346,
+      "aw": 14,
+      "ah": -26,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12931,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_22X49",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_22x49"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -26,
+      "ay": -305,
+      "aw": 14,
+      "ah": -32,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12931,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_23X41",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_23x41"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 189,
+      "ay": 333,
+      "aw": 15,
+      "ah": -27,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12932,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_24X58",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_24x58"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -241,
+      "ay": -119,
+      "aw": -16,
+      "ah": 37,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12932,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_28X33",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_28x33"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 205,
+      "ay": -345,
+      "aw": 18,
+      "ah": 21,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12933,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_28X46",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_28x46"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -199,
+      "ay": 282,
+      "aw": 18,
+      "ah": -30,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12933,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_30X21",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_30x21"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 54,
+      "ay": -212,
+      "aw": -20,
+      "ah": -14,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12934,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_30X37",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_30x37"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -237,
+      "ay": 282,
+      "aw": -20,
+      "ah": 24,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12934,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_36X23",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_36x23"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -50,
+      "ay": -346,
+      "aw": 23,
+      "ah": 15,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12935,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_36X39",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_36x39"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -1,
+      "ay": -279,
+      "aw": 23,
+      "ah": 25,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12935,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_36X45",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_36x45"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 103,
+      "ay": 137,
+      "aw": 23,
+      "ah": 29,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12936,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_36X47",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_36x47"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -51,
+      "ay": 75,
+      "aw": 23,
+      "ah": 30,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12936,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_37X32",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_37x32"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -49,
+      "ay": -293,
+      "aw": 24,
+      "ah": -21,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12937,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_37X46",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_37x46"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 225,
+      "ay": -1,
+      "aw": 24,
+      "ah": -30,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12937,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_40X25",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_40x25"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -41,
+      "ay": 314,
+      "aw": -26,
+      "ah": 16,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12938,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_43X25",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_43x25"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -74,
+      "ay": -310,
+      "aw": -28,
+      "ah": 16,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12938,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_52X31",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_52x31"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -106,
+      "ay": -247,
+      "aw": -34,
+      "ah": 20,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12939,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_56X30",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_56x30"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 54,
+      "ay": 191,
+      "aw": 36,
+      "ah": -20,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12939,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_60X86",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_60x86"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -208,
+      "ay": -63,
+      "aw": -39,
+      "ah": 55,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12940,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_6X6",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_6x6"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 250,
+      "ay": 17,
+      "aw": 4,
+      "ah": 4,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12940,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_70X71",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_70x71"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -1,
+      "ay": 139,
+      "aw": 45,
+      "ah": -46,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12941,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_76X98",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_76x98"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -1,
+      "ay": 75,
+      "aw": 49,
+      "ah": 63,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12941,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_79X69",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_79x69"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -156,
+      "ay": 225,
+      "aw": -51,
+      "ah": -45,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12942,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_7X7",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_7x7"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 250,
+      "ay": 6,
+      "aw": -5,
+      "ah": -5,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12942,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_7X7_2",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_7x7_2"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 250,
+      "ay": -12,
+      "aw": -5,
+      "ah": -5,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12943,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_80X72",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_80x72"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 103,
+      "ay": 179,
+      "aw": -52,
+      "ah": 46,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12943,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_80X83",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_80x83"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 188,
+      "ay": -126,
+      "aw": -52,
+      "ah": 53,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12944,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_80X83_2",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_80x83_2"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -51,
+      "ay": 137,
+      "aw": -52,
+      "ah": 53,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12944,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_81X64",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_81x64"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -1,
+      "ay": -237,
+      "aw": 52,
+      "ah": 41,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12945,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_81X64_2",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_81x64_2"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -106,
+      "ay": -271,
+      "aw": 52,
+      "ah": 41,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12945,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_82X69",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_82x69"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -156,
+      "ay": -180,
+      "aw": -53,
+      "ah": -45,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12946,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_82X82",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_82x82"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": -135,
+      "ay": -126,
+      "aw": -53,
+      "ah": -53,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12946,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_8X7",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_8x7"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 250,
+      "ay": -1,
+      "aw": 5,
+      "ah": -5,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": -12947,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_91X97",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_91x97"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 75,
+      "ay": 74,
+      "aw": -59,
+      "ah": 62,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "slot": 12947,
+      "id": "IMAGE_ZOMBIE_ZOMBIE_TUTORIAL_ZOMBIE_TUTORIAL_96X97",
+      "path": [
+        "images",
+        "1536",
+        "initial",
+        "zombie",
+        "zombie_tutorial",
+        "zombie_tutorial_96x97"
+      ],
+      "type": "Image",
+      "parent": "ATLASIMAGE_ATLAS_ZOMBIETUTORIALGROUP_1536_00",
+      "ax": 145,
+      "ay": -63,
+      "aw": -62,
+      "ah": 62,
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

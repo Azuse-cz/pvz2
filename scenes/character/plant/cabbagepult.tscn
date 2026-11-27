@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://sbxal3yuftlw" path="res://scenes/core/hurt_box.tscn" id="core_hurt"]
 [ext_resource type="PackedScene" uid="uid://cx7grb4bguisp" path="res://scenes/effects/plant_food_fx.tscn" id="fx_plantfood"]
 [ext_resource type="Script" uid="uid://dup6qf8gemktp" path="res://script/framework/state_node.gd" id="node_state"]
-[ext_resource type="Script" uid="uid://d3x7rmupb6vdj" path="res://script/entities/plant_base.gd" id="script_plant"]
+[ext_resource type="Script" uid="uid://d3x7rmupb6vdj" path="res://script/character/plant/plant_base.gd" id="script_plant"]
 [ext_resource type="Texture2D" uid="uid://btu04urly8ab3" path="res://assets/art/plant/cabbagepult/cabbagepult_46x24.png" id="Texture00"]
 [ext_resource type="Texture2D" uid="uid://8cmga6xxc5lk" path="res://assets/art/plant/cabbagepult/cabbagepult_80x33.png" id="Texture01"]
 [ext_resource type="Texture2D" uid="uid://bur723p23jo0b" path="res://assets/art/plant/cabbagepult/cabbagepult_62x52.png" id="Texture02"]

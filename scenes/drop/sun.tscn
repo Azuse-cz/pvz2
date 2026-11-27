@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bbawj7fbybppi"]
 
 [ext_resource type="AnimationLibrary" path="res://assets/anim/drop/sun/sun/animation_library.tres" id="AnimationLibrary_Main"]
-[ext_resource type="Script" uid="uid://db70g8b71rvrv" path="res://script/drop/sun_drop.gd" id="Script_Drop"]
+[ext_resource type="Script" uid="uid://db70g8b71rvrv" path="res://script/entities/drop/sun_drop.gd" id="Script_Drop"]
 [ext_resource type="Texture2D" uid="uid://dgty1hj1qmrvw" path="res://assets/art/drop/sun/sun_1x1.png" id="Texture00"]
 [ext_resource type="Texture2D" uid="uid://hmpvi7kjylvb" path="res://assets/art/drop/sun/sun_166x166.png" id="Texture01"]
 [ext_resource type="Texture2D" uid="uid://dkb157sh4vpbr" path="res://assets/art/drop/sun/sun_1x1_2.png" id="Texture02"]
@@ -11,8 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://c8cucwe6nyoet" path="res://assets/art/drop/sun/sun_203x203_2.png" id="Texture06"]
 [ext_resource type="Texture2D" uid="uid://um6m18dfc6tw" path="res://assets/art/drop/sun/sun_203x203_3.png" id="Texture07"]
 [ext_resource type="Texture2D" uid="uid://m2rajlb7xo4v" path="res://assets/art/drop/sun/sun_110x110_2.png" id="Texture08"]
-[ext_resource type="Script" path="res://script/drop/sun_hotspot.gd" id="Script_Hotspot"]
-[ext_resource type="Script" path="res://script/drop/sun_visual.gd" id="Script_Visual"]
+[ext_resource type="Script" path="res://script/entities/drop/sun_hotspot.gd" id="Script_Hotspot"]
+[ext_resource type="Script" path="res://script/entities/drop/sun_visual.gd" id="Script_Visual"]
 
 [node name="Sun" type="Node2D" unique_id=577813364]
 script = ExtResource("Script_Drop")

@@ -116,9 +116,22 @@ func start() -> bool:
 	_heavy = anim == anim_front_heavy or anim == anim_back_heavy
 	_swing_left = maxf(0.05, interval)
 	host.visual.play_action(anim)
+	_play_punch_sfx()
 	var clip: float = host.visual.action_length(anim)
 	_impact_left = maxf(0.02, clip * impact_ratio)
 	return true
+
+
+## 出拳音效：直拳 / 上勾拳各一条，键名来自数据表（中央注册表，缺省静默）。
+## 只在这里播一次 —— 开大 25 连拳不逐拳播，和开火音效同一口径。
+func _play_punch_sfx() -> void:
+	var plant := host as PlantBase
+	if plant == null:
+		return
+	var pd: PlantDefinition = plant.plant_data
+	if pd == null:
+		return
+	AudioManager.play(pd.punch_sfx_heavy if _heavy else pd.punch_sfx)
 
 
 func tick(delta: float) -> void:

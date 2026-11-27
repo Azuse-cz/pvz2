@@ -276,9 +276,13 @@ func _resolve_parts(data: ArmorDefinition) -> Array[Node2D]:
 		if root != null and part_name != &"":
 			found = _find_named(root, part_name)
 			if found == null:
-				# 改名会静默失效，不如吵一声（每层每阶段只报一次，不刷屏）。
-				push_warning("ArmorComponent: 防具 %s 的阶段容器 %s 不在美术树里" % [
-					data.id, part_name])
+				# 预制体删掉 Point 后容器本来就不在场景里：只要 data.json 的 groups
+				# 能对上这个名字，GPU 变体仍然可用，不要误报"改名"。
+				var visual: VisualComponent = host.visual if host != null else null
+				if visual == null or not visual.has_part_group(part_name):
+					# 改名会静默失效，不如吵一声（每层每阶段只报一次，不刷屏）。
+					push_warning("ArmorComponent: 防具 %s 的阶段容器 %s 不在美术树里" % [
+						data.id, part_name])
 		out.append(found)
 	return out
 
@@ -322,16 +326,33 @@ func _refresh(layer: Layer) -> void:
 		var node := layer.parts[i]
 		if node != null and is_instance_valid(node):
 			node.visible = (i == stage)
+		# 没有容器节点（Point 已删）时靠数据组名换 GPU 变体。
+		if i < layer.data.stage_parts.size() and host != null and host.visual != null:
+			host.visual.set_part_visible(layer.data.stage_parts[i], i == stage)
+	_notify_variant()
 
 
 ## 这一层碎了：把当前阶段的节点"摘"下来做掉落物，再全部隐藏。
+## 容器显隐变了：让 GPU 视觉层重算变体。
+func _notify_variant() -> void:
+	if host == null:
+		return
+	var v = host.get_component(&"visual")
+	if v != null and v.has_method(&"invalidate_variant"):
+		v.call(&"invalidate_variant")
+
+
 func _break_layer(layer: Layer, dealt: float) -> void:
 	# DROPABLE 决定"碎掉时有没有碎片飞出去"；不带该位的防具直接消失（如一次性护盾）。
 	if layer.data.has_flag(GameEnums.ArmorFlag.DROPABLE):
 		_spawn_drop(layer, dealt)
-	for node in layer.parts:
+	for i in layer.parts.size():
+		var node := layer.parts[i]
 		if node != null and is_instance_valid(node):
 			node.visible = false
+		if i < layer.data.stage_parts.size() and host != null and host.visual != null:
+			host.visual.set_part_visible(layer.data.stage_parts[i], false)
+	_notify_variant()
 	# 外层碎了之后，内层要重新刷一次（确保它自己的节点是可见的）。
 	_refresh_lower_layers()
 
@@ -381,6 +402,9 @@ func drop_layers_on_death(dmg: float) -> void:
 		for node in layer.parts:
 			if node != null and is_instance_valid(node):
 				node.visible = false
+		if host != null and host.visual != null:
+			for part_name in layer.data.stage_parts:
+				host.visual.set_part_visible(part_name, false)
 
 
 func _first_sprite(root: Node) -> Sprite2D:

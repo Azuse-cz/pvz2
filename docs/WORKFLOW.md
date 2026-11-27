@@ -1,7 +1,7 @@
 # 标准开发工作流（PVZ2同人）
 
-> 本文件是 `config/dev-workflow.json` 的人类可读版本，两者内容必须一致；
-> 机器可读的权威数据在 JSON，改流程要同时改两处。
+> 本文件是项目人类可读工作流程的权威来源。
+> `config/dev-workflow.json` 保存脚本或其他工具实际读取的机器配置。`tools/dev.ps1` 当前读取其中的 `environment` 与 `commands`；修改 JSON 其他字段前，必须先搜索并确认其消费者。两处只需在真实命令、参数和验收语义上保持一致，不要求重复维护整套流程。
 >
 > 配套：`AGENTS.md`（规则入口）、`docs/PROJECT_PROFILE.md`（项目档案与基线）、
 > `docs/ACCEPTANCE.md`（验收与报告模板）、`docs/TECH_DEBT.md`（技术债）。
@@ -340,17 +340,17 @@ battle.tscn 就绪
 | 组件与 tick 编排 | `script/framework/entity_base.gd`、`component_base.gd` |
 | 状态机 | `script/framework/state_chart.gd`、`state_node.gd` |
 | 暂停 / 倍速 | `script/framework/game_clock.gd` |
-| 角色生命周期与死亡 | `script/entities/character_base.gd` |
+| 角色生命周期与死亡 | `script/character/character_base.gd` |
 | 开火 / 啃食 / 位移 / 防具 / 演出 | `script/components/*.gd` |
 | 命中盒与受击盒 | `script/core/hit_box.gd`、`hurt_box.gd` |
 | 输入与关卡时间轴 | `script/ui/battle.gd` |
 | 网格数字的唯一来源 | `script/ui/lawn.gd`（导出参数） |
-| 阳光生成描述 | `script/drop/sun_spawn.gd` |
-| 阳光轨迹 | `script/drop/sun_motion.gd` |
-| 阳光表现（尺寸/悬停/淡出） | `script/drop/sun_visual.gd` |
-| 阳光收集热区 | `script/drop/sun_hotspot.gd` |
-| 阳光系统（规则） | `script/drop/sun_field.gd` |
-| 阳光表现节点 | `script/drop/sun_drop.gd` |
+| 阳光生成描述 | `script/entities/drop/sun_spawn.gd` |
+| 阳光轨迹 | `script/entities/drop/sun_motion.gd` |
+| 阳光表现（尺寸/悬停/淡出） | `script/entities/drop/sun_visual.gd` |
+| 阳光收集热区 | `script/entities/drop/sun_hotspot.gd` |
+| 阳光系统（规则） | `script/entities/drop/sun_field.gd` |
+| 阳光表现节点 | `script/entities/drop/sun_drop.gd` |
 | 关卡模块（常驻系统） | `script/modules/level_module.gd`、`level_module_runner.gd` |
 | 天降阳光模块 | `script/modules/sun_rain_module.gd` |
 | 种子库模块（选卡规则） | `script/modules/seed_bank_module.gd` |
@@ -376,7 +376,7 @@ battle.tscn 就绪
 4. 发射由动画事件触发，不发散成定时器。
    **例外（PvZ2 官方同款，已确认）**：叶绿素大招「大招内联写、普攻有指令」——
    大招期间禁普攻、`PlantBase` 按 `plantfood_count/time` 内联连发（见 AGENTS.md §1 与
-   `script/entities/plant_base.gd` 顶部注释）；普攻仍由动画 Call Method 轨道驱动。
+   `script/character/plant/plant_base.gd` 顶部注释）；普攻仍由动画 Call Method 轨道驱动。
    **输出窗口只有 `plantfood` 正片**：`plantfood_on` / `plantfood_off` 是纯演出，
    不出伤害也不出阳光（`plantfood_time` 只算正片时长）。
 5. `script/framework/` 不引用具体玩法代码。

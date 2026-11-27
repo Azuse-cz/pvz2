@@ -56,13 +56,11 @@ enum Motion {
 
 @export_group("音效")
 
-## 命中音效。**直接在 projectiles_all.gd 的行里给 preload(...)**，
-## create_entries 会包成 AudioDefinition。null = 不播。
-@export var hit_sfx: AudioDefinition = null
+## 命中音效的注册表键名（sfx_all.gd）。空 = 不播。
+@export var hit_sfx: StringName = &""
 
-## 破碎/消失音效。同样是行内 preload；命中销毁、超时回收时播。
-## 子弹有破碎动画时，动画和这条音效一起触发。
-@export var break_sfx: AudioDefinition = null
+## 破碎/消失音效的注册表键名。空 = 不播。
+@export var break_sfx: StringName = &""
 
 @export_group("存活")
 ## 最长飞行时长（逻辑秒），到点无条件回收（无论是否还在草坪内）。

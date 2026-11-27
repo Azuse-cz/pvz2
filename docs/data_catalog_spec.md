@@ -175,11 +175,11 @@ class_name GameDefinition extends Resource
 | Definition | 继承 | 关键字段 |
 | --- | --- | --- |
 | CharacterDefinition | GameDefinition | faction、prefab |
-| PlantDefinition | CharacterDefinition | max_hp、fire_interval/**fire_interval_extra（每轮随机附加）**/fire_range_cells/projectile_id、**motion/arc_range_cells/arc_height/arc_time/same_lane_only/predict_landing（发射方式：怎么飞）**、produce_interval/**produce_interval_extra（每轮随机附加）**/**produce_start_delay/produce_start_delay_extra（首次产出延迟）**/produce_amount（**不含伤害**：伤害归子弹；**不含花费/冷却**：归卡片）、**fire_sfx/food_sfx（行内 AudioDefinition，数据包直接 preload）** |
+| PlantDefinition | CharacterDefinition | max_hp、fire_interval/**fire_interval_extra（每轮随机附加）**/fire_range_cells/projectile_id、**motion/arc_range_cells/arc_height/arc_time/same_lane_only/predict_landing（发射方式：怎么飞）**、produce_interval/**produce_interval_extra（每轮随机附加）**/**produce_start_delay/produce_start_delay_extra（首次产出延迟）**/produce_amount（**不含伤害**：伤害归子弹；**不含花费/冷却**：归卡片）、**fire_sfx/food_sfx/punch_sfx/punch_sfx_heavy（sfx_all.gd 的键名，空 = 不播）** |
 | CardDefinition | GameDefinition | plant_id、sun_cost、starting_cooldown、recharge、world_id、icon |
 | ZombieDefinition | CharacterDefinition | max_hp、move_speed_cells（格/秒）、attack_dps、attack_reach_cells（格）、armors、spawn_delay、visual_scale、**eat_sfx/die_sfx（音效 id）** |
 | ArmorDefinition | GameDefinition | max_hp、damage_stages、stage_parts、hit_sfx |
-| ProjectileDefinition | GameDefinition | damage、speed_cells（格/秒）、kind、**scene**、spin_speed、**visual_scale（视觉容器与 CircleShape 半径同倍率）**、pierce、**chill_time/chill_move_mult（ICE 命中的减速，归子弹的附带效果）**、**max_flight_time（时间制回收）**、**hit_sfx/break_sfx（行内 AudioDefinition，数据包直接 preload）**。Motion 枚举（STRAIGHT/ARC）在此定义但**不是数据字段**——怎么飞由发射方经 `ProjectileLaunch` 决定 |
+| ProjectileDefinition | GameDefinition | damage、speed_cells（格/秒）、kind、**scene**、spin_speed、**visual_scale（视觉容器与 CircleShape 半径同倍率）**、pierce、**chill_time/chill_move_mult（ICE 命中的减速，归子弹的附带效果）**、**max_flight_time（时间制回收）**、**hit_sfx/break_sfx（sfx_all.gd 的键名，空 = 不播）**。Motion 枚举（STRAIGHT/ARC）在此定义但**不是数据字段**——怎么飞由发射方经 `ProjectileLaunch` 决定 |
 | AudioDefinition | GameDefinition | kind（SFX / MUSIC）、stream（数据包 `preload` 的 AudioStream，可空）、volume_db、cooldown（SFX；-1 = 自动，0 = 不冷却）、loop（MUSIC）、bus |
 | LevelDefinition | GameDefinition | level_name、map_id（→ StageDefinition）、**music（BGM id，空 = `<map_id>_battle`）**、initial_sun（默认 50）、time_limit、wave_count（最大波）、flag_wave_interval（每几波一旗）、pre_plants、waves（摊平时间轴）、events（从波次里收集）、**modules（本关启用的常驻系统）** |
 | LevelModuleDefinition | GameDefinition | module_script（必须继承 `LevelModule`）、params（默认参数；null = 沿用 tuning） |
