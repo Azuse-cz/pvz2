@@ -64,6 +64,9 @@ const ART_IDLE := &"idle"
 
 var _gpu_layer: GpuUnitAnim = null
 var _gpu_data_resolved := false
+## 烘焙类型数据的**引用缓存**（进程级共享字典，不复制）：gpu_data 解析一次后就一直用它。
+## `_sa_tick` / `_sa_start` / `action_length` / `natural_ground_speed` 不再每 tick 查表。
+var _type_data: Dictionary = {}
 ## 部件容器显隐变了（防具三档 / 断臂掉头），需要重算变体 mesh
 var _gpu_variant_dirty := true
 ## 数据组（data.json 的 groups）运行时显隐覆盖：`part_arm_outer` / `gate_effect_ink` 这类名字。
@@ -77,6 +80,7 @@ var _sa_checked := false
 var _sa_time := 0.0
 var _sa_len := 0.0
 var _sa_loop := false
+var _sa_fps := 30.0
 var _sa_done := false
 var _sa_events: Array = []
 var _sa_event_i := 0
@@ -88,6 +92,9 @@ var _last_tint: Color = Color.WHITE
 ## 当前动画能否跳过 AnimationPlayer（缓存，按动画名失效）
 var _gpu_skip_anim: StringName = &""
 var _gpu_skip_ok: bool = false
+## 当前动画是否在烘焙数据里（缓存，按动画名失效）
+var _state_anim: StringName = &""
+var _state_ok: bool = false
 ## GPU 模式自己的动画时钟（跳过 AP 时用它推帧号和回退时的姿态）
 var _gpu_time: float = 0.0
 var _gpu_anim: StringName = &""
@@ -311,7 +318,7 @@ func _gpu_can_skip_ap() -> bool:
 	# 带根运动的动画（walk 等）**不能跳过 AP**：位移是靠 AP 推节点、
 	# MoveComponent 读位置差得到的。跳过 AP 就没有位移，单位会卡在原地。
 	if ok:
-		var t: Dictionary = _gpu_layer.type_info(gpu_data)
+		var t: Dictionary = _type_info()
 		var ground: Dictionary = t.get("ground", {}) as Dictionary
 		if ground.has(String(anim)):
 			ok = false
@@ -359,7 +366,15 @@ func _tick_gpu(delta: float = 0.0, skip_ap: bool = false, advance_time: bool = t
 		if _gpu_layer == null:
 			return
 	var anim: StringName = current_anim_name
-	var usable := not anim.is_empty() and _gpu_layer.has_state(gpu_data, anim)
+	# 当前动画是否在烘焙数据里：只有动画切换才查（每 tick 查一次等于每单位一次
+	# 静态字典查找 + 一次 String 分配，1000 单位时白烧 CPU）。
+	var usable := false
+	if anim == _state_anim:
+		usable = _state_ok
+	else:
+		usable = not anim.is_empty() and _gpu_layer.has_state(gpu_data, anim)
+		_state_anim = anim
+		_state_ok = usable
 	if not usable:
 		# 不回 CPU：数据里没有当前动画时，用 idle 兜底继续走 GPU。
 		# 宁可帧停在 idle，也不要切回 Sprite2D（纹理已清空，切回去等于空白）。
@@ -429,7 +444,7 @@ func _try_standalone(allow_preview: bool = false) -> bool:
 		_gpu_layer = GpuUnitAnim.ensure(host.ctx)
 	if _gpu_layer == null:
 		return false
-	var t := _gpu_layer.type_info(gpu_data)
+	var t := _type_info()
 	if t.is_empty():
 		return false
 	if not bool(t.get("standalone", false)) and not _can_self_drive(t):
@@ -513,7 +528,7 @@ func _can_self_drive(t: Dictionary) -> bool:
 func _sa_start(anim: StringName) -> void:
 	if not _sa or _gpu_layer == null:
 		return
-	var t := _gpu_layer.type_info(gpu_data)
+	var t := _type_info()
 	if t.is_empty():
 		return
 	if not (t.get("states", {}) as Dictionary).has(String(anim)):
@@ -523,6 +538,7 @@ func _sa_start(anim: StringName) -> void:
 	_sa_time = 0.0
 	_gpu_time = 0.0
 	_sa_done = false
+	_sa_fps = float(t.get("fps", 30.0))
 	_sa_len = float((t.get("lengths", {}) as Dictionary).get(String(anim), 0.0))
 	var loops: Dictionary = t.get("loops", {}) as Dictionary
 	_sa_loop = bool(_sa_loops_override.get(String(anim), loops.get(String(anim), false)))
@@ -536,10 +552,7 @@ func _sa_start(anim: StringName) -> void:
 func _sa_tick(delta: float) -> void:
 	if not _sa or _gpu_layer == null:
 		return
-	var t := _gpu_layer.type_info(gpu_data)
-	if t.is_empty():
-		return
-	var fps := float(t.get("fps", 30.0))
+	var fps := _sa_fps
 	_sa_time += delta * _current_speed()
 	if _sa_len > 0.0 and _sa_loop and _sa_time > _sa_len:
 		_sa_time = fmod(_sa_time, _sa_len)
@@ -734,6 +747,8 @@ func group_variant_key() -> String:
 func _type_info() -> Dictionary:
 	if not gpu_anim or gpu_data.is_empty():
 		return {}
+	if not _type_data.is_empty():
+		return _type_data
 	if _gpu_layer == null:
 		# spawn 阶段的防具 / 断肢初始化也要能查到 groups：ctx 已就绪就提前把图层建出来。
 		if host == null or host.ctx == null:
@@ -741,7 +756,10 @@ func _type_info() -> Dictionary:
 		_gpu_layer = GpuUnitAnim.ensure(host.ctx)
 		if _gpu_layer == null:
 			return {}
-	return _gpu_layer.type_info(gpu_data)
+	# gpu_data 只在解析阶段赋值一次（空 → manifest 路径），之后不再变；
+	# 刷新时按单位重新绑定同一个组件，新单位从空缓存重新取。
+	_type_data = _gpu_layer.type_info(gpu_data)
+	return _type_data
 
 
 func _on_unbind() -> void:
@@ -1140,7 +1158,7 @@ func natural_ground_speed(anim: StringName) -> float:
 	if _sa:
 		if _gpu_layer == null:
 			return 0.0
-		var info := _gpu_layer.type_info(gpu_data)
+		var info := _type_info()
 		var samples: Array = (info.get("ground", {}) as Dictionary).get(String(anim), []) as Array
 		var ln := float((info.get("lengths", {}) as Dictionary).get(String(anim), 0.0))
 		if samples.size() < 2 or ln <= 0.0:
@@ -1215,7 +1233,7 @@ func action_length(action: StringName) -> float:
 	if _sa:
 		if _gpu_layer == null:
 			return 0.0
-		var info := _gpu_layer.type_info(gpu_data)
+		var info := _type_info()
 		return float((info.get("lengths", {}) as Dictionary).get(String(anim), 0.0))
 	return _art_ap.get_animation(anim).length
 

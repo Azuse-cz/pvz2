@@ -27,6 +27,8 @@ const ZOMBIE_SPACING := 44.0
 const WINDOW_S := 1.5
 const WARMUP_S := 0.4
 const TICKS := 240
+## 压力档位（每档都重建场景）。1000 档只在 PERF_SCALE=1 时跑，常规迭代保持快。
+const ZOMBIE_TIERS := [100, 300, 500, 1000]
 
 var _battle: Node = null
 var _ctx: BattleContext = null
@@ -36,6 +38,8 @@ var _gpu: GpuUnitAnim = null
 func _ready() -> void:
 	Engine.max_fps = 0
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, true)
+	DisplayServer.window_move_to_foreground()
 	print("== perf bench %s ==" % Time.get_datetime_string_from_system())
 	print("   engine=%s  gpu=%s  window=%s" % [
 		Engine.get_version_info()["string"], RenderingServer.get_video_adapter_name(),
@@ -52,18 +56,35 @@ func _ready() -> void:
 		await get_tree().process_frame
 
 	print("\n---- 帧时间（真实渲染循环）----")
-	await _frame_probe("A · 只有 45 株向日葵", {"zombies": 0})
-	await _frame_probe("B · 45 向日葵 + 100 僵尸（草坪外排队）", {})
-	await _frame_probe("B2 · 同上，僵尸贴着植物（已在啃）", {"zombies": ZOMBIE_COUNT, "inside": true})
-	await _frame_probe("C · 同 B2，但隐藏 GPU 层（不画单位）", {"zombies": ZOMBIE_COUNT, "inside": true, "hide_gpu": true})
+	var tiers_only: bool = OS.has_environment("PERF_TIERS_ONLY")
+	if not tiers_only:
+		await _frame_probe("A · 只有 45 株向日葵", {"zombies": 0})
+		await _frame_probe("B · 45 向日葵 + 100 僵尸（草坪外排队）", {})
+		await _frame_probe("B2 · 同上，僵尸贴着植物（已在啃）", {"zombies": ZOMBIE_COUNT, "inside": true})
+		await _frame_probe("C · 同 B2，但隐藏 GPU 层（不画单位）", {"zombies": ZOMBIE_COUNT, "inside": true, "hide_gpu": true})
+	var tiers: Array = [ZOMBIE_COUNT]
+	if OS.has_environment("PERF_SCALE") or tiers_only:
+		tiers = ZOMBIE_TIERS
+	for n in tiers:
+		if int(n) == ZOMBIE_COUNT:
+			continue
+		await _frame_probe("B%d · 45 向日葵 + %d 僵尸（草坪外排队）" % [int(n), int(n)], {"zombies": int(n)})
 
 	print("\n---- 单 tick 成本（手动同步 tick，纯 CPU）----")
-	await _tick_cost("A · 45 植物", {"zombies": 0})
-	await _tick_cost("B · 45 植物 + 100 僵尸", {})
-	await _tick_cost("B# · 同上 + 分段", {"probe": true})
-	await _tick_cost("C · 同上但僵尸原地不动", {"frozen": true})
-	await _tick_cost("D · 同上但删掉僵尸美术子树", {"no_art": true})
-	await _tick_cost("E · 同上但关掉全部 Area2D 碰撞", {"boxes": false})
+	if not tiers_only:
+		await _tick_cost("A · 45 植物", {"zombies": 0})
+		await _tick_cost("B · 45 植物 + 100 僵尸", {})
+		await _tick_cost("B# · 同上 + 分段", {"probe": true})
+		await _tick_cost("C · 同上但僵尸原地不动", {"frozen": true})
+		await _tick_cost("D · 同上但删掉僵尸美术子树", {"no_art": true})
+		await _tick_cost("E · 同上但关掉全部 Area2D 碰撞", {"boxes": false})
+	for n in tiers:
+		if int(n) == ZOMBIE_COUNT:
+			continue
+		await _tick_cost("B%d · 45 植物 + %d 僵尸" % [int(n), int(n)], {"zombies": int(n)})
+
+	print("\n---- GpuUnitAnim.push 直接成本（关闭分段计时）----")
+	await _push_cost("B · 100 僵尸 + 45 植物", {})
 
 	print("\n== done ==")
 	get_tree().quit(0)
@@ -75,7 +96,16 @@ func _ready() -> void:
 
 func _frame_probe(label: String, opt: Dictionary) -> void:
 	await _setup(opt)
+	DisplayServer.window_move_to_foreground()
+	print("   [diag] vsync=%d max_fps=%d focused=%s gpu_visible=%s slots=%d vis_inst=%d" % [
+		DisplayServer.window_get_vsync_mode(),
+		Engine.max_fps,
+		str(DisplayServer.window_is_focused()),
+		str(_gpu.visible) if _gpu != null else "null",
+		_gpu._slots.size() if _gpu != null else 0,
+		_visible_instances()])
 	var s := await _sample(WARMUP_S)
+	DisplayServer.window_move_to_foreground()
 	s = await _sample(WINDOW_S)
 	print("-- %-40s %5.2f ms  p50=%5.2f p95=%5.2f  -> %4.0f fps  (僵尸=%d 植物=%d 节点=%d draw=%d)" % [
 		label, float(s["avg"]) / 1000.0, float(s["p50"]) / 1000.0, float(s["p95"]) / 1000.0,
@@ -83,6 +113,16 @@ func _frame_probe(label: String, opt: Dictionary) -> void:
 		_ctx.registry.count_kind(GameEnums.KIND_PLANT),
 		Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
 		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])
+
+
+func _visible_instances() -> int:
+	if _gpu == null:
+		return 0
+	var n := 0
+	for key in _gpu._slots.keys():
+		var slot: Dictionary = _gpu._slots[key]
+		n += int((slot["mm"] as MultiMesh).visible_instance_count)
+	return n
 
 
 func _sample(seconds: float) -> Dictionary:
@@ -152,6 +192,35 @@ func _tick_cost(label: String, opt: Dictionary) -> void:
 
 
 # ------------------------------------------------------------------
+# 3) push 直接成本：绕过组件层，只量 GpuUnitAnim.push 本体的每单位开销
+# ------------------------------------------------------------------
+
+func _push_cost(label: String, opt: Dictionary) -> void:
+	await _setup(opt)
+	var units: Array = []
+	for e in _ctx.registry.all():
+		var v := (e as EntityBase).get_component(&"visual") as VisualComponent
+		if v != null and v._gpu_attached:
+			units.append(v)
+	if units.is_empty() or _gpu == null:
+		print("-- %-40s 没有已挂载 GPU 的单位，跳过" % label)
+		return
+	var rounds := 20
+	for k in 5:
+		var tw := float(k) * 0.013
+		for v in units:
+			_gpu.push(v, v.current_anim_name, tw, v._last_tint, false)
+	var t0 := Time.get_ticks_usec()
+	for k in rounds:
+		var t: float = float(k) * 0.013
+		for v in units:
+			_gpu.push(v, v.current_anim_name, t, v._last_tint, false)
+	var usec := float(Time.get_ticks_usec() - t0) / float(rounds * units.size())
+	print("-- %-40s %6.3f µs/单位  (单位=%d 槽=%d)" % [
+		label, usec, units.size(), _gpu._slots.size()])
+
+
+# ------------------------------------------------------------------
 # 场景搭建
 # ------------------------------------------------------------------
 
@@ -159,6 +228,14 @@ func _tick_cost(label: String, opt: Dictionary) -> void:
 func _setup(opt: Dictionary) -> void:
 	_ctx.set_physics_process(true)
 	_ctx.clear_sun_drops()
+	# GPU 图层也重建：空槽（visible_instance_count=0 的 MultiMeshInstance2D）不会自动回收，
+	# 复用同一个图层会让后一档继承前一档的槽位/节点，污染"重建场景"的对比。
+	# 改名后延迟释放，`ensure()` 才会新建一个；共享烘焙数据是进程级缓存，不受影响。
+	var old_gpu := _ctx.entity_root.get_node_or_null(GpuUnitAnim.LAYER_NAME)
+	if old_gpu != null:
+		old_gpu.name = GpuUnitAnim.LAYER_NAME + "Old"
+		old_gpu.queue_free()
+	_gpu = null
 	for e in _ctx.registry.all().duplicate():
 		if e != null and is_instance_valid(e):
 			_ctx._destroy(e)

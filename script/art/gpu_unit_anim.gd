@@ -1,4 +1,4 @@
-class_name GpuUnitAnim
+﻿class_name GpuUnitAnim
 extends Node2D
 
 ## GPU 逐帧单位动画层：一个单位 = 一个 MultiMesh 实例。
@@ -38,21 +38,31 @@ static func manifest() -> Dictionary:
 ## 槽位：key -> {mm, mi, units: Array[VisualComponent]}
 var _slots: Dictionary = {}
 
-## 单位 -> 槽位 key / 实例索引
-var _unit_slot: Dictionary = {}
-var _unit_index: Dictionary = {}
-## 单位 -> 上次写进实例的 {frame, tint}，没变就不重写 custom data
-var _unit_written: Dictionary = {}
-## 热路径缓存：单位 -> 槽 z / 类型数据 / 当前动画区间（避免每帧拼字符串、查表）
-var _unit_z: Dictionary = {}
-var _unit_t: Dictionary = {}
-var _unit_anim: Dictionary = {}
-var _unit_range: Dictionary = {}
-## 单位 -> 它的部件容器节点（防具三档 / 断肢靠容器显隐表达，变体 mesh 由这些节点决定）
-var _unit_groups: Dictionary = {}
-var _unit_vkey: Dictionary = {}
-## 单位当前用的绘制顺序状态（数据带 state_orders 时按状态分 mesh / 分槽）
-var _unit_state: Dictionary = {}
+## 单位 -> 它的注册记录（槽引用 / 实例索引 / 动画元数据）。
+##
+## 原来这些拆在 10 个 `Dictionary` 里，push 每帧要按单位做 7~8 次字典查找 +
+## 2 次 `String(anim)` 分配。合成一条记录后，push 只查一次，其余全是字段读：
+## 槽引用（免去字符串 key 二次查表）、索引、z、类型数据、当前动画 / 区间 / 循环标记 /
+## 绘制顺序状态、上次写入的帧号与 tint、部件容器。
+##
+## **所有权**：`_units` 与 `_slots[].units` 由本层共同持有，注册 / 注销只走
+## `attach` / `detach` / 换槽；索引合法由这三处保证，热路径不再重复校验。
+class UnitRef:
+	var slot_key: String = ""
+	var slot: Dictionary = {}
+	var idx: int = -1
+	var z: int = 0
+	var t: Dictionary = {}
+	var anim: StringName = &""
+	var frames: Array = []         # [起始帧, 帧数, fps]
+	var vkey: String = ""
+	var state: String = ""
+	var frame: float = -1.0        # -1 = 还没 push 过
+	var tint: Color = Color.WHITE
+	var groups: Array = []         # 部件容器节点（按数据 groups 顺序）
+	var loop: bool = true
+
+var _units: Dictionary = {}
 ## 失效对象清扫节流（每 N 次 detach 扫一遍）
 var _dead_check_counter: int = 0
 
@@ -94,7 +104,7 @@ func _dbg_dump() -> void:
 	if _dbg_file == null:
 		return
 	_dbg_file.store_line("=== t=%.1f slots=%d units=%d ===" % [
-		Time.get_ticks_msec() / 1000.0, _slots.size(), _unit_slot.size()])
+		Time.get_ticks_msec() / 1000.0, _slots.size(), _units.size()])
 	for key in _slots.keys():
 		var slot: Dictionary = _slots[key]
 		var units: Array = slot["units"]
@@ -106,7 +116,8 @@ func _dbg_dump() -> void:
 				bad += 1
 				continue
 			var vis2 := v as VisualComponent
-			if _unit_range.get(vis2, []).is_empty() or _unit_written.get(vis2, {}).is_empty():
+			var u := _units.get(vis2) as UnitRef
+			if u == null or u.frames.is_empty() or u.frame < 0.0:
 				bad += 1
 		_dbg_file.store_line("  slot=%s units=%d cap=%d vis_count=%d bad=%d" % [
 			String(key), units.size(), mm.instance_count, mm.visible_instance_count, bad])
@@ -133,15 +144,16 @@ func has_state(data_path: String, anim: StringName) -> bool:
 func attach(visual: VisualComponent, anim: StringName = &"") -> bool:
 	if visual == null or not is_instance_valid(visual) or visual.host == null:
 		return false
-	if _unit_slot.has(visual):
+	if _units.has(visual):
 		return true
 	var t: Dictionary = _load(visual.gpu_data)
 	if t.is_empty():
 		return false
-	# 先记类型数据：`_variant_key` 要用它读 groups / default_vkey。
-	_unit_t[visual] = t
-	_bind_groups(visual, t)
-	_add_to_slot(visual, t, visual.host.z_index, _variant_key(visual), _state_key(t, anim))
+	var u := UnitRef.new()
+	u.t = t
+	u.groups = _group_nodes(visual, t)
+	_units[visual] = u
+	_attach_slot(visual, u, visual.host.z_index, _variant_key(visual, u), _state_key(t, anim))
 	return true
 
 
@@ -149,9 +161,11 @@ func attach(visual: VisualComponent, anim: StringName = &"") -> bool:
 func detach(visual: VisualComponent) -> void:
 	if visual == null or not is_instance_valid(visual):
 		return
-	if not _unit_slot.has(visual):
+	var u := _units.get(visual) as UnitRef
+	if u == null:
 		return
-	_remove_from_slot(visual)
+	_detach_slot(visual, u)
+	_units.erase(visual)
 	# 失效对象只会在这里遇到（正常删除走 _exit_tree 的先手 detach），顺手清一次。
 	if _dead_check_counter <= 0:
 		_dead_check_counter = 64
@@ -166,78 +180,67 @@ func push(visual: VisualComponent, anim: StringName, anim_time: float, tint: Col
 	if visual == null or not is_instance_valid(visual) or visual.host == null:
 		PerfProbe.end()
 		return
-	var t: Dictionary = _unit_t.get(visual, {}) as Dictionary
-	if t.is_empty():
+	var u := _units.get(visual) as UnitRef
+	if u == null:
 		PerfProbe.end()
 		return
 	var z: int = visual.host.z_index
 	# 变体 key（容器显隐组合）默认复用缓存：只有组件显式通知变了才重算，
 	# 否则每帧给上千个单位拼字符串就是白白烧 CPU。
-	# **比较必须用重算前的旧值**：先覆盖缓存再拿它跟自己比永远相等，
-	# 变体就永远不换 mesh —— 表现为静态单位（选卡预览 / 植物）换防具不生效。
-	var old_vkey: String = String(_unit_vkey.get(visual, ""))
-	var vkey: String = old_vkey
-	if refresh_variant or not _unit_vkey.has(visual):
-		vkey = _variant_key(visual)
-		_unit_vkey[visual] = vkey
-	# 烘焙数据带每状态绘制顺序时，mesh 按状态不同 → 换动画也要换槽。
-	var state := _state_key(t, anim)
-	var state_changed := String(_unit_state.get(visual, state)) != state
-	# z / 变体 / 状态变了 → O(1) 换槽。
-	if state_changed or int(_unit_z.get(visual, z)) != z or old_vkey != vkey:
-		_remove_from_slot(visual)
-		_add_to_slot(visual, t, z, vkey, state)
-	var idx: int = int(_unit_index.get(visual, -1))
-	if idx < 0:
-		PerfProbe.end()
-		return
-	# 动画区间按 (单位, 动画) 缓存：切状态才重算。
-	if StringName(_unit_anim.get(visual, &"")) != anim:
-		var states: Dictionary = t.get("states", {}) as Dictionary
+	var vkey: String = u.vkey
+	if refresh_variant:
+		vkey = _variant_key(visual, u)
+	# 动画切换才重算区间 / 循环标记 / 绘制顺序状态；每帧只读缓存。
+	var state := u.state
+	if anim != u.anim:
+		var states: Dictionary = u.t.get("states", {}) as Dictionary
 		if not states.has(String(anim)):
 			PerfProbe.end()
 			return
 		var rv: Array = states[String(anim)] as Array
-		_unit_range[visual] = [int(rv[0]), int(rv[1]), float(t.get("fps", 30.0))]
-		_unit_anim[visual] = anim
-	var range_v: Array = _unit_range.get(visual, []) as Array
-	if range_v.is_empty():
+		u.frames = [int(rv[0]), int(rv[1]), float(u.t.get("fps", 30.0))]
+		u.loop = bool((u.t.get("loops", {}) as Dictionary).get(String(anim), false))
+		u.anim = anim
+		state = _state_key(u.t, anim)
+	# z / 变体 / 绘制顺序状态变了 → O(1) 换槽。
+	if state != u.state or z != u.z or vkey != u.vkey:
+		_detach_slot(visual, u)
+		_attach_slot(visual, u, z, vkey, state)
+	var rng: Array = u.frames
+	if rng.is_empty():
 		PerfProbe.end()
 		return
-	var fps: float = float(range_v[2])
-	var count: int = int(range_v[1])
+	var fps: float = float(rng[2])
+	var count: int = int(rng[1])
 	# 循环是「状态内」语义（动画资源本身不循环）：idle/walk/eat 取模，
 	# 攻击/植物food/die 这类只播一次的状态要夹住，否则会反复重播。
-	var looping := true
-	var loops: Dictionary = t.get("loops", {}) as Dictionary
-	if loops.has(String(anim)):
-		looping = bool(loops[String(anim)])
 	var posf: int = int(anim_time * fps)
-	var local: int = (posf % maxi(count, 1)) if looping else mini(posf, count - 1)
-	var frame := float(int(range_v[0]) + local)
-	var slot_key: String = String(_unit_slot.get(visual, ""))
-	var slot: Dictionary = _slots.get(slot_key, {})
+	var local: int = (posf % maxi(count, 1)) if u.loop else mini(posf, count - 1)
+	var frame := float(int(rng[0]) + local)
+	var slot: Dictionary = u.slot
 	if slot.is_empty():
 		PerfProbe.end()
 		return
+	var idx: int = u.idx
 	var mm: MultiMesh = slot["mm"]
 	var vs: float = visual.visual_scale
 	var pos: Vector2 = visual.host.global_position
 	mm.set_instance_transform_2d(idx, Transform2D(Vector2(vs, 0.0), Vector2(0.0, vs), pos))
 	# 帧号和 tint 没变就不用重写（静止单位 / 30fps 动画在 60fps 下省一半写）。
-	var last: Dictionary = _unit_written.get(visual, {}) as Dictionary
-	if last.is_empty() or last.get("frame") != frame or last.get("tint") != tint:
+	if u.frame != frame or u.tint != tint:
 		mm.set_instance_custom_data(idx, Color(frame, tint.r, tint.g, tint.b))
-		_unit_written[visual] = {"frame": frame, "tint": tint}
+		u.frame = frame
+		u.tint = tint
 	PerfProbe.end()
 
 
-func _add_to_slot(visual: VisualComponent, t: Dictionary, z: int, vkey: String, state: String = "") -> void:
+## 加入槽位（无则建槽）。索引 / 槽引用写到记录上，热路径不再拼字符串查表。
+func _attach_slot(visual: VisualComponent, u: UnitRef, z: int, vkey: String, state: String = "") -> void:
 	var suffix := "|" + state if state != "" else ""
 	var slot_key := "%s|%d|%s%s" % [visual.gpu_data, z, vkey, suffix]
 	var slot: Dictionary = _slots.get(slot_key, {})
 	if slot.is_empty():
-		slot = _make_slot(t, z, vkey, state)
+		slot = _make_slot(u.t, z, vkey, state)
 		slot["z"] = z
 		slot["vkey"] = vkey
 		_slots[slot_key] = slot
@@ -248,20 +251,62 @@ func _add_to_slot(visual: VisualComponent, t: Dictionary, z: int, vkey: String, 
 	var mm: MultiMesh = slot["mm"]
 	mm.set_instance_transform_2d(units.size() - 1,
 		Transform2D(Vector2.ZERO, Vector2.ZERO, Vector2.ZERO))
-	_unit_slot[visual] = slot_key
-	_unit_index[visual] = units.size() - 1
-	_unit_z[visual] = z
-	_unit_vkey[visual] = vkey
-	_unit_state[visual] = state
-	_unit_t[visual] = t
-	_unit_anim.erase(visual)
-	_unit_range.erase(visual)
-	_unit_written.erase(visual)
+	u.slot_key = slot_key
+	u.slot = slot
+	u.idx = units.size() - 1
+	u.z = z
+	u.vkey = vkey
+	u.state = state
+
+
+## 离开槽位（尾交换）。**换槽后必须重写 custom**，所以把 frame 置 -1 让下一次 push 重写。
+func _detach_slot(visual: VisualComponent, u: UnitRef) -> void:
+	var slot: Dictionary = u.slot
+	var idx: int = u.idx
+	u.slot = {}
+	u.idx = -1
+	u.frame = -1.0
+	if slot.is_empty() or idx < 0:
+		return
+	var units: Array = slot["units"]
+	if idx >= units.size() or units[idx] != visual:
+		return
+	var last := units.size() - 1
+	if idx != last:
+		# 被尾交换到 idx 的单位要**当场把 transform + custom 全写回**。
+		# 只写 transform、把 custom 留到"下一帧再写"是错的：同一帧渲染时 idx 处仍是
+		# 旧单位的帧号/染色（常见是 0 帧 + 黑 tint），画面上就是僵尸突然消失只剩影子。
+		var moved := units[last] as VisualComponent
+		units[idx] = moved
+		if moved != null and is_instance_valid(moved):
+			var mu := _units.get(moved) as UnitRef
+			if mu != null:
+				mu.idx = idx
+				_rewrite_instance(slot, mu, moved, idx)
+	units.remove_at(last)
+	_set_count(slot)
+
+
+## 把某条记录当前的状态写进指定实例下标（尾交换 / 扩容后用）。
+func _rewrite_instance(slot: Dictionary, u: UnitRef, visual: VisualComponent, idx: int) -> void:
+	var mm: MultiMesh = slot["mm"]
+	var vs: float = visual.visual_scale
+	var xf := Transform2D(Vector2(vs, 0.0), Vector2(0.0, vs), visual.host.global_position)
+	mm.set_instance_transform_2d(idx, xf)
+	if u.frame < 0.0:
+		# 自身还没 push 过：不要压成零尺寸（那样会永久隐形，只剩影子）。
+		# 用它自己的动画区间起点先画出第 0 帧，下一帧 push 会覆盖成正确帧。
+		var rng: Array = u.frames
+		var f0 := float(rng[0]) if rng.size() >= 2 else 0.0
+		mm.set_instance_custom_data(idx, Color(f0, 1.0, 1.0, 1.0))
+	else:
+		var c: Color = u.tint
+		mm.set_instance_custom_data(idx, Color(u.frame, c.r, c.g, c.b))
 
 
 ## 部件容器的可见性组合 -> 变体 key（"1010"）。防具三档、断臂掉头、皮肤就看这些节点。
-func _variant_key(visual: VisualComponent) -> String:
-	var nodes: Array = _unit_groups.get(visual, []) as Array
+func _variant_key(visual: VisualComponent, u: UnitRef) -> String:
+	var nodes: Array = u.groups
 	var valid := 0
 	for n in nodes:
 		if n != null and is_instance_valid(n):
@@ -273,7 +318,7 @@ func _variant_key(visual: VisualComponent) -> String:
 		var data_key := visual.group_variant_key()
 		if not data_key.is_empty():
 			return data_key
-		var tt: Dictionary = _unit_t.get(visual, {}) as Dictionary
+		var tt: Dictionary = u.t
 		var dv := String(tt.get("default_vkey", ""))
 		if not dv.is_empty():
 			return dv
@@ -296,90 +341,19 @@ func _state_key(t: Dictionary, anim: StringName) -> String:
 	return String(anim) if not orders.is_empty() else ""
 
 
-## 缓存该单位所有部件容器节点（bake 时按相对 Point/anim 的路径记录）。
-func _bind_groups(visual: VisualComponent, t: Dictionary) -> void:
+## 该单位所有部件容器节点（bake 时按相对 Point/anim 的路径记录）。
+func _group_nodes(visual: VisualComponent, t: Dictionary) -> Array:
 	var names: Array = t.get("groups", []) as Array
 	var nodes: Array = []
 	for g in names:
 		nodes.append(visual.host.get_node_or_null("Point/anim/" + String(g)))
-	_unit_groups[visual] = nodes
-	_unit_vkey.erase(visual)
-
-
-func _remove_from_slot(visual: VisualComponent) -> void:
-	var slot_key: String = String(_unit_slot.get(visual, ""))
-	if slot_key.is_empty():
-		return
-	var slot: Dictionary = _slots.get(slot_key, {})
-	var idx: int = int(_unit_index.get(visual, -1))
-	_unit_slot.erase(visual)
-	_unit_index.erase(visual)
-	_unit_z.erase(visual)
-	_unit_t.erase(visual)
-	_unit_anim.erase(visual)
-	_unit_range.erase(visual)
-	_unit_written.erase(visual)
-	_unit_groups.erase(visual)
-	_unit_vkey.erase(visual)
-	_unit_state.erase(visual)
-	if slot.is_empty() or idx < 0:
-		return
-	var units: Array = slot["units"]
-	if idx >= units.size() or units[idx] != visual:
-		return
-	var last := units.size() - 1
-	var moved_vis: VisualComponent = null
-	if idx != last:
-		var moved: Variant = units[last]
-		units[idx] = moved
-		if moved is VisualComponent and is_instance_valid(moved):
-			moved_vis = moved as VisualComponent
-			_unit_index[moved_vis] = idx
-	units.remove_at(last)
-	_set_count(slot)
-	# 被尾交换到 idx 的单位要**当场把 transform + custom 全写回**。
-	# 只写 transform、把 custom 标记成"下一帧再写"是错的：同一帧渲染时
-	# idx 处仍是旧单位的帧号/染色（常见是 0 帧 + 黑 tint），画面上就是僵尸
-	# 突然消失只剩影子。行内排名每帧变化时这条路径高频触发。
-	if moved_vis != null and is_instance_valid(moved_vis) and moved_vis.host != null:
-		var mm: MultiMesh = slot["mm"]
-		var vs: float = moved_vis.visual_scale
-		mm.set_instance_transform_2d(idx, Transform2D(Vector2(vs, 0.0), Vector2(0.0, vs),
-			moved_vis.host.global_position))
-		var last_written: Dictionary = _unit_written.get(moved_vis, {}) as Dictionary
-		if last_written.is_empty():
-			# 自身还没 push 过：不要压成零尺寸（那样会永久隐形，只剩影子）。
-			# 用它自己的动画区间起点先画出第 0 帧，下一帧 push 会覆盖成正确帧。
-			var rng: Array = _unit_range.get(moved_vis, []) as Array
-			var f0 := float(rng[0]) if rng.size() >= 2 else 0.0
-			mm.set_instance_custom_data(idx, Color(f0, 1.0, 1.0, 1.0))
-			mm.set_instance_transform_2d(idx, Transform2D(Vector2(vs, 0.0), Vector2(0.0, vs),
-				moved_vis.host.global_position))
-		else:
-			var c: Color = last_written.get("tint", Color.WHITE)
-			mm.set_instance_custom_data(idx, Color(float(last_written.get("frame", 0.0)),
-				c.r, c.g, c.b))
+	return nodes
 
 
 func _sweep_dead() -> void:
-	for k in _unit_slot.keys():
+	for k in _units.keys():
 		if not is_instance_valid(k):
-			_unit_slot.erase(k)
-	for k in _unit_index.keys():
-		if not is_instance_valid(k):
-			_unit_index.erase(k)
-	for k in _unit_written.keys():
-		if not is_instance_valid(k):
-			_unit_written.erase(k)
-	for k in _unit_groups.keys():
-		if not is_instance_valid(k):
-			_unit_groups.erase(k)
-	for k in _unit_vkey.keys():
-		if not is_instance_valid(k):
-			_unit_vkey.erase(k)
-	for k in _unit_state.keys():
-		if not is_instance_valid(k):
-			_unit_state.erase(k)
+			_units.erase(k)
 
 
 ## 动画时间（秒）-> 烘焙数据里的绝对帧号（不在数据里返回 -1）。
@@ -423,16 +397,12 @@ func _ensure_capacity(slot: Dictionary) -> void:
 	mm.instance_count = cap
 	mm.visible_instance_count = units.size()
 	for i in units.size():
-		var u: Variant = units[i]
-		if u is VisualComponent and is_instance_valid(u) and (u as VisualComponent).host != null:
-			var vis := u as VisualComponent
-			var vs: float = vis.visual_scale
-			mm.set_instance_transform_2d(i, Transform2D(Vector2(vs, 0.0), Vector2(0.0, vs),
-				vis.host.global_position))
-			var w: Dictionary = _unit_written.get(vis, {}) as Dictionary
-			if not w.is_empty():
-				var c: Color = w.get("tint", Color.WHITE)
-				mm.set_instance_custom_data(i, Color(float(w.get("frame", 0.0)), c.r, c.g, c.b))
+		var v: Variant = units[i]
+		if v is VisualComponent and is_instance_valid(v) and (v as VisualComponent).host != null:
+			var vis := v as VisualComponent
+			var e := _units.get(vis) as UnitRef
+			if e != null:
+				_rewrite_instance(slot, e, vis, i)
 
 
 func _make_slot(t: Dictionary, z: int, vkey: String, state: String = "") -> Dictionary:
@@ -664,6 +634,7 @@ func _mesh_for(t: Dictionary, vkey: String, state: String = "") -> Mesh:
 	var mesh := st.commit()
 	meshes[cache_key] = mesh
 	return mesh
+
 
 
 
