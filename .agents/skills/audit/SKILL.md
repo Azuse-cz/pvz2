@@ -5,12 +5,12 @@
 ## 步骤
 
 1. **工作区现状**
-   `git status --short`、`git log --oneline -5`。
-   本项目当前存在未提交的目录重构（大量 `D` 与未跟踪文件），**先记录再动手**。
+   跑 `git status --short`、`git log --oneline -5`，**以实测为准，先记录再动手**。
+   工作区是否有未提交改动是动态事实，见 `docs/PROJECT_STATE.md`，不要在 Skill 里写死。
 
 2. **工程配置**
-   读 `project.godot`：4 个 autoload（`Services`、`GameData`、`GameProgress`、`AudioManager`，
-   以 `project.godot` 当时内容为准）、主场景 `res://scenes/main_menu.tscn`、渲染特性、2D 物理层设置。
+   读 `project.godot`（以当时内容为准）：4 个 autoload（`Services`、`GameData`、`GameProgress`、
+   `AudioManager`）、主场景 `res://scenes/boot.tscn`（启动预热 → 主菜单）、渲染特性、2D 物理层设置。
 
 3. **定位目标系统**
    从入口往下追，不要靠文件名猜：

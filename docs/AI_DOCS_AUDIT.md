@@ -1,4 +1,9 @@
-# PVZ2 同人：AI 文档与工作环境审计
+# PVZ2 同人：AI 文档与工作环境审计（历史）
+
+> **已被本轮整改取代（2026-11-27）。** 本文件是第一阶段的只读审计快照，记录的 HEAD、
+> 工作区条数、Skill 数量与测试基线均为**当时**的值，**不再作为现状依据**。
+> 当前权威见 `docs/AI_MEMORY.md`；当前状态见 `docs/PROJECT_STATE.md`；
+> 本轮整改的完整证据见 `docs/reports/ENVIRONMENT_MEMORY_REBUILD_20261127.md`。
 
 > 审计时间：2026-11-27  
 > 审计对象：`Azuse-cz/pvz2` 的远程 `main` 分支文件。  

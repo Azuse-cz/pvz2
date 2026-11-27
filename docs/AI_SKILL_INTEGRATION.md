@@ -1,35 +1,54 @@
-# AI Skills 来源与整合规则
+# Skills 与外部来源
 
-本文件记录五个外部仓库在 PVZ2 项目中的用途。它们是参考源，不是五套要一起运行的框架。
+> 本文件回答两件事：**项目有哪些 Skill、各自边界**；**借鉴的外部资料来自哪、改了什么**。
+> 不记录当前测试数字/HEAD/性能结果（那些在 `docs/PROJECT_STATE.md`）。
+> 最后核实：2026-11-27。
 
-## 外部仓库角色
+## 1. 项目 Skill 清单（11 个）
 
-| 仓库 | 主要价值 | 本项目采用方式 | 不采用方式 |
+| Skill | 负责 | 不负责 | 来源 |
 |---|---|---|---|
-| [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | 跨 Agent 游戏技能格式、Godot 专项技能和技能路由 | 按任务挑选 Godot 资源、动画、UI、Shader、测试等缺口；先验证 Godot 4.7 API | 不整库复制，不用它的 Router 覆盖项目入口 |
-| [universal-modder](https://github.com/rehan-remade/universal-modder) | 游戏侦察、多来源研究、源码核实、Field Notes | 新增 `research` Skill；优先复用 `D:/PVZ/同人/资料库/` | 不搬整个 Mod 工具链，不引入未必要的付费服务 |
-| [game-dev-skills](https://github.com/Yuki001/game-dev-skills) | 游戏设计评审和数值平衡 | 新增 `gameplay-review` Skill；平衡分析作为按需方法 | 不把 `game-architect` 当强制架构模板 |
-| [game-dev-workflow](https://github.com/Tangchen2016/game-dev-workflow) | 规则→资源→实现→实际游玩→交付的功能闭环 | 对照现有 `WORKFLOW.md` 检查遗漏 | 不再引入第二套 12 阶段工作流，不照搬示例游戏规则 |
-| [open-game-skills](https://github.com/jammyfu/open-game-skills) | 大型跨引擎技能目录 | 备用检索源；有明确缺口时才检索 | 不默认加载、不批量安装 |
+| `audit` | 本仓库实现、调用链、依赖、Git 状态、风险 | 外部研究、直接实施 | 项目自有 |
+| `research` | 原版 PVZ2 / 外部项目 / 逆向资料的多来源证据 | 本仓库实现审计、架构定案 | 借鉴 `universal-modder` |
+| `design` | 技术方案比较、架构边界、成本、替代方案 | 玩家体验/平衡评审 | 项目自有 |
+| `gameplay-review` | 玩家信息、决策、反馈、关卡、经济、难度 | 技术架构定案 | 借鉴 `Yuki001/game-dev-skills` |
+| `data-architecture` | Definition、数据包、GameData、索引、校验、关卡 JSON | 通用资源生命周期 | 项目自有 |
+| `implement` | 最小范围安全实施 | 独立审查、扩大范围 | 项目自有 |
+| `review` | 独立只读审查、缺陷与回归风险 | 替实施者改代码 | 项目自有 |
+| `test` | 测试选择、实际运行、证据与状态判定 | 把未执行写成通过 | 项目自有 |
+| `gpu-animation` | MultiMesh / Shader / 逐帧数据 / 烘焙 / AP-GPU 混合路径 | 全局性能分析、任意资源管理 | 项目自有（2026-11-27 新增） |
+| `godot-resources` | Scene/Resource、PackedScene、UID、加载、共享缓存、生命周期 | GPU 动画算法、完整性能分析 | 项目自有（2026-11-27 新增） |
+| `performance-profiling` | 工作负载、基线、CPU/GPU/tick 分段、压测、A/B | 未测先优化、代替专项实现 | 项目自有（2026-11-27 新增） |
 
-## 本项目现有六个 Skill
+路由表在 `AGENTS.md` §7（唯一权威）。**不新增 `ui-design`**：PVZ2 有既定 UI 规范，
+未来工作是原版 UI 结构/素材/交互的研究与迁移，不是从零设计。
 
-`audit`、`design`、`data-architecture`、`implement`、`review`、`test` 全部保留。它们含有本项目特定目录、状态所有权、资源保护和测试命令等知识，外部通用技能不能替代。
+## 2. 外部来源记录
 
-## 新增技能
+字段口径：`repo` / 具体文件路径 / commit 或 tag / 检索日期 / 采用内容 / 本地差异。
+**查不到的写 `UNKNOWN`，不猜 SHA。**
 
-- `research`：外部游戏/原版机制/参考工程调查。与 `audit` 的边界是“外部资料 vs 本项目当前实现”。
-- `gameplay-review`：玩家规则、信息、决策、动作、反馈、后果、关卡和机制评审。与 `design` 的边界是“游戏设计质量 vs 技术实现方案”。
+| # | repo | 上游文件 | commit/tag | 检索日期 | 采用内容 | 本地差异 |
+|---|---|---|---|---|---|---|
+| 1 | `https://github.com/gamedev-skills/awesome-gamedev-agent-skills` | 技能目录与 Godot 专项索引（具体路径 `UNKNOWN`） | `UNKNOWN` | 2026-11-27 | 仅作**按需检索源**：需要 Godot 资源/动画/UI/Shader/测试专项知识时才去取 | 不整库复制；不用它的 Router 覆盖本项目入口；不记为本项目 Skill |
+| 2 | `https://github.com/rehan-remade/universal-modder` | 研究流程 / Field Notes 模板（具体路径 `UNKNOWN`） | `UNKNOWN` | 2026-11-27 | `.agents/skills/research/SKILL.md`：多来源检索、源码核实、证据冲突记录、结论分级 | 强制先查 `D:/PVZ/同人/资料库/`，不建第二知识库；约束以本项目 AGENTS 为准 |
+| 3 | `https://github.com/Yuki001/game-dev-skills` | 游戏设计评审 / 平衡分析方法（具体路径 `UNKNOWN`） | `UNKNOWN` | 2026-11-27 | `.agents/skills/gameplay-review/SKILL.md`：玩家侧规则/信息/决策/反馈/后果的评审序列 | 与 `design`（技术方案）明确分工；不引入其 `game-architect` 模板 |
+| 4 | `https://github.com/Tangchen2016/game-dev-workflow` | 功能闭环阶段划分（具体路径 `UNKNOWN`） | `UNKNOWN` | 2026-11-27 | 仅用于**对照检查** `docs/WORKFLOW.md` 有无漏项 | 不引入第二套 12 阶段流程；不照搬示例游戏规则 |
+| 5 | `https://github.com/jammyfu/open-game-skills` | 跨引擎技能目录（具体路径 `UNKNOWN`） | `UNKNOWN` | 2026-11-27 | 备用检索源：确认本项目缺某类能力时才查 | 不默认加载、不批量安装 |
 
-## 采用新 Skill 的门槛
+> 检索日期是文档日期，不代表上游已核到具体版本；SHA 未确认前一律 `UNKNOWN`。
+> 复核方式：打开仓库 → 定位对应文件 → 记录 `commit/tag` → 对照本表"采用内容"是否仍成立。
 
-加入任何新 Skill 前，必须记录：
+## 3. 采用新 Skill 的门槛
 
-1. 触发条件与要解决的具体游戏开发问题。
-2. 与现有六个 Skill 的重复关系。
-3. 适用引擎和版本；Godot 版本差异需核实 API。
-4. 工具、外部服务、费用和权限依赖。
-5. 输入、输出和停止条件。
-6. 如何验证其结果；不能只以 Skill 文件存在或模型自评作为质量证明。
+加入任何新 Skill 前必须记录：触发条件与要解决的具体问题；与现有 Skill 的重复关系；
+适用引擎/版本（Godot 4.x 需核实 API）；工具/服务/费用/权限依赖；输入、输出与停止条件；
+如何验证其结果（不能只以文件存在或模型自评作为质量证明）。
 
-新 Skill 应保持核心指令短小；较长资料放 references，按需读取。不要在 Skill 中复制项目当前状态或大段架构文档。
+Skill 里**不允许**写：当前测试数字、HEAD、工作区条数、最新性能结果、当前任务；
+也不允许要求默认截图或逐像素验证（只在用户要求或逻辑证据不足时才提出）。
+
+## 4. 与项目规则的关系
+
+外部 Skill 只提供**工作方法**，不能覆盖 `AGENTS.md`、`docs/WORKFLOW.md`、
+`docs/ACCEPTANCE.md` 与数据/资源约定。冲突时以本项目文档为准，并在对应 Skill 里注明差异。

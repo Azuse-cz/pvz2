@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-15",
-  "description": "PVZ2同人 · Godot 工程工作流配置。本文件是流程的唯一机器可读来源：环境、命令、开发阶段、美术/数据管线、运行时执行顺序、模块表、不变量、验收层级、基线与风险。人类可读版本见 docs/WORKFLOW.md，两处内容必须同步。",
+  "updated_at": "2026-11-27",
+  "description": "PVZ2同人 · Godot 命令配置。仓库内唯一消费者 tools/dev.ps1 只读取 schema_version / environment / commands（其中 argv、purpose、timeout_sec、fail_on、expect 参与执行）；其余字段（profile / workflows / runtime / modules / invariants / verification / baseline / risks）为文档性与历史快照，不参与命令执行。人类流程权威见 docs/WORKFLOW.md，验收口径见 docs/ACCEPTANCE.md，事实地图见 docs/AI_MEMORY.md，当前动态状态见 docs/PROJECT_STATE.md；本文件不与它们强制同步数字。",
   "profile": {
     "name": "PVZ2同人",
     "root": ".",
@@ -13,7 +13,7 @@
     ],
     "renderer_windows": "d3d12",
     "viewport": "1280x720",
-    "main_scene": "res://scenes/main_menu.tscn",
+    "main_scene": "res://scenes/boot.tscn",
     "battle_scene": "res://scenes/battle.tscn",
     "language": "GDScript",
     "counts": {
@@ -100,7 +100,7 @@
     ]
   },
   "environment": {
-    "project_path": "D:/godot/工程/pvz2同人",
+    "project_path": "D:/godot/工程/pvz2同人gpu动画版",
     "godot_executable": "D:/godot/本体/Godot_v4.7-stable_win64_console.exe",
     "godot_editor_executable": "D:/godot/本体/Godot_v4.7-stable_win64.exe",
     "godot_args": [],
@@ -141,8 +141,8 @@
         "{PROJECT}",
         "res://tests/data_catalog_test.tscn"
       ],
-      "purpose": "A4 层级：数据目录回归（59 项，含数据包覆盖、JSON 关卡来源、关卡模块、音频注册表、视觉大小/单位换算）",
-      "pass": "退出码 0、输出含 `=== 64/64 ===`、无 SCRIPT ERROR、90 秒内退出",
+      "purpose": "A4 层级：数据目录回归（数据包覆盖、JSON 关卡来源、关卡模块、音频注册表、视觉大小/单位换算；断言数随目录内容浮动）",
+      "pass": "退出码 0、输出含自洽的 `=== N/N ===`（两侧相等、无 FAIL 行）、无 SCRIPT ERROR、90 秒内退出",
       "evidence": "终端输出中的 OK/FAIL 行与 [DETAIL] 行",
       "timeout_sec": 90,
       "fail_on": [
@@ -151,7 +151,7 @@
         "USER ERROR",
         "Failed to load script"
       ],
-      "expect": "=== 64/64 ==="
+      "expect": "=== (\\d+)/\\1 ==="
     },
     "test_music": {
       "argv": [
@@ -162,7 +162,7 @@
         "res://tests/music_director_test.tscn"
       ],
       "purpose": "A4 层级：音乐分层骨架（world+state 解析 / 战斗优先链 / 未登记状态回退 / loop_length）",
-      "pass": "退出码 0 且 `=== 13/13 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行",
       "timeout_sec": 60,
       "fail_on": [
@@ -171,7 +171,7 @@
         "USER ERROR",
         "Failed to load script"
       ],
-      "expect": "=== 13/13 ==="
+      "expect": "=== (\\d+)/\\1 ==="
     },
     "test_smoke": {
       "argv": [
@@ -182,7 +182,7 @@
         "res://tests/smoke_test.tscn"
       ],
       "purpose": "A3 层级：战斗链路冒烟（13 项，约 8 秒逻辑时间；含减速/冻结速率收口）",
-      "pass": "退出码 0 且 `=== 13/13 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "test_sun": {
@@ -194,7 +194,7 @@
         "res://tests/sun_flow_test.tscn"
       ],
       "purpose": "A3 层级：阳光流程回归（40 项：下落/弹出/收集/过期/两种产出/F4 档位与 Lawn 开关）",
-      "pass": "退出码 0 且 `=== 40/40 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "guard": {
@@ -227,7 +227,7 @@
         "res://tests/debug_console_test.tscn"
       ],
       "purpose": "A3 层级：调试指令栏回归（77 项：give sun/food / 叶绿素大招（开局数量、库存上限3与满则拒绝、手持、施加、动画循环、立即回满血、内联连发打满次数、期间禁普攻、普攻间隔未改、foodable、到期恢复、豌豆单发+显式 plantfood_projectile_id / 卷心菜全场每目标一颗+300伤害+尺寸缩放（视觉与命中同步）、期间无敌且不可铲）/ cd / spawn / summon / planting / kill / clear / pause 冻结 / Tab 补全 / 候选列表 / 鼠标点候选 / ↑↓ 历史 / slow 减速 / Ctrl+T 的解析与落地效果 / 巨人生成 / mower on|off / spawn food / spawn sun）",
-      "pass": "退出码 0 且 `=== 77/77 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "test_stage": {
@@ -239,7 +239,7 @@
         "res://tests/zombie_stage_test.tscn"
       ],
       "purpose": "A3 层级：僵尸部件阶段回归（64 项：出生点接线、重叠遮挡顺序（按行内 x 排名、整段错开、跨格不跳、完全重叠稳定）、小推车本行顶层且压过植物/僵尸/不越下一行、小推车皮肤挂在 Mower 下且只挂一份、断臂容器显隐、掉头、掉落物整套图/本行/最上层/越疼越远/整组掉落尺寸等于本体、防具三档，且动画继续播 12 帧后仍成立）",
-      "pass": "退出码 0 且 `=== 64/64 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "test_cabbage": {
@@ -251,7 +251,7 @@
         "res://tests/cabbagepult_test.tscn"
       ],
       "purpose": "A3 层级：卷心菜投手 / 发射方式回归（42 项：轨迹归攻击方、同一子弹两种飞法、落点预测（用实际速度）、豌豆贴图占位、空中免伤、出手事件帧、真战斗扣血、寒冰投手同链路、ICE 减速变蓝、出草坪继续飞、全屏射程）",
-      "pass": "退出码 0 且 `=== 42/42 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "test_armor": {
@@ -263,7 +263,7 @@
         "res://tests/armor_flag_test.tscn"
       ],
       "purpose": "A3 层级：防具标志位回归（26 项：位值与 P01 对齐、数据表 flags、投手弹 armor_slots 不含 SHIELD、槽位过滤越过手持盾、材质只服务磁力菇、四个行为位）",
-      "pass": "退出码 0 且 `=== 26/26 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "test_gargantuar": {
@@ -274,8 +274,8 @@
         "{PROJECT}",
         "res://tests/gargantuar_state_test.tscn"
       ],
-      "purpose": "A3 层级：巨人僵尸状态机回归（59 项：初始 walk、状态齐全、auto_after 由动画长度校准、animation_finished 驱动两段动作、eat→smash_left 两段串联成一次砸击、fire→cannon_fire 两段串联成一次投掷、idle 待机、die 不自动流转、循环标记、轨道接口在 Attack/Throw 组件上且数值来自数据表、播放速率 1 的自然步速、半血自动投掷、抛物线运载器落地才生成僵尸、smash_left 的 smash_cell 轨道、巨人整体抬高 z、实际砸击击杀植物、0.5 阶段隐藏手臂+头、整条手臂按组掉落、不流血、imp 容器扔出后隐藏）",
-      "pass": "退出码 0 且 `=== 64/64 ===`",
+      "purpose": "A3 层级：巨人僵尸状态机回归（断言数随运行浮动：初始 walk、状态齐全、auto_after 由动画长度校准、animation_finished 驱动两段动作、eat→smash_left 两段串联成一次砸击、fire→cannon_fire 两段串联成一次投掷、idle 待机、die 不自动流转、循环标记、轨道接口在 Attack/Throw 组件上且数值来自数据表、播放速率 1 的自然步速、半血自动投掷、抛物线运载器落地才生成僵尸、smash_left 的 smash_cell 轨道、巨人整体抬高 z、实际砸击击杀植物、0.5 阶段隐藏手臂+头、整条手臂按组掉落、不流血、imp 容器扔出后隐藏）",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "test_newspaper": {
@@ -287,7 +287,7 @@
         "res://tests/newspaper_test.tscn"
       ],
       "purpose": "A3 层级：读报僵尸回归（27 项：报纸 SHIELD 防具 / 报纸完好动画 / 火焰点燃 / 碎纸狂暴（伤害与速度 ×4）/ 0.25s 碎纸无敌帧与累计伤害上限 / 无报纸动画 / 断臂容器显隐）",
-      "pass": "退出码 0 且 `=== 27/27 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "test_flag": {
@@ -299,7 +299,7 @@
         "res://tests/flag_zombie_test.tscn"
       ],
       "purpose": "A3 层级：旗帜波僵尸回归（13 项：旗帜波计算（每 N 波 + 最后一波）/ 每面旗 1 只 / 行随机 / 非旗帜波不出 / 最后一个旗帜波概率 2 只 / 断臂容器切换）",
-      "pass": "退出码 0 且 `=== 13/13 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "test_bonkchoy": {
@@ -311,7 +311,7 @@
         "res://tests/bonkchoy_test.tscn"
       ],
       "purpose": "A3 层级：菜问回归（24 项：300 血 / 0.3 秒一拳 15-30 伤害 / 判定矩形读 HitBox（4 格）/ 待机 idle 1-3 播完接下一段轮流（不用循环动画）/ 选卡展示也循环/ 前直拳-后直拳-前后各一拳 / 残血换上勾拳并击退 / 击退把僵尸推走 / 开大 25 拳×60 打上下三行 / 卡片 150 阳光 5 秒）",
-      "pass": "退出码 0 且 `=== 24/24 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "test_wallnut": {
@@ -323,7 +323,7 @@
         "res://tests/wallnut_test.tscn"
       ],
       "purpose": "A3 层级：坚果回归（38 项：3000 血 / 出生不穿甲 / 待机 idle+idle2 轮流（不连着同一个）/ 4 个损伤点 100-75-50-25 切 damage-damage2-damage3 / 开大装 3000 铁甲并回满血 / 头盔三档容器 norm-damage_01-damage_02 / 大招循环 plantfood-plantfood2-plantfood3 / 装甲独立血条不溢出 / 碎甲后回到本体档位 / 卡片 50 阳光 20 秒且图标已登记 / 手持虚影 / 待机播完接下一段（不循环）/ 大招时长 = on+循环 / 全程头盔不闪没）",
-      "pass": "退出码 0 且 `=== 38/38 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "test_events": {
@@ -335,7 +335,7 @@
         "res://tests/level_event_test.tscn"
       ],
       "purpose": "A3 层级：关卡事件回归（20 项：事件数据/场景根节点契约/关卡调用与参数覆盖/Runner 到点实例化/沙尘暴淡入与吹入僵尸/到期回收/胜利阻塞/重开重置）",
-      "pass": "退出码 0 且 `=== 20/20 ===`",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
     "test_world": {
@@ -1701,14 +1701,14 @@
         "id": "A3",
         "name": "场景冒烟",
         "command": "test_smoke",
-        "evidence": "test_smoke 13/13、test_data 57/57、test_stage 64/64、test_console 77/77、test_cabbage 42/42 均为退出码 0；既有红项：test_sun 35/40、test_flow 86/87、test_gargantuar 52/59（见 TD-015）",
+        "evidence": "以 docs/PROJECT_STATE.md 的最近实际验证为准；判定用退出码 0 + 输出自洽 === N/N === + 无 FAIL 行，不在此固定项数",
         "not_proves": "视觉正确"
       },
       {
         "id": "A4",
         "name": "数据/集成测试",
         "command": "test_data",
-        "evidence": "57/57 + 退出码 0（2026-11-15 实测）",
+        "evidence": "退出码 0 + 输出自洽 === N/N === + 无 FAIL 行；历史 57/57 为 2026-11-15 快照，仅见 baseline",
         "not_proves": "未覆盖功能正确"
       },
       {
@@ -1741,6 +1741,7 @@
     ]
   },
   "baseline": {
+    "_status": "HISTORICAL SNAPSHOT（2026-11-15），不是当前状态；当前 HEAD / 工作区 / 测试见 docs/PROJECT_STATE.md。",
     "measured_at": "2026-11-15 09:58 (GMT+8)",
     "head": "0fcfa5a chore: snapshot character scene/animation structure",
     "branch": "main",
@@ -1843,7 +1844,7 @@
     {
       "id": "TD-003",
       "category": "Migration",
-      "problem": "413 个删除 + 155 个未跟踪 + 50 个修改的目录重构 / 当日新增尚未提交",
+      "problem": "[OBSOLETE] 413 个删除 + 155 个未跟踪 + 50 个修改的目录重构 / 当日新增尚未提交（该重构已提交，见 docs/TECH_DEBT.md TD-003）",
       "evidence": "git status",
       "impact": "diff 噪声极大，容易误提交或误回滚",
       "severity": "High",

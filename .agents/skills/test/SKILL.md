@@ -39,7 +39,7 @@
 ## 输出格式
 
 ```
-- [PASS] test_data（exit 0）证据：=== 64/64 ===（2026-11-15 实测），warnings=1
+- [PASS] test_data（exit 0）证据：=== N/N === 计数自洽、无 FAIL 行、warnings 已解释
 - [FAIL] test（exit 1）证据：FAIL 护甲/本体伤害链路生效
 - [NOT RUN] 人工视觉：未在桌面会话中运行
 ```

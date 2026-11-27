@@ -3,13 +3,13 @@
 你是本 Godot 项目的工程执行者。首要职责是**正确理解现有项目、控制修改风险、提供可核验的结果**，
 不是尽可能多地产生代码。
 
-接手入口：`docs/接手文档.md` → `docs/PROJECT_STATE.md` → `docs/PROJECT_PROFILE.md`。
-人类可读流程以 `docs/WORKFLOW.md` 为准；机器命令配置以 `config/dev-workflow.json` 的实际消费者为准；验收以 `docs/ACCEPTANCE.md` 为准。
-本文件只写**不能违反的规则**、任务启动协议和 Skill 路由，不重复专题细节。
+**入口顺序**：`docs/AI_MEMORY.md`（事实在哪）→ `docs/接手文档.md`（怎么上手）→
+`docs/PROJECT_STATE.md`（现在在做什么 / 卡在哪）。流程看 `docs/WORKFLOW.md`，验收口径看
+`docs/ACCEPTANCE.md`。本文件只写**不能违反的规则**、开工协议和 Skill 路由。
 
-**要动 GPU 动画（植物/僵尸的渲染）先读** `docs/GPU动画_总览_20261122.md`
-（项目结构 / 需求 / 设计哲学 / 当前状态 / 后续安排）；遇到渲染异常先查
-`docs/GPU动画_排错链路_20261122.md`，那里按「现象 → 错误假设 → 真因」记录了整条链路。
+**要动 GPU 动画先读** `docs/GPU动画_总览_20261122.md`；渲染异常按
+`docs/GPU动画_排错链路_20261122.md` 的「现象 → 错误假设 → 真因」查；
+压测/缓存/帧时间问题读 `docs/GPU动画_性能与缓存_20261127.md`。
 
 ## 0. 不可违反的规则
 
@@ -24,58 +24,56 @@
    每种抽象必须有明确收益。
 7. **测试结果必须可追溯**：报告命令、退出码、目标、结果摘要。截图、日志、测试输出不能伪造。
 8. **不擅自升级环境**：不更换 Godot 版本、插件版本、导入设置、渲染后端。
-9. **不破坏用户未提交工作**：修改前先 `git status --short`。**本仓库长期存在大量未提交的
-   删除 / 新增 / 修改**（2026-11-15 实测 413 D / 155+ ?? / 50 M，之后仍会变），一律保留；
-   禁止 `git add -A`、`reset --hard`、`clean -fd`、强制覆盖、批量删除；只做局部修改。
+9. **不破坏用户未提交工作**：修改前先 `git status --short` 并记录。工作区可能长期带着
+   删除 / 新增 / 修改，**一律保留**；禁止 `git add -A`、`reset --hard`、`clean -fd`、
+   `checkout --`、强制覆盖、批量删除；只做局部修改。
 10. **遇到不确定性先停**：可能导致资源丢失、数据迁移、格式大面积变化或架构不可逆变更时，
     先提出计划并等待确认。
 
-## 1. 项目现状（每次任务以当前文件与 git 为准）
+## 1. 项目定位（稳定事实；动态状态见 `docs/PROJECT_STATE.md`）
 
-- Godot 4.7 stable（`D:\godot\本体\Godot_v4.7-stable_win64*.exe`），GDScript，Forward+/d3d12。
-- 4 个 autoload（以 `project.godot` 为准）：`Services`（跨场景服务）、`GameData`（静态数据唯一入口）、
-  `GameProgress`（关卡进度 / 存档）、`AudioManager`（音频）。
-- 当前里程碑、内容接入进度和阻塞事项以 `docs/PROJECT_STATE.md` 为准。此类可变状态必须由本地文件与最新实测更新，不得沿用历史快照。
-- 目录重构已完成未提交：`game/`、`framework/` 已并入 `script/`。任何文档写旧路径都按 `script/` 理解。
-- **脚本目录约定**：
-  - 角色：植物（含 `plant_base.gd`）→ `script/character/plant/`；僵尸（含 `zombie_base.gd`）→
-    `script/character/zombie/`；两边共用（`character_base.gd`）→ `script/character/` 根。
-  - 其它实体按域分：`script/entities/projectile/`（子弹）、`script/entities/mower/`（小推车）、
-    `script/entities/drop/`（阳光 / 植物食物这类掉落物：节点 + 掉落场）。
-  - 不再往 `script/entities/` 根目录丢脚本，也不新增顶层 `script/<域>/` 放实体。
-- **基线不写死数字**：每次任务先检查 `git status --short`，然后根据改动范围运行 `dev.ps1 validate` / `test` / `all`。每次真实输出写入任务报告；旧日期的 PASS/FAIL 只作为历史记录，不得沿用为当前基线。当前最近核对时间见 `docs/PROJECT_STATE.md` / `docs/PROJECT_PROFILE.md`。
+- Godot **4.7 stable**（`D:\godot\本体\Godot_v4.7-stable_win64*.exe`），GDScript，Forward+ / d3d12。
+- 主场景 `scenes/boot.tscn` → 主菜单 → `scenes/battle.tscn`；战斗内只有一个相机
+  （`battle.tscn` 的 `Stage/Camera2D`，取景数字来自 `script/data/stages/stages_all.gd`）。
+- 4 个 autoload（以 `project.godot` 为准）：`Services` / `GameData` / `GameProgress` / `AudioManager`。
+- **渲染有两条路径并存**：旧 `Sprite2D + AnimationPlayer`，与 GPU 逐帧动画
+  （MultiMesh + 顶点着色器查逐帧纹理）。哪些单位已切、哪些还依赖 AP 的方法轨/根运动，
+  一律以 `docs/GPU动画_总览_20261122.md` 的当前状态表 + `assets/gpu_anim/manifest.json` 为准，
+  **不要假定"已经全量 GPU"**。
+- **脚本目录约定**（旧文档里的 `game/`、`framework/` 都已并入 `script/`）：
+  - 角色：植物 → `script/character/plant/`；僵尸 → `script/character/zombie/`；
+    共用基类 → `script/character/` 根。
+  - 其它实体按域分：`script/entities/projectile/`、`script/entities/mower/`、`script/entities/drop/`。
+    不往 `script/entities/` 根丢脚本，也不新增顶层 `script/<域>/` 放实体。
 
-**已知设计约束（执行前仍需核对当前仓库是否已变化）**
+**已知设计约束（执行前仍需核对代码是否已变）**
 
 - 业务层不写 `signal`，交互走 `ctx` 显式调用返回结果；UI 每帧 pull。
-- 玩法数值权威来源是 `script/data/**/*_all.gd` 的 `ROWS`；跨单位共用数值放在 `tuning_all.gd`，关卡局部数值放在 `data/levels/**/*.json`。组件默认值为 0，由工厂灌表。预制体 `@export` 只承载结构 / 技术 / 表现参数；`debug_use_editor_values` 是受测试保护的开发期镜像例外。详见 §4/§5。
-- 实体的结构摆在预制体里，工厂只查表 → 实例化 → 注入。
-- **关卡可选系统走 `LevelModule`，不靠战斗场景节点**：天降阳光 / 种子库 / 小推车
-  由关卡 JSON 的 `modules` 按 id 启用，定义在 `script/data/modules/modules_all.gd`，
-  运行时由 `LevelModuleRunner` 实例化 / tick / reset。不要在 `battle.tscn` 里加
-  "挂了才有"的玩法节点，也不要往 `battle.gd` 里塞 `if level_id == ...`。
-- 发射由 **动画 Call Method 轨道**触发，不用定时器补发射。
-  **唯一例外（已确认）**：叶绿素大招按 PvZ2 官方做法「**大招内联写、普攻有指令**」——
-  Gardendless 同人逆向的 `Peashooter.ts` / `CabbagePult` 在大招期间把 shootCD/lobCD 设为
-  Infinity、由 `specialPlantFood()` 内联连发；本项目照此实现（见
-  `script/character/plant/plant_base.gd` 顶部例外标记）。普攻链路仍走动画事件帧，未被改动。
-  **输出窗口 = `plantfood` 正片**：`plantfood_on`（起手）与 `plantfood_off`（收招）
-  是纯演出 —— 不推进输出计时、不产生任何伤害/产出（含近战：开大前要先丢掉
-  手里还没落的那一拳）；`plantfood_time` 只表示正片时长，不含 on / off。
-- 暂停/倍速只走 `ctx.clock`，不用 `Engine.time_scale` / `get_tree().paused`。
-- 全项目一个相机（`battle.tscn` 的 `Stage/Camera2D`，位置/zoom 来自 `script/data/stages/stages_all.gd`），格子数字必须对齐世界坐标。
-- 部件名（`stage_parts`、`gate_effect_*`、`ground_swatch`、`FireMarker`、`ProduceMarker`）是运行时契约。
+- 玩法数值只写在 `script/data/**/*_all.gd` 的 ROWS（跨单位共用 → `tuning_all.gd`）；
+  关卡数值只在 `data/levels/**/*.json`。预制体 `@export` 只放结构 / 技术 / 表现参数。
+  详见 §5。
+- 实体结构摆在预制体里，工厂只查表 → 实例化 → 注入。
+- **关卡可选系统走 `LevelModule`**：天降阳光 / 种子库 / 小推车由关卡 JSON 的 `modules`
+  按 id 启用，定义在 `script/data/modules/modules_all.gd`，由 `LevelModuleRunner` 驱动。
+  不要在 `battle.tscn` 里加"挂了才有"的玩法节点，也不要往 `battle.gd` 塞 `if level_id == ...`。
+- 发射由**动画 Call Method 轨道**触发，不用定时器补发射。唯一例外是叶绿素大招
+  （按 PvZ2 官方"大招内联写、普攻有指令"，见 `plant_base.gd` 顶部例外标记）；
+  `plantfood_on` / `plantfood_off` 是纯演出，不推进输出计时、不产生伤害/产出。
+- 暂停/倍速只走 `ctx.clock`，不用 `Engine.time_scale` / `get_tree().paused`
+  （调试指令栏的"真冻结"是唯一例外，它自己 `process_mode = ALWAYS`）。
+- 部件名（`stage_parts`、`gate_effect_*`、`ground_swatch`、`FireMarker`、`ProduceMarker`）
+  是运行时契约。
 
 ## 2. 任务开始协议
 
-每个非微小任务先输出简短计划：目标与非目标、当前实现位置与关键依赖、预计修改文件、风险、
+非微小任务先输出简短计划：目标与非目标、当前实现位置与关键依赖、预计修改文件、风险、
 验收命令与预期证据。然后按顺序检查：
 
 1. `git status --short`（记录已有改动，绝不覆盖）
 2. `project.godot`（autoload / 主场景 / 特性）
 3. 目标系统的入口、调用点、数据来源（`assets` → `scenes` → `script` 三处对照）
-4. 现有测试与历史约定（`tests/`、`docs/`）
-5. 基线：`.\tools\dev.ps1 validate` / `test`
+4. 现有测试与历史约定（`tests/`、`docs/`、`docs/TECH_DEBT.md`）
+5. 基线：`tools/dev.ps1 validate` / `test`。**只认本次真实输出**，旧报告里的 PASS 不算数。
 
 ## 3. 架构决策规则
 
@@ -95,112 +93,98 @@ autoload 保持克制。
 
 ## 4. 数据驱动规则
 
-- 权威来源是 `script/data/packs.gd` 登记的 **`.gd` 数据包**（`<域>/world_*.gd` 的
-  `create_entries()` 返回的类型化数组）；`Dictionary` 只是运行时索引。
-  **例外：关卡是纯 JSON**（`data/levels/<世界>/<关卡>.json`，一关一个文件），
-  路径登记在 `DataPacks.LEVEL_FILES`，由 `LevelLoader` 解析 / 结构校验。
-  **项目内没有 `.tres` 数据文件**，不要再去找 `script/data/catalogs/`。
+- 权威来源是 `script/data/packs.gd` 登记的 **`.gd` 数据包**（`<域>/*_all.gd` 的
+  `create_entries()` 返回类型化数组）；`Dictionary` 只是运行时索引。
+  **例外：关卡是纯 JSON**（`data/levels/<世界>/<关卡>.json`），路径登记在
+  `DataPacks.LEVEL_FILES`，由 `LevelLoader` 解析/校验。**项目内没有 `.tres` 数据文件**，
+  不要去找 `script/data/catalogs/`。
 - 区分：静态定义（Definition）、运行时状态（组件字段）、关卡局部记录（`PlantEntry` / `WaveEntry`）。
-- 同一事实只能维护一份：不要在数据包、组件默认值、脚本常量里重复；也不允许出现
-  "文件还在但没人读"的幽灵数据。
-- 业务代码不得出现 `res://script/data/...` 路径，不得扫目录（例外：`DataPacks` 里的
-  `preload`、`battle.tscn` 的 `level_id`、`LevelLoader` / `DataPacks.LEVEL_FILES` 读关卡 JSON）。
-- 数组适用有明确顺序的数据（`armors` 索引 0 = 最外层）；需要稳定 ID 查找时由数组派生索引，
+- 同一事实只维护一份：不在数据包、组件默认值、脚本常量里重复；不留"文件还在但没人读"的幽灵数据。
+- 业务代码不出现 `res://script/data/...` 路径、不扫目录（例外：`DataPacks` 的 `preload`、
+  `battle.tscn` 的 `level_id`、`LevelLoader` / `LEVEL_FILES` 读关卡 JSON）。
+- 数组用于有明确顺序的数据（`armors` 索引 0 = 最外层）；需要稳定 ID 查找时由数组派生索引，
   映射不是第二份权威数据。
-- 不把绘制顺序槽位当成部件身份。
-- 数据迁移必须有备份、迁移前后校验和回滚方案。
+- 不把绘制顺序槽位当成部件身份。数据迁移必须有备份、前后校验和回滚方案。
 
-## 5. Godot 具体规则
+## 5. Godot 与数值规则
 
 - 先确认实际版本（4.7）再使用 API，不凭记忆假定可用。
 - 遵守现有命名、目录与场景组织；不确定时先提建议，不要另起一套。
 - 不在 `_process` / `_physics_process` 里做可缓存的大量查找、资源加载或反射。
-  **本项目的 tick 由 `EntityBase` / `BattleContext` 统一驱动，组件自己不 tick。**
+  **tick 由 `EntityBase` / `BattleContext` 统一驱动，组件自己不 tick。**
 - 对预制体的引用用 `load()`，不用 `preload()`（避免循环引用）。
-- `get_overlapping_areas()` 至少延迟一个物理帧：新生成的实体用数学兜底（`BOX_WARMUP = 0.04`）。
+- `get_overlapping_areas()` 至少延迟一个物理帧：新实体用数学兜底（`BOX_WARMUP = 0.04`）。
 - 改 `monitorable` 不会立刻生效，要 `call_deferred` + 翻转 `monitoring` 两次。
 - 手改 `.tscn` / `.tres` 前先查引用；改完跑一次 `load()` + `ResourceSaver.save()` 规范化
   （补 `unique_id`；会丢 `uid`，需手工补回 `[gd_scene format=3 uid="..."]`）。
-- 本项目把"从 Variant 推断类型"设为错误级：`var x := dict.get(k)` 会报错，显式写类型。
-- **单位约定**：数据表里的距离一律用「格」（`*_cells`，换算只走 `BattleGrid.cells_to_px/py`），
+- 项目把"从 Variant 推断类型"设为错误级：`var x := dict.get(k)` 会报错，显式写类型。
+- **单位约定**：距离一律用「格」（`*_cells`，换算只走 `BattleGrid.cells_to_px/py`），
   大小一律用「相对预制体原生的倍率」（`visual_scale`，1 = 原样）。不写像素距离、不写绝对缩放。
-- **美术变换只发生在 `Point` 层**：角色预制体的根节点必须留在原点（坐标 = 玩法锚点），
-  缩放/对齐放 `Point`（scale）+ `anim`（position）。要美术缩放就调 `visual.visual_scale`，
-  不要改根节点 transform，也不要从部件精灵的 `global_scale` 反推缩放（用 `visual.art_scale()`）。
-- **玩法数值只写在 `script/data/**/*_all.gd` 的 ROWS 里**：单位自己的在各自域，跨单位共用的在
-  `tuning_all.gd`。**关卡除外**：关卡的初始阳光 / 波次 / 事件时间只写在
-  `data/levels/**/*.json`。预制体、组件、effect/UI 脚本里一律不许再写一份；组件的
-  `max_hp / speed / dps / reach / interval` 默认值是 0（= 未配置，由工厂灌入）。
-  数值类断言只写"结构 + 表→定义一致"，不要写死 `pea=20` 这种会过期的魔数。
-- **预制体导出参数不承载玩法数值**（`@export` 只放结构 / 技术 / 表现三类）：
-  - 允许：碰撞形状与尺寸、`direction`、开关（`use_ground_motion` / `predict_landing`）、
-    位移映射系数（`ground_motion_scale`）、技术阈值（`ground_jump_threshold`）、
-    表现强度（`flash_strength`）、皮肤场景引用。
-  - 禁止：速度 / 伤害 / 血量 / 冷却 / 射程 / 抛高 / 抛投时长 / 即死伤害 / 入场节奏。
-    新实体（如 `KIND_ITEM` 的小推车）也必须把数值放进数据层（专属域或 `tuning_all`），
-    **不允许出现"只有预制体默认值、没有数据表条目"的实体** —— 那就是两份真相（或零份）。
-  - **开发期调试例外（2026-11-13）**：角色预制体的组件上镜像了一份数据表数值，
-    只为在 Inspector 里对照/调手感。镜像**默认不参与运行**：工厂仍无条件覆盖灌表；
-    只有根节点勾选 `debug_use_editor_values` 才由 Inspector 接管该实体，取消勾选即刻回表。
-    镜像值必须与 `*_all.gd` 一致（含「格 → 像素」换算），由 `tests/data_catalog_test.gd`
-    逐字段守着；距离类镜像按当前 `stages_all` 的 `cell_size.x` 换算，换地图时以数据表为准。
-    子弹域没有组件导出参数且多条数据共用场景，**不铺镜像**。
-  - 提交前自检（只应剩技术/表现阈值）：
-    `grep -rn "@export var" script/components script/character script/entities | grep -E "= *[1-9]"`
-- 同一件事的默认值也不许在两层各存一份：组件默认值 = 0，真实值 = 数据表；
-  `apply_xxx(factor: float = 0.5)` 这类业务默认参数只允许出现在**唯一的公共入口**，
-  不允许组件内再抄一份（如 `apply_chill` 的时长/倍率只能有一处默认）。
+- **美术变换只发生在 `Point` 层**：角色预制体根节点必须留在原点（坐标 = 玩法锚点），
+  缩放/对齐放 `Point`（scale）+ `anim`（position）。要缩放就调 `visual.visual_scale`，
+  不改根节点 transform，也不从部件精灵 `global_scale` 反推（用 `visual.art_scale()`）。
+- **玩法数值只写数据表**：组件 `max_hp / speed / dps / reach / interval` 默认值是 0
+  （= 未配置，由工厂灌入）。数值断言只写"结构 + 表→定义一致"，不写死 `pea=20` 这种魔数。
+- **预制体导出参数不承载玩法数值**（`@export` 只放结构 / 技术 / 表现）：
+  允许碰撞形状与尺寸、`direction`、开关（`use_ground_motion` / `predict_landing`）、
+  位移映射系数（`ground_motion_scale`）、技术阈值（`ground_jump_threshold`）、
+  表现强度（`flash_strength`）、皮肤场景引用；
+  禁止速度 / 伤害 / 血量 / 冷却 / 射程 / 抛高 / 抛投时长 / 即死伤害 / 入场节奏。
+  **开发期镜像例外**：预制体组件上镜像了一份表值供 Inspector 对照，默认不参与运行
+  （工厂仍无条件灌表），只有根节点勾 `debug_use_editor_values` 才由 Inspector 接管；
+  镜像一致性由 `tests/data_catalog_test.gd` 守着。提交前自检：
+  `grep -rn "@export var" script/components script/character script/entities | grep -E "= *[1-9]"`
+- 同一件事的默认值不许在两层各存一份：组件默认 0、真实值在表；
+  `apply_chill(duration=…, move_mult=…)` 这类业务默认参数只允许出现在**唯一公共入口**。
 - 不把"headless 能启动"描述成"图形效果正确"。
-- **UI 结构也走场景/预制体**：HUD 的按钮、标签、字幕、进度条一律在 `battle_hud.tscn`
-  （或独立 UI 场景）里摆好，脚本只持 `@onready` 引用；**禁止 `Button.new()` / `Label.new()`
-  在代码里拼界面**（用户看不到、调不了、还绕过了"结构在预制体"的约定）。
-  唯一例外是"数量随数据变化的列表项"（种子卡池卡片、波次条旗位这类），
-  也必须由**专门的场景实例**实例化/复制模板，而不是从零 new 出一套节点。
-
+- **UI 结构也走场景/预制体**：HUD 的按钮、标签、字幕、进度条在 `battle_hud.tscn` 里摆好，
+  脚本只持 `@onready` 引用；禁止 `Button.new()` / `Label.new()` 在代码里拼界面。
+  唯一例外是"数量随数据变化的列表项"，也必须由**专门的场景实例**实例化，不是从零 new。
 
 ## 6. 美术与动画专项保护
 
-转换器不在本仓库，产物无法从源重建，因此**产物即资产**。
+转换器不在本仓库，产物无法从源重建，因此**产物即资产**。除非任务明确要求：
 
-除非任务明确要求：
-
-- 不修改转换器产物里的节点名、层级、动画名、轨道顺序。
-- 不批量重命名纹理、节点或动画片段。
+- 不修改转换器产物里的节点名、层级、动画名、轨道顺序；不批量重命名纹理/节点/动画片段。
 - 不删除 `gate_*` 容器、`Ground/ground_swatch`、`FireMarker`、`ProduceMarker`。
 - 不把 `animated_part_sprite.gd` 合成的 `visible` 改回直接写 `visible`。
 - **阶段切换只改容器（`part_*` / `gate_*`）的 `visible`，不改精灵**：动画给每个精灵都导出了
-  `:visible` 轨道，改精灵下一帧就被写回。断臂/掉头/防具三档都按这条走，
-  流程和踩坑见 `docs/部件阶段与容器显隐.md`，回归用 `tests/zombie_stage_test.tscn`。
+  `:visible` 轨道，改精灵下一帧就被写回。见 `docs/部件阶段与容器显隐.md`，
+  回归用 `tests/zombie_stage_test.tscn`。
 - 不删防具阶段节点（`stage_parts` 引用的名字），不动它们的位置（位置由动画轨道驱动）。
 - 不把逐帧 `z_index` 还原成固定节点顺序，除非有证据证明目标样本不需要动态绘制顺序。
 - **重叠单位的前后关系只由 `ctx.refresh_zombie_depth()`（行内按实际 x 排名）决定**，
-  不要再用"排队停下 / 出生右让"这类补丁去避免重叠：那会把画面问题变成玩法问题
-  （几只僵尸不能一起啃同一株植物）。相邻两档 z 至少差 `BattleGrid.Z_PART_SPAN`，
-  新素材部件层更高时三个常量要一起调大（见 `docs/接手文档.md` §7 渲染层次）。
+  不要再用"排队停下 / 出生右让"这类补丁去避免重叠：那会把画面问题变成玩法问题。
+  相邻两档 z 至少差 `BattleGrid.Z_PART_SPAN`，新素材部件层更高时三个常量一起调大
+  （见 `docs/战斗舞台与网格.md`）。
 - 不删除 `assets/anim/**` 下的 `.xfl` / `animations.json`（转换器源文件）。
-- 修改角色美术后至少验证一个植物、一个僵尸、一个带防具的僵尸（当前仓库具备这三类样本）。
+- 修改角色美术后至少验证一个植物、一个僵尸、一个带防具的僵尸。
 
 ## 7. Skill 路由
 
-按任务读取必要的项目 Skill，不默认加载全部 Skills，也不要求为每个阶段启动独立 Agent：
+共 11 个项目 Skill。**按任务加载需要的，禁止默认全量加载**；同一个 Agent 可以按阶段换 Skill。
 
-| 任务 | 必要 Skill | 按需附加 |
+| 任务 | 必需 | 按需 |
 |---|---|---|
-| 查清项目内部实现、依赖和影响范围 | `audit` | `data-architecture` |
-| 调查外部项目、原版机制、逆向资料或开源方案 | `research` + `audit` | `design` |
-| 设计植物 / 僵尸行为、游戏机制或关卡规则 | `design` + `gameplay-review` | `research`、`data-architecture` |
-| 修改数据定义、数据包、GameData 或关卡 JSON | `data-architecture` + `implement` + `test` | `audit`、`review` |
-| 修改 Godot 场景、组件、状态机或动画接线 | `audit` + `implement` + `test` | `design`、`review` |
-| 分析经济、节奏、难度或数值平衡 | `gameplay-review` | `data-architecture`、`test`、`research` |
-| 独立审查实现 | `review` | `test` |
-| 最终测试和验收 | `test` | 对应专项 Skill |
+| 查本仓库实现、调用链、影响范围、Git 状态 | `audit` | `data-architecture`、`godot-resources` |
+| 外部项目 / 原版机制 / 逆向资料 | `research` + `audit` | `design` |
+| 玩法 / 关卡 / 经济 / 平衡评审 | `gameplay-review` + `design` | `research`、`data-architecture` |
+| 技术方案比较与架构纠错 | `design` | `audit` |
+| 数据包 / GameData / 关卡 JSON | `data-architecture` + `implement` + `test` | `audit`、`review` |
+| GPU 动画 / MultiMesh / Shader / 烘焙 | `audit` + `gpu-animation` + `implement` + `test` | `performance-profiling`、`review` |
+| 性能瓶颈 / 压测 / 性能回归 | `audit` + `performance-profiling` | `gpu-animation`、`godot-resources`、`test` |
+| Scene / Resource / UID / 加载 / 缓存 | `audit` + `godot-resources` + `implement` + `test` | `review` |
+| 一般场景 / 组件 / 状态机改动 | `audit` + `implement` + `test` | `design`、`review` |
+| 独立审查 | `review` | 对应专项 Skill、`test` |
+| 最终验收交付 | `test` | 对应专项 Skill |
 
-边界：`audit` 查本项目当前实现；`research` 查外部资料；`design` 评估技术方案；`gameplay-review` 评估玩家侧规则与体验；`review` 独立检查改动；`test` 执行验证。外部 Skill 只能补缺，不能覆盖项目约束。
+边界：`audit` 查本仓库现状；`research` 查外部资料；`design` 定技术方案；
+`gameplay-review` 评玩家侧规则与体验；`review` 独立只读检查；`test` 执行验证；
+`gpu-animation` 只负责 GPU 表现层与烘焙数据；`godot-resources` 负责资源/场景/UID/缓存生命周期；
+`performance-profiling` 负责量化与 A/B，不代替专项实现。外部 Skill 只能补缺，不能覆盖本项目约束。
 
 ## 8. 完成报告
 
-必须包含：修改摘要、修改文件列表、架构影响、实际执行的命令、每项检查的状态
+必须包含：修改摘要、修改文件列表、架构影响、实际执行的命令与退出码、每项检查的状态
 （`PASS` / `FAIL` / `BLOCKED` / `NOT RUN` / `NOT CONFIGURED`）、失败与未验证内容、
-剩余风险与技术债、是否需要人工运行或视觉检查。
-
-不得只写"已完成""应该没问题""测试通过"。
+剩余风险与技术债、是否需要人工运行或视觉检查。纯文档改动不得声称 Godot 测试通过。

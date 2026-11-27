@@ -1,78 +1,103 @@
 # 项目当前状态
 
-> 本页只记录**当前**项目状态，不代替 `PROJECT_PROFILE.md`（模块地图与档案）、
-> `WORKFLOW.md`（流程）或 `TECH_DEBT.md`（未关闭问题）。
-> 本文件初始由文档整合包创建；下列内容已在本地重新核对，**不得沿用远程快照**。
+> 只记**当前**状态：里程碑、活动任务、阻塞、最近实际验证。稳定架构见 `docs/PROJECT_PROFILE.md`，
+> 事实该写哪里见 `docs/AI_MEMORY.md`。**旧报告与历史快照不得覆盖本页**。
+> 最后核对：**2026-11-27 21:30（GMT+8）**。
 
-## 最近核对
+## 1. 本地基线（实测）
 
-- 日期：**2026-11-27**
-- 本地 HEAD：`fddd783`（`first commit`，分支 `main`，跟踪 `origin/main`）
-- 工作区状态：**不干净** —— `git status --short` 实测 365 条：206 `D` / 87 `M` / 72 `??`。
-  这属于仓库长期状态（美术/目录重构未提交），动手前必须先记录、不得覆盖。
-- Godot 版本：`4.7.stable.official.5b4e0cb0f`（`dev.ps1 doctor` 实测，Forward+ / d3d12）
-- 引擎路径：`D:/godot/本体/Godot_v4.7-stable_win64_console.exe`
+| 项 | 值 |
+|---|---|
+| 项目根 | `D:\godot\工程\pvz2同人gpu动画版` |
+| 分支 / HEAD | `main` / `ca6435c`（`GPU 单位记录合并、动画数据缓存`） |
+| 工作区 | **不干净：环境记忆整改的在途改动未提交**（全部是文档 / Skill / 配置，无游戏代码；具体 M/?? 条数随时变动，以 `git status --short` 实测为准，不在此固定数字）。基线锚点是 HEAD `ca6435c`，**改动前先跑 `git status --short`，不要假设干净** |
+| Godot | `4.7.stable.official.5b4e0cb0f`（`dev.ps1 doctor`） |
+| 执行策略提示 | 本机默认策略禁止直接跑 `.ps1`，需 `Set-ExecutionPolicy -Scope Process Bypass` |
 
-## 当前里程碑
+> **工作区状态是动态事实**：本页写的是核对时刻的快照，任何时刻以 `git status --short` 实测为准。
+> 冷启动验收（2026-11-27）曾因本页旧版写"干净"而判定 FAIL，已按此更正。
 
-- 阶段：**迁移期** —— 框架 + 数据 + 美术管线已就位，正在把"美术 → 实体"从
-  `Sprite2D + AnimationPlayer` 换成 GPU 逐帧动画（MultiMesh + 顶点着色器）。
-- 目标：单位数量上去后不掉帧；美术源统一走 XFL 烘焙，不再依赖转换器 prefab 当输入。
-- 完成判据：全部单位切到 `gpu_xml/` 数据且逐帧对照通过；100 僵尸 + 45 植物的帧时间
-  达到设定目标（当前实测 4.4ms/帧 ≈ 228fps，见下）。
+## 2. 当前阶段
 
-## 正在进行
+**GPU 动画迁移期**（`CONFIRMED`）：12 个单位都有烘焙数据并经 manifest 自动接线，但
+**只有向日葵用 XML 直烘数据、只有普通僵尸是 standalone（删 AP）**，其余单位仍是
+"GPU 画、AnimationPlayer 继续跑方法轨/根运动"的混合路径。细节见
+`docs/GPU动画_总览_20261122.md`。
 
-- 任务：GPU 动画性能优化（分段已定位，尚未实施代码改动）
-- 状态：`IN PROGRESS — 诊断完成，优化待做`
-- 任务记录：`docs/GPU动画_性能与缓存_20261127.md`
+## 3. 活动任务（最多 3 项）
 
-## 最近完成
-
-| 日期 | 工作 | 状态 | 证据 |
+| # | 任务 | 状态 | 依据 |
 |---|---|---|---|
-| 2026-11-27 | GPU 动画性能实测：定位到 60Hz 逻辑帧的每单位 GDScript 开销（5.9ms/tick，145 单位），排除渲染 / 物理 / 隐藏节点 | `CONFIRMED` | `tools/_perf_bench.tscn` 实测输出；`docs/GPU动画_性能与缓存_20261127.md` |
-| 2026-11-27 | 烘焙数据改进程级共享缓存（`GpuUnitAnim._shared` + `warm_up()`），启动画面预热；重开战斗不再重解析（746ms → 0） | `CONFIRMED` | `tools/_perf_load.tscn`：冷 746ms / 命中 0.56µs；`boot.gd` 日志「预热 12 份烘焙数据」 |
-| 2026-11-27 | 文档整合：新增 `docs/PROJECT_STATE.md`、`docs/AI_DOCS_AUDIT.md`、`docs/AI_SKILL_INTEGRATION.md` 与 `research` / `gameplay-review` 两个专项 Skill；`AGENTS.md` 数值来源规则去重、补 Skill 路由 | `CONFIRMED` | 本目录文件；`git diff` 已逐一核对 |
+| 1 | **1000 单位性能目标**（90–120fps） | `目标未达成`。100 僵尸 4.23ms/tick（397fps）；1000 僵尸 **43.12ms/tick、约 2fps** | 2026-11-27 21:03 压测，见 §5 |
+| 2 | 把剩余 11 个单位切到 `gpu_xml` 烘焙（僵尸坐标未标定） | `未开始` | `docs/GPU动画_总览_20261122.md` §7 |
+| 3 | 测试红项收口（10 套红，根因见 §4） | `未开始` | §4 证据 |
 
-## 下一步
+## 4. 阻塞与已知问题
 
-1. 实施 `docs/GPU动画_性能与缓存_20261127.md` §7 的 P0（`push` 改整槽写 `MultiMesh.buffer`
-   + 去掉每帧 `String()` 转换），再复测 §2 的两条命令。
-2. 僵尸坐标标定（XML 数据已烘好但未标定，`gpu_xml` 仍回退到旧 `gpu/` 数据）。
-3. 逐帧对照把 `gpu_xml` 推广到其余单位。
-4. 修 `tests/zombie_stage_test.tscn` 与预制体的脱节（详见"当前阻塞"）。
+1. **3 个植物预制体加载失败**：`bonkchoy.tscn` / `potatomine.tscn` / `wallnut.tscn` 首行
+   `Parse Error: Failed`，连带 `animation_library.tres` / `idle.tres` / `plantfood.tres` /
+   `water.tres` 共 18 条资源错误（启动日志实测）。→ `wallnut_test` / `bonkchoy_test` 第 1 条断言即中断。
+2. **`level_1.json` 被改成满格向日葵测试场**（`pre_plants` 覆盖 9×5 全部 45 格）：
+   `data_catalog_test` 断言"预置 4 株"→ 红；`debug_console_test`「2 列 2 行本来是空的」、
+   `cabbagepult_test`「能生成（1 列 1 行）」、`gargantuar_state_test`「初始是 eat」都是
+   "出生格已被占"的连锁反应。
+3. **测试断言写死数量**：`flow_test`「可选植物 7 种（实际 8）」是卡池加了寒冰卷心菜。
+4. `zombie_stage_test` 停在「容器节点齐全」：`zombie_tutorial.tscn` 已无 `Point/part_*` 美术子树。
+5. `dev.ps1 guard` 空转：`tools/restamp_scene_hash.py` 不存在（TD-001）。
 
-## 当前阻塞
+## 5. 最近实际验证（2026-11-27）
 
-- `tests/zombie_stage_test.tscn` 第一条断言即失败（"容器节点齐全"）：`zombie_tutorial.tscn`
-  里已经没有 `Point/part_*` 美术子树，测试仍按旧结构找节点。**与 GPU 动画改动无关**，是既有问题。
-- 启动时 `.tres` 解析报错：`assets/anim/plant/bonkchoy/bonkchoy/idle2.tres`、
-  `assets/anim/zombie/modern/zombie_modern_newspaper/.../walk.tres`，连带
-  `scenes/character/zombie/tutorial_gargantuar.tscn` 加载失败。既有状态，未修。
-- `dev.ps1` 在本机默认执行策略下无法直接运行，需
-  `Set-ExecutionPolicy -Scope Process Bypass`（已在本次核对中使用）。
+逐套 `Godot_v4.7-stable_win64_console.exe --headless --path . res://tests/<x>.tscn`：
 
-## 最近验证
-
-| 检查 | 状态 | 日期 | 证据 |
+| 套件 | 结果 | 套件 | 结果 |
 |---|---|---|---|
-| `dev.ps1 doctor` | `PASS` | 2026-11-27 | godot 4.7.stable.official.5b4e0cb0f；guard `NOT CONFIGURED`（TD-001） |
-| `dev.ps1 help` | `PASS` | 2026-11-27 | 打印命令列表，中文正常 |
-| `validate`（数据目录） | `FAIL` 64/65 | 2026-11-27 | 唯一失败：`level_1 波次/最大波/旗帜间隔/预置植物`（既有，非本轮改动引入） |
-| `test`（战斗冒烟） | `FAIL` 11/13 | 2026-11-27 | 失败：`植物开火（0 发）`、`投射物走对象池（proj:pea）`（既有） |
-| `sun`（阳光流程） | `FAIL` 35/40 | 2026-11-27 | 失败集中在 F4 调试档位循环（既有） |
-| `stage`（僵尸阶段） | `FAIL` 4/5 | 2026-11-27 | 停在第一条"容器节点齐全"，测试提前返回（既有，见阻塞） |
-| 其余命令（con/flow/events/cabbage/armor/giant/newspaper/nut/choy/flag） | `NOT RUN` | — | 本轮未改相关系统 |
-| 人工图形验收 A5 | `NOT RUN` | — | 本轮只有性能与缓存改动；建图产物与旧实现逐像素一致已校验 |
+| `armor` | **26/26 PASS** | `data_catalog` | 64/65 FAIL |
+| `newspaper` | **27/27 PASS** | `smoke` | 11/13 FAIL |
+| `flag` | **13/13 PASS** | `sun` | 35/40 FAIL |
+| `events` | **20/20 PASS** | `stage` | 4/5 FAIL（中断） |
+| `world` | **38/38 PASS** | `console` | 76/77 FAIL |
+| `music` | **13/13 PASS** | `flow` | 95/98 FAIL |
+| `import`（A2） | **exit 0，0 SCRIPT ERROR** | `cabbage` | 9/10 FAIL（中断） |
+| — | — | `gargantuar` | 49/59 FAIL |
+| — | — | `wallnut` / `bonkchoy` | 0/1 FAIL（中断） |
 
-> `PASS` 只对表中写明的范围有效；`FAIL` 后面的括号是本轮实测判断，不是历史抄写。
+性能（`tools/_perf_bench.tscn`，1280×720、vsync 关、RX 6750 GRE 10GB、Godot 4.7）：
 
-## 接手提醒
+| 场景 | 帧时间 avg / p50 | fps | 60Hz tick 成本 |
+|---|---|---|---|
+| 45 株向日葵 | 0.39 / 0.32 ms | ~2569 | 0.85 ms |
+| +100 僵尸（草坪外排队） | 2.52 / 1.73 ms | **397** | **4.23 ms** |
+| +100 僵尸（已在啃） | 3.77 / 2.46 ms | 265 | — |
+| +300 / +500 / +1000 僵尸 | 92 / 209 / **407 ms** | 11 / 5 / **2** | 13.6 / 22.2 / **43.1 ms** |
 
-- 本地工作区可能有用户未提交内容（当前 365 条）；修改前必须记录 `git status --short`。
-- 不得把 `PROJECT_PROFILE.md`、`WORKFLOW.md` 中较早日期的基线自动视为当前状态。
-- `headless` 通过不代表动画、图层、视觉和手感通过；GPU 动画相关改动必须开窗口看。
-- 性能测量必须开窗口跑（headless 无渲染，读数不可信），且**每档重建场景**，
-  否则僵尸走进草坪开始啃食会让同一配置从 276fps 掉到 145fps。
-- 当前任务结束时，只更新与本次工作相关的条目，并附真实命令、退出码和证据路径。
+> 目标（1000 只 90–120fps，帧预算 8.3–11.1ms）**未达成**；上表是实测，不是外推。
+> `ca6435c`（UnitRef 合并 + 类型缓存）把 100 僵尸档从 4.39ms/228fps 提到 2.52ms/397fps，
+> tick 从 5.89ms 降到 4.23ms。
+
+> **优先级口径**：§3 的 #1 是**持续目标**（性能，长期跟踪），但"下一步具体先做什么"以本节为准——
+> 先清阻塞（测试红项），再谈性能冲刺。两处不矛盾：目标 ≠ 下一个动作。
+
+## 6. 近期完成
+
+| 日期 | 内容 | 证据 |
+|---|---|---|
+| 2026-11-27 | GPU 动画单位记录合并（`UnitRef`）+ 类型数据缓存；`push` 每单位 ≈3µs | `ca6435c`、`tools/_perf_bench.gd` 的 `_push_cost` |
+| 2026-11-27 | 烘焙数据进程级共享缓存 + 启动预热（746ms → 重开 0ms） | `docs/GPU动画_性能与缓存_20261127.md` |
+| 2026-11-27 | 环境记忆整改：`docs/AI_MEMORY.md`、接手文档收敛、3 个新 Skill | `docs/reports/ENVIRONMENT_MEMORY_REBUILD_20261127.md` |
+
+## 7. 下一步（按优先级）
+
+1. 修 3 个植物预制体的 `.tres` 解析错误（先判断是不是烘焙中断留下的半成品）。
+2. 决定 `level_1.json` 满格向日葵的去留：保留测试场 → 那 4 套测试改用专门 fixture 关卡；
+   恢复正式关卡 → 改回原预置株数。
+3. 性能：`ent _on_tick`（状态机 1.09ms/100 只）与 `vis 动画时钟`（0.73ms）是下一批热点；
+   1000 档需要"降频 tick"或整批 tick 搬出 GDScript 量级的改动（`DECIDED` 未实施）。
+4. 僵尸 XML 坐标标定，之后批量把 `gpu/` 换 `gpu_xml/`。
+
+## 8. 状态语义（避免把目标写成结果）
+
+- **已实现**：代码/数据里存在。
+- **已实测**：指定日期用明确命令跑过，附退出码/输出。
+- **目标未达成**：有目标值且实测差距明确（如 1000 单位 fps）。
+- **仅支持压测**：脚本有能力跑到该档位，不代表已跑过或达标。
+- **已决定未实施** / **未验证**：写清楚，别混进"完成"。

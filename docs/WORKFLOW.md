@@ -41,9 +41,9 @@
 
 不修改任何文件。
 
-1. `git status --short` 记录现状。**本项目工作区长期有大量未提交改动（删除 / 新增 / 修改混合），必须先记录再动手。**
+1. `git status --short` 记录现状，有未提交改动先记录再动手；当前工作区状态是动态事实，见 `docs/PROJECT_STATE.md`。
 2. 读 `project.godot`：4 个 autoload（`Services`、`GameData`、`GameProgress`、`AudioManager`，
-   以当时文件为准）、主场景 `res://scenes/main_menu.tscn`。
+   以当时文件为准）、主场景 `res://scenes/boot.tscn`（启动预热 → 主菜单）。
 3. 定位目标系统的入口与调用点，按 `assets → scenes → script` 三处对照。
 4. 查 `script/data/**/*_all.gd` 的 `ROWS` 是否已有可复用条目，避免造第二份事实来源
    （关卡查 `data/levels/**/*.json`；项目内没有 `.tres` 数据文件）。
@@ -111,7 +111,8 @@ Medium/Low 修复或登记到 `docs/TECH_DEBT.md`，不允许悄悄忽略。
 
 报告用 `docs/ACCEPTANCE.md` 的模板：修改摘要、文件列表、架构影响、每项检查状态、未验证项、剩余风险。
 
-不擅自提交或推送；提交前先确认工作区里他人改动的范围（当前仓库有 595 个待提交删除）。
+不擅自提交或推送；提交前先跑 `git status --short` 确认工作区里他人改动的范围。
+当前工作区状态是动态事实，写在 `docs/PROJECT_STATE.md`，不在本流程文件固定数字。
 
 ---
 
@@ -127,7 +128,7 @@ Medium/Low 修复或登记到 `docs/TECH_DEBT.md`，不允许悄悄忽略。
 | A3 场景入库 | 搬到角色目录，一个单位一个场景 | `scenes/character/{plant,zombie}/<名称>.tscn` | 不额外包 Art 包装层 |
 | A4 逻辑注入 | 挂组件 + 状态机 + 碰撞盒 + 发射口 | 同一场景 | spawn 后进 `idle` 且只显示该动作的部件 |
 | A5 注册 | 在对应域的数据包里填 `prefab` | `script/data/<域>/world_*.gd` | `validate` 通过 |
-| A6 战斗验证 | 冒烟 + 投手 + 人工跑一场 | `scenes/battle.tscn` | 13/13 + 40/40（投手）+ 观察记录 |
+| A6 战斗验证 | 冒烟 + 投手 + 人工跑一场 | `scenes/battle.tscn` | `test` 与 `cabbage` 无 FAIL 行、退出码 0 + 观察记录 |
 
 **A2 的显隐机制（易错）**
 
@@ -181,6 +182,7 @@ visible = animation_visible AND part_enabled
 ```
 GameData._init                     → 加载 catalog、建 5 个域索引、校验、打印报告
 Services                           → 空注册表，按需 register
+boot.tscn（启动画面）              → GpuUnitAnim.warm_up() 预热 → main_menu.tscn
 main_menu.tscn                     → StartButton（原生 pressed）→ change_scene(battle.tscn)
 battle.tscn                        → Stage → Lawn → Entities → BattleContext → Hud → SunRain
 battle.gd._ready
@@ -318,8 +320,8 @@ battle.tscn 就绪
 | A0 | 文件与结构 | `git status`、路径检查 | 状态与引用结果 | 代码可运行 |
 | A1 | 静态检查 | `import` 的 SCRIPT ERROR | 无解析错误 | 运行时正确 |
 | A2 | 无头编辑器 | `dev.ps1 check` | 退出码 0 | 所有脚本都执行过 |
-| A3 | 场景冒烟 | `dev.ps1 test` / `sun` / `stage` / `con` / `flow` / `events` / `cabbage` / `armor` / `giant` / `newspaper` / `nut` / `flag` / `world` | 逐套看 `=== n/n ===` 与退出码；2026-11-15 实测见 §9 | 视觉正确 |
-| A4 | 数据/集成 | `dev.ps1 validate` | 64/64 + 退出码 0（2026-11-15 实测） | 未覆盖功能正确 |
+| A3 | 场景冒烟 | `dev.ps1` 的 test / sun / stage / con / flow / events / cabbage / armor / giant / newspaper / nut / choy / flag / world | 退出码 0 + 无 `FAIL` 行 + 末尾 `N/N` 两侧一致（见 `ACCEPTANCE.md`） | 视觉正确 |
+| A4 | 数据/集成 | `dev.ps1 validate` | 退出码 0 + 无 `FAIL` 行 + `errors=0`（warning 逐条解释） | 未覆盖功能正确 |
 | A5 | 图形与人工 | 手动跑 `battle.tscn` | 场景 + 步骤 + 截图 | 其它平台正确 |
 | A6 | 构建与回归 | 导出 | 构建日志 | 未测平台正确 |
 
@@ -411,22 +413,22 @@ battle.tscn 就绪
 # A2：无头编辑器加载（导入 / 全局类 / 脚本解析）
 .\tools\dev.ps1 check
 
-# A4：数据目录回归（项数随断言增长，2026-11-15 实测 64/64）
+# A4：数据目录回归（断言数随内容增长，判定见 ACCEPTANCE）
 .\tools\dev.ps1 validate
 
-# A3：战斗链路冒烟（2026-11-15 实测 13/13）
+# A3：战斗链路冒烟
 .\tools\dev.ps1 test
 
-# A3：阳光流程回归（40 项；2026-11-15 实测 35/40 FAIL，F4 档位为既有红项）
+# A3：阳光流程回归
 .\tools\dev.ps1 sun
 
-# A3：关卡流程回归（2026-11-15 实测 86/87 FAIL，"可选植物 6 种（实际 7）"为既有红项）
+# A3：关卡流程回归
 .\tools\dev.ps1 flow
 
-# 其余 A3 套件：stage / con / events / cabbage / armor / giant / newspaper / nut / flag / world
+# 其余 A3 套件：stage / con / events / cabbage / armor / giant / newspaper / nut / choy / flag / world
 # （命令清单以 .\tools\dev.ps1 help 为准）
 
-# 一次跑完 A2 + A4 + 各套 A3（当前共 14 个命令）
+# 一次跑完 A2 + A4 + 各套 A3（15 个命令，不含 world / test_music）
 .\tools\dev.ps1 all
 
 # 生成交付报告骨架（.agent-reports/）
@@ -436,53 +438,39 @@ battle.tscn 就绪
 等价的原生命令（不经过脚本时）：
 
 ```bat
-"D:\godot\本体\Godot_v4.7-stable_win64_console.exe" --headless --path "D:\godot\工程\pvz2同人" res://tests/smoke_test.tscn
-"D:\godot\本体\Godot_v4.7-stable_win64_console.exe" --headless --path "D:\godot\工程\pvz2同人" res://tests/data_catalog_test.tscn
+"D:\godot\本体\Godot_v4.7-stable_win64_console.exe" --headless --path "D:\godot\工程\pvz2同人gpu动画版" res://tests/smoke_test.tscn
+"D:\godot\本体\Godot_v4.7-stable_win64_console.exe" --headless --path "D:\godot\工程\pvz2同人gpu动画版" res://tests/data_catalog_test.tscn
 ```
 
 ---
 
-## 9. 当前基线与风险
+## 9. 基线与风险
 
-基线（2026-11-15 实测，`dev.ps1 all`，总退出码 1）：
+**基线不在本文件维护。** 当前分支/HEAD、最近一次测试结果、性能数字、活动任务与阻塞，
+只写在 `docs/PROJECT_STATE.md`（唯一权威，带核对日期与命令）。
 
-| 检查 | 状态 | 证据 |
-|---|---|---|
-| 引擎版本 | PASS | `4.7.stable.official.5b4e0cb0f` |
-| A2 无头编辑器 / 导入 | PASS | `import` exit 0，无 SCRIPT ERROR |
-| A4 数据回归 | PASS | `64/64`，errors=0，warnings=1（`snow_pea` 缺 prefab） |
-| A3 冒烟 | PASS | `13/13` |
-| A3 僵尸部件阶段 / 指令栏 | PASS | `64/64` / `77/77` |
-| A3 关卡事件 / 投手 / 防具 | PASS | `20/20` / `42/42` / `26/26` |
-| A3 读报 / 坚果 / 旗帜 | PASS | `27/27` / `36/36` / `13/13` |
-| A3 阳光流程 | **FAIL（既有）** | `35/40`，5 条 F4 档位断言（调试层已从 5 档扩到 6 档） |
-| A3 关卡流程 | **FAIL（既有）** | `86/87`，"可选植物 6 种（实际 7）" |
-| A3 巨人僵尸 | **FAIL（既有）** | `52/59`，7 条待查 |
-| A5 人工视觉 | NOT RUN | 需人工跑 `battle.tscn` 看动作、z 层次、UI 与 F4 叠加 |
-| 提交守卫 | NOT CONFIGURED | `tools/restamp_scene_hash.py` 缺失 |
+本文件只规定"怎么测"：
 
-> 三条 FAIL 在本次"只改文档"之前就已存在，与文档修改无关；修复前先登记（TD-015），
-> 不得在报告里写成 PASS，也不得把 `all` 的失败当成全盘失败。
+1. 先 `git status --short` 记录工作区状态（可能有别人的在途改动）。
+2. 按改动范围挑测试跑（`dev.ps1 help` 看命令表）；不确定就 `validate` + `test`。
+3. 判定口径见 `docs/ACCEPTANCE.md`：退出码 + 无 `FAIL` 行 + `N/N` 自洽。
+4. 结果写进本次报告；**不要**把旧日期的 PASS 当成当前基线。
 
 必读风险（详见 `docs/TECH_DEBT.md`）：
 
 - **TD-001** pre-commit 守卫空转：脚本已被删，场景/清单哈希漂移不会被拦。
-- **TD-003** 长期存在大量未提交改动（数量持续变化，动手前重新跑 `git status --short`）：任何提交都必须限定范围。
 - **TD-004** 转换器不在仓库：美术场景无法从源重建。
+- **TD-016~018** 测试红项与配置漂移（当前登记在 `TECH_DEBT.md`）。
 
 ---
 
 ## 10. 文档漂移提示
 
-`docs/接手文档.md`、`docs/架构设计说明.md` 写于目录重构之前，以下内容已过时：
-
-| 旧文档写的 | 实际情况 |
-|---|---|
-| `game/`、`framework/` 目录 | 统一在 `script/` |
-| 植物 3 条 / warning 3 条 | 植物 4 条 / warning 1 条 |
-| `stand_ratio` 默认 0.58 | `battle.tscn` 里是 0.8 |
-| 测试脚本待重建 | `tests/` 下已有 2 个可跑的场景测试 |
-
-以 `docs/PROJECT_PROFILE.md` 与实测为准。旧文档仍有价值的部分是"为什么这么设计"和"已踩过的坑"。
-
-补充（2026-11-15）：`.agents/skills/*` 与 `config/dev-workflow.json` 里也残留 `script/data/catalogs/*.tres`、"数值写在组件导出参数里"、validate 15 项 / test 6 项、`GameData._init` 加载 `game_catalog.tres` 等旧描述。两处均已按 `AGENTS.md` §4/§5 修正；仍以实际 `*_all.gd` 数据包 + 关卡 JSON、`project.godot` 的 4 个 autoload、`dev.ps1` 的真实命令为准（见 TD-002）。
+- `docs/接手文档.md` 已于 2026-11-27 收敛为导航页；原 §7.5/§9 等独有内容已迁移到
+  `docs/战斗舞台与网格.md`、`docs/战斗判定与发射.md`、`docs/角色位移与速率.md`、
+  `docs/美术动画管线.md`、`docs/阳光与HUD.md`、`docs/踩坑记录.md`。
+- `docs/架构设计说明.md` 写于目录重构之前：**目录部分过时**（`game/`、`framework/` → `script/`），
+  设计取舍部分仍有效。
+- 旧审计（`docs/AI_DOCS_AUDIT.md`、`docs/AI_DOCS_AUDIT_2026-11-27.md`）是历史记录，
+  不再作为现状依据；当前状态只认 `docs/PROJECT_STATE.md`。
+- 任何文档里的 `N/M` 测试数字、HEAD、工作区条数、帧率都可能是历史快照，用前先核。
