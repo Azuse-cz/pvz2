@@ -34,9 +34,9 @@ Godot 4.7 项目。架构参考 `D:\PVZ\同人\PvZ_HE_Android-0.5.1`（PvZ HE 0.
 | `scenes/bullet/` | 投射物（对象池用；pea / frost_pea，有贴图） |
 | `script/framework/` | 通用框架（实体、组件、状态机、时钟、对象池、注册表） |
 | `script/battle/` | 战斗域：上下文、网格、棋盘、伤害、统计、钱包 |
-| `script/entities/` | 实体基类：角色、植物、僵尸、投射物 |
+| `script/entities/` | 非角色实体，按域分子目录：`projectile/`（子弹基类）、`mower/`（小推车）、`drop/`（阳光 / 植物食物：掉落节点 + 掉落场） |
 | `script/components/` | 能力组件：血量、视觉、开火、移动、攻击、产出、增益、**防具** |
-| `script/character/` | 角色**专属**脚本（通用能力不放这里） |
+| `script/character/` | 角色脚本：`plant/`（植物基类+各植物）、`zombie/`（僵尸基类+各僵尸）、共用基类放本层根（通用能力不放这里） |
 | `script/data/` | 数据表：plant / zombie / projectile / armor / card / level / **stage（世界舞台）** / **tuning（全局调参）**，一律 `*_all.gd` 单表。**玩法数值只写这里** |
 | `script/factory/` | 扫目录建索引 → 实例化预制体 → 注入 ctx |
 | `script/ui/` | 场景控制器、HUD、草坪绘制 |
