@@ -55,7 +55,7 @@ git ls-remote origin refs/heads/main
 
 | # | 任务 | 状态 | 依据 |
 |---|---|---|---|
-| 1 | **1000 单位性能目标**（90–120fps，保持逻辑频率） | `目标未达成`。100 僵尸 4.23ms/tick（397fps）；1000 僵尸 **43.12ms/tick、约 2fps** | 2026-11-27 21:03 压测，见 §5 |
+| 1 | **1000 单位性能目标**（90–120fps，保持逻辑频率） | `目标未达成`。**当前基线**（2026-11-28 第二轮同时段 A/B）：1000 僵尸 **36.984 ms/tick**（42.414→36.984，−12.8%）、100 档 3.799 ms/tick；距 90–120 fps 要求 tick ≤4–6 ms，即还需再降 **6–9 倍**。1000 档窗口 407→377 ms（2→3 fps）只作方向证据。见 §5.2 |
 | 2 | 把剩余 11 个单位切到 `gpu_xml` 烘焙（僵尸坐标未标定） | `未开始` | `docs/GPU动画_总览_20261122.md` §7 |
 | 3 | 测试红项按阻塞性分类处理（见 §4） | `未开始`；其中 `zombie_stage_test` 直接挡 GPU 回归验证 → 与主线相关，优先；其余（关卡预置 / `.tres` 解析 / 写死断言）按是否阻塞排期，**不自动成为性能工作前置** | §4、`docs/TEST_MATRIX.md` |
 
@@ -76,7 +76,10 @@ git ls-remote origin refs/heads/main
 4. `zombie_stage_test` 停在「容器节点齐全」：`zombie_tutorial.tscn` 已无 `Point/part_*` 美术子树。
 5. `dev.ps1 guard` 空转：`tools/restamp_scene_hash.py` 不存在（TD-001）。
 
-## 5. 最近实际验证（2026-11-27）
+## 5. 历史验证快照（2026-11-27，**历史基线 / 非当前**）
+
+> ⚠️ 本节是 **2026-11-27 的历史基线**，保留原值供追溯；**当前性能基线以 §5.2（2026-11-28 第二轮）为准**。
+> 其中的 `43.12ms / 约 2fps` 与第一轮 `40.751ms` 都是已被后续轮次取代的历史值，不得再当"当前"引用。
 
 逐套 `Godot_v4.7-stable_win64_console.exe --headless --path . res://tests/<x>.tscn`：
 
@@ -150,8 +153,11 @@ git ls-remote origin refs/heads/main
 - 明确不做：全局速率按 tick 缓存、push 入口检查瘦身、tint 快路（都低于噪声且有语义/风险代价）。
 - `_sweep_dead` 双容器疑点已排除：旁路 `queue_free`（摘掉 registry）后 `_exit_tree` 仍把
   `_units` 与 `slot["units"]` 同时摘干净（425→294，0 项不一致）。
-- 窗口帧时间：1000 档 407→377 ms（2→3 fps）、300 档 82→66 ms（12→15 fps）。
-  **帧率仍不可用**；距 90–120 fps 还需 tick 再降 6–9 倍。
+- 窗口帧时间：1000 档 407.16→376.52 ms（2→3 fps）、300 档 82.00→65.67 ms（12→15 fps）。
+  **帧率仍不可用**；距 90–120 fps 还需 tick 再降 6–9 倍。窗口探针是 1.5s 定窗，1000/500 档
+  只有 3–8 帧样本，**只作方向证据，不得当精确 FPS 达标依据**。
+- 分段是**含式计时、禁止重复相加**：`ent 组件` 32.562 ms 已包含 `vis GPU` 8.965 ms；`vis GPU`
+  又包含 `push` 5.479 ms 与动画时钟 4.848 ms。占比只能在同一层级内比较。
 
 
 
@@ -167,15 +173,17 @@ git ls-remote origin refs/heads/main
 
 ## 7. 下一步（按用户 GPU / 性能主线，**保持逻辑计算频率**）
 
-1. 性能（主线）：热点 `ent _on_tick`（状态机 1.09ms/100 只）与 `vis 动画时钟`（0.73ms）。
-   允许方向：集中调度、数组批处理、数据布局、减少 GDScript 调用开销、GPU 表现迁移；
-   每项都要测量与回归。**降低 / 跳过逻辑更新（降频 tick、隔帧玩法、按可见性省略单位）已禁止**
-   （`AGENTS.md` §0 规则 11），不再列为候选，只有用户明确改变目标才重新讨论。
-   本轮实测后按收益/风险排序的三个候选：`_sa_tick` 地面采样改 `PackedVector2Array` →
-   全局倍率每帧缓存（`_current_speed`）→ 组件分发判空开销；依据见
-   `docs/reports/PERF_TASKPACK_ROUND1_20261128.md` §12.3。
-   第二轮之后的排序见 `docs/reports/PERF_TASKPACK_ROUND2_20261128.md` §12.5：
-   PerfProbe 调用点门控 → StateChart 缓存当前 `StateNode` → **集中调度 / 数据导向批处理原型（需评审）**。
+1. 性能（主线）：**当前基线 36.984 ms/tick（1000 档）**。剩余热点的约 81% 是"每单位每 tick
+   走一遍 GDScript 对象图"（`ent 组件` 32.562 ms 含式、`ent _on_tick` 8.016 ms），
+   小缓存类微优化已到边际收益递减。
+   统一执行顺序（依据 `docs/reports/PERF_TASKPACK_ROUND2_20261128.md` §12.5）：
+   **现场重测 → 组件级成本拆解 → 执行顺序 / 副作用审计 → shadow roster → entity-major dispatch A/B
+   → 只在时序被证明安全时做 phase-major batch → 单一数据权威的局部数组批处理原型**。
+   允许方向：集中调度、紧凑执行记录、数组批处理、数据布局、减少 GDScript 调用开销、GPU 表现迁移；
+   每项都要测量与回归，低于噪声底的变化不得宣称收益。
+   **降频 / 隔帧 / 按可见性跳过玩法更新已禁止**（`AGENTS.md` §0 规则 11），不再列为候选。
+   **不重做** `MultiMesh.buffer` 整槽写入与 Transform 脏检查：两者已有明确否决证据（第一轮报告）。
+   低风险可选补项（各自 <2%，需 A/B 确认）：PerfProbe 调用点门控、StateChart 缓存当前 `StateNode`。
 2. GPU 覆盖：僵尸 XML 坐标标定，之后批量把 `gpu/` 换 `gpu_xml/`。
 3. 与主线相关的测试阻塞：`zombie_stage_test` 若挡住 GPU 回归验证则优先修。
 4. 其它红项（3 个植物 `.tres` 解析、`level_1.json` 满格测试场、写死断言）按独立任务排期，
