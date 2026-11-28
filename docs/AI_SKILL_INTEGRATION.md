@@ -4,10 +4,11 @@
 > 不记录当前测试数字/HEAD/性能结果（那些在 `docs/PROJECT_STATE.md`）。
 > 最后核实：2026-11-27。
 
-## 1. 项目 Skill 清单（11 个）
+## 1. 项目 Skill 清单（12 个，2026-11-28 实测扫描）
 
 | Skill | 负责 | 不负责 | 来源 |
 |---|---|---|---|
+| `design-path` | 前置分类、责任归属、证据路径定位（是什么/属于谁/放哪层/谁拥有状态） | 最终方案决策（`design`）、现状核实（`audit`）、实现（`implement`） | 项目自有（2026-11-28 新增） |
 | `audit` | 本仓库实现、调用链、依赖、Git 状态、风险 | 外部研究、直接实施 | 项目自有 |
 | `research` | 原版 PVZ2 / 外部项目 / 逆向资料的多来源证据 | 本仓库实现审计、架构定案 | 借鉴 `universal-modder` |
 | `design` | 技术方案比较、架构边界、成本、替代方案 | 玩家体验/平衡评审 | 项目自有 |
@@ -53,20 +54,31 @@ Skill 里**不允许**写：当前测试数字、HEAD、工作区条数、最新
 外部 Skill 只提供**工作方法**，不能覆盖 `AGENTS.md`、`docs/WORKFLOW.md`、
 `docs/ACCEPTANCE.md` 与数据/资源约定。冲突时以本项目文档为准，并在对应 Skill 里注明差异。
 
-## 5. 加载状态与兼容性（唯一口径）
+## 5. 加载状态与兼容性（五状态字段的**唯一权威定义**）
 
 **Skill 文件规范正确 ≠ 客户端自动发现；AGENTS 路由存在 ≠ Skill 已被客户端注册；
-手动读取 Skill 文件 ≠ 自动发现。** 这三层是不同事实，分别记录，不能互相替代。
+手动读取 Skill 文件 ≠ 自动发现；读过规则 ≠ 按规则执行。** 四层是不同事实，分别记录，不能互相替代。
+本节是五字段的**唯一定义**；`AGENTS.md` 只放强制执行的速查表，名称 / 含义 / 允许值必须逐项一致，
+不另创语义。
 
-| 字段 | 含义 / 取值 | 失败或未知时 |
+| 字段 | 含义 | 允许值 |
 |---|---|---|
-| `SKILL_FILES` | 当前仓库实际检查到的 Skill 文件数与路径（`11/11` / 实际数量） | `UNKNOWN` |
-| `AGENT_ROUTING` | `AGENTS.md` §7 路由表存在且目标路径有效 | `FAIL` |
-| `AUTO_DISCOVERY` | 当前客户端**实际列出并成功调用**目标 Skill → `PASS` | `FAIL` / `NOT TESTABLE` |
-| `MANUAL_FILE_READ` | Agent 实际读取了目标 `SKILL.md` 全文 → `PASS` | `BLOCKED` |
-| `SKILL_EXECUTION` | 执行时遵守已读取 Skill 内容并列出证据 | `BLOCKED` / `NOT RUN` |
+| `SKILL_FILES` | 当前实际检查到的 Skill 文件数 | `x/y` 或 `UNKNOWN` |
+| `AGENT_ROUTING` | 路由项存在且目标文件有效 | `PASS` / `FAIL` |
+| `AUTO_DISCOVERY` | 当前客户端实际列出并成功调用目标 Skill | `PASS` / `FAIL` / `NOT TESTABLE` |
+| `MANUAL_FILE_READ` | 本次所需 Skill 的完整 `SKILL.md` 已实际读取 | `PASS` / `BLOCKED` / `NOT NEEDED` |
+| `SKILL_EXECUTION` | 本次任务是否按已读取 Skill 实际执行 | `PASS` / `BLOCKED` / `NOT RUN` |
 
-`AUTO_DISCOVERY=FAIL` **不自动导致** `MANUAL_FILE_READ=FAIL`，两者分别验收。
+硬规则：
+
+- 文件数、路由存在均**不证明**自动发现或调用成功。
+- `AUTO_DISCOVERY=FAIL` **不自动导致** `MANUAL_FILE_READ=FAIL`，两者分别验收。
+- `MANUAL_FILE_READ=PASS` **只对本次实际读取的 Skill 成立**，不可扩大成"全部 Skill 都已发现/读取"。
+- `SKILL_EXECUTION=PASS` 必须有本次任务遵循内容的行为证据（实际做了什么、改了什么）；
+  **仅阅读不算执行**。
+- `NOT NEEDED` 只用于确实无需 Skill 的任务；`NOT RUN` **不可**用于掩盖失败。
+- 执行记录中的 `SKILL_LOAD=MANUAL_FILE_READ` / `SKILL_LOAD=BLOCKED` 只是标注**本次如何加载**的记法，
+  对应 `MANUAL_FILE_READ` 字段的取值，**不是第六个状态字段**；状态字段仍只有上表五项。
 
 - 客户端发现失败只对**被测客户端 / 会话 / 配置**成立，**不能泛化**到所有 Agent 客户端。
   不猜 Workbuddy / Codex / Claude Code 或其他客户端的目录扫描行为。

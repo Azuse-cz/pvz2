@@ -2,7 +2,7 @@
 
 > 只记**当前**状态：里程碑、活动任务、阻塞、最近实际验证。稳定架构见 `docs/PROJECT_PROFILE.md`，
 > 事实该写哪里见 `docs/AI_MEMORY.md`。**旧报告与历史快照不得覆盖本页**。
-> 最后核对：**2026-11-27 21:50（GMT+8）**（仅指下方已记录快照的时间，不代表当前 Git 状态）。
+> 最后核对：**2026-11-28 12:15（GMT+8）**（仅指下方已记录快照的时间，不代表当前 Git 状态）。
 > 当前技术主线：**用户明确要求 GPU 动画 / 1000+ 单位性能**（`CONFIRMED`，2026-11-27）。
 > 性能硬约束见 `AGENTS.md` §0 规则 11——**不得降低逻辑计算频率换 FPS**。
 
@@ -109,10 +109,58 @@ git ls-remote origin refs/heads/main
 > §7 的下一步按此主线排；测试红项只处理真正阻塞当前工作的（如挡 GPU 回归验证的
 > `zombie_stage_test`），其余按独立任务排期，**不再作为性能工作的统一前置门槛**。
 
+### 5.1 性能任务包第一轮（2026-11-28，HEAD `cf399fd`）
+
+证据与全部原始数据见 `docs/reports/PERF_TASKPACK_ROUND1_20261128.md`。同一台机器、
+同一负载（`level_1` 的 45 株向日葵 + 草坪外排队僵尸），每档 5 次重建：
+
+| 负载 | 改前 ms/tick（两次跑） | 改后 ms/tick | 备注 |
+|---|---:|---:|---|
+| +100 | 4.536 / 4.440 | 4.225 | 跨运行噪声 2% |
+| +300 | 13.600 / 12.711 | 12.316 | 同代码两次差 6.5%，不可单点归因 |
+| +500 | 21.481 / 21.317 | 20.456 | 同上 |
+| +1000 | 41.894 / 42.405 | **40.751** | −3.3%，超出噪声；仍约 3 fps |
+
+- 成本线性（≈43 µs/僵尸），无 O(N²) 征兆；`push` 实测 5.7 µs/单位，其中两次渲染 API 调用只占
+  **0.37 µs** → 93% 在 GDScript 侧。
+- `MultiMesh.buffer` 整块写入在真实分槽拓扑（155 槽 × capacity 128、平均 6.7 单位/槽）下
+  **比逐实例 Setter 慢 5.1–25.7 倍**，已结论 `NOT_WORTH_DOING`。
+- 保留的生产改动只有 3 处（`UnitRef.mm` / fallback 状态缓存 / 草坪外 tuning 缓存，+43 −7 行）；
+  Transform 脏检查实测对移动单位 +10~18% push，**已回退**。
+- 正确性闸门：新增 `tools/_perf_gpu_invariant.tscn`（2900 项不变量，含"全部停下后位置必须精确一致"）。
+- 测试红项与 11-27 完全一致（`validate 64/65`、`test 11/13`、`gargantuar 49/59`、`stage 4/5`），
+  无新增回归；`armor 26/26`、`newspaper 27/27`、`flag 13/13` 全绿。
+
+### 5.2 性能任务包第二轮（2026-11-28，T10–T18）
+
+证据见 `docs/reports/PERF_TASKPACK_ROUND2_20261128.md`。**同时段 A/B**（1000 僵尸 + 45 向日葵，
+每档 5 次重建，改前/改后连续两轮）：
+
+| 档 | 改前 ms/tick | 改后 ms/tick | Δ |
+|---|---:|---:|---:|
+| +100 | 4.463 | 3.799 | −14.9% |
+| +300 | 12.705 | 10.853 | −14.6% |
+| +500 | 21.267 | 18.604 | −12.5% |
+| +1000 | 42.414 | **36.984** | **−12.8%** |
+
+- 主要来源：`BuffComponent.move_multiplier()` 在**零 buff** 时仍构造 lambda `Callable` +
+  `_buffs.values()` 拷贝（0.75µs/次、每单位每 tick 调 2 次）；加空表快路后 1000 档 −3.0ms。
+- 其余保留项：`_sa_ground` 预编译为 `PackedVector2Array`（5425 样本逐项精确等价）、
+  `MoveComponent._vis()` 生命周期缓存、`EntityBase` 组件分发去掉每帧 `is_instance_valid`（不可归因）。
+- 明确不做：全局速率按 tick 缓存、push 入口检查瘦身、tint 快路（都低于噪声且有语义/风险代价）。
+- `_sweep_dead` 双容器疑点已排除：旁路 `queue_free`（摘掉 registry）后 `_exit_tree` 仍把
+  `_units` 与 `slot["units"]` 同时摘干净（425→294，0 项不一致）。
+- 窗口帧时间：1000 档 407→377 ms（2→3 fps）、300 档 82→66 ms（12→15 fps）。
+  **帧率仍不可用**；距 90–120 fps 还需 tick 再降 6–9 倍。
+
+
+
 ## 6. 近期完成
 
 | 日期 | 内容 | 证据 |
 |---|---|---|
+| 2026-11-28 | 性能任务包第二轮（T10–T18）：buff 空表快路 + ground 预编译 + `_vis` 缓存，1000 档同时段 A/B **42.41→36.98 ms/tick（−12.8%）** | `docs/reports/PERF_TASKPACK_ROUND2_20261128.md` |
+| 2026-11-28 | 性能任务包第一轮：push 引用缓存（T03）+ 两处热路径缓存（T05/T06），1000 档 42.2→40.8 ms/tick；`buffer` 与 Transform 脏检查均按实测否掉 | `docs/reports/PERF_TASKPACK_ROUND1_20261128.md` |
 | 2026-11-27 | GPU 动画单位记录合并（`UnitRef`）+ 类型数据缓存；`push` 每单位 ≈3µs | `ca6435c`、`tools/_perf_bench.gd` 的 `_push_cost` |
 | 2026-11-27 | 烘焙数据进程级共享缓存 + 启动预热（746ms → 重开 0ms） | `docs/GPU动画_性能与缓存_20261127.md` |
 | 2026-11-27 | 环境记忆整改：`docs/AI_MEMORY.md`、接手文档收敛、3 个新 Skill | `docs/reports/ENVIRONMENT_MEMORY_REBUILD_20261127.md` |
@@ -123,6 +171,11 @@ git ls-remote origin refs/heads/main
    允许方向：集中调度、数组批处理、数据布局、减少 GDScript 调用开销、GPU 表现迁移；
    每项都要测量与回归。**降低 / 跳过逻辑更新（降频 tick、隔帧玩法、按可见性省略单位）已禁止**
    （`AGENTS.md` §0 规则 11），不再列为候选，只有用户明确改变目标才重新讨论。
+   本轮实测后按收益/风险排序的三个候选：`_sa_tick` 地面采样改 `PackedVector2Array` →
+   全局倍率每帧缓存（`_current_speed`）→ 组件分发判空开销；依据见
+   `docs/reports/PERF_TASKPACK_ROUND1_20261128.md` §12.3。
+   第二轮之后的排序见 `docs/reports/PERF_TASKPACK_ROUND2_20261128.md` §12.5：
+   PerfProbe 调用点门控 → StateChart 缓存当前 `StateNode` → **集中调度 / 数据导向批处理原型（需评审）**。
 2. GPU 覆盖：僵尸 XML 坐标标定，之后批量把 `gpu/` 换 `gpu_xml/`。
 3. 与主线相关的测试阻塞：`zombie_stage_test` 若挡住 GPU 回归验证则优先修。
 4. 其它红项（3 个植物 `.tres` 解析、`level_1.json` 满格测试场、写死断言）按独立任务排期，

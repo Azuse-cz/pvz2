@@ -132,7 +132,12 @@ func tick(delta: float) -> void:
 	# 复制一份再遍历：允许组件在 tick 中给自己加组件（少见但要防）。
 	PerfProbe.begin(&"ent 组件")
 	for c in _tick_order:
-		if c != null and is_instance_valid(c) and c.enabled:
+		# **不再每组件做 `is_instance_valid`**（2026-11-28，T15）：
+		# 组件只经 `_collect_scene_components()` / `add_component()` 登记，没有单独的移除 API；
+		# 它们是实体的子节点，随实体整棵出树，而实体销毁前一定先 `registry.remove()` +
+		# `mark_removed()`（后者让本函数在入口就 return），所以数组里不可能出现失效引用。
+		# 每单位 5 个组件 × 1000 单位 = 每 tick 5000 次有效性查询，实测约占 1%。
+		if c.enabled:
 			c.tick(delta)
 	PerfProbe.end()
 	PerfProbe.begin(&"ent _on_tick")

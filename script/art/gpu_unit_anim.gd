@@ -50,6 +50,9 @@ var _slots: Dictionary = {}
 class UnitRef:
 	var slot_key: String = ""
 	var slot: Dictionary = {}
+	## 槽位 MultiMesh 的**强类型直接引用**：由 `_attach_slot()` 写入、`_detach_slot()` 清空。
+	## `null` 就代表"当前没有附着在槽位上"，所以热路径不必再查 `slot["mm"]` / `slot.is_empty()`。
+	var mm: MultiMesh = null
 	var idx: int = -1
 	var z: int = 0
 	var t: Dictionary = {}
@@ -217,12 +220,11 @@ func push(visual: VisualComponent, anim: StringName, anim_time: float, tint: Col
 	var posf: int = int(anim_time * fps)
 	var local: int = (posf % maxi(count, 1)) if u.loop else mini(posf, count - 1)
 	var frame := float(int(rng[0]) + local)
-	var slot: Dictionary = u.slot
-	if slot.is_empty():
+	var mm: MultiMesh = u.mm
+	if mm == null:
 		PerfProbe.end()
 		return
 	var idx: int = u.idx
-	var mm: MultiMesh = slot["mm"]
 	var vs: float = visual.visual_scale
 	var pos: Vector2 = visual.host.global_position
 	mm.set_instance_transform_2d(idx, Transform2D(Vector2(vs, 0.0), Vector2(0.0, vs), pos))
@@ -253,6 +255,7 @@ func _attach_slot(visual: VisualComponent, u: UnitRef, z: int, vkey: String, sta
 		Transform2D(Vector2.ZERO, Vector2.ZERO, Vector2.ZERO))
 	u.slot_key = slot_key
 	u.slot = slot
+	u.mm = mm
 	u.idx = units.size() - 1
 	u.z = z
 	u.vkey = vkey
@@ -264,6 +267,7 @@ func _detach_slot(visual: VisualComponent, u: UnitRef) -> void:
 	var slot: Dictionary = u.slot
 	var idx: int = u.idx
 	u.slot = {}
+	u.mm = null
 	u.idx = -1
 	u.frame = -1.0
 	if slot.is_empty() or idx < 0:
@@ -536,11 +540,36 @@ static func type_shared(data_path: String) -> Dictionary:
 		"loops": doc.get("loops", {}) as Dictionary,
 		"methods": doc.get("methods", {}) as Dictionary,
 		"ground": doc.get("ground", {}) as Dictionary,
+		"ground_packed": _pack_ground(doc.get("ground", {}) as Dictionary),
 		"state_orders": doc.get("state_orders", {}) as Dictionary,
 		"default_vkey": String(doc.get("default_vkey", "")),
 	}
 	_shared[data_path] = out
 	_shared_cost[data_path] = int(Time.get_ticks_usec() - t_start)
+	return out
+
+
+## `ground` 样本（每动画一份 `[[x, y], ...]`）预编译成 `PackedVector2Array`。
+##
+## 为什么：独立 GPU 模式下 `_sa_tick` **每单位每 tick** 都要按帧号取一条样本写进
+## `GpuRootMotion.position`。原来那一句是"外层 Array 取元素 → `as Array` → 两次
+## `float()` → 构造 Vector2"，在 1000 单位下就是每 tick 几千次 Variant 拆包。
+## 预编译后只剩一次 packed 数组下标 + 一次赋值。
+##
+## 归**类型级共享**：同类型单位共用同一份只读数组，不按单位复制。
+## 数值等价：两边最终都落到 `Vector2`（float32）——旧路径的
+## `Vector2(float(x), float(y))` 与新路径预编译时的同一表达式逐位一致。
+static func _pack_ground(src: Dictionary) -> Dictionary:
+	var out := {}
+	for k in src.keys():
+		var arr: Array = src[k] as Array
+		var n := arr.size()
+		var pts := PackedVector2Array()
+		pts.resize(n)
+		for i in n:
+			var p: Array = arr[i] as Array
+			pts[i] = Vector2(float(p[0]), float(p[1]))
+		out[String(k)] = pts
 	return out
 
 

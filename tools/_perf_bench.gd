@@ -86,6 +86,9 @@ func _ready() -> void:
 	print("\n---- GpuUnitAnim.push 直接成本（关闭分段计时）----")
 	await _push_cost("B · 100 僵尸 + 45 植物", {})
 
+	if OS.has_environment("PERF_T01"):
+		await _run_t01_suite()
+
 	print("\n== done ==")
 	get_tree().quit(0)
 
@@ -313,3 +316,163 @@ func _pct(a: Array, p: float) -> float:
 	if b.is_empty():
 		return 0.0
 	return float(b[clampi(int(float(b.size()) * p), 0, b.size() - 1)])
+
+
+# ------------------------------------------------------------------
+# T01 扩展：100/300/500/1000 多轮重复 + 分段对比 + push 四模式子测量
+# ------------------------------------------------------------------
+
+func _run_t01_suite() -> void:
+	print("\n==== T01 1000 单位性能拆解（每档 5 次重建，bare + probe）====")
+	var repeats := 5
+	var bare_ticks := 120
+	var probe_ticks := 60
+	# 逐项 A/B 时只跑单档，省掉不相干的档位（`PERF_ONLY_N=1000`）。
+	# 不设该环境变量时行为与原来完全一致（跑 ZOMBIE_TIERS 全档）。
+	var tiers: Array = ZOMBIE_TIERS
+	if OS.has_environment("PERF_ONLY_N"):
+		tiers = [int(OS.get_environment("PERF_ONLY_N"))]
+	for n in tiers:
+		var bare_vals: Array = []
+		var probe_vals: Array = []
+		var sec_acc: Dictionary = {}
+		var sec_calls: Dictionary = {}
+		var diag_moving := 0
+		var diag_eating := 0
+		var diag_plants_start := 0
+		var diag_plants_end := 0
+		var diag_zombies_end := 0
+		for rep in repeats:
+			await _setup({"zombies": int(n)})
+			if rep == 0:
+				diag_plants_start = _ctx.registry.count_kind(GameEnums.KIND_PLANT)
+			_ctx.set_physics_process(false)
+			for i in 2:
+				await get_tree().process_frame
+
+			PerfProbe.reset()
+			PerfProbe.enabled = false
+			var tb0 := Time.get_ticks_usec()
+			for i in bare_ticks:
+				_ctx._physics_process(1.0 / 60.0)
+			var bare_ms := float(Time.get_ticks_usec() - tb0) / float(bare_ticks) / 1000.0
+			bare_vals.append(bare_ms)
+
+			PerfProbe.reset()
+			PerfProbe.enabled = true
+			var tp0 := Time.get_ticks_usec()
+			for i in probe_ticks:
+				_ctx._physics_process(1.0 / 60.0)
+			var probe_ms := float(Time.get_ticks_usec() - tp0) / float(probe_ticks) / 1000.0
+			PerfProbe.enabled = false
+			probe_vals.append(probe_ms)
+
+			var snap := PerfProbe.snapshot()
+			for k in snap.keys():
+				var r: Array = snap[k]
+				sec_acc[k] = float(sec_acc.get(k, 0.0)) + float(r[0]) / float(probe_ticks) / 1000.0
+				sec_calls[k] = float(sec_calls.get(k, 0.0)) + float(r[1]) / float(probe_ticks)
+
+			if rep == repeats - 1:
+				diag_plants_end = _ctx.registry.count_kind(GameEnums.KIND_PLANT)
+				diag_zombies_end = _ctx.registry.count_kind(GameEnums.KIND_ZOMBIE)
+				for e in _ctx.registry.bucket_of(GameEnums.KIND_ZOMBIE):
+					var z := e as ZombieBase
+					if z == null or not is_instance_valid(z):
+						continue
+					if z.move != null and z.move.moving:
+						diag_moving += 1
+					if z.chart != null and z.chart.current == &"eat":
+						diag_eating += 1
+			_ctx.set_physics_process(true)
+
+		var b_avg := _avg(bare_vals)
+		var b_p50 := _pct(bare_vals, 0.5)
+		var b_std := _std(bare_vals, b_avg)
+		var b_min := _min_val(bare_vals)
+		var b_max := _max_val(bare_vals)
+		var p_avg := _avg(probe_vals)
+		print("-- T01 N=%4d (rep=%d) | bare avg=%.3f p50=%.3f std=%.3f min=%.3f max=%.3f ms/tick | probe avg=%.3f (overhead=%.3f ms)" % [
+			int(n), repeats, b_avg, b_p50, b_std, b_min, b_max, p_avg, p_avg - b_avg])
+		print("   [负载] plants=%d->%d zombies=%d moving=%d eating=%d" % [
+			diag_plants_start, diag_plants_end, diag_zombies_end, diag_moving, diag_eating])
+		var rows: Array = []
+		var base := float(sec_acc.get("ctx 整个帧", 0.0)) / float(repeats)
+		for k in sec_acc.keys():
+			var ms_v := float(sec_acc[k]) / float(repeats)
+			var calls_v := float(sec_calls[k]) / float(repeats)
+			rows.append([String(k), ms_v, calls_v])
+		rows.sort_custom(func(a: Array, b: Array) -> bool: return a[1] > b[1])
+		for row in rows:
+			var pct := float(row[1]) / base * 100.0 if base > 0.0 else 0.0
+			print("     %-24s %6.3f ms/tick  %5.1f%%  调用=%.0f" % [
+				row[0], float(row[1]), pct, float(row[2])])
+
+	print("\n---- T01 GpuUnitAnim.push 四模式子测量（5 次重复，100 & 1000 僵尸 + 45 植物）----")
+	var push_tiers: Array = [100, 1000]
+	if OS.has_environment("PERF_ONLY_N"):
+		push_tiers = [int(OS.get_environment("PERF_ONLY_N"))]
+	for nz in push_tiers:
+		await _push_sub_bench(int(nz), 5)
+
+
+func _push_sub_bench(nz: int, repeats: int) -> void:
+	await _setup({"zombies": nz})
+	var units: Array = []
+	for e in _ctx.registry.all():
+		var v := (e as EntityBase).get_component(&"visual") as VisualComponent
+		if v != null and v._gpu_attached:
+			units.append(v)
+	if units.is_empty() or _gpu == null:
+		print("-- push_sub N=%d 跳过（无挂载单位）" % nz)
+		return
+	var modes := ["stationary", "moving", "animation_only", "static_all"]
+	var rounds := 20
+	for mode in modes:
+		var vals: Array = []
+		for rep in repeats:
+			# 预热同步一次
+			for v in units:
+				_gpu.push(v, v.current_anim_name, 0.0, v._last_tint, false)
+			var t0 := Time.get_ticks_usec()
+			for k in rounds:
+				var tw := 0.0 if mode == "static_all" else float(k + 1) * 0.04
+				for v in units:
+					var vis := v as VisualComponent
+					if mode == "moving":
+						vis.host.global_position.x -= 0.5
+					_gpu.push(vis, vis.current_anim_name, tw, vis._last_tint, false)
+			var us_per := float(Time.get_ticks_usec() - t0) / float(rounds * units.size())
+			vals.append(us_per)
+		var avg_v := _avg(vals)
+		var p50_v := _pct(vals, 0.5)
+		print("  push_sub nz=%-4d (units=%4d slots=%3d) %-15s | avg=%.3f p50=%.3f us/unit" % [
+			nz, units.size(), _gpu._slots.size(), mode, avg_v, p50_v])
+
+
+func _std(a: Array, mean: float) -> float:
+	if a.size() <= 1:
+		return 0.0
+	var s := 0.0
+	for v in a:
+		var d := float(v) - mean
+		s += d * d
+	return sqrt(s / float(a.size()))
+
+
+func _min_val(a: Array) -> float:
+	if a.is_empty():
+		return 0.0
+	var m := float(a[0])
+	for v in a:
+		m = minf(m, float(v))
+	return m
+
+
+func _max_val(a: Array) -> float:
+	if a.is_empty():
+		return 0.0
+	var m := float(a[0])
+	for v in a:
+		m = maxf(m, float(v))
+	return m

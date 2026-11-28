@@ -168,14 +168,16 @@ autoload 保持克制。
 
 ## 7. Skill 路由
 
-共 11 个项目 Skill。**按任务加载需要的，禁止默认全量加载**；同一个 Agent 可以按阶段换 Skill。
+共 12 个项目 Skill。**按任务加载需要的，禁止默认全量加载**；同一个 Agent 可以按阶段换 Skill。
 
 | 任务 | 必需 | 按需 |
 |---|---|---|
+| "这是什么 / 属于谁 / 放哪层 / 谁拥有状态 / 职责边界是否错位" | `design-path` | 现状不清加 `audit`、需外部证据加 `research` |
 | 查本仓库实现、调用链、影响范围、Git 状态 | `audit` | `data-architecture`、`godot-resources` |
 | 外部项目 / 原版机制 / 逆向资料 | `research` + `audit` | `design` |
 | 玩法 / 关卡 / 经济 / 平衡评审 | `gameplay-review` + `design` | `research`、`data-architecture` |
-| 技术方案比较与架构纠错 | `design` | `audit` |
+| 技术方案比较与架构纠错 | `design` | `audit`；归属未定时先 `design-path` → `design` |
+| 玩家规则 / 并行能力 / 互斥状态有争议 | `gameplay-review` | 归属不清时并行读 `design-path` |
 | 数据包 / GameData / 关卡 JSON | `data-architecture` + `implement` + `test` | `audit`、`review` |
 | GPU 动画 / MultiMesh / Shader / 烘焙 | `audit` + `gpu-animation` + `implement` + `test` | `performance-profiling`、`review` |
 | 性能瓶颈 / 压测 / 性能回归 | `audit` + `performance-profiling` | `gpu-animation`、`godot-resources`、`test` |
@@ -184,11 +186,13 @@ autoload 保持克制。
 | 独立审查 | `review` | 对应专项 Skill、`test` |
 | 最终验收交付 | `test` | 对应专项 Skill |
 
-边界：`audit` 查本仓库现状；`research` 查外部资料；`design` 定技术方案；
-`gameplay-review` 评玩家侧规则与体验；`review` 独立只读检查；`test` 执行验证；
+边界：`design-path` 只做**前置分类与责任归属判定**（是什么、属于哪个责任维度、谁拥有、
+沿什么证据路径查、是否需要新边界），**不**代替最终方案决策或实现；
+`audit` 查本仓库现状；`research` 查外部资料；`design` 在边界清楚后定技术方案；
+`gameplay-review` 评玩家侧规则与体验；`review` 查已改 diff 是否破坏边界；`test` 执行验证；
 `gpu-animation` 只负责 GPU 表现层与烘焙数据；`godot-resources` 负责资源/场景/UID/缓存生命周期；
 `performance-profiling` 负责量化与 A/B（正确性验证口径见该 Skill），不代替专项实现。
-外部 Skill 只能补缺，不能覆盖本项目约束。
+外部 Skill 只能补缺，不能覆盖本项目约束。路由是**有条件**的：普通小修改不必经过 `design-path`。
 
 ### Skill 加载：两级执行协议
 
@@ -205,19 +209,87 @@ autoload 保持克制。
 5. 按读到的内容执行，但明确这**不是**自动发现、不是客户端注册、也不是 `Skill()` 调用成功。
 6. 若当前 Agent 根本无法读取项目文件，标 `SKILL_LOAD=BLOCKED` 并说明缺少什么能力，不得假称已加载。
 
-**状态字段必须区分**（口径与 `docs/AI_SKILL_INTEGRATION.md` §5 一致）：
+**状态字段速查表**（唯一定义与含义见 `docs/AI_SKILL_INTEGRATION.md` §5；本表只强制字段与允许值一致，
+不另创语义）：
 
-| 字段 | 取值 |
-|---|---|
-| `SKILL_FILES` | `11/11` / 实际数量 / `UNKNOWN` |
-| `AGENT_ROUTING` | 配置存在 / 缺失 |
-| `AUTO_DISCOVERY` | `PASS` / `FAIL` / `NOT TESTABLE` |
-| `MANUAL_FILE_READ` | `PASS` / `BLOCKED` / `NOT NEEDED` |
-| `SKILL_EXECUTION` | 按已读取内容执行 / `BLOCKED` |
+| 字段 | 含义 | 允许值 |
+|---|---|---|
+| `SKILL_FILES` | 当前实际检查到的 Skill 文件数 | `x/y` 或 `UNKNOWN` |
+| `AGENT_ROUTING` | 路由项存在且目标文件有效 | `PASS` / `FAIL` |
+| `AUTO_DISCOVERY` | 当前客户端实际列出并成功调用目标 Skill | `PASS` / `FAIL` / `NOT TESTABLE` |
+| `MANUAL_FILE_READ` | 本次所需 Skill 的完整 `SKILL.md` 已实际读取 | `PASS` / `BLOCKED` / `NOT NEEDED` |
+| `SKILL_EXECUTION` | 本次任务是否按已读取 Skill 实际执行 | `PASS` / `BLOCKED` / `NOT RUN` |
+
+硬规则：文件数 / 路由存在不证明自动发现；`AUTO_DISCOVERY=FAIL` 不自动导致
+`MANUAL_FILE_READ=FAIL`；`MANUAL_FILE_READ=PASS` 只对本次实际读取的 Skill 成立，不可扩大成"全部 Skill 都已发现/读取"；
+`SKILL_EXECUTION=PASS` 必须有本次遵循内容的行为证据，仅阅读不算执行；
+`NOT NEEDED` 只用于确实无需 Skill 的任务，`NOT RUN` 不可掩盖失败。
 
 > 第二轮真实客户端试验中"客户端发现 0/11"只证明**被测客户端、被测会话、当时配置**无法自动发现
 > 项目目录；不证明所有 Agent 客户端都不支持，也不证明 Skill 文件无效。准确表述：被测客户端未
-> 自动发现；在支持文件读取的 Agent 中可按路由手动读取。加载状态归 `docs/AI_SKILL_INTEGRATION.md` 管理。
+> 自动发现；在支持文件读取的 Agent 中可按路由手动读取。加载状态归 `docs/AI_SKILL_INTEGRATION.md` §5 管理。
+
+### 模型对项目记忆的读取、遵守与更新协议
+
+**读过规则 ≠ 遵守规则**：遵守必须通过实际执行行为和 diff 复核证明，不可只凭模型自评。
+
+#### A. 读取（每个新任务 / 新会话）
+
+1. 先读 `AGENTS.md`（本文件），识别硬约束、任务范围、入口顺序、Skill 路由。
+2. 读 `docs/AI_MEMORY.md`，定位事实的唯一权威位置；**不要把它当实现细节库**。
+3. 读 `docs/接手文档.md` 与 `docs/PROJECT_STATE.md` 中任务相关部分；Git 值 / 测试结果 / 性能结果
+   都必须识别其**核实时间**，旧值只作历史快照。
+4. 按任务读专题文档和需要的 Skill；**禁止默认全量读取 11 个 Skill**。
+5. Skill 自动发现失败时按上面的两级协议手动读取完整 `SKILL.md`，并记录五状态字段。
+6. Git 状态、测试结果、性能数据、当前运行行为等**动态信息必须现场读取**，不能引用旧报告代替。
+
+#### B. 遵守（执行期间）
+
+1. 用户当前目标、本文件硬规则和实际代码 / 数据证据都必须纳入判断；Skill 是专项方法，
+   **不得覆盖项目硬规则**。
+2. 记忆文档是导航和已核实事实，**不比实际代码 / 数据更具实现证据效力**。文档与实现冲突时先查证，
+   不能静默任选；无法判断时按 `AI_MEMORY.md` 标 `CONFLICTING`，列来源、日期和证据。
+3. 用户最新明确决策可以改变旧决定，但需指出冲突、说明影响并更新唯一权威文件；
+   **不得把旧决定当永恒约束**。
+4. 历史快照、事件日志、报告、`.backup/**` **不得**当作当前状态或现行规则来源。
+5. 只加载与任务相关的 Skill；冲突时项目 `AGENTS.md` 和权威文档优先于外部 Skill 的通用建议。
+6. 持续遵守性能硬约束（§0 规则 11）：不得降低逻辑 tick、跳过单位更新、隔帧执行玩法逻辑或
+   按可见性省略逻辑更新来换 FPS。
+7. 不默认要求截图 / 像素比较；程序化不变量、数据 / 轨道 / 顺序 / 数量检查优先。
+8. 未执行的读取、命令、测试或验证标 `NOT RUN` / `BLOCKED`，不得声称已执行或通过。
+
+#### C. 更新（只在事实发生变化时）
+
+1. 先识别事实类型，再查 `AI_MEMORY.md` 权威矩阵定位唯一权威。
+2. 修改前搜索旧副本和引用位置；**只更新权威源**，其他位置只做必要摘要 / 链接 / 历史标记。
+   **禁止全局替换和整份复制**。
+3. 更新触发器（按文件职责区分，不把一个改动塞进所有文件）：
+
+| 事实变化 | 更新目标 |
+|---|---|
+| 里程碑、活动任务、阻塞、最近实际验证 | `docs/PROJECT_STATE.md`（数值带日期、命令、环境、commit / 工作区范围） |
+| 稳定架构、模块职责、数据流、生命周期经核实变化 | `docs/PROJECT_PROFILE.md`（不记当日任务或动态测试值） |
+| 有证据且可复用的机制、约束、故障根因、处理方法 | 对应专题文档 |
+| 硬规则、任务入口、强制执行协议变化 | `AGENTS.md`（临时事实不塞进硬规则） |
+| Skill 清单、边界、来源、加载兼容性 | `docs/AI_SKILL_INTEGRATION.md` |
+| 事实类别的权威归属 / 更新规则 | `docs/AI_MEMORY.md`（不存项目状态副本） |
+| 已确认未解决问题 / 风险状态变化 | `docs/TECH_DEBT.md`（附证据，不重复造 TODO） |
+| 当天发生过的事件 | `.workbuddy/memory/YYYY-MM-DD.md`（事件日志，非当前状态权威，非必要不写） |
+| 单次任务完整证据与历史结果 | `docs/reports/`（不覆盖当前状态） |
+| — | `.backup/**` 只读历史快照，不作为常规更新目标 |
+
+4. 事实标记用 `CONFIRMED` / `DECIDED` / `ASSUMED` / `UNKNOWN` / `CONFLICTING` / `DEPRECATED`；
+   **没有证据不可包装成确认事实**。
+5. 仅在用户授权或任务允许范围内更新记忆。顺手日志更新、重命名、格式化均视为越界。
+6. 不能现场核验时写 `UNKNOWN` 或暂不更新，**不因"文档看起来旧"而猜测改写**。
+
+#### D. 复核（每次更新后）
+
+1. 查看完整 diff，确认只改权威内容、没有范围扩张。
+2. 检查重复事实、链接、表格、代码围栏、状态字段一致性。
+3. 冷启动演练：模型能否找到事实权威、选择必要 Skill、识别动态状态、知道何时更新、拒绝越界修改。
+4. 未执行检查不得写 `PASS`；纯文档任务不要求 Godot 全量测试。
+5. 报告修改的权威文件、原因、证据、未改项目及原因、检查状态和未知项。
 
 ## 8. 完成报告
 

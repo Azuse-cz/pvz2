@@ -90,14 +90,27 @@ func _init() -> void:
 	component_id = &"move"
 
 
-## 取 Visual（组件在预制体里固定存在；缓存失效只在解绑/释放时）。
+## 取 Visual。**稳态直接返回缓存引用，不再每次做 `is_instance_valid`。**
+##
+## 生命周期契约（这是省掉校验的依据，别在没证明前删）：
+## - Visual 组件与 Move 组件挂在同一个实体预制体下，同生共死；实体被 `queue_free`
+##   时子节点一起出树，`_exit_tree` → `_gpu_release()` 兜底，tick 不会再跑。
+## - Visual 不会被替换成另一个实例（没有换装 / 复用池把组件换掉的路径），
+##   所以缓存只在**解绑**时清（见 `_on_unbind`）。
+##
+## 一次 `_vis()` 实测 0.31µs，而 `tick()` 里要取 3 次（`_sync_visual_boost` / 动画名 /
+## `_motion_scale`）。1000 单位下这是每 tick 近 1ms 的纯查询开销。
 func _vis() -> VisualComponent:
-	if _visual_cache == null or not is_instance_valid(_visual_cache):
-		if host != null:
-			_visual_cache = host.get_component(&"visual") as VisualComponent
-		else:
-			_visual_cache = null
+	if _visual_cache != null:
+		return _visual_cache
+	if host != null:
+		_visual_cache = host.get_component(&"visual") as VisualComponent
 	return _visual_cache
+
+
+## 解绑：主机 / 组件即将失效，缓存必须清，否则下一次绑到别的单位会拿到旧引用。
+func _on_unbind() -> void:
+	_visual_cache = null
 
 
 func tick(delta: float) -> void:
@@ -325,13 +338,25 @@ func _motion_scale() -> float:
 
 
 ## 草坪外倍率：还没走进草坪就加速通过（走上草地立刻恢复）。
+##
+## 倍率来自全局调参表，`GameData.get_tuning()` 每次要过一次 `_ensure_loaded()` + 两个属性读；
+## 草坪外排队的僵尸每 tick 每只都会调它，而调参表在**一场战斗内是不可变的**
+## （`GameData.reload()` 只在启动 / 测试里调用，战斗中没有运行期改写入口）。
+## 所以第一次读到之后直接复用。若将来出现战斗内热重载，必须在 reload 处清这里，
+## 否则倍率会停在旧值。
+var _off_lawn_boost_cached: float = 1.0
+var _off_lawn_boost_ready: bool = false
+
 func _off_lawn_boost() -> float:
 	if host == null or host.ctx == null or host.ctx.grid == null:
 		return 1.0
 	if host.global_position.x <= host.ctx.grid.lawn_right():
 		return 1.0
-	var t := GameData.get_tuning()
-	return t.off_lawn_speed_boost if t != null else 1.0
+	if not _off_lawn_boost_ready:
+		_off_lawn_boost_ready = true
+		var t := GameData.get_tuning()
+		_off_lawn_boost_cached = t.off_lawn_speed_boost if t != null else 1.0
+	return _off_lawn_boost_cached
 
 
 ## 把倍率交给视觉层（它统一算动画 speed_scale，业务代码不直接碰 AnimationPlayer）。

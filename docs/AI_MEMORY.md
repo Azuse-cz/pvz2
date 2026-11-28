@@ -20,7 +20,10 @@
 | 什么算 PASS、验收层级、报告格式 | `docs/ACCEPTANCE.md` | 不写某次结果 |
 | 测试场景 → 配置命令 → `all` 覆盖入口与分类 | `docs/TEST_MATRIX.md` | 不把历史结果当当前 PASS |
 | 已知未解决的问题（带证据） | `docs/TECH_DEBT.md` | 不写待办清单 |
-| 玩家侧的规则/节奏/平衡评审方法 | `.agents/skills/gameplay-review/` | 不定技术方案 |
+| 玩家侧的规则/节奏/平衡评审方法 | `.agents/skills/gameplay-review/SKILL.md` | 不定技术方案 |
+| 各专项工作方法与边界（含 GPU 动画、性能、资源、数据等） | 对应 `.agents/skills/<name>/SKILL.md` | 不写当前状态、不替代项目硬规则 |
+| Skill 清单、外部来源、加载兼容性、五状态字段定义 | `docs/AI_SKILL_INTEGRATION.md`（字段定义唯一权威在其 §5） | 不写具体项目事实 |
+| 模型如何读取 / 遵守 / 更新 / 复核记忆（强制行为） | `AGENTS.md` 的模型运行协议 | 不另创第二套状态语义 |
 | GPU 动画怎么运作、怎么排错、性能怎么量 | `docs/GPU动画_总览*.md` / `_排错链路_*.md` / `_性能与缓存_*.md` | 不写当前任务 |
 | 舞台/网格/相机/层级 | `docs/战斗舞台与网格.md` | 不写美术管线 |
 | 历史踩坑与已废弃做法 | `docs/踩坑记录.md` | 不作为当前实现依据 |
@@ -49,8 +52,7 @@
 | 流程、命令、测试执行方式 | `WORKFLOW.md` + `ACCEPTANCE.md` + `TEST_MATRIX.md`，并确认 JSON 消费者 |
 | 发现/修复缺陷、债务状态变化 | `TECH_DEBT.md` |
 | GPU 烘焙/数据布局/渲染模式/AP 路径/缓存 | 对应 GPU 专题（+ `PROJECT_STATE.md` 摘要） |
-| Skill 工作方法 / 加载状态字段 | 对应 `SKILL.md` + `AI_SKILL_INTEGRATION.md`（状态口径 §5） |
-| Skill 加载状态（文件 / 路由 / 自动发现 / 手动读取 / 执行） | `docs/AI_SKILL_INTEGRATION.md` §5（状态字段唯一口径） | 不把单次客户端发现结果泛化到所有 Agent |
+| Skill 方法 / 清单 / 来源 / 加载兼容性 / 五状态字段 | 方法改对应 `SKILL.md`；其余改 `AI_SKILL_INTEGRATION.md`（字段定义唯一权威在 §5） |
 | 单次压测/审计/任务输出 | `docs/reports/`；写进状态前必须重新核实 |
 
 ## 5. 反漂移规则（都是踩过的）
@@ -65,7 +67,24 @@
 8. `.backup/**` 是**改前快照**，只读、仅供历史追溯与回滚；不是当前规则/状态/Skill 来源，
    不参与 Skill 发现；冲突时服从当前正式文档。见 `.backup/README.md`。
 
-## 6. 新会话的最小启动流程
+## 6. 记忆维护方法（地图，不替代 AGENTS）
+
+> **强制行为以 `AGENTS.md` 的「模型对项目记忆的读取、遵守与更新协议」为准**；本节只提供
+> "事实该写哪、改完查什么"的维护地图，不复制那套四阶段规则。
+
+- **每类事实只有一个权威位置**：先按 §2 权威矩阵定位，再动手；别在多个文件复制同一结论。
+- **修改前搜索旧副本**：逐处判定更新 / 迁移 / 改链接 / 标历史；**不全局替换、不整份复制**。
+- **更新触发器**：按 §4 表映射到目标文件；专题机制进专题，动态状态进 `PROJECT_STATE.md`，
+  稳定架构进 `PROJECT_PROFILE.md`，五状态字段定义只进 `AI_SKILL_INTEGRATION.md` §5。
+- **非权威边界**：事件日志（`.workbuddy/memory/*.md`）、单次报告（`docs/reports/`）、
+  历史快照（`.backup/**`）都只回答"发生过什么"，不覆盖当前权威。
+- **动态值现场获取**：Git 状态、测试结果、性能数据每次任务现场读，不引用旧报告。
+- **事实证据标签**：用 §3 的 `CONFIRMED` / `DECIDED` / `ASSUMED` / `UNKNOWN` /
+  `CONFLICTING` / `DEPRECATED`；没证据不写 `CONFIRMED`，没执行不写 `PASS`。
+- **更新后检查**：完整 diff（只改权威、无范围扩张）、相对链接、表格 / 代码围栏、状态字段一致性、
+  冲突与重复事实；未执行检查如实标 `NOT RUN`。
+
+## 7. 新会话的最小启动流程
 
 ```
 AGENTS.md  →  docs/AI_MEMORY.md（本文件）→  docs/接手文档.md

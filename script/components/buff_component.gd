@@ -112,21 +112,33 @@ func tick(delta: float) -> void:
 ## **同类不叠加**：冰冻（`chill`）和减速（`slow`）是两个不同的 id，
 ## 以前对所有 buff 连乘 —— 两者并存就是 0.5 × 0.5 = 0.25 倍，僵尸几乎定住。
 ## 原版是"最强制约"：减速取最小、加速取最大，两类各自只有一个生效，再相乘。
+##
+## **空表快路**：`move_multiplier()` 每单位每 tick 至少被问两次（状态机时钟一次、
+## 视觉层表观倍率一次）。原来即使一个 buff 都没有，也要构造一个 lambda `Callable`
+## 再 `_buffs.values()` 拷贝一次数组 —— 实测 0.75µs/次（零 buff 情况下纯属浪费）。
+## 绝大多数单位常态就是无 buff，这里直接短路。
 func move_multiplier() -> float:
-	return _combined(func(b: Buff) -> float: return b.move_mult)
+	if _buffs.is_empty():
+		return 1.0
+	var slow := 1.0
+	var fast := 1.0
+	for b in _buffs.values():
+		var v: float = float(b.move_mult)
+		if v < 1.0:
+			slow = minf(slow, v)
+		else:
+			fast = maxf(fast, v)
+	return slow * fast
 
 
 ## 逻辑节奏倍率（开火 / 产出冷却推进）。减速时和生产节奏一起慢，叠加规则同上。
 func logic_multiplier() -> float:
-	return _combined(func(b: Buff) -> float: return b.logic_mult)
-
-
-## 减速类取最小、加速类取最大，再相乘 —— 同向 buff 不连乘。
-func _combined(pick: Callable) -> float:
+	if _buffs.is_empty():
+		return 1.0
 	var slow := 1.0
 	var fast := 1.0
 	for b in _buffs.values():
-		var v: float = float(pick.call(b))
+		var v: float = float(b.logic_mult)
 		if v < 1.0:
 			slow = minf(slow, v)
 		else:
@@ -135,6 +147,8 @@ func _combined(pick: Callable) -> float:
 
 
 func incoming_multiplier() -> float:
+	if _buffs.is_empty():
+		return 1.0
 	var m := 1.0
 	for b in _buffs.values():
 		m *= b.incoming_mult

@@ -43,13 +43,15 @@
 | 项 | 结果 | 证据 |
 |---|---|---|
 | `SKILL_FILES` | `11/11` | 审计脚本 `Valid Skill names: 11`；`.agents/skills/` 下 11 个 SKILL.md |
-| `AGENT_ROUTING` | 配置存在 | `AGENTS.md` §7 路由表 + 两级协议，目标路径 `.agents/skills/<name>/SKILL.md` 有效 |
+| `AGENT_ROUTING` | **PASS** | `AGENTS.md` §7 路由表 + 两级协议，目标路径 `.agents/skills/<name>/SKILL.md` 有效。（原写"配置存在"为旧口径，按 `AI_SKILL_INTEGRATION.md` §5 合法值更正） |
 | `AUTO_DISCOVERY` | **FAIL**（本轮复测确认） | 本会话调用 `Skill("gpu-animation")` → `Can not find skill`；第二轮独立 Agent 对 `gpu-animation`/`audit`/`test` 均失败，客户端清单仅含 workbuddy 内置 + connector |
 | `MANUAL_FILE_READ` | **PASS** | 本会话按回退协议读取 `.agents/skills/audit/SKILL.md` 全文（57 行）；`SKILL_LOAD=MANUAL_FILE_READ` |
-| `SKILL_EXECUTION` | 按已读取内容执行 | 本轮依据读取到的 audit / performance-profiling 内容执行文档修补；未声称经 `Skill()` 调用成功 |
+| `SKILL_EXECUTION` | **PASS** | 本轮依据读取到的 audit / performance-profiling 内容执行文档修补（实际改了对应文件，见 §2）；未声称经 `Skill()` 调用成功。（原写"按已读取内容执行"为旧口径，按 §5 合法值更正） |
 
 > 两级分别成立：`AUTO_DISCOVERY=FAIL` 未导致 `MANUAL_FILE_READ=FAIL`。本轮未重复盲调同一个失败工具
 > （仅调用一次取得证据后即转手动读取）。
+> `SKILL_LOAD=MANUAL_FILE_READ` 是执行记录里标注加载方式的记法，**不是第六个状态字段**；
+> 它对应 `MANUAL_FILE_READ=PASS`，字段定义仍以 `AI_SKILL_INTEGRATION.md` §5 的五字段为准。
 
 ## 4. 文档验收
 
@@ -76,14 +78,22 @@
 - **平台限制**：被测客户端无法自动发现项目 Skill（`AUTO_DISCOVERY=FAIL`）；手动文件读取回退可用。
   这不是本轮文档能修复的问题，需平台侧把项目 `.agents/skills` 接入 skill 加载器。
 
-## 6. 改动边界
+## 6. 改动边界（按提交 `cf399fd` 实际文件列表更正）
 
 未改：`script/`、`scenes/`、`assets/`、`data/`、`tests/`、`project.godot`；
 `tools/dev.ps1` 的行为 / dispatcher / alias / `all` 集合；GPU 运行时、烘焙脚本、性能探针行为；
 任何测试断言；未大规模改写 11 个 Skill（仅 performance-profiling 第 4 步一处，属允许范围）。
 
-实际改动仅限 7 份文档 + 1 份 Skill 的指定段落 + 本报告，均为文档类；
-`git status --short` 共 8 项 M + 1 项 `??`（本报告），无游戏代码或资源改动。
+**范围偏差说明（事后更正，不改写历史结论）**：`cf399fd` 实际改动 **9 个文件**——
+`.agents/skills/performance-profiling/SKILL.md`、`.workbuddy/memory/2026-11-27.md`、`AGENTS.md`、
+`docs/ACCEPTANCE.md`、`docs/AI_MEMORY.md`、`docs/AI_SKILL_INTEGRATION.md`、
+`docs/PROJECT_STATE.md`、`docs/TEST_MATRIX.md`、本报告。其中
+**`.workbuddy/memory/2026-11-27.md` 被额外追加了本轮工作记录（+15 行），超出当时任务包允许的
+修改范围**（任务包只允许 7 份文档 + 1 份 Skill 段落 + 新报告）。该追加属于**日期事件日志追加**，
+未改变任何权威项目状态，也未删除 / 改写既有日志事实；**不 revert 已提交记录，也不把它包装成已授权**。
+
+当时 `git status --short` 为 8 项 M + 1 项 `??`（本报告），加上上述事件日志共 9 个文件进入 `cf399fd`；
+全部为文档 / Skill 段落 / 事件日志类，无游戏代码或资源改动。
 
 ## 7. 最终结论
 

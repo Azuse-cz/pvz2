@@ -84,7 +84,7 @@ var _sa_fps := 30.0
 var _sa_done := false
 var _sa_events: Array = []
 var _sa_event_i := 0
-var _sa_ground: Array = []
+var _sa_ground: PackedVector2Array = PackedVector2Array()
 var _sa_loops_override: Dictionary = {}
 var _sa_methods_cache: Dictionary = {}
 var _gpu_attached: bool = false
@@ -95,6 +95,15 @@ var _gpu_skip_ok: bool = false
 ## 当前动画是否在烘焙数据里（缓存，按动画名失效）
 var _state_anim: StringName = &""
 var _state_ok: bool = false
+## 当前动画不在数据里时的兜底状态（缓存，按**类型**失效而不是按动画名）。
+## 兜底只在 `idle` / `walk` / 二者皆无 三种结果里选一个，而这三个答案只取决于该类型的
+## 状态表（进程级不可变，与 gpu_data 一一对应），所以确定一次就够。
+## 取值：0 = 未确定，1 = idle，2 = walk，3 = 无兜底。
+const FB_UNSET := 0
+const FB_IDLE := 1
+const FB_WALK := 2
+const FB_NONE := 3
+var _fallback_state: int = FB_UNSET
 ## GPU 模式自己的动画时钟（跳过 AP 时用它推帧号和回退时的姿态）
 var _gpu_time: float = 0.0
 var _gpu_anim: StringName = &""
@@ -378,10 +387,21 @@ func _tick_gpu(delta: float = 0.0, skip_ap: bool = false, advance_time: bool = t
 	if not usable:
 		# 不回 CPU：数据里没有当前动画时，用 idle 兜底继续走 GPU。
 		# 宁可帧停在 idle，也不要切回 Sprite2D（纹理已清空，切回去等于空白）。
-		if _gpu_layer.has_state(gpu_data, &"idle"):
+		#
+		# 兜底结果按类型缓存：狙击手/跳舞僵尸这类缺状态的单位会**每 tick** 走到这里，
+		# 原来每 tick 两次 `has_state()`（静态表查找 + String 分配）。状态表在进程缓存期内
+		# 不变，所以只在第一次确定，之后直接读 `_fallback_state`。
+		if _fallback_state == FB_UNSET:
+			if _gpu_layer.has_state(gpu_data, &"idle"):
+				_fallback_state = FB_IDLE
+			elif _gpu_layer.has_state(gpu_data, &"walk"):
+				_fallback_state = FB_WALK
+			else:
+				_fallback_state = FB_NONE
+		if _fallback_state == FB_IDLE:
 			anim = &"idle"
 			usable = true
-		elif _gpu_layer.has_state(gpu_data, &"walk"):
+		elif _fallback_state == FB_WALK:
 			anim = &"walk"
 			usable = true
 	if usable:
@@ -499,8 +519,7 @@ func _try_standalone(allow_preview: bool = false) -> bool:
 			_ground_motion = rm
 		if _ground_motion != null:
 			# 对齐首帧样本，避免切换瞬间跳一格；再让移动组件重新绑定新节点。
-			var g0: Array = _sa_ground[0] as Array
-			_ground_motion.position = Vector2(float(g0[0]), float(g0[1]))
+			_ground_motion.position = _sa_ground[0]
 			if move_comp != null:
 				move_comp.rebind_ground_motion()
 	return true
@@ -544,8 +563,27 @@ func _sa_start(anim: StringName) -> void:
 	_sa_loop = bool(_sa_loops_override.get(String(anim), loops.get(String(anim), false)))
 	_sa_events = (t.get("methods", {}) as Dictionary).get(String(anim), []) as Array
 	_sa_event_i = 0
-	_sa_ground = (t.get("ground", {}) as Dictionary).get(String(anim), []) as Array
+	_sa_ground = _ground_samples(t, anim)
 	_gpu_variant_dirty = true
+
+
+## 取某动画的地面样本：优先用类型级预编译的 `PackedVector2Array`（`GpuUnitAnim` 建缓存时生成）。
+##
+## 兼容分支：老缓存 / 手工构造的字典没有 `ground_packed` 时，按旧路径临时转换一次，
+## 保证不会因为缓存形态差异丢掉逐帧位移（这条只在异常数据下走）。
+func _ground_samples(t: Dictionary, anim: StringName) -> PackedVector2Array:
+	var key := String(anim)
+	var packed: Dictionary = t.get("ground_packed", {}) as Dictionary
+	var hit: Variant = packed.get(key)
+	if hit is PackedVector2Array:
+		return hit
+	var raw: Array = (t.get("ground", {}) as Dictionary).get(key, []) as Array
+	var pts := PackedVector2Array()
+	pts.resize(raw.size())
+	for i in raw.size():
+		var p: Array = raw[i] as Array
+		pts[i] = Vector2(float(p[0]), float(p[1]))
+	return pts
 
 
 ## 每帧：时钟 → 事件帧 → 地面位移 → 结束回调（非循环）。
@@ -566,8 +604,7 @@ func _sa_tick(delta: float) -> void:
 		_sa_event_i += 1
 	if _ground_motion != null and not _sa_ground.is_empty():
 		var gi: int = mini(frame, _sa_ground.size() - 1)
-		var gp: Array = _sa_ground[gi] as Array
-		_ground_motion.position = Vector2(float(gp[0]), float(gp[1]))
+		_ground_motion.position = _sa_ground[gi]
 	if not _sa_loop and _sa_len > 0.0 and _sa_time >= _sa_len:
 		_sa_time = _sa_len
 		if not _sa_done:
