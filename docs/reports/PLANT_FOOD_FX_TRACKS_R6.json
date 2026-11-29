@@ -1,0 +1,1651 @@
+{
+  "summary": {
+    "animation_player_count": 1,
+    "animations": [
+      {
+        "ap": "AnimationPlayer",
+        "length": 0.7,
+        "library": "",
+        "loop_mode": 0,
+        "name": "animation",
+        "step": 0.0333333350718021
+      },
+      {
+        "ap": "AnimationPlayer",
+        "length": 0.7,
+        "library": "",
+        "loop_mode": 0,
+        "name": "animation2",
+        "step": 0.0333333350718021
+      }
+    ],
+    "canvas_items": 19,
+    "class_histogram": {
+      "AnimationPlayer": 1,
+      "Node2D": 3,
+      "Sprite2D": 16
+    },
+    "materials": [],
+    "method_tracks": [],
+    "node_count": 20,
+    "nodes": [
+      {
+        "class": "Node2D",
+        "path": ".",
+        "texture": "",
+        "visible": true,
+        "z_index": 0
+      },
+      {
+        "class": "AnimationPlayer",
+        "path": "AnimationPlayer",
+        "texture": "",
+        "visible": null,
+        "z_index": null
+      },
+      {
+        "class": "Node2D",
+        "path": "Point",
+        "texture": "",
+        "visible": true,
+        "z_index": 0
+      },
+      {
+        "class": "Node2D",
+        "path": "Point/anim",
+        "texture": "",
+        "visible": true,
+        "z_index": 0
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_08_58x85",
+        "texture": "",
+        "visible": false,
+        "z_index": -4080
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_08_1x1_2",
+        "texture": "",
+        "visible": false,
+        "z_index": -4081
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_07_87x79",
+        "texture": "",
+        "visible": false,
+        "z_index": -4082
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_07_1x1_2",
+        "texture": "",
+        "visible": false,
+        "z_index": -4083
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_06_1x1_2",
+        "texture": "",
+        "visible": false,
+        "z_index": -4084
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_06_108x77",
+        "texture": "",
+        "visible": false,
+        "z_index": -4085
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_05_1x1_2",
+        "texture": "res://assets/art/effect/plant_food_universal/plantfood_pickup_1x1_2.png",
+        "visible": true,
+        "z_index": 3
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_05_121x64",
+        "texture": "res://assets/art/effect/plant_food_universal/plantfood_pickup_121x64.png",
+        "visible": true,
+        "z_index": 2
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_04_1x1_2",
+        "texture": "res://assets/art/effect/plant_food_universal/plantfood_pickup_1x1_2.png",
+        "visible": false,
+        "z_index": -4088
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_04_171x85",
+        "texture": "res://assets/art/effect/plant_food_universal/plantfood_pickup_171x85.png",
+        "visible": false,
+        "z_index": -4089
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_03_1x1_2",
+        "texture": "res://assets/art/effect/plant_food_universal/plantfood_pickup_1x1_2.png",
+        "visible": true,
+        "z_index": 1
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_03_166x71",
+        "texture": "res://assets/art/effect/plant_food_universal/plantfood_pickup_166x71.png",
+        "visible": true,
+        "z_index": 0
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_02_1x1_2",
+        "texture": "res://assets/art/effect/plant_food_universal/plantfood_pickup_1x1_2.png",
+        "visible": false,
+        "z_index": -4092
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_02_124x56",
+        "texture": "res://assets/art/effect/plant_food_universal/plantfood_pickup_124x56.png",
+        "visible": false,
+        "z_index": -4093
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_01_74x53",
+        "texture": "res://assets/art/effect/plant_food_universal/plantfood_pickup_74x53.png",
+        "visible": false,
+        "z_index": -4094
+      },
+      {
+        "class": "Sprite2D",
+        "path": "Point/anim/plantfood_portal_arc_small_frame_01_1x1_2",
+        "texture": "res://assets/art/effect/plant_food_universal/plantfood_pickup_1x1_2.png",
+        "visible": false,
+        "z_index": -4095
+      }
+    ],
+    "sprite2d_count": 16,
+    "textures": {
+      "res://assets/art/effect/plant_food_universal/plantfood_pickup_121x64.png": 1,
+      "res://assets/art/effect/plant_food_universal/plantfood_pickup_124x56.png": 1,
+      "res://assets/art/effect/plant_food_universal/plantfood_pickup_166x71.png": 1,
+      "res://assets/art/effect/plant_food_universal/plantfood_pickup_171x85.png": 1,
+      "res://assets/art/effect/plant_food_universal/plantfood_pickup_1x1_2.png": 5,
+      "res://assets/art/effect/plant_food_universal/plantfood_pickup_74x53.png": 1
+    },
+    "track_total": 160,
+    "track_type_histogram": {
+      "value:modulate": 32,
+      "value:other": 32,
+      "value:texture": 32,
+      "value:visible": 32,
+      "value:z_index": 32
+    },
+    "z_index_histogram": {
+      "-4095": 1,
+      "-4094": 1,
+      "-4093": 1,
+      "-4092": 1,
+      "-4089": 1,
+      "-4088": 1,
+      "-4085": 1,
+      "-4084": 1,
+      "-4083": 1,
+      "-4082": 1,
+      "-4081": 1,
+      "-4080": 1,
+      "0": 4,
+      "1": 1,
+      "2": 1,
+      "3": 1
+    }
+  },
+  "tracks": [
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_1x1_2:texture",
+      "track": 0,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_1x1_2:transform",
+      "track": 1,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_1x1_2:modulate",
+      "track": 2,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 8,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_1x1_2:visible",
+      "track": 3,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_1x1_2:z_index",
+      "track": 4,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_74x53:texture",
+      "track": 5,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_74x53:transform",
+      "track": 6,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_74x53:modulate",
+      "track": 7,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 8,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_74x53:visible",
+      "track": 8,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_74x53:z_index",
+      "track": 9,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_124x56:texture",
+      "track": 10,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_124x56:transform",
+      "track": 11,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_124x56:modulate",
+      "track": 12,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_124x56:visible",
+      "track": 13,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_124x56:z_index",
+      "track": 14,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_1x1_2:texture",
+      "track": 15,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_1x1_2:transform",
+      "track": 16,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_1x1_2:modulate",
+      "track": 17,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_1x1_2:visible",
+      "track": 18,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_1x1_2:z_index",
+      "track": 19,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_166x71:texture",
+      "track": 20,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_166x71:transform",
+      "track": 21,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_166x71:modulate",
+      "track": 22,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_166x71:visible",
+      "track": 23,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 6,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_166x71:z_index",
+      "track": 24,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_1x1_2:texture",
+      "track": 25,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_1x1_2:transform",
+      "track": 26,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_1x1_2:modulate",
+      "track": 27,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_1x1_2:visible",
+      "track": 28,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 6,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_1x1_2:z_index",
+      "track": 29,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_171x85:texture",
+      "track": 30,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_171x85:transform",
+      "track": 31,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_171x85:modulate",
+      "track": 32,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_171x85:visible",
+      "track": 33,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_171x85:z_index",
+      "track": 34,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_1x1_2:texture",
+      "track": 35,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_1x1_2:transform",
+      "track": 36,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_1x1_2:modulate",
+      "track": 37,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_1x1_2:visible",
+      "track": 38,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_1x1_2:z_index",
+      "track": 39,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_121x64:texture",
+      "track": 40,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_121x64:transform",
+      "track": 41,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_121x64:modulate",
+      "track": 42,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_121x64:visible",
+      "track": 43,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_121x64:z_index",
+      "track": 44,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_1x1_2:texture",
+      "track": 45,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_1x1_2:transform",
+      "track": 46,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_1x1_2:modulate",
+      "track": 47,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_1x1_2:visible",
+      "track": 48,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_1x1_2:z_index",
+      "track": 49,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_108x77:texture",
+      "track": 50,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_108x77:transform",
+      "track": 51,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_108x77:modulate",
+      "track": 52,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_108x77:visible",
+      "track": 53,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_108x77:z_index",
+      "track": 54,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_1x1_2:texture",
+      "track": 55,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_1x1_2:transform",
+      "track": 56,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_1x1_2:modulate",
+      "track": 57,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_1x1_2:visible",
+      "track": 58,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_1x1_2:z_index",
+      "track": 59,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_1x1_2:texture",
+      "track": 60,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_1x1_2:transform",
+      "track": 61,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_1x1_2:modulate",
+      "track": 62,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_1x1_2:visible",
+      "track": 63,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_1x1_2:z_index",
+      "track": 64,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_87x79:texture",
+      "track": 65,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_87x79:transform",
+      "track": 66,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_87x79:modulate",
+      "track": 67,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_87x79:visible",
+      "track": 68,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_87x79:z_index",
+      "track": 69,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_1x1_2:texture",
+      "track": 70,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_1x1_2:transform",
+      "track": 71,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_1x1_2:modulate",
+      "track": 72,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 8,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_1x1_2:visible",
+      "track": 73,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_1x1_2:z_index",
+      "track": 74,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_58x85:texture",
+      "track": 75,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_58x85:transform",
+      "track": 76,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_58x85:modulate",
+      "track": 77,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 8,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_58x85:visible",
+      "track": 78,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_58x85:z_index",
+      "track": 79,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_1x1_2:texture",
+      "track": 0,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_1x1_2:transform",
+      "track": 1,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_1x1_2:modulate",
+      "track": 2,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 8,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_1x1_2:visible",
+      "track": 3,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_1x1_2:z_index",
+      "track": 4,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_74x53:texture",
+      "track": 5,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_74x53:transform",
+      "track": 6,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_74x53:modulate",
+      "track": 7,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 8,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_74x53:visible",
+      "track": 8,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_01_74x53:z_index",
+      "track": 9,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_124x56:texture",
+      "track": 10,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_124x56:transform",
+      "track": 11,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_124x56:modulate",
+      "track": 12,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_124x56:visible",
+      "track": 13,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_124x56:z_index",
+      "track": 14,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_1x1_2:texture",
+      "track": 15,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_1x1_2:transform",
+      "track": 16,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_1x1_2:modulate",
+      "track": 17,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_1x1_2:visible",
+      "track": 18,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_02_1x1_2:z_index",
+      "track": 19,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_166x71:texture",
+      "track": 20,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_166x71:transform",
+      "track": 21,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_166x71:modulate",
+      "track": 22,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_166x71:visible",
+      "track": 23,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 6,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_166x71:z_index",
+      "track": 24,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_1x1_2:texture",
+      "track": 25,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_1x1_2:transform",
+      "track": 26,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_1x1_2:modulate",
+      "track": 27,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_1x1_2:visible",
+      "track": 28,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 6,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_03_1x1_2:z_index",
+      "track": 29,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_171x85:texture",
+      "track": 30,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_171x85:transform",
+      "track": 31,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_171x85:modulate",
+      "track": 32,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_171x85:visible",
+      "track": 33,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_171x85:z_index",
+      "track": 34,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_1x1_2:texture",
+      "track": 35,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_1x1_2:transform",
+      "track": 36,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_1x1_2:modulate",
+      "track": 37,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_1x1_2:visible",
+      "track": 38,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_04_1x1_2:z_index",
+      "track": 39,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_121x64:texture",
+      "track": 40,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_121x64:transform",
+      "track": 41,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_121x64:modulate",
+      "track": 42,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_121x64:visible",
+      "track": 43,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_121x64:z_index",
+      "track": 44,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_1x1_2:texture",
+      "track": 45,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_1x1_2:transform",
+      "track": 46,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_1x1_2:modulate",
+      "track": 47,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_1x1_2:visible",
+      "track": 48,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_05_1x1_2:z_index",
+      "track": 49,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_108x77:texture",
+      "track": 50,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_108x77:transform",
+      "track": 51,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_108x77:modulate",
+      "track": 52,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_108x77:visible",
+      "track": 53,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_108x77:z_index",
+      "track": 54,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_1x1_2:texture",
+      "track": 55,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_1x1_2:transform",
+      "track": 56,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_1x1_2:modulate",
+      "track": 57,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_1x1_2:visible",
+      "track": 58,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_06_1x1_2:z_index",
+      "track": 59,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_1x1_2:texture",
+      "track": 60,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_1x1_2:transform",
+      "track": 61,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_1x1_2:modulate",
+      "track": 62,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_1x1_2:visible",
+      "track": 63,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_1x1_2:z_index",
+      "track": 64,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_87x79:texture",
+      "track": 65,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_87x79:transform",
+      "track": 66,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_87x79:modulate",
+      "track": 67,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 10,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_87x79:visible",
+      "track": 68,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 5,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_07_87x79:z_index",
+      "track": 69,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_1x1_2:texture",
+      "track": 70,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_1x1_2:transform",
+      "track": 71,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_1x1_2:modulate",
+      "track": 72,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 8,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_1x1_2:visible",
+      "track": 73,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_1x1_2:z_index",
+      "track": 74,
+      "type": "value:z_index"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_58x85:texture",
+      "track": 75,
+      "type": "value:texture"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_58x85:transform",
+      "track": 76,
+      "type": "value:other"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 21,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_58x85:modulate",
+      "track": 77,
+      "type": "value:modulate"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 8,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_58x85:visible",
+      "track": 78,
+      "type": "value:visible"
+    },
+    {
+      "anim": "animation2",
+      "interp": 0,
+      "keys": 4,
+      "loop": true,
+      "path": "Point/anim/plantfood_portal_arc_small_frame_08_58x85:z_index",
+      "track": 79,
+      "type": "value:z_index"
+    }
+  ]
+}

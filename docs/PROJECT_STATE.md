@@ -55,7 +55,7 @@ git ls-remote origin refs/heads/main
 
 | # | 任务 | 状态 | 依据 |
 |---|---|---|---|
-| 1 | **1000 单位性能目标**（90–120fps，保持逻辑频率） | `目标未达成`。**当前基线**（2026-11-28 第二轮同时段 A/B）：1000 僵尸 **36.984 ms/tick**（42.414→36.984，−12.8%）、100 档 3.799 ms/tick；距 90–120 fps 要求 tick ≤4–6 ms，即还需再降 **6–9 倍**。1000 档窗口 407→377 ms（2→3 fps）只作方向证据。见 §5.2 |
+| 1 | **1000 单位性能目标**（90–120fps，保持逻辑频率） | `目标未达成`。**当前基线**（2026-11-28 T49，7 次重建）：1000 僵尸 **36.007 ms/tick**（p50 35.873、std 0.312）；同配置 A/B 相比旧通用调度 **−4.71%**。距 90–120 fps 要求 tick ≤4–6 ms，即还需再降 **6–9 倍**。见 §5.3 |
 | 2 | 把剩余 11 个单位切到 `gpu_xml` 烘焙（僵尸坐标未标定） | `未开始` | `docs/GPU动画_总览_20261122.md` §7 |
 | 3 | 测试红项按阻塞性分类处理（见 §4） | `未开始`；其中 `zombie_stage_test` 直接挡 GPU 回归验证 → 与主线相关，优先；其余（关卡预置 / `.tres` 解析 / 写死断言）按是否阻塞排期，**不自动成为性能工作前置** | §4、`docs/TEST_MATRIX.md` |
 
@@ -159,12 +159,181 @@ git ls-remote origin refs/heads/main
 - 分段是**含式计时、禁止重复相加**：`ent 组件` 32.562 ms 已包含 `vis GPU` 8.965 ms；`vis GPU`
   又包含 `push` 5.479 ms 与动画时钟 4.848 ms。占比只能在同一层级内比较。
 
+### 5.3 集中调度 / 数据导向批处理 T43–T50（2026-11-28）
 
+完整证据见 `docs/reports/PERF_DISPATCH_T43_T50_20261128.md`（上一阶段 T40–T42 见
+`docs/reports/PERF_DISPATCH_T40_T42_20261128.md`）。
+
+- **保留**：`EntityBase` 在组件登记时编译 `_run_order`（`_tick_order` 的有序子序列，去掉
+  Health/Armor/Attack/DamageStage 四个空 tick 组件）；同配置 A/B（7 次重建、模式轮换）
+  100/300/500/1000 分别为 **−2.66% / −2.47% / −3.87% / −4.71%**。
+- **否决并已删除**：操作码 + 类型化直调（实测 **+9~13%**）；Move 的 PackedArray 后端
+  （实测 **+11~17%**，`move_component.gd` 已还原为检查点版本，`MoveDataStore` 已删）。
+- **phase-major**：`NO-GO / NOT IMPLEMENTED`（6 个语义反例，见 T41）。
+- **T49 四档 bare tick（7 次重建）**：3.780 / 11.055 / 18.321 / **36.007 ms**（std 0.124/0.185/0.201/0.312）。
+  与 T40 基线（3.742 / 10.529 / 18.022 / 36.677）属同量级，跨运行漂移 3–6.5% 大于本次收益，
+  **结论只认同进程 A/B**。
+- **T48 回归**：`smoke 11/13`、`sun 35/40`、`newspaper 27/27`、`armor 26/26`、`gargantuar 49/59`、
+  `stage 4/5`、`events 20/20`——与基线逐项一致，**新增失败 0**。
+- **决策**：`PARTIAL GO`（只保留执行记录层）。
+- 已知未解决：`_perf_move_equiv` 轨迹探针本身不确定（同代码两次差 114/360 行），不可作等价性证据。
+
+### 5.4 GPU 动画 CPU 热路径 G60–G66（2026-11-28）
+
+完整证据见 `docs/reports/PERF_GPU_HOTPATH_G60_G66_20261128.md`。
+
+- **保留**：`VisualComponent._sa_tick` 已算出的帧号直接传给 `GpuUnitAnim.push()`（G61），
+  不再用同一份时间重算一次。push 内同瞬间比较：**125,345 次 push、0 次不一致**。
+  A/B（7 次重建）1000 档 **−0.22%**（噪声内），100/300 档 −6.5%/−3.4%（判为运行漂移，不宣称）。
+- **否决**：transform 脏写（G63）：1000 档 **+0.66%**，每 tick 只省 73 次 setter，已完整回退。
+- **未实现**：shader 时钟（G62）——`level_1` 负载里所有烘焙状态都带 Ground，白名单为空；
+  可移除上限实测 **0.636 ms/tick（1.8%）**（45 株植物整个 Visual tick），低于 5% 门槛。
+- **维持现状**：读报僵尸 AP+GPU 双跑（G64）——7 个状态全带 Ground，关闭 AP 会破坏根运动，且不在压力负载。
+- 测试：`smoke 11/13`、`newspaper 27/27`、`sun 35/40`、`armor 26/26`，与基线一致，新增失败 0。
+- 10 秒窗口：300 60.26 ms / 500 191.76 ms / 1000 **360.03 ms（3 fps）**，无数量级变化。
+- **结论 `PARTIAL GO`**：只留 G61。GPU 提交侧已接近下限（transform 每单位每 tick 一次、custom 只按变化写）。
+
+
+
+### 5.5 普通僵尸集中式运行时 ROUND3（2026-11-29，T19–T26）
+
+完整证据见 `docs/reports/PERF_TASKPACK_ROUND3_20261129.md`（开工 HEAD `936467a`，未做任何 Git 写操作）。
+
+- **基线（实测，5 次重建）**：1000 僵尸 **38.441 ms/tick**（p50 37.490、std 1.498），
+  100/300/500 档 3.902 / 11.350 / 19.425；≈38µs/单位，线性无 O(N²)。
+- **口径纠正（本轮最重要的发现）**：饱和区**窗口帧时间 ≈ 8 × tick**（引擎
+  `max_physics_steps_per_frame = 8` 补偿），停掉逻辑 tick 后 425ms → 16.6ms。
+  渲染（隐藏 1000 单位）与物理（关 2000 个 Area2D）都测不出影响。
+  **零逻辑时的帧时间地板 13–18ms（55–76fps）** → 120fps 不是"tick 归零"就能到。
+- **组件级成本（T42 探针，1000 档）**：`visual` 21.1µs/单位（54%）、`move` 12.7µs（31%）、
+  `_on_tick`（状态机）14.9ms/1000、深度排序 3.0ms/1000。
+- **T21 Shadow Roster**（`script/battle/zombie_roster.gd`，已接入、只镜像）：紧凑数组 +
+  swap-remove + generation Handle，注册表 `on_add/on_remove` 钩子同步；**不变量自检 20/20 PASS**。
+- **T22 集中直调**（`script/battle/zombie_system.gd`，默认 `MODE_COMPONENT`）：
+  同进程模式轮换 A/B **−3.85%**（1000 档），300 档冒烟 +2.65% → `PARTIAL`，仅作实验路径。
+- **T23 视觉批量推进**（`script/battle/zombie_visual_batch.gd` + `VisualComponent.tick_batched`，
+  默认关闭）：1000 档 **−12.74%**；叠集中调度 **−19.61%**（44.296 → 35.610 ms/tick）。
+  **等价性 1000/1000 单位逐位相同**（同状态 A/B：动画时间 / 帧号 / 根运动位置 / tint / MultiMesh custom）。
+- **T24 根运动脱离 Node2D**：单独做只值 0.28ms/1000（0.65%，低于噪声）→ `NO-GO`；
+  其价值只能通过批量循环兑现（已在 M1/M3 内）。
+- **T25 深度排序**：`bucket_of` 替代 `of_kind` 的数组复制 = −1.5%（噪声内），`z_index` 逐单位一致
+  → 保留但**不宣称提升**；增量排名/行内有序数组**未实现**（收益上限 5%、穿模风险，等 tick < 20ms 再谈）。
+- **回归**：`armor 26/26`、`newspaper 27/27`、`flag 13/13`、`events 20/20` 全绿；
+  `smoke 11/13`、`gargantuar 49/59` 与基线逐项一致，**新增失败 0**。
+- **微基准（本轮新增证据）**：纯数值循环里数组比对象字段快 37%（289 vs 462 ns/单位/8 读写）；
+  `Node2D.position` 写 197ns、`global_position.x +=` **405ns**、`Dictionary[Object].get` 116ns、
+  `MultiMesh.set_instance_transform_2d` 80ns；批量视觉循环理论上限 **0.389µs/单位**（现状 21.1µs）。
+- **判定**：集中式 OOP 保留（宿主）、SoA 有条件（只能整段数值化）、组件不退出运行时、
+  特殊单位继续 OOP、**暂不评估 C++**（门槛：做完 push 槽位批量化 + move 位置进数组后 tick 仍 > 12ms）。
+
+### 5.6 普通僵尸批量运行时 · 第二阶段热点（2026-11-29 R4，T27–T36）
+
+完整证据见 `docs/reports/PERF_TASKPACK_ROUND4_20261129.md`（开工 HEAD `936467a`，无 Git 写操作）。
+
+- **计时口径（本轮校准）**：手动连调 `ctx._physics_process`、引擎真实回调单步、渲染帧时间**三者必须分开**。
+  1000 僵尸 queued 档：真实回调单步 **44.75ms**、手动 M0 **40.99~46.39ms**（比 1.09）、
+  帧 **402.16ms = 8 步 + ≈44ms 非步进**。**R3 的 `425/8=53.16` 是错误推导**（把每帧一次的
+  渲染/引擎开销摊进了物理步），不得再引用。
+- **同进程 A/B（5 轮轮换）**：M0 46.195（std 3.42）/ M1 36.203（−21.6%）/ M3 **33.995（−26.4%，std 1.16）**。
+  另一种负载（"每帧重启移动"）M0 53.533 / M1 44.077 / M3 43.178（−19.3%）。
+  **批量路径更快且波动更小**；但 M0 自身跨轮极差 26% > 任何差值，幅度只能给区间（−13%~−26%）。
+- **`push()` 分段（1000 档，含 0.33µs/段计时下限）**：入口守卫 1.20µs、帧号换算 0.96、
+  记录获取 0.79、绑定取用 0.72、`set_transform` 0.50、`set_custom` 0.40、Transform 组装 0.19、
+  custom 比较 0.23；直接 push 7.41µs/单位。**前四段才是真目标**。
+- **T30 隔离 push A/B**：6.243 → `typed_frames` **5.530（−11.4%，超出 5.1% 噪声）** →
+  `direct_ref` 5.275（−4.6%，**噪声内**）。输出逐实例一致（Transform/custom 0 不一致）。
+  **`slot_major` 判 `NO-GO`**：−2.7%（噪声内），且实测到 `push` 会在遍历中途换槽并改写正在遍历的数组
+  （越界 20+ 次），正确实现需延迟换槽，不值得。
+- **T28 边界测试（新增 `tools/_perf_r4_batch_test.tscn`）**：34 条断言 **32 pass / 2 fail**。
+  **发现并修复真实缺陷**：`VisualComponent.batch_ready()` 未判 `enabled`（死亡/禁用单位仍报"可批量"）。
+  未通过的是"非循环动画时间夹取 + `_sa_done`"两条，**根因未定位**，记 `PARTIAL`。
+  已证明"批量推进后同一 tick 的 `tick()` 不会再推进"（只走一条路径）。
+- **T32 Move 分段（1000 档 walk，含计时下限）**：**步幅标定 3.17µs**、off-lawn boost **2.43**、
+  位置写入 **2.22**、格位同步 **1.83**、地面采样 1.29、失败线 0.90、速度平滑 0.55、动画名 0.54、入口 0.23。
+  分支命中：`ground=998 / speed=0 / boost=998 / 跨格=9`（每帧）。
+- **T33 Move SoA：`NO-GO`（有证据）**：Move 成本集中在"重算速度链 / 读写节点位置 / 格位查询"，
+  没有一段是"对象字段访问"；数组化不动这三段（与 T47 的 +11~17% 反例一致）。未写原型代码。
+- **T34 无逻辑帧时间归因（本轮最大发现）**：`full 461ms → no_tick 16.03ms`，这 16ms 拆开是
+  **AnimationPlayer ≈ 9.8ms**、节点处理 ≈ 1.9ms、可见绘制 ≈ 3.1ms、Area2D ≈ 0.6ms、引擎底噪 ≈ 1.2ms。
+  场景计数 `nodes=26012 / canvas=551 / AnimationPlayer=271（266 active）/ GPU 槽=156 / draw=285`。
+  **266 个 AP 全来自 45 株植物及其 FX 子场景** → "植物切 standalone"有了价签（≈5ms/半数 AP）。
+  R3 把"隐藏后剩 13ms"全算成绘制是**过归因**（隐藏只省 3.1ms）。
+- **回归**：`armor 26/26`、`newspaper 27/27`、`flag 13/13`、`events 20/20` 全绿；
+  `smoke 11/13`、`gargantuar 49/59` 与基线逐项一致，**新增失败 0**。
+- **开关决策**：VisualBatch / `typed_frames` = `EXPERIMENTAL`（继续默认关闭）；
+  `direct_ref` / `slot_major` / Move SoA = `NO-GO`。**本轮没有任何开关改为默认启用**。
+- **下一步（证据最强）**：① 植物 AP 收口（≈9.8ms/帧，先做 5 株抽样）；② Move 速率链 + 棋盘常量缓存
+  （≈5.6µs/单位）；③ `typed_frames` 补整 tick A/B 后推进默认启用；④ 位置写入合并（2.2µs/单位）。
+
+### 5.7 GPU 动画与模拟热路径 · R5 修订轮（2026-11-29，T37–T45）
+
+完整证据见 `docs/reports/PERF_TASKPACK_ROUND5_CORRECTED_20261129.md`，
+WOC 对照见 `docs/reports/WOC_GPU_ARCH_COMPARE_20261129.md`（开工 HEAD `936467a`，无 Git 写操作）。
+
+- **T37 推翻 R4 的推断（重要）**：R4 说"266 个 AP 全在植物侧"未经验证，已证伪。
+  实测 312 个 AP：**262 个是僵尸侧 `PlantFoodUniversal/AnimationPlayer`**（叶绿素携带者电弧，
+  `scenes/effects/plant_food_universal.tscn`，160 轨，持续播放）、45 个植物 `PlantFoodFx`（**未在播**，
+  禁用无影响）、5 个推车。`no_tick` 下禁用僵尸侧 AP：**16.19 → 5.10 ms（−11.1ms）**。
+  逐实例清单 `docs/reports/AP_AUDIT_R5_20261129.json`。纯 GPU 已证：僵尸 1000/1000、
+  植物 45/45 都 `_sa=true` 且无主 AP —— 残存 AP 全是**附属 FX**，主美术确实纯 GPU。
+- **T38 WOC 对照**：`MATCH` 7 / `GAP` 6 / `NOT_APPLICABLE` 3。三个候选：
+  ① 帧号下放 shader（成本 0.96µs/单位）② 状态区间 per-slot uniform ③ 阴影/电弧批次化（≈11ms/帧）。
+  **不移植** `GraphicsBuffer`/`OnPerformCulling`/draw phase 拍平（Godot 无对等 API）。
+- **T39 `typed_frames` 整 tick**：5 轮配对 M0 43.682 → 41.783（**−4.35%**，逐轮一致）→ 未达 5% 门槛，
+  `EXPERIMENTAL` 继续默认关闭。
+- **T40 Move 速率链 `NO-GO`**：唯一安全复用窗口是"无 buff"，而 R2 的空表快路已覆盖；
+  跨 Buff tick 复用会改到期帧的 `walk_scale` 标定 → 不改。
+- **T41 棋盘常量缓存 `NO-GO`**：已实现（`MoveComponent.board_cache` 默认 `false`，带解绑/换 ctx 失效链），
+  整 tick 增量 ≈0.2ms（噪声内）。位置读写局部优化 `NOT RUN`（未证父链恒等变换）。
+- **T42 非循环收尾 = 测试假设错误，非缺陷**：R4 用例绕过状态机直接 `_sa_start(die)`，
+  收尾回调按"状态已切走"把视觉切回 walk。改走 `chart.change(&"die")`（生产路径）后
+  **BatchTest 37/37 PASS**，并证明"时间从不越过 `_sa_len`、结束后停末帧、不被 idle 兜底抢走"。
+- **T43 负载矩阵（PARTIAL）**：**true idle**（`move.enabled=false`，移动过的=0）28.03→22.46（−19.9%）；
+  eating（170 只真在 eat）39.08→32.62（−16.5%）；mixed（仅 basic/cone/bucket 600 只）24.50→20.19（−17.6%）。
+  eating 的伤害数值证据缺（探针属性名 bug 已修未重跑）；effects 负载未跑；读报/巨人未纳入 mixed。
+- **T44 综合**：queued M0 43.682 / M1 37.109（−15.1%）/ M2 41.783（−4.35%）/ M3 **35.025（−19.8%）**；
+  四负载方向一致。真实帧时间本轮未重测。
+- **T45 回归**：`armor 26/26`、`newspaper 27/27`、`flag 13/13`、`events 20/20` 全绿；
+  `smoke 11/13`、`gargantuar 49/59` 同基线；Roster 20/20、BatchTest 37/37，**新增失败 0**。
+- **开关决策**：VisualBatch / `typed_frames` = `EXPERIMENTAL`；`board_cache` / T40 / `direct_ref` /
+  `slot_major` / Move SoA = `NO-GO`。**生产默认值未变**。
+- **下一步（证据最强）**：① 叶绿素电弧批次化/GPU 化（≈11ms/帧）② 阴影合批（1000 个 Sprite2D）
+  ③ 帧号下放 shader（0.96µs/单位）④ VisualBatch 真实帧 + effects 负载确认后升 SHIP。
+
+### 5.8 GPU 动画 / FX / 阴影 · R6（2026-11-29，T46–T55）
+
+完整证据见 `docs/reports/PERF_TASKPACK_ROUND6_20261129.md` 及四份子报告。开工 HEAD `936467a`，无 Git 写操作。
+**用户本轮把 `tuning_all.gd` 的 `plantfood_carrier_chance` 改为 0**，K0 基准天然为 0 载体。
+
+- **T51 `SHIP`（本轮唯一默认值变更）**：`ZombieVisualBatch.DEFAULT_ENABLED = true`。
+  正确性 **45/45**（新增 Buff 到期 30 tick、击退 20 tick、walk→eat→walk 三组配对）；
+  K0 真实帧 100 僵尸屏内 2.66→**2.24ms**（−16%）、1000 僵尸 tick 44.408→**38.623（−13.03%）**；
+  回归（批次开启状态下）新增失败 0。顺带修掉 `ctx.reset()` 硬编码 `set_enabled(false)` 的潜在缺陷。
+- **T46 FX 审计**：`plant_food_universal.tscn` = 20 节点 / **16 Sprite2D** / 1 AP / 2 动画（0.7s 非循环，
+  step 0.033）/ **160 轨**（transform/modulate/visible/texture/z_index 各 32）/ **0 条 method 轨** /
+  6 纹理 / 0 材质。逐轨 JSON `docs/reports/PLANT_FOOD_FX_TRACKS_R6.json`。
+- **T47/T48 `NOT RUN`（有理由）**：生产载体概率 = 0 → 烘焙/批量收益为 0；实现路径已固定
+  （与 `GpuUnitAnim._anim_image()` 同构，每实例只需 `anim_time`），载体概率恢复即可接。
+- **T49 ShadowBatch `NO-GO`**：原型可用（CanvasItem **304→160**），但 **draw call 137→137 不变**，
+  帧时间差异在噪声内（"阴影全关"对照组甚至更慢）→ Godot 2D 已合批，减少节点数不减少提交。
+  代码保留、默认关闭。
+- **T50 Shader Clock `PARTIAL`**：成本证据 0.96µs/单位、两种编码方案（per-slot uniform 需复制材质 /
+  per-instance custom+color）与语义清单已成文；**未改 shader**（预算不足以做双方案 + 等价性 + 整 tick A/B）。
+- **T52 `BLOCKED`**：无 `godot-cpp`、项目非 .NET（机器有 dotnet）→ 不冒充 Godot 集成结果。
+- **T53/T54 `PARTIAL`/`NOT RUN`**：K0 两档完成；K1/K2/K3 因载体概率=0 与 mixed id 缺失未跑；300–1500 未测。
+- **目标差距**：100 单位档已远优于 120Hz 门槛（帧 2.24ms）；**1000 单位单 tick 38.62ms vs 16.67ms 目标，
+  差 2.3 倍**，且全部是 GDScript 逐单位工作 —— 唯一增长路径（原生内核）被工具链挡住。
 
 ## 6. 近期完成
 
 | 日期 | 内容 | 证据 |
 |---|---|---|
+| 2026-11-29 | R6（T46–T55）：**VisualBatch 转正式默认路径**（45/45，1000 档 −13.03%）；FX 审计（16 精灵/160 轨/0 方法轨）；ShadowBatch 判 NO-GO（draw call 不变）；Shader Clock / FX 批量 / 原生内核 分别 PARTIAL / NOT RUN / BLOCKED | `docs/reports/PERF_TASKPACK_ROUND6_20261129.md` |
+| 2026-11-29 | R5 修订轮（T37–T45）：**推翻 R4 的 AP 归因**（11ms/帧来自叶绿素电弧 AP，非植物）；BatchTest 修到 37/37；`typed_frames` 整 tick −4.35%；WOC 对照成文 | `docs/reports/PERF_TASKPACK_ROUND5_CORRECTED_20261129.md` |
+| 2026-11-29 | 性能任务包第四轮（T27–T36）：计时三口径校准（帧 ≈ 8 步 + 44ms 非步进）、push 分段与 `typed_frames`（隔离 −11.4%）、Move 分段（标定 3.17µs 为最大项）、**帧时间归因：AnimationPlayer 占 9.8ms**、Move SoA 判 NO-GO | `docs/reports/PERF_TASKPACK_ROUND4_20261129.md` |
+| 2026-11-29 | 性能任务包第三轮（T19–T26）：Shadow Roster + 集中直调 + **视觉批量推进**，1000 档同进程 A/B **44.30→35.61 ms/tick（−19.6%）**，批量路径逐位等价；并纠正帧时间口径（帧 ≈ 8×tick，渲染/物理非瓶颈，零逻辑地板 13–18ms） | `docs/reports/PERF_TASKPACK_ROUND3_20261129.md` |
+| 2026-11-28 | GPU 动画热路径 G60–G66：复用 `_sa_tick` 帧号（G61 保留）；transform 脏写、shader 时钟、AP 双跑修正均按实测否决/不做 | `docs/reports/PERF_GPU_HOTPATH_G60_G66_20261128.md` |
+| 2026-11-28 | 集中调度 T43–T50：采用编译执行记录（空 tick 组件不调度，A/B −2.5~−4.7%）；typed dispatch 与 Move PackedArray 后端按实测否决并回退 | `docs/reports/PERF_DISPATCH_T43_T50_20261128.md` |
 | 2026-11-28 | 性能任务包第二轮（T10–T18）：buff 空表快路 + ground 预编译 + `_vis` 缓存，1000 档同时段 A/B **42.41→36.98 ms/tick（−12.8%）** | `docs/reports/PERF_TASKPACK_ROUND2_20261128.md` |
 | 2026-11-28 | 性能任务包第一轮：push 引用缓存（T03）+ 两处热路径缓存（T05/T06），1000 档 42.2→40.8 ms/tick；`buffer` 与 Transform 脏检查均按实测否掉 | `docs/reports/PERF_TASKPACK_ROUND1_20261128.md` |
 | 2026-11-27 | GPU 动画单位记录合并（`UnitRef`）+ 类型数据缓存；`push` 每单位 ≈3µs | `ca6435c`、`tools/_perf_bench.gd` 的 `_push_cost` |
@@ -173,17 +342,15 @@ git ls-remote origin refs/heads/main
 
 ## 7. 下一步（按用户 GPU / 性能主线，**保持逻辑计算频率**）
 
-1. 性能（主线）：**当前基线 36.984 ms/tick（1000 档）**。剩余热点的约 81% 是"每单位每 tick
-   走一遍 GDScript 对象图"（`ent 组件` 32.562 ms 含式、`ent _on_tick` 8.016 ms），
-   小缓存类微优化已到边际收益递减。
-   统一执行顺序（依据 `docs/reports/PERF_TASKPACK_ROUND2_20261128.md` §12.5）：
-   **现场重测 → 组件级成本拆解 → 执行顺序 / 副作用审计 → shadow roster → entity-major dispatch A/B
-   → 只在时序被证明安全时做 phase-major batch → 单一数据权威的局部数组批处理原型**。
-   允许方向：集中调度、紧凑执行记录、数组批处理、数据布局、减少 GDScript 调用开销、GPU 表现迁移；
-   每项都要测量与回归，低于噪声底的变化不得宣称收益。
-   **降频 / 隔帧 / 按可见性跳过玩法更新已禁止**（`AGENTS.md` §0 规则 11），不再列为候选。
-   **不重做** `MultiMesh.buffer` 整槽写入与 Transform 脏检查：两者已有明确否决证据（第一轮报告）。
-   低风险可选补项（各自 <2%，需 A/B 确认）：PerfProbe 调用点门控、StateChart 缓存当前 `StateNode`。
+1. 性能（主线）：**生产默认路径已含 VisualBatch**。K0 基线：1000 僵尸 tick **38.623 ms**（4 轮配对）；
+   100 僵尸 + 45 植物真实帧 **2.24 ms**（远优于 120Hz 门槛）。1000 档距 16.67ms 目标仍差 2.3 倍。
+   下一轮三件事（按证据强度）：
+   （a）**解除原生内核阻塞**——准备 `godot-cpp` + SCons，对"Move 速率链 + 位置写入"做单次跨边界批处理 Spike
+   （GDScript 侧已被 R3–R6 证明只剩个位数百分比，这是唯一能到 16.67ms 的路径）；
+   （b）**Shader Clock 方案 B**（不动材质共享，0.96µs/单位 ≈ 1ms/1000），先做逐实例帧号等价 harness；
+   （c）K0 补 1000 档 10 秒长窗真实帧曲线（把"帧 ≈ 8×tick"从推断变成可复核数据）。
+   **不重做**：ShadowBatch（draw call 不变）、FX 烘焙（生产密度 0）、Move SoA、`slot_major`、`direct_ref`、
+   整槽 `MultiMesh.buffer`、Move 速率链复用、`board_cache`。
 2. GPU 覆盖：僵尸 XML 坐标标定，之后批量把 `gpu/` 换 `gpu_xml/`。
 3. 与主线相关的测试阻塞：`zombie_stage_test` 若挡住 GPU 回归验证则优先修。
 4. 其它红项（3 个植物 `.tres` 解析、`level_1.json` 满格测试场、写死断言）按独立任务排期，

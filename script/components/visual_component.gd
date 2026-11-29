@@ -78,6 +78,8 @@ var _group_override: Dictionary[StringName, bool] = {}
 var _sa := false
 var _sa_checked := false
 var _sa_time := 0.0
+## `_sa_tick` 本 tick 算出的绝对帧号（G61）：同一 tick 里 push 直接复用，不再按时间重算。
+var _sa_frame: int = 0
 var _sa_len := 0.0
 var _sa_loop := false
 var _sa_fps := 30.0
@@ -87,6 +89,17 @@ var _sa_event_i := 0
 var _sa_ground: PackedVector2Array = PackedVector2Array()
 var _sa_loops_override: Dictionary = {}
 var _sa_methods_cache: Dictionary = {}
+
+## T30 实验：本单位在 `GpuUnitAnim` 里的记录直接引用（`use_direct_ref` 时 push 用它
+## 代替字典查找）。生命周期：`attach()` 写入、`detach()` 清空 —— 与 `_gpu_attached`
+## 同生共死，失效条件只有一个（脱槽），所以不会出现"指着已回收槽位"的悬空写入。
+var gpu_ref: Object = null
+
+## T23 实验：非 null 表示"本 tick 已由批量驱动推进"，`tick()` 直接返回。
+## 由 `ZombieVisualBatch` 在**校验通过后**写入，并在下一次 `tick()` 结束时自然失效
+## （批次每 tick 重新决定）。默认 null = 原路径。
+var batch_driver: Object = null
+
 var _gpu_attached: bool = false
 var _last_tint: Color = Color.WHITE
 ## 当前动画能否跳过 AnimationPlayer（缓存，按动画名失效）
@@ -174,6 +187,9 @@ var _once_action: StringName = &""
 var _once_cb: Callable = Callable()
 
 ## 地面层（美术里的 Ground 容器）：默认隐藏，只作为坐标/位移参考。
+## T49：本单位的阴影节点（可能已并入 `ZombieShadowBatch`；注销时要用）。
+var _shadow_node: CanvasItem = null
+var _shadow_batched: bool = false
 var _ground_root: Node2D = null
 ## Ground 下真正带位移轨道的节点（转换器叫 ground_swatch）：
 ## walk 动画里它逐帧前进，位移量就是角色的前进距离（PvZ_HE GroundMoveComponent 同机制）。
@@ -249,6 +265,12 @@ func _ensure_manual_advance() -> void:
 
 
 func tick(delta: float) -> void:
+	# T23 实验：本 tick 已由 `ZombieVisualBatch` 统一推进（见 `tick_batched`）。
+	# 只多一次 `Object` 空判断；默认 null，生产路径与改动前完全一致。
+	if batch_driver != null:
+		return
+	if ZombieShadowBatch.enabled and not _shadow_batched:
+		_ensure_shadow_batch()
 	PerfProbe.begin(&"vis 动画时钟")
 	if not _sa and not _sa_checked and host != null and host.ctx != null:
 		_sa_checked = true
@@ -424,7 +446,9 @@ func _tick_gpu(delta: float = 0.0, skip_ap: bool = false, advance_time: bool = t
 			elif _art_ap != null:
 				t = _art_ap.current_animation_position
 				_gpu_time = t
-			_gpu_layer.push(self, anim, t, _last_tint, _gpu_variant_dirty)
+			# G61：standalone 的 `_sa_tick` 已经算过本 tick 帧号，直接传下去复用。
+			var hint: int = _sa_frame if _sa else -1
+			_gpu_layer.push(self, anim, t, _last_tint, _gpu_variant_dirty, hint)
 			_gpu_variant_dirty = false
 			return
 	if _gpu_attached:
@@ -596,6 +620,7 @@ func _sa_tick(delta: float) -> void:
 		_sa_time = fmod(_sa_time, _sa_len)
 		_sa_event_i = 0
 	var frame := int(_sa_time * fps)
+	_sa_frame = frame
 	while _sa_event_i < _sa_events.size():
 		var ev: Array = _sa_events[_sa_event_i] as Array
 		if int(ev[0]) > frame:
@@ -610,6 +635,66 @@ func _sa_tick(delta: float) -> void:
 		if not _sa_done:
 			_sa_done = true
 			_on_art_anim_finished(current_anim_name)
+
+
+## 本 tick 能否交给批量驱动：只做**字段读取**，不查表、不分配。
+##
+## 前提全部满足时才走 `tick_batched()`；任何一条不满足（换动画、受击闪白、
+## 有方法事件、非循环、变体脏）就返回 false，由调用方退回 `tick()` 原路径 ——
+## 所以批量化只覆盖"稳态循环动画"这一个最常见的情形，行为完全一致。
+func batch_ready() -> bool:
+	# `enabled` 必须在这里判：调用方（批次驱动）虽然也判，但资格函数本身
+	# 必须回答"这个单位现在能不能被批量推进"，否则任何新调用方都会漏掉死亡/禁用。
+	if not enabled:
+		return false
+	if not _sa or not _gpu_attached or _gpu_layer == null:
+		return false
+	# 当前动画必须已经在烘焙数据里（`_state_ok` 由 `_tick_gpu` 在换动画那帧刷新）。
+	# 换动画 / 数据缺状态时这里为 false → 当帧退回原路径，不会把单位画成空白或冻住。
+	if not _state_ok or _state_anim != current_anim_name:
+		return false
+	if not _sa_loop or _sa_len <= 0.0:
+		return false
+	if not _sa_events.is_empty():
+		return false
+	if _flash_time > 0.0 or _gpu_variant_dirty:
+		return false
+	if host == null:
+		return false
+	return true
+
+
+## 批量驱动调用的最小 tick（T23 实验）。
+##
+## **等价性**：本函数逐句对应 `_sa_tick()` + `tick()` 的 tint 段 + `_tick_gpu()` 的
+## standalone 分支（`skip_ap=true, advance_time=false`），表达式与顺序都不改：
+##   1. `_sa_time += delta × clock_base × motion_scale() × walk_scale`（= `_current_speed()`）
+##   2. 循环回跳 `fmod`，事件游标清零（前提保证事件表为空）
+##   3. `frame = int(_sa_time × fps)` → `_sa_frame`
+##   4. 根运动：`_ground_motion.position = _sa_ground[min(frame, n-1)]`
+##   5. tint：`tint` / `CHILL_TINT × tint`（闪白已由 `batch_ready()` 排除）
+##   6. `push(..., anim_time=_sa_time, hint=frame)`，并把 `_gpu_time` 对齐
+##
+## `clock_base` 由批次在循环外算一次（`maxf(0.1, clock.speed)`），**同一 tick 内不变**。
+func tick_batched(delta: float, clock_base: float) -> void:
+	var speed: float = clock_base * motion_scale() * walk_scale
+	_sa_time += delta * speed
+	if _sa_len > 0.0 and _sa_time > _sa_len:
+		_sa_time = fmod(_sa_time, _sa_len)
+		_sa_event_i = 0
+	var frame: int = int(_sa_time * _sa_fps)
+	_sa_frame = frame
+	if _ground_motion != null and not _sa_ground.is_empty():
+		_ground_motion.position = _sa_ground[mini(frame, _sa_ground.size() - 1)]
+	if sprite != null:
+		var base := tint
+		if host != null and host.is_chilled():
+			base = CHILL_TINT * tint
+		if sprite.modulate != base:
+			sprite.modulate = base
+		_last_tint = base
+	_gpu_time = _sa_time
+	_gpu_layer.push(self, current_anim_name, _sa_time, _last_tint, false, frame)
 
 
 ## 方法事件：烘焙存 [帧, "节点路径", 方法名, 参数数组]，和 AnimationPlayer 的
@@ -696,10 +781,20 @@ func _set_art_hidden(hidden: bool) -> void:
 		_art_root.visible = not hidden
 
 
+## 出树时把阴影从批次里摘掉（批次按 instance_id 反查槽位，不需要节点仍有效）。
+func _exit_tree_shadow() -> void:
+	if _shadow_batched and host != null and host.ctx != null and host.ctx.shadow_batch != null:
+		host.ctx.shadow_batch.unregister(host)
+	_shadow_node = null
+	_shadow_batched = false
+
+
 func _gpu_release() -> void:
 	if _gpu_attached and _gpu_layer != null and is_instance_valid(_gpu_layer):
 		_gpu_layer.detach(self)
 	_gpu_attached = false
+	# 脱槽后不允许再由批量驱动推进（否则 `tick()` 会一直早退，单位冻住）。
+	batch_driver = null
 	_set_art_hidden(false)
 
 
@@ -807,6 +902,7 @@ func _on_unbind() -> void:
 ## 否则 GPU 槽位数组里会留下失效对象。
 func _exit_tree() -> void:
 	_gpu_release()
+	_exit_tree_shadow()
 
 
 # ------------------------------------------------------------------
@@ -896,7 +992,26 @@ func _setup_shadow() -> void:
 			continue
 		shadow.z_as_relative = false
 		shadow.z_index = SHADOW_Z
+		_shadow_node = shadow
+		# T49 实验：僵尸阴影并入共享批次（默认关闭）。原精灵被隐藏但节点保留，
+		# 美术树结构与动画引用不变。
+		#
+		# 注意时机：`_on_bind` 发生在 `add_child`，那时 `host.ctx` 还没注入
+		# （工厂顺序是 instantiate → add_child → spawn(ctx)），所以这里通常注册不上；
+		# 真正的注册发生在第一次 `tick()`（见 `_ensure_shadow_batch`）。
+		_ensure_shadow_batch()
 		return
+
+
+## 首次 tick 时补注册（`_on_bind` 时 ctx 还没注入）。失败就下个 tick 再试，成本是一次 bool 读。
+func _ensure_shadow_batch() -> void:
+	if _shadow_batched or not ZombieShadowBatch.enabled:
+		return
+	if _shadow_node == null or not (_shadow_node is Sprite2D) or host == null or host.ctx == null:
+		return
+	if host.ctx.shadow_batch == null:
+		return
+	_shadow_batched = host.ctx.shadow_batch.register(host, _shadow_node as Sprite2D)
 
 
 func _find_named(root: Node, target: StringName) -> Node2D:

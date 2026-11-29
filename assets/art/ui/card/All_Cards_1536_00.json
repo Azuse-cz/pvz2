@@ -1,0 +1,342 @@
+{
+  "type": "simple",
+  "id": "All_Cards_1536",
+  "res": "1536",
+  "parent": "All_Cards",
+  "resources": [
+    {
+      "type": "Image",
+      "slot": 0,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "path": [
+        "atlases",
+        "All_Cards_1536_00"
+      ],
+      "atlas": true,
+      "runtime": true,
+      "width": 1024,
+      "height": 1024,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 1,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_0",
+      "path": [
+        "images",
+        "beach"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 0,
+      "ay": 0,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 2,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_1",
+      "path": [
+        "images",
+        "boost"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 120,
+      "ay": 0,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 3,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_2",
+      "path": [
+        "images",
+        "cooldown"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 240,
+      "ay": 0,
+      "aw": -115,
+      "ah": -72,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 4,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_3",
+      "path": [
+        "images",
+        "cowboy"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 360,
+      "ay": 0,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 5,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_4",
+      "path": [
+        "images",
+        "dark"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 0,
+      "ay": 80,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 6,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_5",
+      "path": [
+        "images",
+        "dino"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 120,
+      "ay": 80,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 7,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_6",
+      "path": [
+        "images",
+        "egypt"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 240,
+      "ay": 80,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 8,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_7",
+      "path": [
+        "images",
+        "eighties"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 360,
+      "ay": 80,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 9,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_8",
+      "path": [
+        "images",
+        "empty_packet"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 0,
+      "ay": 160,
+      "aw": 119,
+      "ah": 75,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 10,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_9",
+      "path": [
+        "images",
+        "future"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 120,
+      "ay": 160,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 11,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_10",
+      "path": [
+        "images",
+        "homeless"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 240,
+      "ay": 160,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 12,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_11",
+      "path": [
+        "images",
+        "iceage"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 360,
+      "ay": 160,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 13,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_12",
+      "path": [
+        "images",
+        "lostcity"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 0,
+      "ay": 240,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 14,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_13",
+      "path": [
+        "images",
+        "modernday"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 120,
+      "ay": 240,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 15,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_14",
+      "path": [
+        "images",
+        "pirate"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 240,
+      "ay": 240,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 16,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_15",
+      "path": [
+        "images",
+        "ready"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 360,
+      "ay": 240,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 17,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_16",
+      "path": [
+        "images",
+        "ready_premium"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 0,
+      "ay": 320,
+      "aw": 119,
+      "ah": 78,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 18,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_17",
+      "path": [
+        "images",
+        "select"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 120,
+      "ay": 320,
+      "aw": -118,
+      "ah": 76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 19,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_18",
+      "path": [
+        "images",
+        "selected"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 240,
+      "ay": 320,
+      "aw": 119,
+      "ah": -76,
+      "aflags": 0,
+      "time": "1795848650"
+    },
+    {
+      "type": "Image",
+      "slot": 20,
+      "id": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00_19",
+      "path": [
+        "images",
+        "selected_premium"
+      ],
+      "parent": "ATLASIMAGE_ATLAS_ALL_CARDS_1536_00",
+      "ax": 360,
+      "ay": 320,
+      "aw": 119,
+      "ah": 75,
+      "aflags": 0,
+      "time": "1795848650"
+    }
+  ]
+}

@@ -120,15 +120,32 @@ func change(to: StringName, force: bool = false) -> bool:
 func update(delta: float) -> void:
 	if current == &"":
 		return
+	# T42 组件/状态机级剖析：三段各自计时（开发期开关，默认关闭）。
+	# 关闭时只多一次 `static bool` 读；打开后计时器开销按空组件下限扣除。
+	var prof: bool = PerfProbe.comp_profiling
+	if prof:
+		PerfProbe.begin(&"chart 时间倍率")
 	time_in_state += delta * state_time_scale()
+	if prof:
+		PerfProbe.end()
+		PerfProbe.begin(&"chart 宿主回调")
 	if _host_entity != null:
 		_host_entity.state_update(current, delta)
 	else:
 		_call(&"state_update", current, delta)
-
+	if prof:
+		PerfProbe.end()
+		PerfProbe.begin(&"chart 转移检查")
 	var s: StateNode = _states[current]
+	var auto_to: StringName = &""
 	if s.auto_to != &"" and s.auto_after > 0.0 and time_in_state >= s.auto_after:
-		change(s.auto_to)
+		auto_to = s.auto_to
+	if prof:
+		PerfProbe.end()
+	# 状态切换本身（state_exit/state_enter/播动画）不并在"转移检查"里，
+	# 它低频且会改变后续组件的观察结果，单独看更清楚。
+	if auto_to != &"":
+		change(auto_to)
 
 
 ## 状态时钟的倍率：问宿主要（`EntityBase.motion_rate()`）。

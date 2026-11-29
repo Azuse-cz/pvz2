@@ -38,6 +38,22 @@ var defense_guard: Object = null
 var grid: BattleGrid = null
 var board: BattleBoard = null
 var registry: EntityRegistry = null
+
+# ------------------------------------------------------------------
+# 僵尸运行时层（T21–T23 实验，默认不改变行为）
+# ------------------------------------------------------------------
+#
+# `zombie_roster`   : 注册表的紧凑镜像（不持有玩法状态，只回答"有哪些僵尸、在第几槽"）。
+# `zombie_system`   : 集中调度原型，`ZombieSystem.mode` 默认 0 = 走原组件分发。
+# `visual_batch`    : 视觉批量推进原型，默认关闭（`enabled = false`）。
+#
+# 三者都只"接管执行方式"，不复制玩法字段；关闭开关后战斗与改动前完全一致。
+## T49 实验：僵尸阴影共享批次（默认关闭，见 `ZombieShadowBatch.enabled`）。
+var shadow_batch: ZombieShadowBatch = null
+var zombie_roster: ZombieRoster = null
+var zombie_system: ZombieSystem = null
+var visual_batch: ZombieVisualBatch = null
+
 var pool: ObjectPool = null
 var wallet: PlayerWallet = null
 var factory: EntityFactory = null
@@ -95,6 +111,11 @@ var _depth_counts: PackedInt32Array = PackedInt32Array()
 var _depth_ranks: PackedInt32Array = PackedInt32Array()
 var _depth_cmp_callable: Callable = Callable()
 
+## T25 实验开关：`true` = 用注册表内部桶直接遍历（不复制数组）；
+## `false` = 旧的 `of_kind()`（每 tick 复制一份 1000 元素数组）。
+## 两者遍历到的元素与顺序完全一致，只有分配差别。
+static var depth_use_bucket: bool = true
+
 
 # ------------------------------------------------------------------
 # 初始化
@@ -108,6 +129,18 @@ func setup(p_entity_root: Node2D, p_level: LevelDefinition = null, p_columns: in
 	grid = BattleGrid.new(p_columns, p_rows, p_cell_size, p_origin)
 	board = BattleBoard.new(grid)
 	registry = EntityRegistry.new()
+	# 影子名单 / 集中调度 / 视觉批量：都挂在注册表的增删钩子上，
+	# 所以"出生后立刻同步、移除后完全一致"是结构性的，不靠每帧轮询。
+	zombie_roster = ZombieRoster.new()
+	zombie_system = ZombieSystem.new()
+	zombie_system.setup(self, zombie_roster)
+	visual_batch = ZombieVisualBatch.new()
+	visual_batch.setup(self, zombie_roster)
+	registry.on_add = _on_registry_add
+	registry.on_remove = _on_registry_remove
+	shadow_batch = ZombieShadowBatch.new()
+	shadow_batch.name = "ZombieShadowBatch"
+	add_child(shadow_batch)
 	wallet = PlayerWallet.new()
 	if level != null:
 		wallet.sun = level.initial_sun
@@ -137,9 +170,33 @@ func setup(p_entity_root: Node2D, p_level: LevelDefinition = null, p_columns: in
 # 主循环
 # ------------------------------------------------------------------
 
+## T27 诊断开关：真实物理回调计时（默认关，关闭时只多一次 `static bool` 读）。
+##
+## `stat_steps` / `stat_usec` 是**累计值**，由探针按渲染帧取差分，
+## 用来回答"引擎实际调用这个回调一次要多少时间，一个渲染帧里被调了几次"。
+static var step_probe: bool = false
+static var stat_steps: int = 0
+static var stat_usec: int = 0
+
+static func reset_step_stats() -> void:
+	stat_steps = 0
+	stat_usec = 0
+
+
 func _physics_process(delta: float) -> void:
 	if clock == null:
 		return  # 还没 setup（例如作为场景节点时的第一帧）
+	if step_probe:
+		var t0 := Time.get_ticks_usec()
+		_physics_step(delta)
+		stat_steps += 1
+		stat_usec += Time.get_ticks_usec() - t0
+		return
+	_physics_step(delta)
+
+
+## 一个逻辑步。与改动前 `_physics_process` 的函数体逐行相同。
+func _physics_step(delta: float) -> void:
 	PerfProbe.begin(&"ctx 整个帧")
 	_process_delayed_removals()
 
@@ -160,6 +217,11 @@ func _physics_process(delta: float) -> void:
 		level_events.tick(dt)
 		PerfProbe.end()
 	# 位置是本帧最终值，排完再画：僵尸之间的前后关系只看实际 x，不看格位。
+	# T49 实验（默认关闭）：阴影只跟位置，必须在僵尸写完位置之后、深度排序之前同步。
+	if shadow_batch != null and ZombieShadowBatch.enabled:
+		PerfProbe.begin(&"ctx 阴影批同步")
+		shadow_batch.sync()
+		PerfProbe.end()
 	PerfProbe.begin(&"ctx 僵尸深度排序")
 	refresh_zombie_depth()
 	PerfProbe.end()
@@ -175,10 +237,65 @@ func _physics_process(delta: float) -> void:
 func _tick_entities(dt: float) -> void:
 	_tick_sun_drops(dt)
 	_tick_kind(GameEnums.KIND_PLANT, dt)
-	_tick_kind(GameEnums.KIND_ZOMBIE, dt)
+	# T23 实验（默认关闭）：先批量推进僵尸视觉，再让实体 tick 跑其余组件。
+	# 关闭时 `enabled == false`，这里只多一次 bool 读，热路径与改动前一致。
+	if visual_batch != null and visual_batch.enabled:
+		visual_batch.tick(dt)
+	# T22 实验：默认 `mode == MODE_COMPONENT` → 走原桶遍历；集中调度只在显式开启时接管。
+	if zombie_system != null and zombie_system.active():
+		zombie_system.tick(dt)
+	else:
+		_tick_kind(GameEnums.KIND_ZOMBIE, dt)
 	_tick_kind(GameEnums.KIND_PROJECTILE, dt)
 	# 场景物件（小推车这类）：碾压判定走物理信号，位移走统一 tick（可暂停/倍速）。
 	_tick_kind(GameEnums.KIND_ITEM, dt)
+
+
+# ------------------------------------------------------------------
+# 注册表钩子 → 僵尸运行时层同步
+# ------------------------------------------------------------------
+#
+# 为什么挂在注册表钩子上而不是"每帧比对"：
+# 出生 / 移除是低频事件，同步成本可以忽略；而每帧全量比对在 1000 单位下就是
+# 每 tick 一次 O(n) 扫描 + 一次数组分配 —— 那正是要避免的东西。
+
+func _on_registry_add(e: EntityBase) -> void:
+	if e == null or e.kind_tag != GameEnums.KIND_ZOMBIE:
+		return
+	var z := e as ZombieBase
+	if z == null:
+		return
+	zombie_roster.add(z)
+	z.em_fast = _em_plan_simple(z)
+
+
+func _on_registry_remove(e: EntityBase) -> void:
+	if e == null or e.kind_tag != GameEnums.KIND_ZOMBIE:
+		return
+	zombie_roster.remove(e as ZombieBase)
+
+
+## 执行记录是否只含 `visual / buff / move`，且顺序就是这一序。
+##
+## 判定用 `run_order()`（已排除空 tick 组件的有序子序列），所以"多挂了一个
+## 会 tick 的组件"这种情况天然落到 false → 走完整通用路径。
+func _em_plan_simple(z: ZombieBase) -> bool:
+	var order := z.run_order()
+	var last_rank := 0
+	for c in order:
+		var rank := 0
+		if c == z.visual:
+			rank = 1
+		elif c == z.buffs:
+			rank = 2
+		elif c == z.move:
+			rank = 3
+		else:
+			return false
+		if rank < last_rank:
+			return false
+		last_rank = rank
+	return true
 
 
 ## 按注册表内部桶直接遍历（不复制数组）。先取 size：本帧 tick 中新生成的实体
@@ -327,7 +444,8 @@ func _visible_world_right() -> float:
 func refresh_zombie_depth() -> void:
 	if grid == null or registry == null:
 		return
-	var zombies: Array = registry.of_kind(GameEnums.KIND_ZOMBIE)
+	var zombies: Array = registry.bucket_of(GameEnums.KIND_ZOMBIE) \
+		if depth_use_bucket else registry.of_kind(GameEnums.KIND_ZOMBIE)
 	# 按行索引的计数/数组：行数固定，跨帧复用，不再每帧建 Dictionary。
 	var rows_n: int = grid.rows + 1
 	if _depth_rows.size() != rows_n:
@@ -812,6 +930,14 @@ func reset() -> void:
 	for e in registry.all().duplicate():
 		_destroy(e)
 	registry.clear()
+	# 影子名单 / 视觉批量：清场后必须为空（`registry.clear()` 不走 remove 钩子）。
+	if visual_batch != null:
+		# 清场后恢复**生产默认值**（不是硬编码 false），否则重开一局会静默关掉批次。
+		visual_batch.set_enabled(ZombieVisualBatch.DEFAULT_ENABLED)
+	if zombie_roster != null:
+		zombie_roster.clear()
+	if shadow_batch != null:
+		shadow_batch.clear_all()
 	board.clear()
 	# 阳光不在注册表里，重开时必须单独清，否则旧阳光会飘在新一局里。
 	clear_sun_drops()

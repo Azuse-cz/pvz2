@@ -15,6 +15,14 @@ var damage_stage: DamageStageComponent = null
 var buttered := false
 var inked := false
 
+## T22 实验路由标记：`true` = 集中调度（`ZombieSystem`）可以用
+## "visual → buff → move → `_on_tick`" 的缓存引用直调来替代通用组件分发。
+##
+## 由 `BattleContext` 在实体登记时判定（执行记录只含 visual/buff/move）。
+## `false` 的单位在集中调度里仍走完整的 `EntityBase.tick()`，行为零改动。
+## 关闭实验（`ZombieSystem.mode = MODE_COMPONENT`）时本字段完全不参与运行。
+var em_fast: bool = true
+
 ## walk 状态索敌的节流间隔（逻辑帧，60Hz 下 3 = 50ms）。
 ## **手感回退开关**：改回 1 即恢复"每帧 scan"的旧行为，不需要动其它任何代码。
 ## 代价：啃食/索敌最多晚 (ATTACK_SCAN_EVERY-1) 帧才被发起。

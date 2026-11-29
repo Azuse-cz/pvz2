@@ -26,6 +26,10 @@ var enabled: bool = true
 
 var _bound: bool = false
 
+## 组件级性能剖析用的整数槽位（`PerfProbe.comp_profiling` 打开时才写入）。
+## -1 = 还没解析。放在组件上而不是每个 tick 查字典，见 `PerfProbe.comp_slot`。
+var _perf_slot: int = -1
+
 
 func _init(p_id: StringName = &"") -> void:
 	component_id = p_id

@@ -19,6 +19,30 @@ const SHADER := "res://assets/shaders/gpu_unit_anim.gdshader"
 const LAYER_NAME := "GpuUnitAnim"
 const MANIFEST := "res://assets/gpu_anim/manifest.json"
 
+## G61 开发期 A/B 开关：`true` = 复用调用方算好的帧号；`false` = 在 push 里重新按时间换算。
+## 生产默认 true；只用于同一份代码内对照"多做一次 int(time×fps)"的价格。
+static var use_frame_hint: bool = true
+
+## T30 实验开关（默认全关）：帧区间改成 UnitRef 上的强类型字段，不再走无类型 `Array`。
+static var use_typed_frames: bool = false
+## T30 实验开关：UnitRef 直接挂在 `VisualComponent.gpu_ref` 上，push 不再查字典。
+## 失效点：`detach()` 清空、`attach()` 重写；`_units` 仍是唯一映射真相。
+static var use_direct_ref: bool = false
+
+## 诊断计数（默认关闭；只在开发探针里打开，正常路径多一次 static bool 读）。
+static var count_writes: bool = false
+static var stat_xf_writes: int = 0
+static var stat_custom_writes: int = 0
+static var stat_frame_calcs: int = 0
+## 诊断：hint 与"按时间重算"在同一瞬间不一致的次数（G61 等价性，正常必须为 0）。
+static var stat_hint_mismatch: int = 0
+
+static func reset_stats() -> void:
+	stat_xf_writes = 0
+	stat_custom_writes = 0
+	stat_frame_calcs = 0
+	stat_hint_mismatch = 0
+
 ## prefab 场景路径 -> 烘焙数据。烘焙脚本每次写数据时更新；运行时按场景路径自动启用 GPU。
 static var _manifest: Dictionary = {}
 static var _manifest_loaded := false
@@ -57,7 +81,12 @@ class UnitRef:
 	var z: int = 0
 	var t: Dictionary = {}
 	var anim: StringName = &""
-	var frames: Array = []         # [起始帧, 帧数, fps]
+	var frames: Array = []         # [起始帧, 帧数, fps]（向后兼容；use_typed_frames 关时仍写）
+	## T30：帧区间的强类型副本。`use_typed_frames = true` 时 push 只读这三个字段，
+	## 避免每单位每 tick 对无类型 `Array` 做 3 次装箱/拆箱。
+	var start: int = 0
+	var count: int = 0
+	var fps: float = 30.0
 	var vkey: String = ""
 	var state: String = ""
 	var frame: float = -1.0        # -1 = 还没 push 过
@@ -156,6 +185,7 @@ func attach(visual: VisualComponent, anim: StringName = &"") -> bool:
 	u.t = t
 	u.groups = _group_nodes(visual, t)
 	_units[visual] = u
+	visual.gpu_ref = u
 	_attach_slot(visual, u, visual.host.z_index, _variant_key(visual, u), _state_key(t, anim))
 	return true
 
@@ -168,6 +198,8 @@ func detach(visual: VisualComponent) -> void:
 	if u == null:
 		return
 	_detach_slot(visual, u)
+	if visual.gpu_ref == u:
+		visual.gpu_ref = null
 	_units.erase(visual)
 	# 失效对象只会在这里遇到（正常删除走 _exit_tree 的先手 detach），顺手清一次。
 	if _dead_check_counter <= 0:
@@ -178,15 +210,36 @@ func detach(visual: VisualComponent) -> void:
 
 
 ## 写入某单位当前帧。`anim_time` 是它在当前动画里的播放位置（秒）。
-func push(visual: VisualComponent, anim: StringName, anim_time: float, tint: Color, refresh_variant: bool = false) -> void:
+##
+## `frame_hint`：调用方**已经算过**的绝对帧号（G61）。standalone 路径的 `_sa_tick`
+## 本来就要按 `int(time × fps)` 算一次帧来做事件/地面采样，这里直接复用，避免同一 tick
+## 用同一份时间再算一遍。传 -1 = 没算过，按 `anim_time` 现算（非 standalone / 预览）。
+func push(visual: VisualComponent, anim: StringName, anim_time: float, tint: Color,
+		refresh_variant: bool = false, frame_hint: int = -1) -> void:
 	PerfProbe.begin(&"gpu push 合计")
+	var t_all := 0
+	if StageProbe.enabled:
+		t_all = Time.get_ticks_usec()
 	if visual == null or not is_instance_valid(visual) or visual.host == null:
 		PerfProbe.end()
 		return
-	var u := _units.get(visual) as UnitRef
+	# ---- 段 1：UnitRef 获取（T30：可选直接引用，绕过字典）----
+	var t_seg := 0
+	if StageProbe.enabled:
+		t_seg = Time.get_ticks_usec()
+	var u: UnitRef = null
+	if use_direct_ref:
+		u = visual.gpu_ref as UnitRef
+	if u == null:
+		u = _units.get(visual) as UnitRef
+	if StageProbe.enabled:
+		StageProbe.add(StageProbe.P_LOOKUP, Time.get_ticks_usec() - t_seg)
 	if u == null:
 		PerfProbe.end()
 		return
+	# ---- 段 2：入口守卫（z / 变体 key / 状态 / 换槽判定）----
+	if StageProbe.enabled:
+		t_seg = Time.get_ticks_usec()
 	var z: int = visual.host.z_index
 	# 变体 key（容器显隐组合）默认复用缓存：只有组件显式通知变了才重算，
 	# 否则每帧给上千个单位拼字符串就是白白烧 CPU。
@@ -201,7 +254,11 @@ func push(visual: VisualComponent, anim: StringName, anim_time: float, tint: Col
 			PerfProbe.end()
 			return
 		var rv: Array = states[String(anim)] as Array
-		u.frames = [int(rv[0]), int(rv[1]), float(u.t.get("fps", 30.0))]
+		u.start = int(rv[0])
+		u.count = int(rv[1])
+		u.fps = float(u.t.get("fps", 30.0))
+		if not use_typed_frames:
+			u.frames = [u.start, u.count, u.fps]
 		u.loop = bool((u.t.get("loops", {}) as Dictionary).get(String(anim), false))
 		u.anim = anim
 		state = _state_key(u.t, anim)
@@ -209,17 +266,48 @@ func push(visual: VisualComponent, anim: StringName, anim_time: float, tint: Col
 	if state != u.state or z != u.z or vkey != u.vkey:
 		_detach_slot(visual, u)
 		_attach_slot(visual, u, z, vkey, state)
-	var rng: Array = u.frames
-	if rng.is_empty():
+	if StageProbe.enabled:
+		StageProbe.add(StageProbe.P_GATE, Time.get_ticks_usec() - t_seg)
+	# ---- 段 3：帧区间与帧号换算 ----
+	if StageProbe.enabled:
+		t_seg = Time.get_ticks_usec()
+	var fps: float = 30.0
+	var count: int = 0
+	var fbase: int = 0
+	if use_typed_frames:
+		fps = u.fps
+		count = u.count
+		fbase = u.start
+	else:
+		var rng: Array = u.frames
+		if rng.is_empty():
+			if StageProbe.enabled:
+				StageProbe.add(StageProbe.P_FRAME, Time.get_ticks_usec() - t_seg)
+			PerfProbe.end()
+			return
+		fps = float(rng[2])
+		count = int(rng[1])
+		fbase = int(rng[0])
+	if count <= 0:
+		if StageProbe.enabled:
+			StageProbe.add(StageProbe.P_FRAME, Time.get_ticks_usec() - t_seg)
 		PerfProbe.end()
 		return
-	var fps: float = float(rng[2])
-	var count: int = int(rng[1])
 	# 循环是「状态内」语义（动画资源本身不循环）：idle/walk/eat 取模，
 	# 攻击/植物food/die 这类只播一次的状态要夹住，否则会反复重播。
-	var posf: int = int(anim_time * fps)
+	var posf: int = frame_hint if (frame_hint >= 0 and use_frame_hint) else int(anim_time * fps)
+	if count_writes:
+		if frame_hint < 0 or not use_frame_hint:
+			stat_frame_calcs += 1
+		elif int(anim_time * fps) != frame_hint:
+			stat_hint_mismatch += 1
 	var local: int = (posf % maxi(count, 1)) if u.loop else mini(posf, count - 1)
-	var frame := float(int(rng[0]) + local)
+	var frame := float(fbase + local)
+	if StageProbe.enabled:
+		StageProbe.add(StageProbe.P_FRAME, Time.get_ticks_usec() - t_seg)
+	# ---- 段 4：绑定取用 ----
+	if StageProbe.enabled:
+		t_seg = Time.get_ticks_usec()
 	var mm: MultiMesh = u.mm
 	if mm == null:
 		PerfProbe.end()
@@ -227,12 +315,38 @@ func push(visual: VisualComponent, anim: StringName, anim_time: float, tint: Col
 	var idx: int = u.idx
 	var vs: float = visual.visual_scale
 	var pos: Vector2 = visual.host.global_position
-	mm.set_instance_transform_2d(idx, Transform2D(Vector2(vs, 0.0), Vector2(0.0, vs), pos))
-	# 帧号和 tint 没变就不用重写（静止单位 / 30fps 动画在 60fps 下省一半写）。
-	if u.frame != frame or u.tint != tint:
+	if StageProbe.enabled:
+		StageProbe.add(StageProbe.P_BIND, Time.get_ticks_usec() - t_seg)
+	# ---- 段 5：Transform 组装 + 写入 ----
+	if StageProbe.enabled:
+		t_seg = Time.get_ticks_usec()
+	var xf := Transform2D(Vector2(vs, 0.0), Vector2(0.0, vs), pos)
+	if StageProbe.enabled:
+		StageProbe.add(StageProbe.P_XF, Time.get_ticks_usec() - t_seg)
+		t_seg = Time.get_ticks_usec()
+	mm.set_instance_transform_2d(idx, xf)
+	if StageProbe.enabled:
+		StageProbe.add(StageProbe.P_SET_XF, Time.get_ticks_usec() - t_seg)
+	if count_writes:
+		stat_xf_writes += 1
+	# ---- 段 6：帧号/tint 比较，变了才写 custom ----
+	if StageProbe.enabled:
+		t_seg = Time.get_ticks_usec()
+	var need := u.frame != frame or u.tint != tint
+	if StageProbe.enabled:
+		StageProbe.add(StageProbe.P_CUSTOM_DIFF, Time.get_ticks_usec() - t_seg)
+	if need:
+		if StageProbe.enabled:
+			t_seg = Time.get_ticks_usec()
 		mm.set_instance_custom_data(idx, Color(frame, tint.r, tint.g, tint.b))
 		u.frame = frame
 		u.tint = tint
+		if StageProbe.enabled:
+			StageProbe.add(StageProbe.P_SET_CUSTOM, Time.get_ticks_usec() - t_seg)
+		if count_writes:
+			stat_custom_writes += 1
+	if StageProbe.enabled:
+		StageProbe.add(StageProbe.P_TOTAL, Time.get_ticks_usec() - t_all)
 	PerfProbe.end()
 
 
@@ -301,7 +415,7 @@ func _rewrite_instance(slot: Dictionary, u: UnitRef, visual: VisualComponent, id
 		# 自身还没 push 过：不要压成零尺寸（那样会永久隐形，只剩影子）。
 		# 用它自己的动画区间起点先画出第 0 帧，下一帧 push 会覆盖成正确帧。
 		var rng: Array = u.frames
-		var f0 := float(rng[0]) if rng.size() >= 2 else 0.0
+		var f0: float = float(u.start) if (use_typed_frames or rng.size() < 2) else float(rng[0])
 		mm.set_instance_custom_data(idx, Color(f0, 1.0, 1.0, 1.0))
 	else:
 		var c: Color = u.tint

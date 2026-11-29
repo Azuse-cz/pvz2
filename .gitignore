@@ -24,3 +24,6 @@ preview_modes/
 
 # Agent 交付报告（tools/dev.ps1 report 生成）
 .agent-reports/
+
+.backup/
+.workbuddy/

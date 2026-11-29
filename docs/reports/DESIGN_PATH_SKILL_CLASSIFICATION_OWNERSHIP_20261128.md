@@ -108,8 +108,39 @@
   另采纳其措辞建议：场景 #1 改为"整体判定=`CROSS_LAYER`"，不再把 CROSS_LAYER 误贴在单一概念维度上。
   **修正后复验**：独立复核指出的两处实质缺陷已消除；Skill 本体 6 点审查保持 PASS。
 - **未完成 / 风险**：
-  1. `docs/接手文档.md:11` 仍写"11 个 Skill"，需后续在授权范围内更新（本轮范围禁止）。
-  2. `.agents/skills/test/SKILL.md:32-33` 的写死测试数与当前验收/状态冲突（场景 #7），需后续修（本轮禁止改 Skill）。
+  1. ~`docs/接手文档.md:11` 仍写"11 个 Skill"~ → **已修（2026-11-28 收尾）**：改为 12
+     （数量以 `AI_SKILL_INTEGRATION.md` 实测清单为准）。
+  2. ~`.agents/skills/test/SKILL.md:32-33` 写死测试数与当前状态冲突（场景 #7）~ → **已修（2026-11-28 收尾）**：
+     表格只保留命令能力边界；`64/64` / `13/13` 降级为明确标注的"历史示例（不是当前基线，不得复制）"。
   3. `AUTO_DISCOVERY` 客户端自动发现仍为平台限制；新增 Skill 存在≠已发现。
   4. 本轮未跑 Godot 测试（NOT RUN），不声称运行时行为验证。
-  5. 工作区 27 项在途改动（含他人代码与性能报告）保持原样，需用户自行决定提交/处理。
+  5. 工作区原有在途改动（含他人代码与性能报告）保持原样，需用户自行决定提交/处理。
+
+## 9. 收尾与全新会话路径测试（2026-11-28 12:19）
+
+### 9.1 收尾修改（本次用户直接指令）
+| 项 | 修改 | 验证 |
+|---|---|---|
+| `AGENTS.md:200,242` 两处"11 个 Skill" | 改为"本项目全部 Skill"/"所有 Skill" | 全仓当前文档 grep `11 个 Skill\|共 11\|11/11` = 0（历史报告保留其当时事实） |
+| `docs/接手文档.md:11` | 11 → 12，并注明数量以 `AI_SKILL_INTEGRATION.md` 实测清单为准 | 已改 |
+| `.agents/skills/test/SKILL.md` | 删除"能力表"中的动态断言数；`64/64`/`13/13` 明确降级为历史示例并标"不是当前基线、不得复制"；结果判定指向 `ACCEPTANCE.md` §2 与 `PROJECT_STATE.md` §5 | 已改 |
+
+**一致性复查（实测）**：实际 Skill 文件 **12**；`AGENTS.md` §7 路由覆盖全部 12 个名字（13 条路由行）；
+`AI_SKILL_INTEGRATION.md` §1 清单 **12** 行；`git diff --check` 退出码 0；相对链接 63 MD / 16 链接 / 0 断链。
+
+### 9.2 全新 Agent 会话：design-path → audit → design 实测
+启动**未参与撰写、无聊天历史**的独立 Agent，给出问题：
+> "豌豆射手同时射击和产出阳光，想加一种'边打边产'能力。**这个东西到底属于哪个系统？是不是应该放到攻击系统里？**"
+
+要求它按三级路径只读走查。结果：
+
+| 检查 | 结果 | 证据 |
+|---|---|---|
+| Skill 加载 | `SKILL_FILES=12/12`、`AGENT_ROUTING=PASS`；`AUTO_DISCOVERY=FAIL`（`Skill("design-path")` 一次即 `Can not find skill`，未盲调）→ 按两级协议手动读三个 SKILL.md 全文，`MANUAL_FILE_READ=PASS`、`SKILL_EXECUTION=PASS` | 会话实测 |
+| design-path 判定 | **整体 `CROSS_LAYER`；针对候选"攻击系统"在状态所有权维度为 `NO`**。认定为"两种并行能力组件的组合"而非互斥状态；证据 `emit_component.gd:4-8`、`state_chart.gd:31,84-85`（单 `current` 互斥）、`produce_component.gd:54-56`、`plants_all.gd:34-79`、`entity_factory.gd:54-82` | 七维度逐项附路径:行号 |
+| 反证 | 排除"新状态 `attack_and_produce`"（状态机互斥会互相打断）、排除"在 FireComponent 顺手 spawn_sun"（双事实来源） | 同上 |
+| audit 核实 | 现场只读核对 5 类规则（动画 method 轨、统一 tick、数值只在 ROWS、阳光只经 `ctx.spawn_sun`、无 signal）与代码**全部一致**；额外发现已确认例外未覆盖的缺口：`plant_base.gd:223-237` 大招对 fire/produce **二选一** | `battle_context.gd`、`entity_base.gd:129-145`、`attack.tres:2986-2997` 等 |
+| design 边界 | 最小改动落在数据表 + 预制体 + attack 动画 method 帧；**`FireComponent` 一行不改**；验收含"同帧 projectile 与 sun 均生成""attack 状态不被 produce 截断""数值取自 ROWS" | `design/SKILL.md` 七问应用 |
+| UNKNOWN | 阳光数值口径、产出动画帧位置、是否有双能力先例（未全量扫描）、基线测试 NOT RUN | Agent 主动列出，未编造 |
+
+**测试结论**：`design-path` 准确完成"是什么、属于谁、放哪层"，并在候选"攻击系统"上给出否定判定与反证；三级之间职责清晰、无重叠、无断点，`design-path` 标记的 UNKNOWN 正常交接给 design。**该独立会话测试为 PASS**（只读，未修改文件）。

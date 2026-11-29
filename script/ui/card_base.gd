@@ -52,6 +52,11 @@ var _cool_total: float = 1.0
 
 
 func _ready() -> void:
+	# 卡背与装饰贴图统一从 CardArt 图集取（场景不再存独立 png 引用）。
+	packet.texture = CardArt.back_for(world_id)
+	ready_overlay.texture = CardArt.slice_of(&"ready")
+	boost_overlay.texture = CardArt.slice_of(&"boost")
+	frame.texture = CardArt.slice_of(&"select")
 	if not click.pressed.is_connected(_pressed):
 		click.pressed.connect(_pressed)
 	if plant_id != &"":

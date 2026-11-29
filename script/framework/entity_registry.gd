@@ -18,6 +18,14 @@ var _all: Array[EntityBase] = []
 var _by_kind: Dictionary[StringName, Array] = {}
 var _by_line: Dictionary[int, Array] = {}
 
+## 注册 / 注销钩子：由战斗运行时挂接（当前是 `BattleContext` 维护僵尸影子名单）。
+##
+## 框架层不关心钩子做什么，只保证"加入 / 移除之后**立刻**通知一次"，
+## 于是任何镜像结构都不需要轮询、也不需要每帧重建。
+## 未挂接时是两次 `Callable.is_valid()`（注册频率 = 出生/死亡，不是热路径）。
+var on_add: Callable = Callable()
+var on_remove: Callable = Callable()
+
 
 func add(e: EntityBase) -> void:
 	if _all.has(e):
@@ -25,6 +33,8 @@ func add(e: EntityBase) -> void:
 	_all.append(e)
 	_kind_bucket(e.kind_tag).append(e)
 	_line_bucket(e.line).append(e)
+	if on_add.is_valid():
+		on_add.call(e)
 
 
 func remove(e: EntityBase) -> bool:
@@ -34,6 +44,8 @@ func remove(e: EntityBase) -> bool:
 	_all.remove_at(idx)
 	_erase_from(_kind_bucket(e.kind_tag), e)
 	_erase_from(_line_bucket(e.line), e)
+	if on_remove.is_valid():
+		on_remove.call(e)
 	return true
 
 

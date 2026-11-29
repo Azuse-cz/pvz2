@@ -81,6 +81,31 @@ var _components: Dictionary[StringName, ComponentBase] = {}
 var _tick_order: Array[ComponentBase] = []
 var _collected: bool = false
 
+# ------------------------------------------------------------------
+# 编译执行记录（T43 / T44 结论）：`_run_order`
+# ------------------------------------------------------------------
+#
+# 背景：通用循环 `c.tick(delta)` 对每个组件都是一次逐对象虚调用；标准僵尸有 7 个组件，
+# 其中 4 个（Health / Armor / Attack / DamageStage）用的是 `ComponentBase.tick` 空实现，
+# 调用它们没有任何副作用 —— 1000 单位就是每 tick 4000 次纯浪费。
+#
+# T44 实测（同机同负载、模式轮换，见 `docs/reports/PERF_DISPATCH_T43_T50_20261128.md`）：
+# - **操作码 + 类型化直调反而慢 9–13%**：`match` + 强制转换比 Godot 自己的动态派发更贵；
+# - **只压缩执行记录**（本实现）7 次重建：100/300/500/1000 档 −2.66% / −2.47% / −3.87% / −4.71%。
+# 所以生产默认只保留"去掉空 tick 组件"这一层，那个 typed 版本已删除。
+#
+# 等价性（必须可核对）：
+# - `_run_order` 是 `_tick_order` 的**有序子序列**：同一个组件实例、相对顺序不变；
+# - 被省略的只有"脚本没有覆写 tick"的组件（白名单见 `_component_ticks`，现场 grep 核对）；
+# - `enabled` 执行时实时读；
+# - `_on_tick` 不在记录里，仍在组件序列之后原位执行。
+const MODE_GENERIC := 0
+## 生产默认：紧凑执行记录。
+const MODE_COMPACT := 1
+static var dispatch_mode: int = MODE_COMPACT
+
+var _run_order: Array[ComponentBase] = []
+
 
 ## 表观速率（演出 + 位移）。默认 1 = 不受任何增益影响。
 func motion_rate() -> float:
@@ -131,14 +156,37 @@ func tick(delta: float) -> void:
 		return
 	# 复制一份再遍历：允许组件在 tick 中给自己加组件（少见但要防）。
 	PerfProbe.begin(&"ent 组件")
-	for c in _tick_order:
-		# **不再每组件做 `is_instance_valid`**（2026-11-28，T15）：
-		# 组件只经 `_collect_scene_components()` / `add_component()` 登记，没有单独的移除 API；
-		# 它们是实体的子节点，随实体整棵出树，而实体销毁前一定先 `registry.remove()` +
-		# `mark_removed()`（后者让本函数在入口就 return），所以数组里不可能出现失效引用。
-		# 每单位 5 个组件 × 1000 单位 = 每 tick 5000 次有效性查询，实测约占 1%。
-		if c.enabled:
+	# **组件级剖析分支（开发期，默认关闭）**：只给 T42 的探针打开，用来回答
+	# "`ent 组件` 这 32ms 具体分给哪个组件"。关闭时走下面那条与原来完全一致的热路径，
+	# 只多一次 `static bool` 读。打开时每个组件多两次 `Time.get_ticks_usec()`，
+	# 计时器自身成本用"空组件（Health）µs/次"作为下限扣除，见 `tools/_perf_dispatch_profile.gd`。
+	if PerfProbe.comp_profiling:
+		for c in _tick_order:
+			var slot: int = c._perf_slot
+			if slot < 0:
+				slot = PerfProbe.comp_slot(c.component_id)
+				c._perf_slot = slot
+			if not c.enabled:
+				PerfProbe.comp_skip(slot)
+				continue
+			var t0: int = Time.get_ticks_usec()
 			c.tick(delta)
+			PerfProbe.comp_add(slot, Time.get_ticks_usec() - t0)
+	elif dispatch_mode == MODE_COMPACT:
+		# 紧凑执行记录：与 `_tick_order` 的相对顺序一致，只是不调度空 tick 组件。
+		# 没有 match、没有类型转换，只省掉"没有覆写 tick 的组件"那次虚调用。
+		for c in _run_order:
+			if c.enabled:
+				c.tick(delta)
+	else:
+		for c in _tick_order:
+			# **不再每组件做 `is_instance_valid`**（2026-11-28，T15）：
+			# 组件只经 `_collect_scene_components()` / `add_component()` 登记，没有单独的移除 API；
+			# 它们是实体的子节点，随实体整棵出树，而实体销毁前一定先 `registry.remove()` +
+			# `mark_removed()`（后者让本函数在入口就 return），所以数组里不可能出现失效引用。
+			# 每单位 5 个组件 × 1000 单位 = 每 tick 5000 次有效性查询，实测约占 1%。
+			if c.enabled:
+				c.tick(delta)
 	PerfProbe.end()
 	PerfProbe.begin(&"ent _on_tick")
 	_on_tick(delta)
@@ -231,10 +279,40 @@ func _register_component(c: ComponentBase) -> void:
 	c._bind(self)
 	_components[c.component_id] = c
 	_tick_order.append(c)
+	_compile_step(c)
+
+
+## 把一个组件追加到执行记录末尾（有实际 tick 的才追加，保持 `_tick_order` 的相对顺序）。
+##
+## 只在登记时执行一次；热路径不查类型、不查字典。
+##
+## 空 tick 组件：现场核对（`grep '^func tick' script/components script/framework`）只有
+## `Visual / Move / Buff / Produce / Emit(Fire) / Punch` 覆写了 tick；Health / Armor / Attack /
+## DamageStage 用的是 `ComponentBase.tick` 的空实现，调用没有副作用 → 不进执行记录。
+## **未知组件一律进执行记录**（走通用 `c.tick()`），将来新增组件即使覆写 tick 也不会被误跳过。
+func _compile_step(c: ComponentBase) -> void:
+	if _component_ticks(c):
+		_run_order.append(c)
+
+
+## 该组件是否参与 tick（有实际副作用）。白名单之外的组件一律视为"参与"。
+func _component_ticks(c: ComponentBase) -> bool:
+	if c is HealthComponent or c is ArmorComponent or c is AttackComponent \
+			or c is DamageStageComponent:
+		return false
+	return true
 
 
 func get_component(p_id: StringName) -> ComponentBase:
 	return _components.get(p_id)
+
+
+## 执行记录（只读视图）：真正参与 tick 的组件，保持 `_tick_order` 的相对顺序。
+##
+## 给"集中调度"这类执行模型实验判断"能不能用缓存引用直调代替通用分发"用；
+## 业务代码不应该拿它去逐个调 tick（那样就绕过了 `enabled` 与 `alive` 语义）。
+func run_order() -> Array[ComponentBase]:
+	return _run_order
 
 
 func has_component(p_id: StringName) -> bool:

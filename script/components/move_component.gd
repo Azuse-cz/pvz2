@@ -85,6 +85,42 @@ var _visual_cache: VisualComponent = null
 var _anim_len_cache: float = 0.0
 var _anim_len_for: StringName = &""
 
+# ------------------------------------------------------------------
+# T41-A：棋盘常量缓存（默认关闭，A/B 用）
+# ------------------------------------------------------------------
+#
+# `lawn_right()` / `defeat_x()` 是**纯函数**，输入只有 `BattleGrid.origin/columns/cell_size/
+# defeat_offset_cells`。棋盘在 `BattleContext.setup()` 里创建，战斗期间**没有任何写入入口**
+# （`reset()` 也不重建 grid，只清实体和计时），所以这两个值在一个 ctx 生命周期内是常量。
+#
+# 失效条件（三条，覆盖全部重绑路径）：
+#   1. `_on_unbind()`（组件被解绑 / 实体销毁）→ 清空标记；
+#   2. `ctx` 换了（`host.ctx` 与缓存时的实例不同）→ 重算；
+#   3. 显式 `refresh_board_cache()`（测试夹具 / 未来若出现换地图）→ 重算。
+#
+# 价值：每单位每 tick 少两次 `grid` 属性链 + 两次乘法（`_off_lawn_boost` 与失败线判断各一次）。
+static var board_cache: bool = false
+var _lawn_right_c: float = 0.0
+var _defeat_x_c: float = 0.0
+var _board_ready: bool = false
+var _board_ctx: BattleContext = null
+
+## T32 分支命中计数（只在 `StageProbe.move_enabled` 打开时累加；生产恒为 0）。
+static var stat_ground: int = 0
+static var stat_speed: int = 0
+static var stat_boost: int = 0
+static var stat_knock: int = 0
+static var stat_cross: int = 0
+static var stat_home: int = 0
+
+static func reset_branch_stats() -> void:
+	stat_ground = 0
+	stat_speed = 0
+	stat_boost = 0
+	stat_knock = 0
+	stat_cross = 0
+	stat_home = 0
+
 
 func _init() -> void:
 	component_id = &"move"
@@ -111,18 +147,38 @@ func _vis() -> VisualComponent:
 ## 解绑：主机 / 组件即将失效，缓存必须清，否则下一次绑到别的单位会拿到旧引用。
 func _on_unbind() -> void:
 	_visual_cache = null
+	_board_ready = false
+	_board_ctx = null
 
 
 func tick(delta: float) -> void:
+	# T32 分段计时（默认关）：关闭时每个计时点只是一次 static bool 读。
+	var t_total := 0
+	var t_seg := 0
+	if StageProbe.move_enabled:
+		t_total = Time.get_ticks_usec()
+		t_seg = t_total
 	# 击退优先：啃食中（moving=false）也要能被打退，所以放在 moving 判断之前。
 	if _knock_left > 0.0:
+		if StageProbe.move_enabled:
+			stat_knock += 1
 		_step_knockback(delta)
+	if StageProbe.move_enabled:
+		StageProbe.add(StageProbe.M_ENTRY, Time.get_ticks_usec() - t_seg)
+		t_seg = Time.get_ticks_usec()
 	if not moving:
+		if StageProbe.move_enabled:
+			StageProbe.add(StageProbe.M_TOTAL, Time.get_ticks_usec() - t_total)
 		return
 
 	# 草坪外加速：只抬高动画倍率（speed_boost），位移两种驱动都靠它生效
 	var boost := _off_lawn_boost()
 	_sync_visual_boost(boost)
+	if StageProbe.move_enabled:
+		if boost > 1.0:
+			stat_boost += 1
+		StageProbe.add(StageProbe.M_BOOST, Time.get_ticks_usec() - t_seg)
+		t_seg = Time.get_ticks_usec()
 
 	# 动画一换（读报碎纸 walk_newspaper → walk）就按新轨道瞬时重标定，
 	# 否则第一轮会沿用旧 walk_scale：狂暴后看起来"先慢慢走一轮再正常"。
@@ -132,10 +188,15 @@ func tick(delta: float) -> void:
 		if anim != _last_anim:
 			_last_anim = anim
 			calibrate_current_animation()
+	if StageProbe.move_enabled:
+		StageProbe.add(StageProbe.M_ANIM, Time.get_ticks_usec() - t_seg)
+		t_seg = Time.get_ticks_usec()
 
 	if _ground_node != null and is_instance_valid(_ground_node):
 		# 地面层驱动（僵尸走这条）：读 ground_swatch 的逐帧位移，映射成角色前进。
 		var cur := _ground_node.position
+		if StageProbe.move_enabled:
+			stat_ground += 1
 		# 地面层在动画里向前走（x 递增），角色据此朝 direction（-1 = 向左）前进。
 		var d := cur - _ground_prev
 		_ground_prev = cur
@@ -154,25 +215,70 @@ func tick(delta: float) -> void:
 		# 使轨道推进速率 = 数据速度（原版：速度喂推进速率、位置读轨道）。
 		# 每个地面帧都要累计时间（包括轨道静止的帧），只在有位移的帧累计会漏掉"速度 0"的时间，
 		# 把自然速度算高，walk_scale 越标越小 —— 表现就是越走越慢。
+		if StageProbe.move_enabled:
+			StageProbe.add(StageProbe.M_GROUND, Time.get_ticks_usec() - t_seg)
+			t_seg = Time.get_ticks_usec()
 		if speed > 0.0 and delta > 0.0:
 			_cal_accumulate(d.x, delta, art_scale)
+		if StageProbe.move_enabled:
+			StageProbe.add(StageProbe.M_CAL, Time.get_ticks_usec() - t_seg)
+			t_seg = Time.get_ticks_usec()
 		host.global_position.x += direction * d.x * ground_motion_scale * art_scale
+		if StageProbe.move_enabled:
+			StageProbe.add(StageProbe.M_WRITE, Time.get_ticks_usec() - t_seg)
+			t_seg = Time.get_ticks_usec()
 		_update_actual_speed(absf(d.x) * ground_motion_scale * art_scale, delta)
+		if StageProbe.move_enabled:
+			StageProbe.add(StageProbe.M_SPEED, Time.get_ticks_usec() - t_seg)
+			t_seg = Time.get_ticks_usec()
 	else:
 		# 没有地面层：速度驱动。
 		# 只乘**一个**倍率 —— Visual.motion_scale()（个体差异 × 区域加成 × buff 位移倍率）。
 		# 不要在这里再单独读 buff / 再乘 speed_boost：那是两条路，会变成"减速平方"。
+		if StageProbe.move_enabled:
+			stat_speed += 1
 		var step := speed * _motion_scale() * delta
 		host.global_position.x += direction * step
 		_update_actual_speed(step, delta)
+		if StageProbe.move_enabled:
+			StageProbe.add(StageProbe.M_WRITE, Time.get_ticks_usec() - t_seg)
+			t_seg = Time.get_ticks_usec()
+		if StageProbe.move_enabled:
+			StageProbe.add(StageProbe.M_GROUND, Time.get_ticks_usec() - t_seg)
+			t_seg = Time.get_ticks_usec()
+		if StageProbe.move_enabled:
+			StageProbe.add(StageProbe.M_SPEED, Time.get_ticks_usec() - t_seg)
+			t_seg = Time.get_ticks_usec()
 
 	# 同步格位（只动 x，行不变）。
 	_sync_grid_pos()
+	if StageProbe.move_enabled:
+		StageProbe.add(StageProbe.M_GRID, Time.get_ticks_usec() - t_seg)
+		t_seg = Time.get_ticks_usec()
 
-	if report_home and not _home_reported and host.global_position.x <= host.ctx.grid.defeat_x():
-		# 只有**真的判负**才标记已上报：推车救场时返回 false，僵尸继续走还得能再报。
-		if host.ctx.on_zombie_reached_home(host):
-			_home_reported = true
+	if report_home and not _home_reported:
+		# 短路语义原样保留：`defeat_x()` 只在真要判失败线时求值。
+		var defeat: float = host.ctx.grid.defeat_x()
+		if board_cache and _board_ready:
+			defeat = _defeat_x_c
+		if host.global_position.x <= defeat:
+			# 只有**真的判负**才标记已上报：推车救场时返回 false，僵尸继续走还得能再报。
+			if host.ctx.on_zombie_reached_home(host):
+				_home_reported = true
+	if StageProbe.move_enabled:
+		StageProbe.add(StageProbe.M_HOME, Time.get_ticks_usec() - t_seg)
+		StageProbe.add(StageProbe.M_TOTAL, Time.get_ticks_usec() - t_total)
+
+
+## 重算棋盘常量缓存（T41-A）。外部在换地图 / 测试夹具重建后调用。
+func refresh_board_cache() -> void:
+	if host == null or host.ctx == null or host.ctx.grid == null:
+		_board_ready = false
+		return
+	_lawn_right_c = host.ctx.grid.lawn_right()
+	_defeat_x_c = host.ctx.grid.defeat_x()
+	_board_ctx = host.ctx
+	_board_ready = true
 
 
 ## 击退一记（像素，正 = 向右）：匀速滑完，不是瞬移。
@@ -204,6 +310,8 @@ func _sync_grid_pos() -> void:
 		return
 	var cell := host.ctx.grid.cell_at(host.global_position)
 	if cell.x != host.grid_pos.x:
+		if StageProbe.move_enabled:
+			stat_cross += 1
 		host.set_grid_pos(Vector2i(cell.x, host.grid_pos.y))
 
 
@@ -350,7 +458,11 @@ var _off_lawn_boost_ready: bool = false
 func _off_lawn_boost() -> float:
 	if host == null or host.ctx == null or host.ctx.grid == null:
 		return 1.0
-	if host.global_position.x <= host.ctx.grid.lawn_right():
+	if board_cache:
+		if not _board_ready or _board_ctx != host.ctx:
+			refresh_board_cache()
+	if host.global_position.x <= (_lawn_right_c if board_cache and _board_ready
+			else host.ctx.grid.lawn_right()):
 		return 1.0
 	if not _off_lawn_boost_ready:
 		_off_lawn_boost_ready = true

@@ -109,13 +109,21 @@ func _frame_probe(label: String, opt: Dictionary) -> void:
 		_visible_instances()])
 	var s := await _sample(WARMUP_S)
 	DisplayServer.window_move_to_foreground()
-	s = await _sample(WINDOW_S)
+	s = await _sample(_window_seconds())
 	print("-- %-40s %5.2f ms  p50=%5.2f p95=%5.2f  -> %4.0f fps  (僵尸=%d 植物=%d 节点=%d draw=%d)" % [
 		label, float(s["avg"]) / 1000.0, float(s["p50"]) / 1000.0, float(s["p95"]) / 1000.0,
 		float(s["fps"]), _ctx.registry.count_kind(GameEnums.KIND_ZOMBIE),
 		_ctx.registry.count_kind(GameEnums.KIND_PLANT),
 		Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
 		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])
+
+
+## 帧时间采样窗口（秒）。T49 要求 ≥10 秒有效窗口，用 `PERF_WINDOW_S` 覆盖；
+## 不设时仍是 1.5s，保持日常迭代快。
+func _window_seconds() -> float:
+	if OS.has_environment("PERF_WINDOW_S"):
+		return maxf(1.0, float(OS.get_environment("PERF_WINDOW_S")))
+	return WINDOW_S
 
 
 func _visible_instances() -> int:
@@ -325,6 +333,9 @@ func _pct(a: Array, p: float) -> float:
 func _run_t01_suite() -> void:
 	print("\n==== T01 1000 单位性能拆解（每档 5 次重建，bare + probe）====")
 	var repeats := 5
+	# 验收（T49）要求每档 ≥7 次重建；日常迭代保持 5 次。
+	if OS.has_environment("PERF_T01_REPS"):
+		repeats = maxi(1, int(OS.get_environment("PERF_T01_REPS")))
 	var bare_ticks := 120
 	var probe_ticks := 60
 	# 逐项 A/B 时只跑单档，省掉不相干的档位（`PERF_ONLY_N=1000`）。

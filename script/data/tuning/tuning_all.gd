@@ -99,7 +99,7 @@ const ROWS := [
 		# —— 叶绿素携带者（僵尸侧）——
 		# 每只僵尸出生时按这个概率变成携带者：整体染绿 + 电弧特效。
 		# 掉落逻辑等叶绿素掉落物本体完成后接入，这里只决定"谁携带"。
-		"plantfood_carrier_chance": 0.25,
+		"plantfood_carrier_chance": 0,
 
 		# —— 叶绿素掉落物：随机游走（Gardendless 没有这套，自己磨的）——
 		"plantfood_wander_speed": 150.0,
