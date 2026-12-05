@@ -17,6 +17,11 @@ extends CanvasLayer
 ## 收集到阳光时，SunDown 高亮图的显示时长（秒）。
 const SUN_HIGHLIGHT_TIME := 0.5
 
+## 结算弹窗入场：压暗时长 + 两个按钮错开淡入（节奏同开场字幕，见 UiMotion）。
+const RESULT_DIM_TIME := 0.25
+const RESULT_BUTTON_DELAY := 0.10
+const RESULT_BUTTON_STAGGER := 0.06
+
 ## 阳光 / 叶绿素等**文本数值**的滚动速度（单位 / 秒）。
 ## 参考《超级对决》：数值变化不是瞬间跳变，而是从旧值**线性**追到新值，
 ## 加阳光 / 扣阳光都能看清差了多少（不是缓动，速度恒定）。
@@ -43,6 +48,7 @@ const REF_ZOOM := 0.47
 @onready var bank: SeedBank = $Root/Select/SeedSelect
 @onready var panel: SeedPanel = $Root/SeedPanel
 @onready var result_panel: Control = $Root/Result
+@onready var result_dim: ColorRect = $Root/Result/Dim
 @onready var result_title: Label = $Root/Result/Title
 @onready var restart_button: Button = $Root/Result/Restart
 @onready var menu_button: Button = $Root/Result/Menu
@@ -110,12 +116,15 @@ signal observe_pressed
 var _on_restart: Callable = Callable()
 var _on_menu: Callable = Callable()
 var _flash_tw: Tween = null
+## 结算压暗层的目标透明度：_ready 时从场景读，不在脚本里再写一份 0.55。
+var _result_dim_alpha: float = 0.0
 
 
 
 func _ready() -> void:
 	restart_button.pressed.connect(_restart_pressed)
 	menu_button.pressed.connect(_menu_pressed)
+	_result_dim_alpha = result_dim.color.a
 	result_panel.visible = false
 	_apply_ui_scale()
 	observe_button.pressed.connect(func() -> void: observe_pressed.emit())
@@ -195,10 +204,15 @@ func play_center_sequence(texts: Array[String], hold: float = 0.45,
 	center_text.modulate.a = 1.0
 
 
-## 选卡阶段是否显示「观察场景」按钮。
+## 选卡阶段是否显示「观察场景」按钮（出现时回弹淡入，隐藏立即复位）。
 func set_observe_visible(value: bool) -> void:
-	if observe_button != null:
-		observe_button.visible = value
+	if observe_button == null or observe_button.visible == value:
+		return
+	observe_button.visible = value
+	if value:
+		UiMotion.pop_in(observe_button)
+	else:
+		UiMotion.reset(observe_button)
 
 
 func set_food_active(active: bool) -> void:
@@ -372,8 +386,15 @@ func set_wave_meter_visible(value: bool) -> void:
 
 
 ## 选卡阶段：显示「开始游戏」按钮（由 Battle 控制可用状态）。
+## 出现时只回弹缩放、不动 modulate —— 禁用灰由 set_start_enabled 写在 modulate 上。
 func set_start_visible(v: bool) -> void:
+	if start_button.visible == v:
+		return
 	start_button.visible = v
+	if v:
+		UiMotion.pop_in(start_button, 0.0, false)
+	else:
+		UiMotion.reset(start_button)
 
 
 func set_start_enabled(v: bool) -> void:
@@ -419,6 +440,7 @@ func enter_pick() -> void:
 	speed_button.set_pressed_no_signal(false)
 	if food_button != null:
 		food_button.visible = false
+		UiMotion.reset(food_button)
 
 
 ## 开打：关掉选卡面板，卡槽接管点击。
@@ -430,6 +452,7 @@ func enter_battle(on_packet_press: Callable) -> void:
 	speed_group.visible = true
 	if food_button != null:
 		food_button.visible = true
+		UiMotion.pop_in(food_button)
 
 
 ## 种子库 UI 总开关：没有 seed_bank 模块的关卡把卡槽 / 选卡面板一起收起。
@@ -447,10 +470,20 @@ func show_result_panel(win: bool, on_restart: Callable, on_menu: Callable) -> vo
 	result_title.text = "胜  利" if win else "僵尸吃掉了你的脑子"
 	result_title.modulate = Color(1, 0.93, 0.55) if win else Color(1, 0.6, 0.5)
 	result_panel.visible = true
+	# 弹窗入场：压暗 → 标题回弹 → 两个按钮错开淡入（与开场字幕同一套节奏）。
+	result_dim.color.a = 0.0
+	UiMotion.fade_alpha(result_dim, _result_dim_alpha, RESULT_DIM_TIME)
+	UiMotion.pop_in(result_title)
+	UiMotion.pop_in(restart_button, RESULT_BUTTON_DELAY)
+	UiMotion.pop_in(menu_button, RESULT_BUTTON_DELAY + RESULT_BUTTON_STAGGER)
 
 
+## 隐藏立即生效（重开/换关不等待动画），并把入场动效留下的缩放复位。
 func hide_result_panel() -> void:
 	result_panel.visible = false
+	UiMotion.reset(result_title)
+	UiMotion.reset(restart_button)
+	UiMotion.reset(menu_button)
 
 
 func _restart_pressed() -> void:
