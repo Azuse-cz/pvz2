@@ -33,7 +33,6 @@ const VALUE_TICK_PER_SEC := 120.0
 ## `REF_ZOOM / zoom` 反算（见 `fit_to_camera_zoom`），卡片在世界里的视觉大小保持不变。
 const REF_ZOOM := 0.47
 
-@onready var sun_group: Node2D = $Root/Select/SunBar
 @onready var sun_icon: Sprite2D = $Root/Select/SunBar/Sun
 @onready var sun_down: Sprite2D = $Root/Select/SunBar/SunDown
 @onready var sun_value: Label = $Root/Select/SunBar/SunValue
@@ -62,22 +61,38 @@ var level: LevelDefinition = null
 
 var _sun_highlight: float = 0.0
 var _fps_on: bool = false
-## 性能采样：无限制帧率只能"临时关 vsync 跑一小段"实测出来，
-## 所以显示 FPS 期间每隔 PERF_SAMPLE_EVERY 秒偷偷开一个 PERF_SAMPLE_WINDOW 秒的窗口。
-const PERF_SAMPLE_EVERY := 1.0
-const PERF_SAMPLE_WINDOW := 0.25
-var _sampling: bool = false
-var _sample_elapsed: float = 0.0
-var _sample_frames: int = 0
-var _sample_timer: float = 0.0
-## 最近一次无限制采样测到的帧率（0 = 还没测出来）。
-var _unlimited_fps: int = 0
-## 当前帧率的平滑值。**自己算**而不是读 Engine.get_frames_per_second()：
-## 后者是 1 秒滑动平均，会把采样窗口里的高帧混进来（采样一结束就显示 253/179 这种假峰值）。
-## 采样期间也冻结不更新 —— "当前帧率"要反映的是正常游玩时的数值。
-var _current_fps: float = 0.0
-## 采样期间被临时清零的帧率上限，采样结束必须还原。
-var _saved_max_fps: int = 0
+## ---------------- debug 帧率：动态上限 / 当前 + 毫秒 ----------------
+##
+## `帧 最高/当前 · 平均帧 ms（最差 ms）· tick ms · 单位 · draw`
+##
+## **最高 = 动态性能上限**（1000 / 每帧实际占用时间），不是"开一次显示测一次"的旧潜力值。
+## 占用时间的测法（与 Unreal `stat unit` / Unity Stats 的 "CPU ms → 理论 FPS" 同一思路）：
+##   - `SceneTree.process_frame` 记起点（它在本帧所有 `_process` 之前发出）；
+##   - `RenderingServer.frame_post_draw` 记终点（渲染命令已提交、**vsync 等待还没发生**）；
+##   - 间距里没算物理步，所以再加上本帧物理步数 × `ctx.last_step_usec`。
+## 于是即使开着 vsync（帧被钳在 60/120），这个值也会随负载变化：
+##   空闲时占用 2–4ms → 上限 250–500；1000 僵尸吃掉 10ms → 上限 ~100。
+## **完全不动 vsync**，所以没有旧实现那种"关 vsync 采样"造成的 52–65ms 尖峰。
+## 注意它量的是 **CPU + 提交**；GPU 成为瓶颈时这个上限会偏高（本项目瓶颈在 GDScript）。
+##
+## 另两个数：`当前` = 最近 `FPS_WINDOW` 帧的均值帧率（不用 1/delta 指数平滑，那个看不
+## 出优化效果）；`tick` = 上一个物理 tick 的实际耗时（`ctx.last_step_usec`），这是
+## "1000 单位"档的验收值。
+const FPS_WINDOW := 240          ## 当前帧率的窗口（≈ 2 s @120fps / 4 s @60fps）
+const FPS_REFRESH := 0.2         ## 文字刷新间隔（每帧重排几百个浮点没必要）
+const BUSY_WINDOW := 90          ## 占用时间窗口（≈ 1.5 s @60fps）
+var _frame_us: PackedFloat64Array = PackedFloat64Array()
+var _frame_i: int = 0
+var _frame_n: int = 0
+var _fps_refresh: float = 0.0
+var _tick_ms_smooth: float = 0.0
+## 每帧"实际占用"窗口（微秒）：`process_frame` → `frame_post_draw` + 本轮物理步耗时。
+var _busy_us: PackedFloat64Array = PackedFloat64Array()
+var _busy_i: int = 0
+var _busy_n: int = 0
+var _frame_start_us: int = 0
+var _phys_seen: int = 0
+var _steps_this_frame: int = 0
 ## 文本数值的"当前显示值"：每帧向真实值线性逼近（见 VALUE_TICK_PER_SEC）。
 var _sun_shown: float = 0.0
 var _sun_shown_valid: bool = false
@@ -104,6 +119,48 @@ func _ready() -> void:
 	result_panel.visible = false
 	_apply_ui_scale()
 	observe_button.pressed.connect(func() -> void: observe_pressed.emit())
+	# "动态上限"的计时点：帧起点（所有 `_process` 之前）与渲染提交之后（vsync 等待之前）。
+	get_tree().process_frame.connect(_on_frame_start)
+	RenderingServer.frame_post_draw.connect(_on_frame_drawn)
+
+
+## 帧起点：记时间戳，并数出本轮已经跑过的物理步（它们发生在 `process_frame` 之前）。
+func _on_frame_start() -> void:
+	if not _fps_on:
+		return
+	_frame_start_us = Time.get_ticks_usec()
+	var pf := Engine.get_physics_frames()
+	_steps_this_frame = maxi(0, pf - _phys_seen)
+	_phys_seen = pf
+
+
+## 渲染提交完成：`起点 → 这里` = 本帧 CPU 工作 + 提交（不含 vsync 等待）。
+func _on_frame_drawn() -> void:
+	if not _fps_on or _frame_start_us <= 0:
+		return
+	var busy := Time.get_ticks_usec() - _frame_start_us
+	if ctx != null:
+		# 物理步在 `process_frame` 之前，没落在这个区间里，补上。
+		busy += _steps_this_frame * ctx.last_step_usec
+	_push_busy_us(busy)
+
+
+func _push_busy_us(us: int) -> void:
+	if _busy_us.size() != BUSY_WINDOW:
+		_busy_us.resize(BUSY_WINDOW)
+	_busy_us[_busy_i] = float(us)
+	_busy_i = (_busy_i + 1) % BUSY_WINDOW
+	_busy_n = mini(_busy_n + 1, BUSY_WINDOW)
+
+
+## 每帧占用时间的均值（微秒）。0 = 还没采到（headless 下 `frame_post_draw` 不来）。
+func _busy_mean_us() -> float:
+	if _busy_n <= 0:
+		return 0.0
+	var sum := 0.0
+	for i in _busy_n:
+		sum += _busy_us[i]
+	return sum / float(_busy_n)
 
 
 ## 手持叶绿素时提亮色块（没有正式资源时的最小反馈）。
@@ -189,104 +246,86 @@ func set_shovel_active(active: bool) -> void:
 
 ## FPS 显示开关（F3 / 指令栏 `debug fps`）。
 ##
-## 显示：**无限制帧率 / 当前帧率**，后面跟单位数与上一帧 draw_call。
-## 例：这台机器关掉 vsync 能跑 200，但显示器只有 120Hz → `200/120`。
-## 前者是"性能潜力"，后者是"现在真正在跑多少"。
-##
-## 前者只能**实测**：显示期间每隔几秒悄悄关一次 vsync（约 0.5s）测一窗，
-## 测完立刻恢复，所以正常游玩仍然受 vsync 保护，不会长期撕裂。
+## 显示：`最高/当前` 帧率 + 平均/最差帧 ms + tick ms + 单位数 + 上一帧 draw_call。
 func toggle_fps() -> void:
 	_fps_on = not _fps_on
 	fps_label.visible = _fps_on
-	if not _fps_on:
-		_end_perf_sample(false)
-		_unlimited_fps = 0
-		return
-	# 打开后马上测一次潜力值，不用干等一个采样周期。
-	_sample_timer = PERF_SAMPLE_EVERY
-	_update_fps_label()
-
-
-## 采样窗口：关掉 vsync + 上限，量这 0.5s 实际能画多少帧。
-func _begin_perf_sample() -> void:
-	if _sampling:
-		return
-	_sampling = true
-	_sample_elapsed = 0.0
-	_sample_frames = 0
-	_saved_max_fps = Engine.max_fps
-	Engine.max_fps = 0
-	_apply_vsync(false)
-
-
-func _end_perf_sample(keep_value: bool) -> void:
-	if not _sampling:
-		return
-	_sampling = false
-	Engine.max_fps = _saved_max_fps
-	_apply_vsync(true)
-	if not keep_value:
-		_sample_frames = 0
-
-
-## 只在有窗口的环境里切 vsync（headless / 服务器没有 DisplayServer 可切）。
-func _apply_vsync(enabled: bool) -> void:
-	if DisplayServer.get_name() == "headless":
-		return
-	DisplayServer.window_set_vsync_mode(
-		DisplayServer.VSYNC_ENABLED if enabled else DisplayServer.VSYNC_DISABLED)
-
-
-## 离开场景时把 vsync / 帧率上限还原：否则"开着 FPS 回主菜单"会让整个游戏一直撕裂。
-func _exit_tree() -> void:
+	_frame_n = 0
+	_frame_i = 0
+	_busy_n = 0
+	_busy_i = 0
+	_frame_start_us = 0
+	_fps_refresh = 0.0
+	_tick_ms_smooth = 0.0
 	if _fps_on:
-		_fps_on = false
-		_end_perf_sample(false)
+		_update_fps_label()
 
 
-## 采样节奏：窗口内自己数帧数（Engine.get_frames_per_second 是 1s 滑动平均，
-## 0.5s 的窗口里反映不出来，会一直读到旧值）。
+## 每帧帧时间入窗口（"当前帧率 / 平均 / 最差"的数据源）。
 func _tick_perf_sample(delta: float) -> void:
-	if not _sampling and delta > 0.0:
-		var instant: float = 1.0 / delta
-		_current_fps = instant if _current_fps <= 0.0 else lerpf(_current_fps, instant, 0.2)
-	if _sampling:
-		_sample_elapsed += delta
-		_sample_frames += 1
-		if _sample_elapsed >= PERF_SAMPLE_WINDOW:
-			var fps: int = roundi(float(_sample_frames) / _sample_elapsed)
-			if fps > 0:
-				_unlimited_fps = fps
-			_end_perf_sample(true)
-		return
-	_sample_timer += delta
-	if _sample_timer >= PERF_SAMPLE_EVERY:
-		_sample_timer = 0.0
-		_begin_perf_sample()
+	if delta > 0.0:
+		_push_frame_us(int(delta * 1000000.0))
 
 
-## 帧率与单位统计：`无限制帧率/当前帧率 · 单位 N（植物 a / 僵尸 b） · draw_call D`。
+## 离开场景时断开信号（节点销毁后信号回调会指向失效对象）。
+func _exit_tree() -> void:
+	if get_tree() != null and get_tree().process_frame.is_connected(_on_frame_start):
+		get_tree().process_frame.disconnect(_on_frame_start)
+	if RenderingServer.frame_post_draw.is_connected(_on_frame_drawn):
+		RenderingServer.frame_post_draw.disconnect(_on_frame_drawn)
+
+
+func _push_frame_us(us: int) -> void:
+	if _frame_us.size() != FPS_WINDOW:
+		_frame_us.resize(FPS_WINDOW)
+	_frame_us[_frame_i] = float(us)
+	_frame_i = (_frame_i + 1) % FPS_WINDOW
+	_frame_n = mini(_frame_n + 1, FPS_WINDOW)
+
+
+## 窗口统计：`{fps, mean_ms, worst_ms}`（平均 / 最差帧时间，毫秒）。
+func _frame_stats() -> Dictionary:
+	if _frame_n <= 0:
+		return {"fps": 0.0, "mean_ms": 0.0, "worst_ms": 0.0}
+	var n: int = _frame_n
+	var sum := 0.0
+	var worst := 0.0
+	for i in n:
+		var v: float = _frame_us[i]
+		sum += v
+		worst = maxf(worst, v)
+	return {
+		"fps": 1000000.0 / maxf(sum / float(n), 1.0),
+		"mean_ms": sum / float(n) / 1000.0,
+		"worst_ms": worst / 1000.0,
+	}
+
+
+## 帧率与单位统计。
 ##
-## 「无限制帧率」是采样窗口里自己数的帧数（不用 `Engine.get_frames_per_second()`，
-## 那个是 1 秒滑动平均，0.5s 的窗口里根本反映不出来）。
-## 还没测出来时显示 `—`。
-##
-## 单位数走注册表的 `count_kind`（不复制数组），每帧调用也不分配内存。
-##
-## `draw_call` 是**上一帧**提交的绘制批次数（`RenderingServer.get_rendering_info`），
-## 不取平均、不取峰值：调性能时看的就是这一帧到底画了多少批。headless 下恒为 0。
+## `帧 最高/当前`：最高 = **动态性能上限**（1000 / 每帧实际占用时间，见文件头说明），
+## 当前 = 最近 240 帧的均值帧率。后面跟平均帧时间 / 最差帧、tick 耗时、单位数与
+## 上一帧 draw_call（headless 下恒为 0，最高显示 `—`）。
 func _update_fps_label() -> void:
 	var plants: int = 0
 	var zombies: int = 0
 	if ctx != null:
 		plants = ctx.registry.count_kind(GameEnums.KIND_PLANT)
 		zombies = ctx.registry.count_kind(GameEnums.KIND_ZOMBIE)
-	var unlimited: String = "—" if _unlimited_fps <= 0 else str(_unlimited_fps)
 	var draw_calls: int = int(RenderingServer.get_rendering_info(
 		RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	fps_label.text = "帧率 %s/%d · 单位 %d（植物 %d / 僵尸 %d） · draw_call %d" % [
-		unlimited, roundi(_current_fps),
-		plants + zombies, plants, zombies, draw_calls]
+	var st := _frame_stats()
+	var tick_ms: float = 0.0
+	if ctx != null:
+		tick_ms = float(ctx.last_step_usec) / 1000.0
+		_tick_ms_smooth = tick_ms if _tick_ms_smooth <= 0.0 \
+			else lerpf(_tick_ms_smooth, tick_ms, 0.25)
+	# 动态上限：1000 / 每帧实际占用。占用 < 0.2ms（暂停 / 空场景）时封顶 5000，避免显示爆表。
+	var busy := _busy_mean_us()
+	var top: String = "—" if busy <= 0.0 else "%d" % mini(5000, int(1000000.0 / maxf(busy, 200.0)))
+	fps_label.text = "帧 %s/%.0f · %.1fms（最差 %.1fms）· tick %.2fms · 单位 %d（%d/%d）· draw %d" % [
+		top, float(st["fps"]), float(st["mean_ms"]), float(st["worst_ms"]),
+		_tick_ms_smooth, plants + zombies, plants, zombies, draw_calls]
 
 
 ## 收集到阳光：SunDown 高亮图显示 0.5 秒，然后切回普通图。
@@ -464,7 +503,10 @@ func _process(delta: float) -> void:
 
 	if _fps_on:
 		_tick_perf_sample(delta)
-		_update_fps_label()
+		_fps_refresh += delta
+		if _fps_refresh >= FPS_REFRESH:
+			_fps_refresh = 0.0
+			_update_fps_label()
 
 	if ctx.clock.paused and not ctx.is_over():
 		wave_label.text += "        已暂停"
