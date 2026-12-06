@@ -1,8 +1,12 @@
+# 仓库只留「能运行的代码 + 资产 + 文档」。
+# 开发工具、测试、改前快照、验收报告、Agent 事件日志一律本地留存、不进版本库。
+# 需要恢复某个文件：git checkout <上一个含该文件的 commit> -- <path>
+
 # Godot 4+ 缓存与本地目录
 .godot/
 /android/
 
-# 构建产物（不放入仓库；每次由 tools/build_windows_export.py 重新生成）
+# 构建产物（每次由导出流程重新生成）
 build/
 *.exe
 *.pck
@@ -15,19 +19,19 @@ __pycache__/
 *.tmp
 *.preinject
 *.pre_c16
-
-# 输出模式验证的临时目录
 tests/_modes/
-
-# 三模式预览产物（可随时重建）
+tests/_tmp_*
 preview_modes/
-
-# Agent 交付报告（tools/dev.ps1 report 生成）
 .agent-reports/
 
+# 本地工具 / 测试 / 报告 / 日志
+tools/
+tests/
 .backup/
-
-# `.workbuddy/memory/`（每日事件日志）随仓库一起提交，不忽略。
+.workbuddy/
+docs/reports/
+docs/ACCEPTANCE.md
+验收/
 
 # 探针 / 截图 / 日志等临时证据（只在本机留存；文档按路径引用）
 ai_workspace/
@@ -37,6 +41,3 @@ ai_workspace/
 
 # 手改关卡时的备份
 *.jsonbak
-
-# 一次性临时测试场景
-tests/_tmp_*

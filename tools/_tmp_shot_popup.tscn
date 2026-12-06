@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://c8m3xd0q2lprk"]
-
-[ext_resource type="Script" path="res://tools/_tmp_shot_popup.gd" id="1_shot"]
-
-[node name="ShotPopup" type="Node"]
-script = ExtResource("1_shot")

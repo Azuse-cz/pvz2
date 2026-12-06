@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://bq7wsm4jv0e1x"]
-
-[ext_resource type="Script" path="res://tools/_tmp_probe_world_select_node.gd" id="1_probe"]
-
-[node name="Probe" type="Node"]
-script = ExtResource("1_probe")
