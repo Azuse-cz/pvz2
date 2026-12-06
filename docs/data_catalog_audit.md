@@ -4,6 +4,7 @@
 > （单条目 `.tres`、`catalogs/*.tres` 嵌套子资源）**都已废弃并删除**。
 > 现行规范见 **`docs/data_catalog_spec.md`**（数据在 `script/data/<域>/world_*.gd` 数据包里）。
 > 保留本文只为记录当时的判断依据，不要按它操作。
+> 补记（2026-12-04）：autoload 现为 3 个，`Services` 服务定位器已删除。
 
 > 审计日期：2026-10-31
 > 项目：`D:\godot\工程\pvz2同人`（Godot 4.7 stable / Forward+ / d3d12）

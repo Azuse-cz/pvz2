@@ -106,12 +106,11 @@ func _run() -> void:
 		"判定矩形读的是 HitBox 的 CollisionShape2D（宽 %.0f = 4 格）" % rect.size.x)
 
 	# ---------- 2. 待机 idle 1-3 轮流 ----------
-	var a: StringName = _nut._pick_idle_clip()
-	var b: StringName = _nut._pick_idle_clip()
-	var c: StringName = _nut._pick_idle_clip()
+	# 2026-12-06：轮播从植物脚本搬到 `VisualComponent.idle_playlist`（避免绑定时机丢第一次调用），
+	# 数据里的 idle_anims 就是唯一权威。
 	var pool: Array[StringName] = [&"idle", &"idle2", &"idle3"]
-	_check(pool.has(a) and pool.has(b) and pool.has(c) and a != b and b != c,
-		"待机在 idle / idle2 / idle3 之间轮流（%s → %s → %s）" % [a, b, c])
+	_check(_nut.visual.idle_playlist == pool,
+		"待机列表来自数据表 idle_anims（%s）" % str(_nut.visual.idle_playlist))
 	_check(_anim() in pool, "出生待机是 idle 系列（实际 %s）" % _anim())
 	# 待机**不靠循环动画**：一段播完自动接下一段（这里等两次切换，验证会一直轮换）
 	var first_anim: StringName = _anim()
@@ -123,16 +122,23 @@ func _run() -> void:
 		"待机一直重复播放、不会停在同一段（%s → %s）" % [second_anim, _anim()])
 
 	# ---------- 2.5 选卡展示：预览实例的待机要自己循环 ----------
-	# 预览没有状态机（chart 没 start），非循环的 idle 播完就没人接手 —— 会定在最后一帧。
-	var pv: Node2D = GameData.get_plant(&"bonkchoy").prefab.instantiate() as Node2D
+	# 预览没有状态机（chart 没 start），所以它的动画由 GPU 图层的**渲染帧**推进
+	# （`GpuUnitAnim._preview_step` → `VisualComponent.preview_advance`）——
+	# 这就是 SeedPanel 展示台 / 手持虚影的真实路径（都要先 `bind_for_preview()`）。
+	# 2026-12-06：植物删掉 AP 后，这条断言从"AP 在播"改成"帧号在前进"。
+	var pv: PlantBase = GameData.get_plant(&"bonkchoy").prefab.instantiate() as PlantBase
 	pv.set_meta(&"is_preview", true)
+	pv.ctx = _ctx
 	add_child(pv)
 	await _wait_frames(2)
-	var pv_vis: VisualComponent = pv.get_node_or_null("Visual") as VisualComponent
+	var pv_vis: VisualComponent = pv.get_component(&"visual") as VisualComponent
 	var idle_len: float = pv_vis.action_length(&"idle") if pv_vis != null else 1.0
+	var f0 := _preview_frame(pv_vis)
+	pv_vis.bind_for_preview()
 	await _wait_frames(int((idle_len + 0.4) * 60.0))
-	_check(pv_vis != null and pv_vis._art_ap != null and pv_vis._art_ap.is_playing(),
-		"选卡展示的待机在循环（%.1fs 的片段播完不会定住）" % idle_len)
+	var f1 := _preview_frame(pv_vis)
+	_check(pv_vis != null and pv_vis._gpu_attached and f1 >= 0.0 and f0 >= 0.0 and f1 != f0,
+		"选卡展示的待机在动（%.1fs 片段播完不会定住：帧 %.1f → %.1f）" % [idle_len, f0, f1])
 	pv.queue_free()
 	await _wait_frames(2)
 
@@ -296,3 +302,11 @@ func _finish() -> void:
 		print("  FAIL ", f)
 	print("=== %d/%d ===" % [_pass.size(), _pass.size() + _fail.size()])
 	get_tree().quit(0 if _fail.is_empty() else 1)
+
+
+## 预览实例当前的实例帧号（拿不到返回 -1）。
+func _preview_frame(v: VisualComponent) -> float:
+	if v == null:
+		return -1.0
+	var u := v.gpu_ref as GpuUnitAnim.UnitRef
+	return u.frame if u != null else -1.0

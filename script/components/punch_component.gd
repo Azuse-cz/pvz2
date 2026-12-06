@@ -114,10 +114,14 @@ func start() -> bool:
 	var anim: StringName = _pick_anim()
 	last_anim = anim
 	_heavy = anim == anim_front_heavy or anim == anim_back_heavy
-	_swing_left = maxf(0.05, interval)
 	host.visual.play_action(anim)
 	_play_punch_sfx()
 	var clip: float = host.visual.action_length(anim)
+	# **挥拳时长 = 片段长度（不小于攻击间隔）**（2026-12-06）：
+	# 原来写死 `interval`（0.3s），而 `attack3`（前后各一拳）是 0.667s、
+	# `attack4/5`（上勾拳）是 0.5s —— 动画只演到 45%，剩下的收招/收拳被硬切，
+	# 玩家看到的就是"打一下卡一下"。现在让片段演完再算打完；短片段仍受 interval 约束。
+	_swing_left = maxf(maxf(0.05, interval), clip)
 	_impact_left = maxf(0.02, clip * impact_ratio)
 	return true
 

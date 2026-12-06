@@ -79,6 +79,14 @@ func _ready() -> void:
 		var got2: bool = _ctx.collect_plant_food_at(d2.global_position)
 		_check(not got2 and _ctx.wallet.plantfood == before, "库存满时点叶绿素不收")
 
+	# 6. 携带者只由关卡波次数据决定，不再按出生概率随机判定
+	var z_plain: ZombieBase = _ctx.spawn_zombie(&"zombie_basic", 1)
+	_check(z_plain != null and not z_plain.plantfood_carrier,
+		"未标记 plantfood 的僵尸不是携带者（无随机）")
+	var z_food: ZombieBase = _ctx.spawn_zombie(&"zombie_basic", 2, NAN, true)
+	_check(z_food != null and z_food.plantfood_carrier,
+		"波次显式 plantfood 的僵尸是携带者")
+
 	_battle.queue_free()
 	_finish()
 

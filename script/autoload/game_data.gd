@@ -361,27 +361,6 @@ func has_audio(id: StringName) -> bool:
 	_ensure_loaded()
 	return _audios.has(id)
 
-
-func has_projectile(id: StringName) -> bool:
-	_ensure_loaded()
-	return _projectiles.has(id)
-
-
-func has_stage(id: StringName) -> bool:
-	_ensure_loaded()
-	return _stages.has(id)
-
-
-func has_world(id: StringName) -> bool:
-	_ensure_loaded()
-	return _worlds.has(id)
-
-
-func has_level(id: StringName) -> bool:
-	_ensure_loaded()
-	return _levels.has(id)
-
-
 func has_event(id: StringName) -> bool:
 	_ensure_loaded()
 	return _events.has(id)
@@ -395,12 +374,6 @@ func has_module(id: StringName) -> bool:
 func plant_ids() -> Array[StringName]:
 	_ensure_loaded()
 	return _keys_of(_plants)
-
-
-func card_ids() -> Array[StringName]:
-	_ensure_loaded()
-	return _keys_of(_cards)
-
 
 func zombie_ids() -> Array[StringName]:
 	_ensure_loaded()
@@ -452,15 +425,6 @@ func stage_ids() -> Array[StringName]:
 func level_ids() -> Array[StringName]:
 	_ensure_loaded()
 	return _keys_of(_levels)
-
-
-func get_all_events() -> Array[LevelEventDefinition]:
-	_ensure_loaded()
-	var out: Array[LevelEventDefinition] = []
-	if catalog != null:
-		out.assign(catalog.events)
-	return out
-
 
 func event_ids() -> Array[StringName]:
 	_ensure_loaded()

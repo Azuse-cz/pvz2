@@ -19,6 +19,11 @@ extends GameDefinition
 ## 留空 = 还没有美术/逻辑，工厂会静默跳过。
 var prefab_path: String = ""
 
+## `prefab_path` 留空 **且** 本字段为 true = "数值已就绪、美术还没接"，这是**已知状态**，
+## 数据校验不再为它打警告（2026-12-06：寒冰射手 snow_pea 就是这种情况）。
+## 默认 false：留空但没声明 = 真的漏了美术，校验照旧警告。
+@export var art_pending: bool = false
+
 var _prefab: PackedScene = null
 
 ## 预制体本体：**首次访问时按 `prefab_path` 加载**，之后由引擎缓存命中。
@@ -28,6 +33,17 @@ var prefab: PackedScene:
 		if _prefab == null and not prefab_path.is_empty():
 			_prefab = load(prefab_path) as PackedScene
 		return _prefab
+
+
+## 由启动预热带把已读好的预制体绑上（`Boot` 的资源队列调）。
+##
+## 为什么需要它：`ResourceLoader.load_threaded_get()` 返回的 PackedScene 如果没人持有，
+## 引擎会在下一帧把它从资源缓存里释放 —— 于是"预热过"的 prefab 第一次使用时还要
+## 重新 `load()`（实测首次进关多付 230 ms 主线程）。让 Definition 拿住引用，
+## 缓存才真正留得住，而且 Definition 本来就常驻 GameData，不额外引入生命周期。
+func bind_prefab(scene: PackedScene) -> void:
+	if _prefab == null:
+		_prefab = scene
 
 @export_group("视觉")
 

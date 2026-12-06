@@ -20,6 +20,26 @@ extends GameDefinition
 ## 世界列表排序（小的在前）。
 @export var order: int = 0
 
+## 原版 `STARTINGLEVELS`：本世界的起始关 id 列表。
+## **预留，暂无运行时消费方**；加载/校验只保存，不影响解锁流程。
+@export var starting_levels: Array[StringName] = []
+## 原版 `PLANTS`：本世界解锁的植物 id 列表。
+## **预留，暂无运行时消费方**；植物是否可选用仍由 `cards_all.gd` 的 `world_id` 决定。
+@export var plants: Array[StringName] = []
+## 原版 `EPIC_TARGET`：本世界的终局关卡 id。
+## **预留，暂无运行时消费方**；选关界面用它判断 Boss 关。
+@export var epic_target: StringName = &""
+
+## 原版 `INTRO`：世界简介（选关界面展示）。
+## **展示用，暂无玩法消费方**。
+@export var intro: String = ""
+## 选关界面的世界描述（比 intro 长）。
+## **展示用，暂无玩法消费方**。
+@export var description: String = ""
+## 原版 `DIFFICULTY`：展示用难度（1 最易）。
+## **展示用，暂无玩法消费方**。
+@export var difficulty: int = 0
+
 @export_group("选关界面主题色（纯表现，不参与玩法）")
 
 ## 天空 / 世界横幅背景主色。选关界面的色块由这三个颜色生成，不引用任何贴图。

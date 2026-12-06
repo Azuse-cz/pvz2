@@ -23,6 +23,16 @@ const HOLD_AFTER_FADE := 0.25
 ## init 里的菊花比切场景过场时更小：照 PvZ2 原版启动画面，只占屏高 ~13%。
 const INIT_FLOWER_SCALE := 0.75
 
+## 每帧留给"把已完成资源收进主线程"的时间预算（微秒）。
+##
+## `load_threaded_get()` 不是免费的：纹理上传、子资源定型都在调用它的那一帧发生。
+## 原来每帧把 8 个在飞请求里所有已完成的都 `get` 一遍，一次收 8 份就是一次尖峰，
+## 菊花跟着顿一下。按预算收，超了就留到下一帧 —— 总时长久一点没关系，画面别停。
+const POLL_BUDGET_USEC := 3000
+
+## 单帧超过这个值就算"肉眼能看出来的卡"（60Hz 一帧 16.7ms）。
+const SPIKE_MS := 50.0
+
 ## 待加载队列：{ "path": String, "label": String(区块名) }
 var _queue: Array[Dictionary] = []
 ## 在飞的请求：path -> { "label": String, "order": int, "progress": float }
@@ -33,6 +43,23 @@ var _elapsed: float = 0.0
 var _current_label: String = ""
 var _loading: bool = false
 var _closing: bool = false
+
+## 帧间隔尖峰统计：验收看的是"最长单帧"，不是总耗时。
+##
+## **注意**：帧间隔会被环境噪音污染（后台窗口 vsync / 桌面合成 / 系统调度）。
+## 2026-12-04 实测：同一台机器上"只跑菊花动画、什么都不加载"，180 帧里也有
+## 27 帧超过 50ms、最长 79ms —— 所以帧间隔只能当参考，不能拿来判定"是不是加载卡的"。
+## 真正能归因的是 `_max_work_ms`：**我们自己的加载代码每帧占了多少主线程**。
+var _last_usec: int = 0
+var _max_gap_ms: float = 0.0
+var _max_gap_phase: String = ""
+var _spike_frames: int = 0
+## 当前阶段，只给尖峰归因用（哪个阶段贡献了最长帧）。
+var _phase: String = "启动"
+## 加载代码单帧最大占用（毫秒）：`_poll_inflight` + `_pump_queue` + `warm_up_step`。
+var _max_work_ms: float = 0.0
+var _max_work_phase: String = ""
+var _max_work_total_ms: float = 0.0
 
 var _flower: CanvasLayer = null
 
@@ -53,11 +80,37 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_record_frame_gap()
 	_elapsed += delta
 	if _loading:
+		var w0 := Time.get_ticks_usec()
 		_poll_inflight()
 		_pump_queue()
+		_note_work(Time.get_ticks_usec() - w0)
 		_maybe_finish()
+
+
+## 记一次"我们自己的加载代码"占主线程的时间。
+func _note_work(usec: int) -> void:
+	var ms := float(usec) / 1000.0
+	_max_work_total_ms += ms
+	if ms > _max_work_ms:
+		_max_work_ms = ms
+		_max_work_phase = _phase
+
+
+## 记录主线程被占住的时间。用 `Time.get_ticks_usec()` 的差而不是 `delta`：
+## `delta` 是引擎算的帧时长，被卡住的那一帧它不一定如实反映到下一帧。
+func _record_frame_gap() -> void:
+	var now := Time.get_ticks_usec()
+	if _last_usec > 0:
+		var gap_ms := float(now - _last_usec) / 1000.0
+		if gap_ms > _max_gap_ms:
+			_max_gap_ms = gap_ms
+			_max_gap_phase = _phase
+		if gap_ms > SPIKE_MS:
+			_spike_frames += 1
+	_last_usec = now
 
 
 # ------------------------------------------------------------------
@@ -65,6 +118,15 @@ func _process(delta: float) -> void:
 # ------------------------------------------------------------------
 
 func _start() -> void:
+	# 从这一刻开始统计卡顿：前面的引擎启动帧不算加载的账。
+	_last_usec = Time.get_ticks_usec()
+	_max_gap_ms = 0.0
+	_max_gap_phase = ""
+	_spike_frames = 0
+	_max_work_ms = 0.0
+	_max_work_phase = ""
+	_max_work_total_ms = 0.0
+	_phase = "淡入"
 	# 虚 → 实
 	if _flower != null:
 		await _flower.call("fade_in", INIT_FLOWER_SCALE)
@@ -77,9 +139,22 @@ func _start() -> void:
 	# 它走的是**进程级缓存**（GpuUnitAnim._shared），所以只花这一次：
 	# 之后重开战斗 / 切关卡都是字典命中（实测 0.5µs/次）。
 	# 不预热的话，第一个巨人僵尸出场时会主线程卡 130ms 左右（逐帧数据解析 + 建图）。
+	#
+	# **必须分帧**：一次性 `warm_up()` 在 2026-12-04 实测吃掉主线程 800ms，
+	# 那段时间 `AnimationPlayer` / `Tween` 一起停，菊花就是完全冻住的。
+	# 这里改成「后台解析 + 每帧 3ms 提交」，解析本身完全不占主线程。
 	_status.text = "正在编译动画数据"
 	await get_tree().process_frame
-	GpuUnitAnim.warm_up()
+	_phase = "动画数据"
+	var warm: Dictionary = GpuUnitAnim.warm_up_begin()
+	while true:
+		var w0 := Time.get_ticks_usec()
+		var warm_done := GpuUnitAnim.warm_up_step(warm)
+		_note_work(Time.get_ticks_usec() - w0)
+		if warm_done:
+			break
+		await get_tree().process_frame
+	_phase = "资源装载"
 	_queue = _collect_jobs()
 	_total = _queue.size()
 	_loading = true
@@ -96,7 +171,8 @@ func _pump_queue() -> void:
 			push_warning("Boot: 无法开始加载 %s（%s）" % [path, error_string(err)])
 			_completed += 1
 			continue
-		_inflight[path] = {"label": job["label"], "order": job["order"], "progress": 0.0}
+		_inflight[path] = {"label": job["label"], "order": job["order"],
+			"progress": 0.0, "def": job.get("def")}
 		if _current_label != String(job["label"]):
 			_current_label = String(job["label"])
 			_status.text = "正在装载 %s" % _current_label
@@ -105,6 +181,7 @@ func _pump_queue() -> void:
 func _poll_inflight() -> void:
 	if _inflight.is_empty():
 		return
+	var deadline := Time.get_ticks_usec() + POLL_BUDGET_USEC
 	for path: String in _inflight.keys():
 		var progress: Array = []
 		var st: int = ResourceLoader.load_threaded_get_status(path, progress)
@@ -113,11 +190,26 @@ func _poll_inflight() -> void:
 			entry["progress"] = float(progress[0]) if not progress.is_empty() else 0.0
 			continue
 		if st == ResourceLoader.THREAD_LOAD_LOADED:
-			ResourceLoader.load_threaded_get(path)
+			# 预算花完就留到下一帧再收：一次收多份会把纹理上传挤在同一帧。
+			if Time.get_ticks_usec() >= deadline:
+				break
+			_bind_prefab(path, ResourceLoader.load_threaded_get(path))
 		else:
 			push_warning("Boot: 资源预载失败：%s" % path)
 		_inflight.erase(path)
 		_completed += 1
+
+
+## 把刚读进来的资源绑到 Definition 上。
+##
+## `load_threaded_get()` 的返回值如果没人持有，引擎下一帧就从资源缓存里释放，
+## 于是"预热过"的 prefab 第一次用时还要重新同步 `load()`（实测首次进关多付 230 ms）。
+## 植物 / 僵尸的 Definition 常驻 GameData，让它拿住引用，缓存才留得住。
+func _bind_prefab(path: String, res: Resource) -> void:
+	var entry: Dictionary = _inflight.get(path, {})
+	var d: Variant = entry.get("def")
+	if d is CharacterDefinition and res is PackedScene:
+		(d as CharacterDefinition).bind_prefab(res as PackedScene)
 
 
 func _maybe_finish() -> void:
@@ -127,8 +219,10 @@ func _maybe_finish() -> void:
 		return
 	_loading = false
 	_closing = true
-	print("[Boot] 预热 %d 个资源，耗时 %d ms，峰值并发 %d"
-		% [_total, int(_elapsed * 1000.0), MAX_INFLIGHT])
+	print("[Boot] 预热 %d 个资源，耗时 %d ms；加载代码单帧最大 %.1f ms（%s），累计 %.1f ms"
+		% [_total, int(_elapsed * 1000.0), _max_work_ms, _max_work_phase, _max_work_total_ms])
+	print("[Boot] 帧间隔参考（含环境抖动）：最长 %.1f ms（%s），超 %.0fms 的帧 %d"
+		% [_max_gap_ms, _max_gap_phase, SPIKE_MS, _spike_frames])
 	_finish()
 
 
@@ -148,13 +242,28 @@ func _finish() -> void:
 func _collect_jobs() -> Array[Dictionary]:
 	var jobs: Array[Dictionary] = []
 	var seen: Dictionary[String, bool] = {}
-	_append_block(jobs, seen, 0, "植物", _paths_of_plants())
-	_append_block(jobs, seen, 1, "僵尸", _paths_of_zombies())
+	_append_char_defs(jobs, seen, 0, "植物", GameData.get_all_plants())
+	_append_char_defs(jobs, seen, 1, "僵尸", GameData.get_all_zombies())
 	_append_block(jobs, seen, 2, "投射物", _paths_of_projectiles())
 	_append_block(jobs, seen, 3, "舞台", _paths_of_stages())
 	_append_block(jobs, seen, 4, "音乐", _paths_of_audio(AudioDefinition.Kind.MUSIC))
 	_append_block(jobs, seen, 5, "音效", _paths_of_audio(AudioDefinition.Kind.SFX))
 	return jobs
+
+
+## 角色（植物 / 僵尸）：job 里带上 Definition，读完顺手 `bind_prefab`，
+## 让首次进关时 `def.prefab` 直接命中（否则那里是 230+ ms 的同步 load）。
+func _append_char_defs(jobs: Array[Dictionary], seen: Dictionary[String, bool],
+		order: int, label: String, defs: Array) -> void:
+	for d in defs:
+		var def := d as CharacterDefinition
+		if def == null:
+			continue
+		var path := def.prefab_path
+		if path.is_empty() or seen.has(path):
+			continue
+		seen[path] = true
+		jobs.append({"path": path, "label": label, "order": order, "def": def})
 
 
 func _append_block(jobs: Array[Dictionary], seen: Dictionary[String, bool],
@@ -164,20 +273,6 @@ func _append_block(jobs: Array[Dictionary], seen: Dictionary[String, bool],
 			continue
 		seen[path] = true
 		jobs.append({"path": path, "label": label, "order": order})
-
-
-func _paths_of_plants() -> Array[String]:
-	var out: Array[String] = []
-	for def in GameData.get_all_plants():
-		out.append(def.prefab_path)
-	return out
-
-
-func _paths_of_zombies() -> Array[String]:
-	var out: Array[String] = []
-	for def in GameData.get_all_zombies():
-		out.append(def.prefab_path)
-	return out
 
 
 func _paths_of_projectiles() -> Array[String]:

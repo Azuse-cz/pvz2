@@ -37,8 +37,8 @@ Set-ExecutionPolicy -Scope Process Bypass
 | `scenes/character/{plant,zombie}/` | ★ 角色预制体（组件挂在美术根下） |
 | `scenes/bullet/`、`drop/`、`mower/`、`effects/`、`events/`、`core/`、`ui/`、`dev/` | 投射物 / 掉落物 / 小推车 / 特效 / 关卡事件 / 碰撞盒 / UI / 演示场景 |
 | `scenes/battle.tscn`、`battle_hud.tscn`、`boot.tscn`、`main_menu.tscn`、`world_map.tscn` | 顶层场景（舞台是 `battle.tscn` 的 `Stage` 节点，**没有** `scenes/stage/`） |
-| `script/framework/` | 通用框架（实体、组件、状态机、时钟、对象池、注册表、服务定位） |
-| `script/battle/` | 战斗域：上下文、网格、棋盘、伤害、统计、钱包、关卡事件、发射规格 |
+| `script/framework/` | 地基（实体、组件、状态机、时钟、对象池、注册表）—— 本项目专用，不是通用库 |
+| `script/battle/` | 战斗域：上下文（"做"）、只读查询（"问"，`battle_queries.gd`）、网格、棋盘、伤害、统计、钱包、关卡事件、发射规格 |
 | `script/character/` | `character_base.gd` + `plant/`（含 `plant_base.gd`）+ `zombie/`（含 `zombie_base.gd`） |
 | `script/entities/` | 非角色实体，按域分：`projectile/`、`mower/`、`drop/` |
 | `script/components/` | 能力组件：血量、视觉、开火、移动、攻击、产出、增益、防具、伤害阶段 |

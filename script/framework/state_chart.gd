@@ -33,6 +33,14 @@ var previous: StringName = &""
 var time_in_state: float = 0.0
 var enter_count: int = 0
 
+## 当前状态的 `StateNode` 直接引用（`change()` 时刷新）。
+##
+## 为什么要有它：`update()` 每 tick 每单位都要问一次"当前状态有没有 auto_to / auto_after"，
+## 而 `_states[current]` 是一次 `Dictionary[StringName]` 查找（1000 单位实测 ≈0.9ms/tick）。
+## 状态名只在 `change()` 里变，所以这里缓存引用是安全的；`null` 只可能出现在
+## `change()` 之前（那时 `current` 还是空，`update()` 会早退）。
+var _node: StateNode = null
+
 var _host: Node = null
 ## 强类型宿主缓存：每帧都会走状态回调，避免 `has_method` + `call(name)` 的双重动态查表。
 var _host_entity: EntityBase = null
@@ -91,6 +99,7 @@ func change(to: StringName, force: bool = false) -> bool:
 			_call(&"state_exit", current)
 	previous = current
 	current = to
+	_node = _states[to]
 	time_in_state = 0.0
 	enter_count += 1
 	if _host_entity != null:
@@ -98,8 +107,8 @@ func change(to: StringName, force: bool = false) -> bool:
 	else:
 		_call(&"state_enter", current)
 	# 状态声明了动画（StateNode.anim）就通知宿主播放 —— 数据驱动，子类不用手写。
-	var node: StateNode = _states[current]
-	if node.anim != &"":
+	var node: StateNode = _node
+	if node != null and node.anim != &"":
 		if _host_entity != null:
 			_host_entity.on_state_anim(node.anim)
 		elif _host != null and _host.has_method(&"on_state_anim"):
@@ -117,15 +126,29 @@ func change(to: StringName, force: bool = false) -> bool:
 ##
 ## 注意只缩放 `time_in_state`；传给宿主的 `state_update(delta)` 仍是原逻辑时间
 ## （否则僵尸啃咬 DPS 之类会在组件里再被缩一次）。
+##
+## **M6：只有"会到时自动转移"的状态才推进状态时钟。**
+## `time_in_state` 的唯一消费者是下面的 `auto_after` 比较；walk / eat 这类靠事件
+## 转移的状态没有 `auto_to`，推进它没有任何作用 —— 而 `state_time_scale()` 每次都要
+## 问一次 `motion_rate()`（→ `buffs.move_multiplier()`），1000 单位实测 0.9 ms/tick。
+## `time_in_state` 全仓库只在 `StateChart` 内部读写（`change()` 清零、本函数推进、
+## 下面的比较读取），没有外部消费者，所以条件化不改变任何可观察行为。
 func update(delta: float) -> void:
 	if current == &"":
 		return
+	var s: StateNode = _node
+	if s == null:
+		s = _states[current]
+		_node = s
+	var timed: bool = s != null and s.auto_to != &""
+	if timed:
+		time_in_state += delta * state_time_scale()
 	# T42 组件/状态机级剖析：三段各自计时（开发期开关，默认关闭）。
 	# 关闭时只多一次 `static bool` 读；打开后计时器开销按空组件下限扣除。
 	var prof: bool = PerfProbe.comp_profiling
 	if prof:
 		PerfProbe.begin(&"chart 时间倍率")
-	time_in_state += delta * state_time_scale()
+	# （计时起点在推进之后，与改动前一致：`chart 时间倍率` 覆盖的就是那一句。）
 	if prof:
 		PerfProbe.end()
 		PerfProbe.begin(&"chart 宿主回调")
@@ -136,9 +159,8 @@ func update(delta: float) -> void:
 	if prof:
 		PerfProbe.end()
 		PerfProbe.begin(&"chart 转移检查")
-	var s: StateNode = _states[current]
 	var auto_to: StringName = &""
-	if s.auto_to != &"" and s.auto_after > 0.0 and time_in_state >= s.auto_after:
+	if timed and s.auto_after > 0.0 and time_in_state >= s.auto_after:
 		auto_to = s.auto_to
 	if prof:
 		PerfProbe.end()

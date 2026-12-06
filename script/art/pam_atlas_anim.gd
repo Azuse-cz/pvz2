@@ -405,13 +405,6 @@ func set_state(state_name: StringName) -> bool:
 
 
 ## 直接播整条时间轴（不指定状态）。
-func clear_state() -> void:
-	state = &""
-	_state_start = 0
-	_state_count = 0
-	_state_map_ready = false
-	state_time = 0.0
-
 
 func update(delta: float) -> void:
 	state_time += delta * speed
@@ -436,26 +429,11 @@ func current_frame() -> int:
 
 
 ## 当前状态内的相对帧号（非循环时钳在最后一帧）。
-func relative_frame() -> int:
-	if _state_map_ready and _state_count > 0:
-		var f := int(state_time * fps)
-		if looping:
-			return f % _state_count
-		return mini(f, _state_count - 1)
-	return int(state_time * fps)
-
 
 func is_finished() -> bool:
 	if looping or not _state_map_ready or _state_count <= 0:
 		return false
 	return state_time >= float(_state_count) / fps
-
-
-func current_state_duration() -> float:
-	if _state_map_ready and _state_count > 0:
-		return float(_state_count) / fps
-	return float(frame_count) / fps
-
 
 # ============================== 采样 / 绘制 ==============================
 
@@ -549,67 +527,14 @@ func draw(ci: CanvasItem, tex: Texture2D, frame_index: int = -1) -> void:
 
 
 ## 当前帧所有部件的合并包围盒（画布坐标，原点在画布中心、y 向下）。
-func bounding_rect(frame_index: int = -1) -> Rect2:
-	var pts: Array = []
-	for raw: Variant in sample(frame_index):
-		var q: Dictionary = raw
-		var m: Transform2D = q["xform"]
-		var w: float = (q["draw"] as Vector2).x
-		var h: float = (q["draw"] as Vector2).y
-		pts.append(m * Vector2.ZERO)
-		pts.append(m * Vector2(0.0, h))
-		pts.append(m * Vector2(w, h))
-		pts.append(m * Vector2(w, 0.0))
-	if pts.is_empty():
-		return Rect2()
-	var mn: Vector2 = pts[0]
-	var mx: Vector2 = pts[0]
-	for p: Variant in pts:
-		var v: Vector2 = p
-		mn = Vector2(minf(mn.x, v.x), minf(mn.y, v.y))
-		mx = Vector2(maxf(mx.x, v.x), maxf(mx.y, v.y))
-	return Rect2(mn, mx - mn)
-
 
 # ============================== 部件查询 ==============================
 
-func hide_part(part_name: String) -> void:
-	_hidden[part_name] = true
-
-
-func show_part(part_name: String) -> void:
-	_hidden.erase(part_name)
-
-
-func show_all_parts() -> void:
-	_hidden.clear()
-
-
 ## 部件在指定帧的矩阵（找不到返回 Transform2D.IDENTITY）。
-func part_matrix(part_name: String, frame_index: int = -1) -> Transform2D:
-	for raw: Variant in sample(frame_index):
-		var q: Dictionary = raw
-		if str(q["name"]) == part_name:
-			return q["xform"] as Transform2D
-	return Transform2D.IDENTITY
-
 
 ## 部件锚点位置（矩阵原点），即 gdx 的 getPartWorldPosition。
-func part_position(part_name: String, frame_index: int = -1) -> Vector2:
-	return part_matrix(part_name, frame_index).origin
-
 
 # ============================== 帧命令 ==============================
-
-func frame_commands(frame_index: int) -> Array:
-	if frame_index < 0 or frame_index >= _main_commands.size():
-		return []
-	return _main_commands[frame_index]
-
-
-func frame_has_command(frame_index: int, command: String) -> bool:
-	return frame_commands(frame_index).has(command)
-
 
 ## 某状态里第一条带该命令的帧（状态内相对帧号），没有则 -1。
 func find_frame_with_command(state_name: StringName, command: String) -> int:
@@ -645,5 +570,3 @@ static func _num(v: Variant, fallback: float) -> float:
 			return float(v)
 		_:
 			return fallback
-
-

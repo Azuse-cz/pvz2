@@ -26,7 +26,10 @@ extends ZombieBase
 ## 扔谁/扔多远、砸多少伤害都来自数据表，不在动画资源里写魔数。
 
 ## 背上的小鬼（场景里的 `Point/anim/imp` 容器）。小鬼一旦扔出去就不再显示。
-@onready var imp_root: Node2D = $Point/anim/imp
+##
+## **不用 `@onready`**：独立 GPU 模式下整棵精灵树会被删（`strip_tree` / 容器回收），
+## 节点可能不存在；这里在 spawn 时用 `get_node_or_null` 解析，缺了就是 null。
+var imp_root: Node2D = null
 
 ## 半血投掷只触发一次。
 var _thrown: bool = false
@@ -34,6 +37,7 @@ var _thrown: bool = false
 
 func _on_character_spawn() -> void:
 	super._on_character_spawn()
+	imp_root = get_node_or_null("Point/anim/imp") as Node2D
 	# 巨人按“播放速率 1”设计：不要生成时的 0.95~1.05 个体抖动，
 	# 否则 auto_after（按原动画长度校准）会和动画实际播完时间错开，动作之间出现停顿。
 	rate = 1.0
@@ -82,17 +86,23 @@ func state_update(state: StringName, _delta: float) -> void:
 ## 小鬼脱手：背上的容器整体隐藏（动画的 visible 轨道回到 walk 时会把精灵画回来，
 ## 所以必须隐藏**容器**；容器本身不在任何轨道里）。
 func _on_imp_thrown(_at: Vector2) -> void:
-	if imp_root != null:
+	if imp_root != null and is_instance_valid(imp_root):
 		imp_root.visible = false
+	# 独立 GPU：精灵树已删（容器只是空壳），显隐要落到**数据组变体**上，
+	# GPU mesh 换档后小鬼才真的消失（imp 是烘焙数据里的一个组）。
+	if visual != null:
+		visual.set_part_visible(&"imp", false)
 
 
 ## 本体血量降到数据里的 `throw_bloodline` 时投一次小鬼。返回是否触发了投掷。
 func _try_auto_throw(state: StringName) -> bool:
+	# **先判状态**：砸击 / 投掷两段占巨人在场时间的一大半，这几帧不该去读数据表 getter
+	# （`zombie_data` 每次访问都是一次 `as` 转换）。判定顺序不影响结果。
+	if state != &"walk" and state != &"idle":
+		return false
 	if _thrown or zombie_data == null or health == null or health.max_hp <= 0.0:
 		return false
 	if zombie_data.throw_bloodline <= 0.0 or zombie_data.throw_zombie_id == &"":
-		return false
-	if state != &"walk" and state != &"idle":
 		return false
 	if health.hp / health.max_hp > zombie_data.throw_bloodline:
 		return false
@@ -108,13 +118,6 @@ func _try_auto_throw(state: StringName) -> bool:
 
 func state_exit(state: StringName) -> void:
 	super.state_exit(state)
-
-
-## 巨人美术的局部 z 跨度是 1..84，超过 `Z_PART_SPAN=48`：
-## 本行后一只普通僵尸的基址 +48、手部局部 z≈41，会盖住巨人的电线杆（76..80）。
-## 整只抬高一个档位，保证电线杆压过本行相邻僵尸；仍按行分层，不影响其它行。
-func set_depth_z(value: int) -> void:
-	super.set_depth_z(value + BattleGrid.Z_PART_SPAN)
 
 
 # ------------------------------------------------------------------

@@ -47,6 +47,11 @@ var _t: TuningDefinition = null
 # 大伤害与灰烬爆炸才能真正崩得更远。
 
 var _sprite: Sprite2D = null
+## 落地投影（WOC 的 `PvzDamagePartDrop._shadow` 同款）：跟着横向位置贴在地面线上，
+## 掉落件越高影子越大越淡。用 `top_level` 脱离本体的旋转 —— 碎片在转，影子不能跟着转。
+var _shadow: Sprite2D = null
+## 地面阴影贴图（惰性加载，只在第一次生成掉落物时读一次盘）。
+static var _shadow_tex: Texture2D = null
 ## 一组掉落件（头/手臂）共用同一个 DropPiece 物理体时，淡出要一起处理。
 var _sprites: Array[Sprite2D] = []
 var _clock: GameClock = null
@@ -291,6 +296,7 @@ func _begin(ground_y: float, p_damage: float, p_band: Rect2, p_dir: float = 0.0,
 		band.position.y -= extra
 		band.size.y += extra
 	_apply_impulse(p_damage)
+	_spawn_shadow()
 
 
 ## 初速：横向随伤害线性增长（崩多远）；纵向只给"本行还有多少头顶空间"那么多，
@@ -308,6 +314,17 @@ func _apply_impulse(p_damage: float) -> void:
 	if band.size.y > 0.0:
 		headroom = maxf(40.0, global_position.y - band.position.y)
 	var vy: float = -sqrt(2.0 * _t.drop_gravity * headroom * randf_range(0.55, 0.9))
+	# **落点距离上限**（WOC 等价项）：它的飞行是"预计算落点表"，天然有界；
+	# 我们的线性初速没有，1100 点爆炸会把碎片甩到屏幕外。按首次落地时间反解横向速度，
+	# 让"崩多远"成为可设计量，而不是初速的副产品。0 = 不限制（旧行为）。
+	if _t.drop_dist_max_px > 0.0:
+		var g: float = _t.drop_gravity
+		var h: float = maxf(1.0, _ground_y - global_position.y)
+		var t_land: float = (-vy + sqrt(vy * vy + 2.0 * g * h)) / g
+		if t_land > 0.0001:
+			var vx_cap: float = _t.drop_dist_max_px / t_land
+			if absf(vx) > vx_cap:
+				vx = signf(vx) * vx_cap
 	_velocity = Vector2(vx, vy)
 	initial_speed = _velocity.length()
 	initial_vx = vx
@@ -337,6 +354,7 @@ func _process(delta: float) -> void:
 		if absf(_velocity.y) < _t.drop_min_bounce_speed:
 			_settle()
 
+	_update_shadow()
 	if _fading:
 		var alpha := 0.0
 		for sp: Sprite2D in _sprites:
@@ -357,6 +375,44 @@ func _keep_in_row() -> void:
 		global_position.y = band.position.y
 		if _velocity.y < 0.0:
 			_velocity.y = 0.0
+
+
+## 建落地投影：尺寸按碎片包围盒的横向尺寸估（没有就用 0.5 倍），贴在 `_ground_y`。
+func _spawn_shadow() -> void:
+	if _shadow_tex == null:
+		_shadow_tex = load("res://assets/art/Base/Shadow.png") as Texture2D
+	if _shadow_tex == null:
+		return
+	var w: float = 0.0
+	for sp: Sprite2D in _sprites:
+		if sp.texture == null:
+			continue
+		var sz: Vector2 = sp.texture.get_size() * sp.global_transform.get_scale().abs()
+		w = maxf(w, sz.x)
+	var sh := Sprite2D.new()
+	sh.texture = _shadow_tex
+	sh.top_level = true
+	sh.z_index = -1
+	var s: float = clampf(w / _shadow_tex.get_width() * 0.6, 0.25, 1.2)
+	sh.scale = Vector2(s, s * 0.6)
+	sh.modulate = Color(1, 1, 1, 0.32)
+	add_child(sh)
+	_shadow = sh
+	_update_shadow()
+
+
+## 影子跟着**横向**走、贴地面；掉落件越高越淡越小（WOC 的 `UpdateShadow(worldX)` 同款语义）。
+func _update_shadow() -> void:
+	if _shadow == null or not is_instance_valid(_shadow):
+		return
+	_shadow.global_position = Vector2(global_position.x, _ground_y)
+	var h: float = maxf(0.0, _ground_y - global_position.y)
+	var k: float = clampf(1.0 - h / 260.0, 0.35, 1.0)
+	var a: float = 0.32 * k
+	if not _sprites.is_empty():
+		a *= maxf(0.0, _sprites[0].modulate.a)
+	_shadow.modulate.a = a
+	_shadow.scale.y = _shadow.scale.x * 0.6 * k
 
 
 func _settle() -> void:

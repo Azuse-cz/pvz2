@@ -128,6 +128,11 @@ func _ready() -> void:
 	result_panel.visible = false
 	_apply_ui_scale()
 	observe_button.pressed.connect(func() -> void: observe_pressed.emit())
+	# 高频按钮的点击回弹（沿用 UiMotion 的 0.2s BACK，不另起风格）。
+	var buttons: Array[BaseButton] = [shovel_button, pause_button, speed_button,
+		start_button, food_button, observe_button, restart_button, menu_button]
+	for b in buttons:
+		UiMotion.bind_press(b)
 	# "动态上限"的计时点：帧起点（所有 `_process` 之前）与渲染提交之后（vsync 等待之前）。
 	get_tree().process_frame.connect(_on_frame_start)
 	RenderingServer.frame_post_draw.connect(_on_frame_drawn)
@@ -254,8 +259,10 @@ func show_level_intro(name: String) -> void:
 
 
 ## 铲子模式的按钮视觉同步（TextureButton toggle：pressed = down 图）。
+## 选中态再叠一层轻微放大，和按下回弹区分开。
 func set_shovel_active(active: bool) -> void:
 	shovel_button.set_pressed_no_signal(active)
+	UiMotion.set_selected(shovel_button, active)
 
 
 ## FPS 显示开关（F3 / 指令栏 `debug fps`）。
@@ -399,8 +406,9 @@ func set_start_visible(v: bool) -> void:
 
 func set_start_enabled(v: bool) -> void:
 	start_button.disabled = not v
-	# TextureButton 没有 disabled 贴图：用亮度/透明度给出"还不能点"的反馈。
-	start_button.modulate = Color.WHITE if v else Color(0.62, 0.62, 0.68, 0.82)
+	# TextureButton 没有 disabled 贴图：用亮度/透明度给出"还不能点"的反馈，
+	# 走 0.14s 淡入，和界面其它出现/消失节奏一致。
+	UiMotion.tint(start_button, Color.WHITE if v else Color(0.62, 0.62, 0.68, 0.82))
 
 
 ## 加速按钮状态（下拉图 = 2× 生效）。只切视觉，不碰时钟。

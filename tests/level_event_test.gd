@@ -71,6 +71,23 @@ func _ready() -> void:
 	battle.start_battle(picks)
 	await get_tree().process_frame
 
+	# —— 2.5 强制喂食事件：指定格子直接开大，不消耗库存 ——
+	var feed_def: LevelEventDefinition = gd.get_event(&"feed_plantfood")
+	_check(feed_def != null and feed_def.scene != null, "强制喂食事件已登记")
+	var target: PlantBase = ctx.board.plant_at(Vector2i(2, 3))
+	var food_before: int = ctx.wallet.plantfood
+	if feed_def != null and feed_def.scene != null and target != null:
+		var feed := feed_def.scene.instantiate() as LevelEvent
+		var feed_entry := LevelEventEntry.new()
+		feed_entry.params = {"column": 2, "row": 3}
+		add_child(feed)
+		feed.setup(ctx, feed_def, feed_entry)
+		feed.start()
+		_check(target.plantfood_active, "指定格子的植物被强制喂食")
+		_check(ctx.wallet.plantfood == food_before, "强制喂食不消耗库存")
+		_check(feed.finished, "一次性事件喂完即结束")
+		feed.queue_free()
+
 	var at: float = entry.at if entry != null else 0.0
 	ctx.clock.time = at + 0.01
 	runner.tick(0.05)

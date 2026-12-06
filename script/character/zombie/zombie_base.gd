@@ -15,19 +15,37 @@ var damage_stage: DamageStageComponent = null
 var buttered := false
 var inked := false
 
-## T22 实验路由标记：`true` = 集中调度（`ZombieSystem`）可以用
-## "visual → buff → move → `_on_tick`" 的缓存引用直调来替代通用组件分发。
-##
-## 由 `BattleContext` 在实体登记时判定（执行记录只含 visual/buff/move）。
-## `false` 的单位在集中调度里仍走完整的 `EntityBase.tick()`，行为零改动。
-## 关闭实验（`ZombieSystem.mode = MODE_COMPONENT`）时本字段完全不参与运行。
-var em_fast: bool = true
+## walk 状态索敌的节流间隔（**秒**，不是逻辑帧）。
+## 炮灰数量上来后每帧对每只做物理重叠查询太贵，所以隔一段时间才扫一次。
+## **必须用秒而不是帧数**：逻辑步长是 30 Hz（`project.godot` 的
+## `common/physics_ticks_per_second`，对齐参考实现），写成"每 3 帧"会随 tick 率
+## 悄悄变成 100 ms；这里固定 50 ms，与 60 Hz 时代的观感一致，改 tick 率不用跟着改。
+## **手感回退开关**：改成 0.0 即恢复"每帧 scan"的旧行为，不需要动其它任何代码。
+const ATTACK_SCAN_INTERVAL: float = 0.05
+var _scan_wait: float = 0.0
 
-## walk 状态索敌的节流间隔（逻辑帧，60Hz 下 3 = 50ms）。
-## **手感回退开关**：改回 1 即恢复"每帧 scan"的旧行为，不需要动其它任何代码。
-## 代价：啃食/索敌最多晚 (ATTACK_SCAN_EVERY-1) 帧才被发起。
-const ATTACK_SCAN_EVERY: int = 3
-var _scan_wait: int = 0
+## 数据表里这个僵尸会不会"临界流血"（`ZombieDefinition.bleeds`）。
+##
+## **缓存成 bool 而不是每 tick 读 `zombie_data`**：`zombie_data` 是带 `as` 转换的
+## 属性 getter（`return data as ZombieDefinition`），而 `_tick_critical_bleed`
+## 每 tick 每单位都要问一次。数据在出生后不变，这里在 `_on_character_spawn` 定一次。
+var _bleeds: bool = false
+
+## ---------------- 行走批量接管（`ZombieVisualBatch`） ----------------
+##
+## 非 false 表示"本 tick 的位移 / 步态 / 索敌已经由批量驱动在同一个循环里做完"，
+## 实体自己的 `tick()` 必须**整段跳过**（否则同一 tick 走两遍位移，速度翻倍）。
+##
+## 合同（与 `ZombieVisualBatch._fill/_drop` 一一对应）：
+## - 只由批次在 `_advance()` 里置位，且**只在本 tick 内有效**：`tick()` 读到就消费掉，
+##   下一秒没人置位就自动回到原路径；
+## - 批次接管的前提包含"状态没换过"（`_state_rev`），所以状态机不会在接管期间换态；
+## - 状态一换（walk → eat / die），批次当帧 `_drop`，下一 tick 走回原来那套。
+var _swarm_owned: bool = false
+
+## 状态切换计数。批次只在"这个值没变"时接管 —— 状态一换就立刻退出，
+## 不需要在两个系统之间再同步一份状态名。
+var _state_rev: int = 0
 
 ## ---------------- 叶绿素携带者（僵尸侧） ----------------
 ## 参考 Gardendless 的 plantFood.ts：携带者本身仍按普通僵尸行动，
@@ -63,6 +81,20 @@ func _on_spawn() -> void:
 	super._on_spawn()
 
 
+## 行走批量接管期间，本 tick 的所有工作（位移 / 步态 / 视觉 / 索敌）已经由
+## `ZombieVisualBatch` 一次做完，这里只补 `age` 并消费标记。
+##
+## 为什么能整段跳过：接管前提由批次逐 tick 校验（状态没换、无 buff、在地面驱动、
+## 未被击退、动画可批……），任何一条不成立它都会 `_drop` 并把字段原样交还
+## （`_ground_prev` / 步幅标定 / `actual_speed_px`），下一 tick 就走回原路径。
+func tick(delta: float) -> void:
+	if _swarm_owned:
+		_swarm_owned = false
+		age += delta
+		return
+	super.tick(delta)
+
+
 func _on_character_spawn() -> void:
 	move = get_component(&"move") as MoveComponent
 	attack = get_component(&"attack") as AttackComponent
@@ -78,6 +110,8 @@ func _on_character_spawn() -> void:
 	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
 	if ap != null and not ap.animation_finished.is_connected(_on_stage_anim_finished):
 		ap.animation_finished.connect(_on_stage_anim_finished)
+	# 缓存"会不会临界流血"：`_tick_critical_bleed` 每 tick 每单位都要问一次。
+	_bleeds = zombie_data != null and zombie_data.bleeds
 
 
 ## 把每个"有 auto_to 的状态"的停留时长校准成它**原动画的长度**。
@@ -87,14 +121,19 @@ func _calibrate_auto_after() -> void:
 	if chart == null:
 		return
 	var ap := get_node_or_null("AnimationPlayer") as AnimationPlayer
-	if ap == null:
-		return
 	for child in chart.get_children():
 		var node := child as StateNode
 		if node == null or node.auto_to == &"" or node.anim == &"":
 			continue
-		if ap.has_animation(node.anim):
+		if ap != null and ap.has_animation(node.anim):
 			node.auto_after = ap.get_animation(node.anim).length
+		elif visual != null:
+			# 独立 GPU（没有 AnimationPlayer）：长度以烘焙数据为唯一真相。
+			# 漏了它 `auto_after` 就是 0 → 两段式动作（巨人 eat→smash_left / fire→cannon_fire）
+			# 永远等不到转移，会卡在第一段。
+			var baked: float = visual.baked_length(node.anim)
+			if baked > 0.0:
+				node.auto_after = baked
 
 
 ## 一段动作的动画自然播完 → 立刻按 StateNode.auto_to 接下一段。
@@ -114,17 +153,11 @@ func on_damaged(amount: float) -> void:
 	super.on_damaged(amount)
 	if damage_stage != null:
 		damage_stage.on_damaged(amount)
-
-
-func set_buttered(value: bool) -> void:
-	buttered = value
-	_set_effect_visible("butter", value)
-
-
-func set_inked(value: bool) -> void:
-	inked = value
-	_set_effect_visible("ink", value)
-
+		# 掉头（最终阶段）之后每 tick 要结算"临界流血"，那不属于行走批的职责。
+		# 这里只是状态机版本号 +1：批次下一次校验就把单位交还给原路径，
+		# 之后由 `state_update → _tick_critical_bleed` 正常结算（不受伤害频率影响）。
+		if damage_stage.is_final_stage():
+			_state_rev += 1
 
 func _set_effect_visible(label: String, value: bool) -> void:
 	# C21 原生 visible 迁移：效果件由 part_mapping.json 的 effect 槽位 gate 包裹
@@ -163,11 +196,6 @@ func set_plantfood_carrier(value: bool) -> void:
 		_carrier_aura.queue_free()
 		_carrier_aura = null
 
-
-func is_plantfood_carrier() -> bool:
-	return plantfood_carrier
-
-
 func _spawn_carrier_aura() -> void:
 	if _carrier_aura != null and is_instance_valid(_carrier_aura):
 		return
@@ -190,6 +218,8 @@ func is_critical() -> bool:
 
 
 func state_enter(state: StringName) -> void:
+	# 批次接管只认"状态没换过"：进新状态就当帧作废它的接管资格（见 `_swarm_owned`）。
+	_state_rev += 1
 	match state:
 		&"walk":
 			if move != null:
@@ -224,12 +254,12 @@ func state_update(state: StringName, delta: float) -> void:
 	match state:
 		&"walk":
 			# 索敌节流：炮灰数量上来后每帧对每只做物理重叠查询太贵；
-			# ATTACK_SCAN_EVERY = 1 即旧行为（每帧扫描）。
+			# ATTACK_SCAN_INTERVAL = 0.0 即旧行为（每帧扫描）。
 			var found := false
 			if attack != null:
-				_scan_wait += 1
-				if _scan_wait >= ATTACK_SCAN_EVERY:
-					_scan_wait = 0
+				_scan_wait += delta
+				if _scan_wait >= ATTACK_SCAN_INTERVAL:
+					_scan_wait = 0.0
 					found = attack.scan()
 			if found:
 				chart.change(&"eat")
@@ -246,16 +276,21 @@ func state_update(state: StringName, delta: float) -> void:
 
 
 func state_exit(state: StringName) -> void:
+	_state_rev += 1
 	if state == &"walk" and move != null:
 		move.stop()
 
 
 func _on_death() -> void:
 	ctx.stats.zombies_killed += 1
-	# 灰烬爆炸炸死：防具没被逐层打碎，也要按当前阶段掉下来。
-	if armor != null and last_hit != null \
-			and (last_hit.kind == GameEnums.DamageKind.EXPLOSIVE or last_hit.tag == &"ash"):
-		armor.drop_layers_on_death(maxf(last_hit.amount, 1.0))
+	# 死亡时身上还留着的防具都要掉下来 / 隐藏：正常击杀会先打碎防具（hp=0 的层
+	# 自动跳过），但穿透伤害和"掉头阈值先到"的死亡可以绕过它 —— 不处理的话
+	# 无头僵尸会顶着路障/铁桶演完整段 die（用户报的"掉头没隐藏防具"）。
+	if armor != null:
+		var dmg: float = 1.0
+		if last_hit != null:
+			dmg = maxf(last_hit.amount, 1.0)
+		armor.drop_layers_on_death(dmg)
 	# 携带者死亡掉落一个叶绿素（掉落物本体已完工，位置从尸体处开始随机游走）。
 	if plantfood_carrier and ctx != null:
 		ctx.spawn_plant_food_drop(global_position + Vector2(0.0, -body_height() * 0.35))
@@ -266,7 +301,7 @@ func _on_death() -> void:
 ## **不走 DamageSystem/deal_damage**：这是状态结算不是一次攻击 ——
 ## 不触发闪光/掉落物/统计，直接扣本体血；流干后走正常 begin_death。
 func _tick_critical_bleed(delta: float) -> void:
-	if zombie_data != null and not zombie_data.bleeds:
+	if not _bleeds:
 		return
 	if not is_critical() or health == null or health.dead:
 		return

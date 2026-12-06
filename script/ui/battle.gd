@@ -27,6 +27,8 @@ var _last_wave_index: int = -1
 ## 只读游标：波号推进用（和 ctx.wave_index 解耦 —— 那个管"放到第几个僵尸"）。
 var _wave_scan: int = 0
 var _event_scan: int = 0
+## 预置植物里标了 plantfood 的：等真正开打后再开大（选卡阶段时钟暂停）。
+var _opening_food: Array[PlantBase] = []
 
 ## 阶段：选卡 / 战斗 / 结算。PICK 时时钟暂停且输入不落子。
 enum Phase { PICK, BATTLE, OVER }
@@ -251,6 +253,9 @@ func _open_pick_ui(ids: Array[StringName]) -> void:
 	hud.bank.set_world(world)
 	var sb := _seed_bank_module()
 	var max_pick: int = sb.max_pick if sb != null else 0
+	# 选卡展示台的植物预览要挂到 GPU（向日葵这类美术纹理已清的单位没有 CPU 图可画），
+	# 上下文必须在 `open()` 之前注入 —— 它会在 open 里就 `show_plant(ids[0])`。
+	hud.panel.battle_ctx = ctx
 	hud.panel.open(ids, mini(max_pick, ids.size()), hud.bank, world, _on_pick_count_changed)
 	hud.set_observe_visible(true)
 	observing = false
@@ -403,13 +408,25 @@ func start_battle(ids: Array[StringName]) -> void:
 	# 没有种子库的关卡：开打后种子栏/选卡面板仍保持隐藏。
 	hud.set_seed_ui_visible(_seed_bank_module() != null)
 	ctx.set_paused(false)
+	_trigger_opening_plantfood()
 
 
 func _plant_starting_defense() -> void:
+	_opening_food.clear()
 	for entry in level.pre_plants:
 		if entry == null:
 			continue
-		ctx.spawn_plant(entry.plant_id, entry.cell, false)  # false：预置，不扣阳光
+		var p := ctx.spawn_plant(entry.plant_id, entry.cell, false)  # false：预置，不扣阳光
+		if p != null and entry.plantfood:
+			_opening_food.append(p)
+
+
+## 开局预置植物的大招：不消耗库存，等时钟恢复后才触发，避免选卡阶段提前开打。
+func _trigger_opening_plantfood() -> void:
+	for p in _opening_food:
+		if is_instance_valid(p):
+			p.activate_plantfood()
+	_opening_food.clear()
 
 
 ## 小推车 / 出生点 / 运镜常量全在 BattleStagePresenter。
@@ -485,9 +502,13 @@ func _process(_delta: float) -> void:
 				level.is_flag_wave(wave_number), level.is_last_flag_wave(wave_number))
 
 	# ② 出怪：与波号推进解耦，按时间轴把到点的僵尸放出去。
-	while ctx.wave_index < level.waves.size() and t >= level.waves[ctx.wave_index].at:
+	#
+	# **一帧最多放一只**（2026-12-05 修）：同一 `at` 的整波原来会在同一帧全部实例化，
+	# 实测 5 只挤一帧 = 40 ms 尖峰（玩家侧就是"莫名其妙掉一下帧"）。分摊到相邻帧后
+	# 每帧只有一只；出场时刻最多晚 N 帧（N = 这一波同时到点的只数），肉眼无感。
+	if ctx.wave_index < level.waves.size() and t >= level.waves[ctx.wave_index].at:
 		var w := level.waves[ctx.wave_index]
-		ctx.spawn_zombie(w.zombie_id, w.line)
+		ctx.spawn_zombie(w.zombie_id, w.line, NAN, w.carries_plantfood)
 		ctx.wave_index += 1
 
 	if ctx.is_over():
@@ -504,18 +525,43 @@ func _process(_delta: float) -> void:
 			ctx.on_all_waves_cleared()
 
 
+## HUD（CanvasLayer / 屏幕坐标）→ 战斗世界坐标。相机 zoom / 取景变化后每帧现算。
+func _screen_to_world(screen: Vector2) -> Vector2:
+	var cam := get_viewport().get_camera_2d()
+	if cam == null:
+		return screen
+	var center := cam.get_screen_center_position()
+	var half: Vector2 = get_viewport().get_visible_rect().size * 0.5
+	return center + (screen - half) / cam.zoom
+
+
+## 来源卡片在**世界坐标**里的矩形，供手持虚影算"离卡多近"。
+## 卡槽在 HUD 的屏幕坐标里，而鼠标 / 预览在世界坐标里，不做换算会缩错一整个 zoom。
+## 空矩形 = 取不到卡（无卡槽关卡 / 节点已释放），调用方据此跳过渐隐。
+func seed_card_world_rect(id: StringName) -> Rect2:
+	if hud == null:
+		return Rect2()
+	var card: PlantCard = hud.bank.card_of(id)
+	if card == null or not is_instance_valid(card):
+		return Rect2()
+	var cam := get_viewport().get_camera_2d()
+	if cam == null:
+		return Rect2()
+	var size_world: Vector2 = PlantCard.CARD_SIZE * card.scale / cam.zoom
+	var center_world: Vector2 = _screen_to_world(
+		card.global_position + PlantCard.CARD_SIZE * 0.5 * card.scale)
+	return Rect2(center_world - size_world * 0.5, size_world)
+
+
 ## 收集飞行目标：HUD 阳光图标 / 叶绿素槽位的屏幕位置 → 世界坐标
 ## （布局变化后每帧都正确）。两类掉落物共用 DropFieldBase 的收集链，目标分开算。
 func _refresh_sun_target() -> void:
-	var cam := get_viewport().get_camera_2d()
-	if cam == null:
+	if get_viewport().get_camera_2d() == null:
 		return
-	var center := cam.get_screen_center_position()
-	var half: Vector2 = get_viewport().get_visible_rect().size * 0.5
-	ctx.sun_target_world = center + (hud.sun_icon_screen_pos() - half) / cam.zoom
+	ctx.sun_target_world = _screen_to_world(hud.sun_icon_screen_pos())
 	var food_pos: Vector2 = hud.food_button_screen_pos()
 	if food_pos != Vector2.ZERO:
-		ctx.plantfood_target_world = center + (food_pos - half) / cam.zoom
+		ctx.plantfood_target_world = _screen_to_world(food_pos)
 
 
 func _show_result() -> void:
@@ -665,6 +711,7 @@ func _restart() -> void:
 	hud.set_wave_meter_visible(true)      # 重开：波次条从头开始
 	ctx.set_paused(false)
 	_plant_starting_defense()
+	_trigger_opening_plantfood()
 	# 重开后 ctx.reset 已清掉场上实体（含小推车），按关卡模块重新铺。
 	if _has_module(&"lawn_mowers"):
 		_spawn_lawn_movers()

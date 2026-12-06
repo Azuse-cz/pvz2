@@ -23,9 +23,6 @@ var tag: StringName = &""
 
 
 ## 这一发能不能落到某个槽位。`slot` 传单个位（如 `ArmorFlag.SHIELD`）。
-func can_hit_slot(slot: int) -> bool:
-	return (armor_slots & slot) != 0
-
 
 static func make(p_amount: float, p_kind: int = GameEnums.DamageKind.NORMAL, p_source: EntityBase = null) -> HitInfo:
 	var h := HitInfo.new()

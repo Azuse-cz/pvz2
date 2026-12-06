@@ -185,6 +185,66 @@
       "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
     },
+    "test_walk": {
+      "argv": [
+        "{GODOT}",
+        "--headless",
+        "--path",
+        "{PROJECT}",
+        "res://tests/zombie_walk_test.tscn"
+      ],
+      "purpose": "A3 层级：地面驱动位移回归（10 项）—— 干净草坪上生成僵尸，断言 3 秒前进约 139 px、跨一格、状态停在 walk 而非 eat。守住 30 Hz 步长下的 `ground_jump_threshold` / `walk_scale` 标定（偏离即表现为'只播动画不前进'）",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
+      "evidence": "终端输出中的 OK/FAIL 行",
+      "timeout_sec": 60,
+      "fail_on": [
+        "SCRIPT ERROR",
+        "Parse Error",
+        "USER ERROR",
+        "Failed to load script"
+      ],
+      "expect": "=== (\\d+)/\\1 ==="
+    },
+    "test_gpu_pose": {
+      "argv": [
+        "{GODOT}",
+        "--headless",
+        "--path",
+        "{PROJECT}",
+        "res://tests/gpu_pose_iv_test.tscn"
+      ],
+      "purpose": "GPU 姿态插值覆盖回归（20 项）：菜问 / 巨人僵尸这类**不进僵尸批**的单位，帧位置必须是浮点（blend 进 shader），渲染帧按 physics_interpolation_fraction 补间，且批内僵尸不被二次写。守住 M9 从僵尸批扩展到主推送路径的行为",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
+      "evidence": "终端输出中的 PASS/FAIL 行，含 blend 最大值与插值前后帧号",
+      "timeout_sec": 90,
+      "fail_on": [
+        "SCRIPT ERROR",
+        "Parse Error",
+        "USER ERROR",
+        "Failed to load script"
+      ],
+      "expect": "=== (\\d+)/\\1 ==="
+    },
+    "test_gpu_preview_alpha": {
+      "argv": [
+        "{GODOT}",
+        "--headless",
+        "--path",
+        "{PROJECT}",
+        "res://tests/gpu_preview_alpha_test.tscn"
+      ],
+      "purpose": "GPU 预览虚影半透明回归：手持 / 吸附虚影（0.35 / 0.8）必须经 MultiMesh instance color 传到 shader，摘槽重挂后不丢；普通单位不开 instance color",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
+      "evidence": "终端输出中的 PASS/FAIL 行，含两个虚影实际 alpha",
+      "timeout_sec": 90,
+      "fail_on": [
+        "SCRIPT ERROR",
+        "Parse Error",
+        "USER ERROR",
+        "Failed to load script"
+      ],
+      "expect": "=== (\\d+)/\\1 ==="
+    },
     "test_sun": {
       "argv": [
         "{GODOT}",
@@ -196,15 +256,6 @@
       "purpose": "A3 层级：阳光流程回归（40 项：下落/弹出/收集/过期/两种产出/F4 档位与 Lawn 开关）",
       "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
       "evidence": "终端输出中的 OK/FAIL 行"
-    },
-    "guard": {
-      "argv": [
-        "python",
-        "tools/restamp_scene_hash.py"
-      ],
-      "purpose": "场景与部件清单哈希一致性守卫（.githooks/pre-commit 同款）",
-      "pass": "输出不含 DIFF",
-      "current_state": "NOT CONFIGURED —— 该脚本当前不在仓库中，守卫实际为空转（见 risks TD-001）"
     },
     "test_flow": {
       "argv": [
@@ -349,6 +400,18 @@
       "purpose": "A3 层级：世界 / 关卡 MVP 回归（世界表→舞台/关卡一致、关卡唯一归属、世界顺序、解锁规则（首关解锁/通关解锁下一关/前置世界最后一关解锁下个世界/全通标记）、进度存档往返与坏档容错）",
       "pass": "退出码 0 且 `=== N/N ===`",
       "evidence": "终端输出中的 OK/FAIL 行"
+    },
+    "test_plant_gpu": {
+      "argv": [
+        "{GODOT}",
+        "--headless",
+        "--path",
+        "{PROJECT}",
+        "res://tests/plant_gpu_anim_test.tscn"
+      ],
+      "purpose": "A3 层级：植物 GPU 动画回归（44 项：全植物独立自驱 / 状态覆盖 / idle 回绕 / 大招 on→循环→off 拼接（on 有最短可感知时长兜底）/ 待机轮播 / 连击不回 idle / 土豆雷出土 / 掉落距离有界与上影 / 选卡预览）",
+      "pass": "退出码 0 且 `=== N/N ===`（两侧相等、无 FAIL 行）",
+      "evidence": "终端输出中的 PASS/FAIL 行"
     }
   },
   "workflows": {
@@ -1831,7 +1894,7 @@
       "evidence": ".githooks/pre-commit；tools/ 目录存在，但 tools/restamp_scene_hash.py 文件缺失（2026-11-27 复核）",
       "impact": "场景与清单哈希漂移不会被拦下；编辑器保存污染可静默进入提交",
       "severity": "High",
-      "suggest": "恢复脚本并改为扫 scenes/character/**，或显式停用守卫并在文档写明"
+      "suggest": "**2026-12-04 决策：不再恢复。守卫整体删除**（`.githooks/pre-commit`、`dev.ps1 guard`、本 JSON 的 `commands.guard`）。理由：它守护的 `parts_identity` 清单已无任何代码读取，脚本也不在仓库 —— 留着只会每次提交打印假的『通过』。"
     },
     {
       "id": "TD-002",

@@ -31,9 +31,6 @@ func reset_flag() -> void:
 
 
 ## 把旗子纳入本局（先隐藏，等僵尸头走到 progress 再升）。
-func arm_flag() -> void:
-	reset_flag()
-
 
 ## 升起来：从 down_y 上浮到 raised_y（带回弹）。
 func raise_flag() -> void:

@@ -305,20 +305,25 @@ func _run() -> void:
 		var ok: bool = pf.activate_plantfood()
 		if ok:
 			_ctx.wallet.spend_plantfood()
-		var ap := pf.get_node_or_null("AnimationPlayer") as AnimationPlayer
+		# 2026-12-06：植物删掉 AnimationPlayer，动画名读 `VisualComponent` 的缓存。
 		_check(ok and pf.plantfood_active and _ctx.wallet.plantfood == food_before - 1
-			and ap != null and ap.current_animation == &"plantfood"
+			and pf.visual != null and pf.visual.current_animation() == &"plantfood"
 			and pf.plantfood_shots_fired >= 1
 			and pf.health != null and pf.health.is_full(),
 			"叶绿素生效：消耗 1、播 plantfood、立即回满血、已内联输出 %d 发（原间隔 %.2f）" % [
 				pf.plantfood_shots_fired, interval0])
 		_check(not pf.activate_plantfood(), "大招期间重复施加不生效（不重复消耗）")
-		# 大招动画比逻辑短：播完必须自动续播，不能掉回 idle（用户报过的问题）
-		if ap != null and ap.has_animation(&"plantfood"):
-			var pf_len: float = ap.get_animation(&"plantfood").length
-			ap.advance(pf_len + 0.02)
-			_check(ap.current_animation == &"plantfood",
-				"大招动画播完自动循环（实际 %s）" % ap.current_animation)
+		# 大招动画比逻辑短：播完必须自动续播，不能掉回 idle（用户报过的问题）。
+		# 独立 GPU 下这条 = `_sa_loop`（运行期循环，数据 loops.plantfood=false）+ 时钟取模。
+		if pf.visual != null:
+			var pf_len: float = pf.visual.action_length(&"plantfood")
+			_check(pf.visual.anim_loops_now(&"plantfood"),
+				"plantfood 按循环解释（_sa_loop=true，数据 loops=false）")
+			pf.visual.tick(pf_len + 0.02)
+			_check(pf.visual.current_animation() == &"plantfood"
+				and pf.visual._sa_time <= maxf(pf_len, 0.001) + 0.001,
+				"大招动画播完自动续播（anim=%s t=%.2f / 片段 %.2f）" % [
+					String(pf.visual.current_animation()), pf.visual._sa_time, pf_len])
 		# 大 delta 一次推进：把剩余发数打完并结束大招（纯逻辑，不依赖真实帧数）
 		pf.state_update(&"idle", pf.plant_data.plantfood_time + 1.0)
 		var shots: int = pf.plantfood_shots_fired

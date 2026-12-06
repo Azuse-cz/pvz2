@@ -6,7 +6,10 @@ extends RefCounted
 ## 下面的 `create_entries()` 只负责把表转成 `PlantDefinition` 数组 —— 是类型适配器，
 ## 加字段时才需要动它。
 ##
-## 这里只有"造出一株植物"需要的东西：名字 + prefab。血量 / 射速 / 伤害在预制体组件上；
+## **数值都在这里，本表是唯一权威**：血量 `max_hp`、射速 `fire_interval`、产出节奏、
+## 大招配方（`plantfood_*`）。伤害**不在**本表 —— 它是子弹的属性，在 `projectiles_all.gd`。
+## 预制体组件上的同名字段只是镜像，供 Inspector 里对照；运行时一律以本表为准
+## （只有根节点勾了 `debug_use_editor_values` 才反过来，见 `entity_base.gd`）。
 ## **花费 / 冷却是卡片属性**（见 cards/cards_all.gd）。
 ##
 ## `plantfood_count / plantfood_time` 是叶绿素大招的配方，按植物各配一份
@@ -36,11 +39,17 @@ const ROWS := [
 		"id": &"sunflower",
 		"name": "向日葵",
 		"prefab_path": PATH_SUNFLOWER,
-		"max_hp": 300.0,
-		"produce_interval": 23.5,    # Gardendless SunflowerProps.ProduceInterval
-		"produce_interval_extra": 1.5,   # ProduceIntervalAdditional
-		"produce_start_delay": 5.0,      # ProduceCountdownStart
-		"produce_start_delay_extra": 5.0, # ProduceCountdownStartAdditional
+		# **压测值（用户 2026-12-04 指定）**：1000 单位压力测试时植物要"耐啃"，
+		# 否则几百只僵尸贴上来几百毫秒就啃光，稳态负载维持不住。
+		# 正式数值恢复 300.0 即可，其它字段不受影响。
+		"max_hp": 999999.0,
+		# **压测值（用户 2026-12-04 指定）**：压测期间不产阳光。
+		# 阳光掉落物会同时增加实体数、触发收集/飞行/音效，是帧率的不稳定噪点。
+		# 正式数值恢复 23.5 / 1.5 / 5.0 / 5.0 即可。
+		"produce_interval": 999999.0,    # Gardendless SunflowerProps.ProduceInterval
+		"produce_interval_extra": 0.0,   # ProduceIntervalAdditional
+		"produce_start_delay": 999999.0,      # ProduceCountdownStart
+		"produce_start_delay_extra": 0.0, # ProduceCountdownStartAdditional
 		"produce_amount": 50,
 		"plantfood_count": 6,        # 原版 Food 循环 3 次，每次 Produce 一颗 50（共 150）
 		"plantfood_time": 1.5,       # 激活→off：on 0.5 + Food 3 循环 1.5；再加 off 0.5 ≈ 2.5 秒
@@ -81,7 +90,7 @@ const ROWS := [
 		"id": &"wallnut",
 		"name": "坚果",
 		"prefab_path": PATH_WALLNUT,
-		"max_hp": 3000.0,
+		"max_hp": 300000.0,
 		# ---- 4 个损伤点（百分比，从高到低）----
 		# 0 档完好（idle/idle2 随机轮流）→ 1 档 damage → 2 档 damage2 → 3 档 damage3
 		"damage_stages": [1.0, 0.75, 0.5, 0.25],
@@ -175,7 +184,8 @@ const ROWS := [
 	{
 		"id": &"snow_pea",
 		"name": "寒冰射手",
-		"prefab_path": "",          # 等美术接入：工厂会跳过并只警告一次
+		"prefab_path": "",          # 等美术接入
+		"art_pending": true,        # 已知待美术：工厂跳过、校验不再报警告
 		"max_hp": 300.0,
 		"fire_interval": 1.5,
 		"fire_interval_extra": 0.15,      # Gardendless snowpea ShootIntervalAdditional
@@ -203,10 +213,12 @@ static func create_entries() -> Array[PlantDefinition]:
 	var out: Array[PlantDefinition] = []
 	for row: Dictionary in ROWS:
 		var d: PlantDefinition = PlantDefinition.new()
+		d.check_row_keys("plants", row)
 		d.id = row["id"]
 		d.display_name = row["name"]
 		d.faction = GameEnums.Faction.PLANT
 		d.prefab_path = row["prefab_path"]
+		d.art_pending = row.get("art_pending", d.art_pending)
 		# **必填**：缺字段直接报错（不静默退回 Definition 默认值）
 		d.max_hp = row["max_hp"]
 		d.fire_interval = row.get("fire_interval", d.fire_interval)

@@ -264,9 +264,22 @@ func _check_all() -> void:
 						lpv.distance_to(want.origin) if lpv.is_finite() else -1.0])
 			if ur.frame >= 0.0:
 				var cd := mm.get_instance_custom_data(i)
-				if not is_equal_approx(cd.r, ur.frame):
-					_fail("%s：索引 %d 帧号不同步 custom.r=%.1f u.frame=%.1f" % [
-						_tag, i, cd.r, ur.frame])
+				# **`custom.r` 不再总是等于 `u.frame`**（2026-11-29 M9 起）。
+				#
+				# 语义：`u.frame` 是**逻辑 tick 写入值**，`custom.r` 是实例上的当前值。
+				# 渲染帧会把 `custom.r` 改写成"上一 tick → 本 tick"之间的插值结果
+				# （僵尸批在 `ZombieVisualBatch.write_interpolated()`，非批单位在
+				# `VisualComponent.pose_interpolate()`），此时它必然偏离 `u.frame` ——
+				# 这是 M9 姿态插值的设计行为，不是失步。
+				#
+				# 真正要守的不变量是"没有跨帧累积漂移 / 没有写错实例"：
+				# 本探针每轮先连 tick 若干次、才 `await` 一帧渲染，所以渲染帧写入**必然**
+				# 落后 1–2 个 tick（插值窗口的一端）。窗口取 `[-3, +1]` 仍然能抓住真失步
+				# —— 那类错误会差几十帧（历史实测 -12 帧、-2 帧以外还会伴随 Transform 不同步）。
+				var drift: float = cd.r - ur.frame
+				if drift < -3.0 or drift > 1.0:
+					_fail("%s：索引 %d 帧号不同步 custom.r=%.3f u.frame=%.3f（漂移 %.3f 帧）" % [
+						_tag, i, cd.r, ur.frame, drift])
 
 	if total_units != _gpu._units.size():
 		_fail("%s：槽内单位合计 %d 与 _units %d 不一致" % [

@@ -244,10 +244,12 @@ static func create_entries() -> Array[ZombieDefinition]:
 	var out: Array[ZombieDefinition] = []
 	for row: Dictionary in ROWS:
 		var d: ZombieDefinition = ZombieDefinition.new()
+		d.check_row_keys("zombies", row)
 		d.id = row["id"]
 		d.display_name = row["name"]
 		d.faction = GameEnums.Faction.ZOMBIE
 		d.prefab_path = row.get("prefab_path", PATH_ZOMBIE)
+		d.art_pending = row.get("art_pending", d.art_pending)
 		# **必填**：直接下标取，缺字段就报错 —— 不要用 row.get 静默退回 Definition 的默认值，
 		# 那等于把"数值"藏在两个地方（表 + 默认值）。
 		d.max_hp = row["max_hp"]

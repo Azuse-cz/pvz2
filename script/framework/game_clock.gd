@@ -32,11 +32,6 @@ func tick(real_delta: float) -> float:
 	frame += 1
 	return dt
 
-
-func resume() -> void:
-	paused = false
-
-
 func pause() -> void:
 	paused = true
 

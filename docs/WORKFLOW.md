@@ -43,7 +43,7 @@
 不修改任何文件。
 
 1. `git status --short` 记录现状，有未提交改动先记录再动手；当前工作区状态是动态事实，见 `docs/PROJECT_STATE.md`。
-2. 读 `project.godot`：4 个 autoload（`Services`、`GameData`、`GameProgress`、`AudioManager`，
+2. 读 `project.godot`：3 个 autoload（`GameData`、`GameProgress`、`AudioManager`，
    以当时文件为准）、主场景 `res://scenes/boot.tscn`（启动预热 → 主菜单）。
 3. 定位目标系统的入口与调用点，按 `assets → scenes → script` 三处对照。
 4. 查 `script/data/**/*_all.gd` 的 `ROWS` 是否已有可复用条目，避免造第二份事实来源
@@ -182,7 +182,6 @@ visible = animation_visible AND part_enabled
 
 ```
 GameData._init                     → 加载 catalog、建 12 个域索引（见 DataPacks.DIRS）、校验、打印报告
-Services                           → 空注册表，按需 register
 boot.tscn（启动画面）              → GpuUnitAnim.warm_up() 预热 → main_menu.tscn
 main_menu.tscn                     → StartButton（原生 pressed）→ change_scene(battle.tscn)
 battle.tscn                        → Stage → Lawn → Entities → BattleContext → Hud → SunRain
@@ -459,7 +458,8 @@ battle.tscn 就绪
 
 必读风险（详见 `docs/TECH_DEBT.md`）：
 
-- **TD-001** pre-commit 守卫空转：脚本已被删，场景/清单哈希漂移不会被拦。
+- ~~**TD-001** pre-commit 守卫空转~~ → **2026-12-04 守卫整体删除**（TD-001 CLOSED）。
+  现在没有自动守卫：提交前人工核对 `scenes/` 的 diff 仍是唯一防线。
 - **TD-004** 转换器不在仓库：美术场景无法从源重建。
 - **TD-016~018** 测试红项与配置漂移（当前登记在 `TECH_DEBT.md`）。
 

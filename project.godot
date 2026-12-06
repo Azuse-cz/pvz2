@@ -17,7 +17,6 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Services="*res://script/framework/service_locator.gd"
 GameData="*res://script/autoload/game_data.gd"
 GameProgress="*res://script/autoload/game_progress.gd"
 AudioManager="*res://script/autoload/audio_manager.gd"

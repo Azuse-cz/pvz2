@@ -64,6 +64,8 @@ extends GameDefinition
 @export var drop_vx_per_damage: float = 1.37
 @export var drop_vx_min: float = 90.0
 @export var drop_vx_jitter: float = 0.06
+## 落点距离上限（px）。0 = 不限制（旧行为）。见 `DropPiece._apply_impulse()`。
+@export var drop_dist_max_px: float = 700.0
 
 ## 灰烬 / 爆炸类击杀的掉落初速倍率（土豆地雷等）。
 @export var drop_ash_mult: float = 1.5
@@ -131,18 +133,22 @@ extends GameDefinition
 
 @export_group("植物大招特效序列")
 
+## 叶绿素 on/off 起收招片段的播放倍率（<1 = 放慢、更有存在感）。正片倍率按片段长度/逻辑时长自动算。
+@export var plantfood_transition_rate: float = 0.7
+## on 段的**最短可感知时长**（逻辑秒）。0 = 关闭兜底（只用上面的倍率）。
+## 为什么需要它：烘焙出来的 `plantfood_on` 片段可能只有几帧（菜问 7 帧 = 0.233 s），
+## 0.7 倍速下也只有 0.33 s，玩家报的是"on 缺失、直接进正片"。
+## 兜底只**放慢**（不会加速），并且仍然以"on 播完的回调"为唯一出口。
+@export var plantfood_on_min_time: float = 0.45
+## on 段的**最长**时长（逻辑秒）。0 = 不封顶。
+## 有了 XFL 直烘之后 on 片段可能很长（菜问 30 帧 = 1.0 s），再按 0.7 倍速放慢会演成
+## 1.44 s，起手比正片还拖。封顶后倍率可以 >1（把长片段压进 0.6 s），节奏按"总时长"控制。
+@export var plantfood_on_max_time: float = 0.6
 ## 只有 plantfood 的植物（没有 plantfood_on/off）：大招特效 on 播多久后切到循环。
 ## 有 plantfood_on 的植物不用这个值，直接跟随植物 on 动画。
 @export var plantfood_fx_on_time: float = 0.23
 ## 只有 plantfood 的植物：大招特效 off 的固定显示时长（逻辑秒）。
 @export var plantfood_fx_off_time: float = 0.27
-
-@export_group("叶绿素携带者（僵尸侧）")
-
-## 每只僵尸出生时变成"叶绿素携带者"的概率（0~1）。
-## 携带者：整体染绿（同冰冻蓝的 tint 机制）+ 挂 plant_food_universal 电弧，
-## 电弧在 animation / animation2 之间随机轮换。死亡掉落等掉落物本体完成后再接。
-@export var plantfood_carrier_chance: float = 0.25
 
 @export_group("叶绿素掉落物（随机游走）")
 

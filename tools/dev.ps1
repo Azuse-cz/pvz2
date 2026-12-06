@@ -26,7 +26,6 @@ param(
 #   nut       A3 坚果回归（38 项：3000 血 / 待机 idle+idle2 轮流 / 4 个损伤点 / 开大装 3000 铁甲三档 / 卡片）
 #   choy      A3 菜问回归（24 项：0.3 秒一拳 / 判定读 HitBox / 5 种招式 / 击退 / 开大范围连打）
 #   all       import + test_data + test_smoke + test_sun + test_stage + test_console + test_flow + test_events + test_cabbage + test_armor + test_gargantuar + test_newspaper + test_wallnut + test_bonkchoy + test_flag（不含 world）
-#   guard     场景/清单哈希守卫（当前 NOT CONFIGURED）
 #   report    生成交付报告骨架到 .agent-reports/
 #
 # 所有命令的真实参数来自 config/dev-workflow.json，本脚本不硬编码引擎路径。
@@ -225,19 +224,6 @@ function Invoke-Doctor($Cfg, [string]$GodotPath) {
         Write-Status "BLOCKED" "未配置 godot_executable，且 PATH 中没有 godot / godot4"
     }
 
-    if (Get-Command python -ErrorAction SilentlyContinue) {
-        Write-Status "INFO" "python   : 可用（守卫脚本需要）"
-    } else {
-        Write-Status "INFO" "python   : 不可用（守卫脚本会跳过）"
-    }
-
-    $guardScript = Join-Path $RepoRoot "tools/restamp_scene_hash.py"
-    if (Test-Path $guardScript) {
-        Write-Status "INFO" "guard    : 脚本存在"
-    } else {
-        Write-Status "NOT CONFIGURED" "guard    : tools/restamp_scene_hash.py 不存在，提交守卫为空转（TD-001）"
-    }
-
     Write-Status "INFO" "本命令只做环境诊断，不代表项目通过验收。"
     $script:LastExitCode = 0
 }
@@ -330,16 +316,6 @@ try {
         "choy"     { Invoke-DefinedCommand $cfg "test_bonkchoy" $godot; $rc = $script:LastExitCode }
         "flag"     { Invoke-DefinedCommand $cfg "test_flag" $godot; $rc = $script:LastExitCode }
         "world"    { Invoke-DefinedCommand $cfg "test_world" $godot; $rc = $script:LastExitCode }
-        "guard"    {
-            $guardScript = Join-Path $RepoRoot "tools/restamp_scene_hash.py"
-            if (!(Test-Path $guardScript)) {
-                Write-Status "NOT CONFIGURED" "guard 已跳过：tools/restamp_scene_hash.py 不存在（TD-001）"
-                $rc = 3
-            } else {
-                Invoke-DefinedCommand $cfg "guard" $godot
-                $rc = $script:LastExitCode
-            }
-        }
         "all"      {
             Invoke-DefinedCommand $cfg "import" $godot
             $rc = $script:LastExitCode
@@ -374,7 +350,7 @@ try {
             if ($rc -eq 0) { Write-Status "PASS" "A2 + A4 + A3 全部通过（仅限命令覆盖的范围）" }
         }
         "help"     {
-            Write-Output "用法：.\tools\dev.ps1 <doctor|status|diff|check|validate|test|sun|stage|con|flow|events|cabbage|armor|giant|newspaper|nut|choy|flag|world|all|guard|report>"
+            Write-Output "用法：.\tools\dev.ps1 <doctor|status|diff|check|validate|test|sun|stage|con|flow|events|cabbage|armor|giant|newspaper|nut|choy|flag|world|all|report>"
             Write-Output "也可直接传 config.commands 中的命令名（例如 test_music、test_world）；完整测试入口见 docs/TEST_MATRIX.md。"
             Write-Output "注意：world / test_music 不属于 all；all = 1 个 import 检查 + 14 个场景测试。"
             $rc = 0

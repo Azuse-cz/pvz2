@@ -64,11 +64,6 @@ func stop() -> void:
 	kind = Kind.NONE
 	_t = 0.0
 
-
-func is_moving() -> bool:
-	return kind != Kind.NONE
-
-
 ## 推进一步。返回 true 表示这一段轨迹结束（位置已吸附到终点）。
 func step(delta: float) -> bool:
 	match kind:

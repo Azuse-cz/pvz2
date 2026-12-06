@@ -27,6 +27,19 @@ const ROWS := [
 		},
 		"unlock_after": &"",
 		"order": 1,
+		# 原版世界层预留字段（暂无运行时消费方）
+		"starting_levels": [&"level_1"],
+		"plants": [
+			&"peashooter", &"sunflower", &"sunflower_twin", &"cabbagepult",
+			&"ice_cabbagepult", &"snow_pea", &"bonkchoy", &"wallnut", &"potatomine",
+		],
+		"epic_target": &"level_2",
+		# 原版世界展示字段（选关界面用，暂无玩法消费方）
+		"intro": "阳光明媚的前院，从零开始学习布阵。",
+		"description": "摩登世界是旅程的起点：白天、前院、基础僵尸。先熟悉阳光、卡片与草坪，再向更远的世界进发。",
+		"difficulty": 1,
+		# 暂无底图，走纸质兜底（有现代世界全景图后在这里填 map_background）
+		# "map_background": null,
 		# 选关界面的色块（天空 / 地面 / 强调色），纯表现
 		"theme_sky": Color(0.45, 0.73, 0.92),
 		"theme_ground": Color(0.35, 0.58, 0.26),
@@ -44,6 +57,14 @@ const ROWS := [
 		},
 		"unlock_after": &"modern",     # 摩登世界最后一关通关后解锁
 		"order": 2,
+		# 原版世界层预留字段（暂无运行时消费方）
+		"starting_levels": [&"level_egypt_1"],
+		"plants": [&"cabbagepult", &"ice_cabbagepult"],
+		"epic_target": &"level_egypt_2",
+		# 原版世界展示字段（选关界面用，暂无玩法消费方）
+		"intro": "黄沙下的古老墓园，木乃伊正沿沙丘逼近。",
+		"description": "神秘埃及是第一个正式冒险世界：墓碑、沙尘暴与成群的木乃伊。投手能越过墓碑砸到后排，记得留好减速。",
+		"difficulty": 2,
 		"theme_sky": Color(0.93, 0.64, 0.35),
 		"theme_ground": Color(0.76, 0.55, 0.29),
 		"theme_accent": Color(0.28, 0.73, 0.72),
@@ -65,6 +86,7 @@ static func create_entries() -> Array[WorldDefinition]:
 	var out: Array[WorldDefinition] = []
 	for row: Dictionary in ROWS:
 		var w: WorldDefinition = WorldDefinition.new()
+		w.check_row_keys("worlds", row)
 		w.id = row["id"]
 		w.display_name = row["name"]
 		w.stage_id = row["stage_id"]
@@ -81,6 +103,19 @@ static func create_entries() -> Array[WorldDefinition]:
 		w.level_map_pos = pos_map
 		w.unlock_after = row.get("unlock_after", &"")
 		w.order = int(row.get("order", 0))
+		# 原版世界层预留字段：原样保存，暂无运行时消费方。
+		var starts: Array[StringName] = []
+		for sid in row.get("starting_levels", []):
+			starts.append(StringName(sid))
+		w.starting_levels = starts
+		var plants: Array[StringName] = []
+		for pid in row.get("plants", []):
+			plants.append(StringName(pid))
+		w.plants = plants
+		w.epic_target = StringName(row.get("epic_target", &""))
+		w.intro = row.get("intro", "")
+		w.description = row.get("description", "")
+		w.difficulty = int(row.get("difficulty", 0))
 		# 配色必填：缺了就在构建期报错，不让界面静默拿默认色顶替（否则新世界看起来像旧世界）。
 		w.theme_sky = row["theme_sky"]
 		w.theme_ground = row["theme_ground"]

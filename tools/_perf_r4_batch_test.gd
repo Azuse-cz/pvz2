@@ -48,6 +48,7 @@ func _ready() -> void:
 	await _case_buff_expiry()
 	await _case_knockback()
 	await _case_state_cycle()
+	await _case_gargantuar_smash()
 
 	print("\n== 结果：checks=%d fails=%d -> %s ==" % [
 		_checks, _fails, "PASS" if _fails == 0 else "FAIL"])
@@ -155,7 +156,7 @@ func _case_non_loop() -> void:
 
 
 # ------------------------------------------------------------------
-# 用例 4：方法轨事件 → 不可批量
+# 用例 4：方法轨事件 → 仍可批量（事件由推进循环按帧号触发）
 # ------------------------------------------------------------------
 
 func _case_method_events() -> void:
@@ -167,8 +168,11 @@ func _case_method_events() -> void:
 		return
 	_ok("[4] walk 无方法轨 → 可批量", v.batch_ready())
 	var saved: Array = v._sa_events
+	# 2026-12-05 契约变更：巨人的 `smash_cell` / 投掷的 `emit_at` 都靠批量循环按
+	# `int(ev[0]) <= 局部帧号` 触发（与 `_sa_tick` 同一判据），事件不再挡批量。
+	# 退出批次时 `_drop` 把事件游标（`_sa_event_i`）交还，同一事件不会触发两次。
 	v._sa_events = [[0, "Fire", "noop", []]]
-	_ok("[4] 注入方法事件后不可批量", not v.batch_ready())
+	_ok("[4] 注入方法事件后仍可批量（事件由批次触发）", v.batch_ready())
 	v._sa_events = saved
 	_ok("[4] 移除事件后恢复可批量", v.batch_ready())
 
@@ -191,14 +195,15 @@ func _case_flash_chill() -> void:
 	for i in 10:
 		v.tick(1.0 / 60.0)
 	_ok("[5] 闪白结束后恢复可批量", v.batch_ready())
-	# 冰冻：批量路径**必须仍然可用**（tick_batched 自己算 CHILL_TINT）
+	# 冰冻：**不能进 SoA 快路径**。`_advance` 只写 `v.tint`、按 `_tsb` 跑满速，
+	# 冰蓝染色与减速倍率都会被洗掉；所以 `_batch_check` 主动把活跃 buff 交回原路径
+	# （`tick()` 走 `motion_rate()` + CHILL_TINT）。这里验证"交还 / 恢复"这条契约。
 	if z != null and z.buffs != null:
 		z.apply_chill(1.0, 0.5)
-		_ok("[5] 冰冻期间仍可批量（tint 由 tick_batched 处理）", v.batch_ready())
-		var r := _pair_tick(v, 1.0 / 60.0)
-		_ok("[5] 冰冻下配对比较一致", bool(r[0]) and bool(r[1]) and bool(r[2]) and bool(r[3]))
+		_ok("[5] 冰冻期间交回原路径（不可批量）", not v.batch_ready())
 		z.buffs.remove(&"chill")
 		v.tick(1.0 / 60.0)
+		_ok("[5] 冰冻结束后恢复可批量", v.batch_ready())
 	else:
 		_ok("[5] 单位带 BuffComponent", false)
 
@@ -382,6 +387,54 @@ func _case_state_cycle() -> void:
 
 
 # ------------------------------------------------------------------
+# 用例 13：一次性动作由批次推进 → 方法事件**只触发一次**（巨人砸击）
+# ------------------------------------------------------------------
+#
+# 2026-12-05 起 eat / smash_left 也进批：伤害来自烘焙的 `Attack.smash_cell` 事件，
+# 由 `_advance` 按帧号触发。这条守的是"批内触发了、退出批次（播完 / 换动画）时
+# 事件游标交还，不会在慢路径上再打一次"——重复触发会静默变成双倍砸击伤害。
+func _case_gargantuar_smash() -> void:
+	print("\n-- [13] 一次性动作 + 方法事件（巨人砸击）--")
+	# 用例 [8] 结束时把批次关掉了（测试"禁用后不可批量"），这里恢复默认开关。
+	_ctx.visual_batch.set_enabled(true)
+	# 清场后重铺：只留"一株高血量植物 + 一只巨人"，避免其它僵尸啃到同一目标。
+	for e in _ctx.registry.all().duplicate():
+		if e is PlantBase and is_instance_valid(e):
+			_ctx._destroy(e)
+	_ctx.board.clear()
+	var row: int = _ctx.grid.rows
+	var plant: PlantBase = _ctx.spawn_plant(&"peashooter", Vector2i(3, row), false)
+	if plant == null or plant.health == null:
+		_ok("[13] 生成挡路植物", false)
+		return
+	plant.health.max_hp = 90000.0
+	plant.health.hp = 90000.0
+	var g: ZombieBase = _ctx.spawn_zombie(&"zombie_gargantuar", row,
+		plant.global_position.x + _ctx.grid.cell_size.x * 0.7)
+	if g == null or g.visual == null or g.attack == null:
+		_ok("[13] 生成巨人", false)
+		return
+	var dmg: float = g.attack.smash_damage
+	var hp0: float = plant.health.hp
+	var dt: float = 1.0 / float(Engine.physics_ticks_per_second)
+	var batched_oneshot := false
+	var reached_smash := false
+	for i in int(14.0 / dt):
+		_ctx._physics_process(dt)
+		if g.visual.batch_driver != null and g.chart.current != &"walk":
+			batched_oneshot = true
+		if g.chart.current == &"smash_left":
+			reached_smash = true
+		if plant.health.hp < hp0:
+			break
+	_ok("[13] 一次性动作（eat / smash_left）在僵尸批内推进", batched_oneshot)
+	_ok("[13] 走到砸击第二段（smash_left）", reached_smash)
+	var lost: float = hp0 - plant.health.hp
+	_ok("[13] 一次砸击只结算一次（掉血 %.0f，单次 %.0f）" % [lost, dmg],
+		lost > 0.0 and absf(lost - dmg) < dmg * 0.02)
+
+
+# ------------------------------------------------------------------
 # 同状态配对（核心工具）
 # ------------------------------------------------------------------
 
@@ -405,7 +458,6 @@ func _pair_tick(v: VisualComponent, dt: float) -> Array:
 	var fa: int = v._sa_frame
 	var ga: Vector2 = gnode.position if gnode != null else Vector2.ZERO
 	var la: Color = v._last_tint
-	var ma: Color = v.sprite.modulate if v.sprite != null else Color.WHITE
 
 	v._sa_time = t0
 	v._sa_frame = f0

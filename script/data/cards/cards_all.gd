@@ -115,6 +115,7 @@ static func create_entries() -> Array[CardDefinition]:
 	var out: Array[CardDefinition] = []
 	for row: Dictionary in ROWS:
 		var c: CardDefinition = CardDefinition.new()
+		c.check_row_keys("cards", row)
 		c.id = row["id"]
 		c.plant_id = row["plant_id"]
 		c.display_name = row["name"]

@@ -1,43 +1,30 @@
 {
   "id": "level_egypt_2",
   "name": "神秘埃及 · 第二关",
-  "map_id": "egypt",
+  "stage_module": "egypt",
   "initial_sun": 650,
-  "wave_count": 7,
-  "flag_wave_interval": 3,
+  "loot": "none",
+  "first_reward_type": "mapgadget",
   "win_hint": "沙漠夜风加急：铁桶开路，冰菜减速能救命。",
-  "modules": [
-    {"id": "sun_rain"},
-    {"id": "seed_bank", "params": {"max_pick": 3}},
-    {"id": "lawn_mowers"}
-  ],
-  "pre_plants": [
-    ["sunflower", 2, 2],
-    ["ice_cabbagepult", 4, 3],
-    ["peashooter", 3, 4]
-  ],
+  "modules": [{"id": "sun_rain"}, {"id": "seed_bank", "params": {"max_pick": 3}}, {"id": "lawn_mowers"}],
+  "initial_plants": [["sunflower", 2, 2], ["ice_cabbagepult", 4, 3], ["peashooter", 3, 4]],
   "waves": {
-    "wave_1": [
-      {"at": 3.0, "zombie": "zombie_basic", "row": 4}
+    "wave_count": 7,
+    "flag_wave_interval": 3,
+    "dynamic_zombies": [
+      {"point_increment_per_wave": 10, "starting_points": 50, "starting_wave": 1, "zombie_pool": ["zombie_basic"]},
+      {"point_increment_per_wave": 20, "starting_points": 100, "starting_wave": 3, "zombie_pool": ["zombie_basic", "zombie_cone"]},
+      {"point_increment_per_wave": 30, "starting_points": 200, "starting_wave": 5, "zombie_pool": ["zombie_cone", "zombie_bucket"]}
     ],
-    "wave_2": [
-      {"at": 12.0, "zombie": "zombie_cone", "row": 2}
-    ],
-    "wave_3": [
-      {"at": 20.0, "zombie": "zombie_basic", "row": 1}
-    ],
-    "wave_4": [
-      {"at": 28.0, "zombie": "zombie_bucket", "row": 5}
-    ],
+    "wave_1": [{"at": 3.0, "zombies": [{"type": "zombie_basic", "row": 4}]}],
+    "wave_2": [{"at": 12.0, "zombies": [{"type": "zombie_cone", "row": 2}]}],
+    "wave_3": [{"at": 20.0, "zombies": [{"type": "zombie_basic", "row": 1}]}],
+    "wave_4": [{"at": 28.0, "zombies": [{"type": "zombie_bucket", "row": 5}]}],
     "wave_5": [
-      {"at": 38.0, "zombie": "zombie_cone", "row": 3},
+      {"at": 38.0, "zombies": [{"type": "zombie_cone", "row": 3}]},
       {"at": 44.0, "event": "sandstorm", "params": {"duration": 8.0, "zombie_count": 3, "spawn_interval": 1.0}}
     ],
-    "wave_6": [
-      {"at": 48.0, "zombie": "zombie_bucket", "row": 1}
-    ],
-    "wave_7": [
-      {"at": 58.0, "zombie": "zombie_basic", "row": 3}
-    ]
+    "wave_6": [{"at": 48.0, "zombies": [{"type": "zombie_bucket", "row": 1}]}],
+    "wave_7": [{"at": 58.0, "zombies": [{"type": "zombie_basic", "row": 3}]}]
   }
 }

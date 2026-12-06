@@ -181,9 +181,9 @@ class_name GameDefinition extends Resource
 | ArmorDefinition | GameDefinition | max_hp、damage_stages、stage_parts、hit_sfx |
 | ProjectileDefinition | GameDefinition | damage、speed_cells（格/秒）、kind、**scene**、spin_speed、**visual_scale（视觉容器与 CircleShape 半径同倍率）**、pierce、**chill_time/chill_move_mult（ICE 命中的减速，归子弹的附带效果）**、**max_flight_time（时间制回收）**、**hit_sfx/break_sfx（sfx_all.gd 的键名，空 = 不播）**。Motion 枚举（STRAIGHT/ARC）在此定义但**不是数据字段**——怎么飞由发射方经 `ProjectileLaunch` 决定 |
 | AudioDefinition | GameDefinition | kind（SFX / MUSIC）、stream（数据包 `preload` 的 AudioStream，可空）、volume_db、cooldown（SFX；-1 = 自动，0 = 不冷却）、loop（MUSIC）、bus |
-| LevelDefinition | GameDefinition | level_name、map_id（→ StageDefinition）、**music（BGM id，空 = `<map_id>_battle`）**、initial_sun（默认 50）、time_limit、wave_count（最大波）、flag_wave_interval（每几波一旗）、pre_plants、waves（摊平时间轴）、events（从波次里收集）、**modules（本关启用的常驻系统）** |
+| LevelDefinition | GameDefinition | level_name、map_id（→ StageDefinition）、**music（BGM id，空 = `<map_id>_battle`）**、initial_sun（默认 50）、time_limit、wave_count（最大波）、flag_wave_interval（每几波一旗）、pre_plants、waves（摊平时间轴）、events（从波次里收集）、**modules（本关启用的常驻系统）**、**loot_key/first_reward_type/dynamic_zombies（原版预留，暂无运行时消费方）** |
 | LevelModuleDefinition | GameDefinition | module_script（必须继承 `LevelModule`）、params（默认参数；null = 沿用 tuning） |
-| StageDefinition | GameDefinition | background/background_offset、tiles/tiles_offset、camera_position/camera_zoom、columns/rows/cell_size/origin（网格来自贴图量测）、stand_ratio/defeat_offset_cells（世界只放外观，玩法事件走 LevelEventDefinition） |
+| StageDefinition | GameDefinition | background/background_offset、tiles/tiles_offset、camera_position/camera_zoom、columns/rows/cell_size/origin（网格来自贴图量测）、stand_ratio/defeat_offset_cells（世界只放外观，玩法事件走 LevelEventDefinition）、**lawn_props/board_grid_maps（原版预留，暂无运行时消费方）** |
 
 **音频注册表**：植物 / 子弹的音效在各自数据包行内直接 `preload`，不走中央注册表；
 僵尸 / 防具仍写语义 id（`sfx_all.gd`），关卡的 `music` 写音乐 id（`music_all.gd`）。
@@ -296,6 +296,34 @@ ctx.spawn_projectile(&"pea", self, 20.0, -1, marker_pos,
 它们是**关卡局部记录**，没有跨关卡复用的 id，所以直接写在关卡 JSON 里
 （`data/levels/<世界>/<关卡>.json`），不单独建表、不进 `DataPacks` 的域划分。
 
+### 关卡 JSON 的分层（v2）
+
+单个关卡文件按原版 `LevelDefinition.objdata` / `WaveManagerProperties` 组织：
+
+| 区块 | 原版对应 | 内容 |
+|---|---|---|
+| 顶层 `id` / `name` | LevelDefinition | 唯一 id、HUD 显示名 |
+| `stage_module` | StageModule | 指向 `stages_all.gd` 的舞台 id |
+| `music_type` | MusicType | 可选 BGM id，空 = `<stage_module>_battle` |
+| `modules` | Modules | 本关启用的常驻模块（id + params） |
+| `initial_plants` | InitialPlantProperties | `[植物id, 列, 行, 是否开大]` |
+| `waves` | WaveManagerProperties | `wave_count` / `flag_wave_interval` / `wave_1…N` |
+| `waves.dynamic_zombies` | DynamicZombies | 难度曲线；**预留，暂无运行时消费方** |
+| `waves.wave_N[].zombies` | SpawnZombiesJitteredWaveActionProps.Zombies | `[{type, row, plantfood?}]` |
+| `waves.wave_N[].event` | 特殊波动作 | 事件 id + params |
+| `loot` | Loot | 掉落表键；**预留，暂无运行时消费方** |
+| `first_reward_type` | FirstRewardType | 首通奖励类型；**预留，暂无运行时消费方** |
+
+世界层（`worlds_all.gd`）另有原版预留字段 `starting_levels` / `plants` / `epic_target`，
+以及展示字段 `intro` / `description` / `difficulty`（选关界面用，暂无玩法消费方）。
+舞台层（`stages_all.gd`）另有 `lawn_props` / `board_grid_maps`（5 行 × 9 列，`0` 可种、
+`-1` 阻挡）。这几组字段**只做结构校验与原样保存，暂无运行时消费方**，
+不要因为"没人读"就删掉，也不要让加载器把它们当未知字段拒绝。
+
+`LevelLoader` 把 `waves` 摊平成战斗时间轴（`WaveEntry` / `LevelEventEntry`），
+`wave_index` 按 `wave_N` 的 N−1 归属。完整字段与校验规则见
+`script/data/levels/level_loader.gd` 顶部注释。
+
 ## 6. GameData（Autoload）
 
 `script/autoload/game_data.gd`，`project.godot` 注册为 `GameData`。
@@ -347,8 +375,9 @@ GameData.validate() -> DataValidator.Report
 
 **加一种投射物**：`projectiles/projectiles_all.gd` 的 `PROJECTILES` 表里加一项 + 在 `scenes/bullet/` 建同名场景。
 
-**加一个关卡**：在 `data/levels/<世界>/` 新建一个 `.json`（复制同目录关卡改 id / 波次），
-再到 `packs.gd` 的 `LEVEL_FILES` 里登记，把 `battle.tscn` 的 `level_id` 指过去。
+**加一个关卡**：在 `data/levels/<世界>/` 新建一个 `.json`（复制同目录关卡，
+改 `id` / `stage_module` / `waves`），再到 `packs.gd` 的 `LEVEL_FILES` 里登记，
+把 `battle.tscn` 的 `level_id` 指过去。
 
 全部**不需要改任何业务代码**。
 

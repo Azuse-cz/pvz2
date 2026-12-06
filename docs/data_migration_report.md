@@ -3,6 +3,7 @@
 > ⚠️ **已过时存档**：本文记录的是 **2026-10-31 那次「.tres 嵌套子资源」迁移**。
 > 该方案随后被「`.gd` 数据包」方案取代，`script/data/catalogs/*.tres` 已全部删除。
 > 现行规范见 **`docs/data_catalog_spec.md`**。保留本文只为记录过程，不要按它操作。
+> 补记（2026-12-04）：autoload 现为 3 个，`Services` 服务定位器已删除。
 
 > 迁移执行：2026-10-31 ｜ 前置审计：`data_catalog_audit.md` ｜ 最终规范：`data_catalog_spec.md`
 

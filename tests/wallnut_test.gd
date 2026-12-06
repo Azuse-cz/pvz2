@@ -86,27 +86,22 @@ func _run() -> void:
 	# ---------- 2. 待机轮播 ----------
 	_check(_anim() == &"idle" or _anim() == &"idle2",
 		"出生待机是 idle / idle2（实际 %s）" % _anim())
-	# 待机是"一段播完接下一段"（回调驱动，不用循环动画）：
-	# 片段必须是非循环的，否则 `animation_finished` 永远不来，轮换会卡住。
-	# 注意顺序：先测"接下一段"（此时 _last_idle 与屏幕上的片段一致），
-	# 再手动调 _pick_idle_clip() 测轮换规则 —— 手动调用不播动画，会让两者不同步。
+	# 2026-12-06：轮播已搬到 `VisualComponent.idle_playlist`，片段由组件强制不循环。
 	var first: StringName = _anim()
-	_check(_nut.visual._once_action == first,
-		"待机走一次性播放 + 回调（once=%s）" % _nut.visual._once_action)
-	_check(_nut.visual._art_ap != null
-		and _nut.visual._art_ap.get_animation(first).loop_mode == Animation.LOOP_NONE,
-		"待机片段被设成不循环（loop_mode=0，否则等不到回调）")
-	_nut._on_idle_clip_finished()
+	_check(_nut.visual.idle_playlist.size() == 2
+		and _nut.visual.idle_playlist.has(&"idle") and _nut.visual.idle_playlist.has(&"idle2"),
+		"0 档待机列表 = idle / idle2（%s）" % str(_nut.visual.idle_playlist))
+	# 2026-12-06：植物已全部切独立 GPU（删 AP，烘焙数据自驱），"循环与否"的真相
+	# 从 `Animation.loop_mode` 移到 `VisualComponent._sa_loop`。
+	_check(_nut.visual._sa and not _nut.visual.anim_loops_now(first),
+		"待机片段被设成不循环（_sa_loop=false，否则等不到播完回调）")
+	# 再播一次 idle：组件会按列表挑"不连着同一个"的下一段。
+	_nut.visual.play_action(&"idle")
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var second: StringName = _anim()
 	_check(second != first and (second == &"idle" or second == &"idle2"),
-		"待机播完自动接下一段（%s → %s）" % [first, second])
-	var a: StringName = _nut._pick_idle_clip()
-	var b: StringName = _nut._pick_idle_clip()
-	var c: StringName = _nut._pick_idle_clip()
-	_check(a != b and b != c and (a == &"idle" or a == &"idle2"),
-		"0 档待机在 idle / idle2 之间轮流（%s → %s → %s，不连着同一个）" % [a, b, c])
+		"待机轮播接下一段（%s → %s）" % [first, second])
 
 	# ---------- 3. 4 个损伤点 ----------
 	_hit(900.0)      # 3000 → 2100 = 70%

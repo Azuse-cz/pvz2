@@ -109,7 +109,6 @@ func _apply(m: int) -> void:
 	var batch: bool = (m == 1 or m == 3)
 	var typed: bool = (m == 2 or m == 3)
 	var board: bool = (m == 3)
-	_ctx.zombie_system.mode = ZombieSystem.MODE_COMPONENT
 	_ctx.visual_batch.set_enabled(batch)
 	GpuUnitAnim.use_typed_frames = typed
 	MoveComponent.board_cache = board

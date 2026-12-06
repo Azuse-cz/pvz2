@@ -57,6 +57,7 @@ static func create_entries() -> Array[AudioDefinition]:
 	var out: Array[AudioDefinition] = []
 	for row: Dictionary in MUSIC_ROWS:
 		var d: AudioDefinition = AudioDefinition.new()
+		d.check_row_keys("music", row)
 		d.id = row["id"]
 		d.display_name = row.get("name", String(row["id"]))
 		d.kind = AudioDefinition.Kind.MUSIC

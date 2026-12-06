@@ -79,6 +79,7 @@ static func create_entries() -> Array[LevelModuleDefinition]:
 	var out: Array[LevelModuleDefinition] = []
 	for row: Dictionary in ROWS:
 		var m: LevelModuleDefinition = LevelModuleDefinition.new()
+		m.check_row_keys("modules", row)
 		m.id = row["id"]
 		m.display_name = row["name"]
 		m.module_script = row["module_script"]

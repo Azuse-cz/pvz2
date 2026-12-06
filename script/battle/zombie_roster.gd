@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## 为什么要有它：
 ## `EntityRegistry` 按 kind 分桶、按行分桶，桶里是 `Array`（无类型、含植物/投射物），
-## 而且 `of_kind()` 每次都 `duplicate()` 一份。集中调度（`ZombieSystem`）想按
+## 而且 `of_kind()` 每次都 `duplicate()` 一份。视觉批量（`ZombieVisualBatch`）想按
 ## "紧凑下标"遍历僵尸，就必须有一份**连续、无 null、无类型丢失**的名单。
 ##
 ## 所有权（**这是本文件最重要的一段**）：
@@ -131,13 +131,6 @@ func slot_of(z: ZombieBase) -> int:
 func handle_of(z: ZombieBase) -> int:
 	var slot := slot_of(z)
 	return 0 if slot < 0 else _handle[slot]
-
-
-func generation_of(slot: int) -> int:
-	if slot < 0 or slot >= count:
-		return 0
-	return _gen[slot]
-
 
 ## Handle 是否仍然指向同一个住户（旧 Handle 在单位被移除 / 槽位被复用后失效）。
 func is_handle_valid(handle: int) -> bool:

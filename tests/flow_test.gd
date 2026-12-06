@@ -430,10 +430,11 @@ func _test_seed_selection() -> void:
 		and pv != null and pv.current_id == &"sunflower"
 		and pv_node != null and pv_node.is_preview() \
 			and pv_node.z_index == BattleGrid.Z_CURSOR_FIXED
-		and is_equal_approx(pv_node.modulate.a, 0.35)
+		and is_equal_approx(pv_node.modulate.a, 1.0)
 		and snap_node != null and snap_node.is_preview() \
-			and snap_node.z_index == BattleGrid.Z_CURSOR_FIXED
-		and is_equal_approx(snap_node.modulate.a, 0.8)
+			and snap_node.z_index == PlantPreview.SNAP_PREVIEW_Z \
+			and snap_node.z_index < pv_node.z_index
+		and is_equal_approx(snap_node.modulate.a, 0.35)
 		and bands.size() == 2
 		and is_equal_approx(bands[0].size.x, float(lawn_node.columns) * lawn_node.cell_size.x)
 		and is_equal_approx(bands[1].size.y, float(lawn_node.rows) * lawn_node.cell_size.y)

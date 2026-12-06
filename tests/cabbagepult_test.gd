@@ -106,15 +106,18 @@ func _run() -> void:
 		_check(not lob.alive, "飞满时长后落地并请求回收（alive=false）")
 
 	# --- 5. 出手由动画事件帧触发（PvZ_HE 的 AnimeEvent("fire") 同机制）---
-	var ap := plant.get_node_or_null("AnimationPlayer") as AnimationPlayer
-	var anim: Animation = ap.get_animation(&"attack") if ap != null else null
+	# 2026-12-06：植物删掉 AnimationPlayer，改成**烘焙进 data.json 的方法事件**
+	# （帧号 + 节点路径 + 方法名），由 `VisualComponent._sa_tick` 按帧触发 ——
+	# 与僵尸砸击 / 投掷同一条链路，不再依赖 AP 的 TYPE_METHOD 轨道。
 	var has_fire_track := false
-	if anim != null:
-		for i in anim.get_track_count():
-			if anim.track_get_type(i) == Animation.TYPE_METHOD \
-					and anim.track_get_path(i) == NodePath("Fire"):
-				has_fire_track = true
-	_check(has_fire_track, "attack 动画有 Call Method 轨道调 Fire.launch")
+	var info := plant.visual._type_info()
+	var events: Array = ((info.get("methods", {}) as Dictionary).get("attack", [])) as Array
+	for ev in events:
+		var row: Array = ev as Array
+		if row.size() >= 3 and String(row[1]) == "Fire" and String(row[2]) == "launch":
+			has_fire_track = true
+	_check(plant.visual._sa and has_fire_track,
+		"attack 的烘焙方法事件在出膛帧调 Fire.launch（独立 GPU，无 AP）")
 
 	# --- 5.5 寒冰卷心菜投手：同一条链路，ICE 子弹 ---
 	var ipd: PlantDefinition = GameData.get_plant(&"ice_cabbagepult")
@@ -161,6 +164,18 @@ func _run() -> void:
 			"冰冻减速生效（motion_rate %.2f）" % chill_z.motion_rate())
 		_check(chill_z.visual.sprite.modulate.b > chill_z.visual.sprite.modulate.r,
 			"单位变蓝（modulate 冰蓝）")
+		_check(chill_z.visual.batch_driver == null,
+			"冰冻僵尸不进批（进批会按满速推进并把冰蓝洗回原色）")
+		# 连续几帧都必须保持冰蓝：以前 batch_ready 不查 buff，僵尸隔帧被重新准入，
+		# 批推进只写 v.tint → 冰蓝闪一帧就恢复原色，看起来像减速没生效。
+		var blue_kept := true
+		for i in 4:
+			await get_tree().physics_frame
+			var ref: GpuUnitAnim.UnitRef = chill_z.visual.gpu_ref as GpuUnitAnim.UnitRef
+			if not chill_z.is_chilled() or chill_z.visual.batch_driver != null \
+					or ref == null or ref.tint.b <= ref.tint.r:
+				blue_kept = false
+		_check(blue_kept, "连续帧保持冰蓝 / 不回批（减速全程可见）")
 
 	# --- 6. 真战斗：抛投必须能落到本行僵尸身上并扣血 ---
 	# 之前抛投口 y 太高，spawn_projectile 按 y 反推成 line=0，

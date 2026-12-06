@@ -67,3 +67,13 @@ extends GameDefinition
 ## 这张地图的默认 BGM id（指向 `music_all.gd` 的集中注册表）。
 ## 优先级：关卡 JSON 的 `music` > 这里 > `<map_id>_battle` 推导。
 @export var music: StringName = &""
+
+@export_group("原版舞台预留（暂无运行时消费方）")
+
+## 原版 `LawnProps`：`music` / `is_at_night` / `default_zombie_pool` /
+## `gravestone_type` / `mower_skin`。**预留，暂无运行时消费方**；
+## `music` / `mower_skin` 与上面的 `music` / `mower_scene` 同义，仅作原版对照。
+@export var lawn_props: Dictionary = {}
+## 原版 `BoardGridMaps.Values`：5 行 × `columns` 列的可放置矩阵，
+## `0` = 可种，`-1` = 阻挡。**预留，暂无运行时消费方**。
+@export var board_grid_maps: Array = []

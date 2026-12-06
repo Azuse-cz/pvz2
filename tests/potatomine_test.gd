@@ -307,8 +307,10 @@ func _check_ash_damage() -> void:
 	_check(ash != null and ash.vertical_mult > 1.0,
 		"灰烬碎片往上炸飞（vertical_mult %.1f）" % (ash.vertical_mult if ash != null else 1.0))
 	var ash_vx: float = absf(ash.initial_vx) if ash != null else 0.0
-	_check(ash_vx > 1500.0,
-		"初速上限已解除（实际 %0.0f > 旧上限 1500）" % ash_vx)
+	# 2026-12-06：约束从"初速不封顶"改成"落点距离有上限"（WOC 等价项，
+	# tuning.drop_dist_max_px）。灰烬仍要明显比普通击杀飞得远，但不再飞出屏幕。
+	_check(ash_vx > 700.0,
+		"灰烬大伤害初速仍然很大（实际 %0.0f；落点由 drop_dist_max_px 约束）" % ash_vx)
 	if is_instance_valid(z) and z.armor != null and not z.armor.layers.is_empty():
 		var layer := z.armor.layers[0]
 		if not layer.parts.is_empty():

@@ -15,6 +15,7 @@ extends Node
 
 const ZOMBIE_ID := &"zombie_basic"
 const ZOMBIE_SPACING := 44.0
+var _dt: float = 1.0 / float(Engine.physics_ticks_per_second)
 
 var _battle: Node = null
 var _ctx: BattleContext = null
@@ -54,13 +55,13 @@ func _run(load: String, n: int, ticks: int) -> void:
 	await _setup(n, load)
 	# 预热（不计入）：让 boost / 标定 / 动画名缓存进入稳态
 	for i in 10:
-		_ctx._physics_process(1.0 / 60.0)
+		_ctx._physics_process(_dt)
 	MoveComponent.reset_branch_stats()
 	StageProbe.reset()
 	StageProbe.move_enabled = true
 	var t0 := Time.get_ticks_usec()
 	for i in ticks:
-		_ctx._physics_process(1.0 / 60.0)
+		_ctx._physics_process(_dt)
 	var wall := float(Time.get_ticks_usec() - t0) / float(ticks) / 1000.0
 	StageProbe.move_enabled = false
 	var zc: int = _ctx.zombie_roster.count

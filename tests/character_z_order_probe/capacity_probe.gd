@@ -2,6 +2,11 @@ extends Node2D
 
 ## C28 探针：无尽模式 Z 排序容量压力测试。
 ##
+## **历史模型（2026-12-05 起已与运行时代码脱钩）**：它模拟的是"相邻两只必须错开
+## 48（部件跨度）"的旧规则；现行规则已改成绝对 x 分带 + 同带共档（GPU 单位是单实例，
+## 不需要部件错开，见 `BattleGrid.z_zombie` / `BattleContext.refresh_zombie_depth`）。
+## 保留它只为对照旧的档位需求，不要拿它的输出当当前容量依据。
+##
 ## 运行：
 ##   D:\godot\本体\Godot_v4.7-stable_win64_console.exe --path "D:\godot\工程\pvz2同人" \
 ##       res://tests/character_z_order_probe/capacity_probe.tscn

@@ -13,6 +13,13 @@ const PAIRS := [
 		"xml_data": "D:/godot/工程/pvz2同人gpu动画版/assets/anim/zombie/modern/zombie_tutorial/zombie_tutorial/gpu_xml/data.json",
 		"state": "walk",
 	},
+	{
+		# 菜问转 XFL 的标定：拿现有 prefab 采样数据当视觉基准。
+		"id": "bonkchoy",
+		"prefab_data": "D:/godot/工程/pvz2同人gpu动画版/assets/anim/plant/bonkchoy/bonkchoy/gpu/data.json",
+		"xml_data": "D:/godot/工程/pvz2同人gpu动画版/ai_workspace/gpu_xml_bonkchoy/data.json",
+		"state": "idle",
+	},
 ]
 
 

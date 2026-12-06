@@ -126,17 +126,16 @@ func _battle_checks() -> void:
 		front.global_position.x, front.z_index,
 		back.global_position.x, back.z_index, str(front.z_index > back.z_index)])
 	print("[B] 相邻列双带：z_plant(y,3)-z_plant(y,2)=%d（应为 %d）" % [
-		ctx.grid.z_plant(2, 3) - ctx.grid.z_plant(2, 2), BattleGrid.Z_RANK_STEP])
+		ctx.grid.z_plant(2, 3) - ctx.grid.z_plant(2, 2), BattleGrid.Z_PART_SPAN])
 	print("[B] 异行：行 2 植物 %d < 行 3 植物 %d < 行 4 僵尸 %d（下行盖上行 = %s）" % [
 		pea.z_index, twin.z_index, z_row4.z_index,
 		pea.z_index < twin.z_index and twin.z_index < z_row4.z_index])
 
-	# 区间分离：同行内相邻角色的「根 z + 部件跨度」不得越过下一段
-	# （front / back 已在上面按实际 x 算好）
-	var span: int = BattleGrid.Z_PART_SPAN - 1
-	var ok_pair: bool = back.z_index + span < front.z_index
-	var ok_plant: bool = pea.z_index + span < back.z_index
-	print("[A] 相邻两段间隔 ≥ 部件跨度：%s（僵尸间 %s / 植物→僵尸 %s）" % [
+	# 前后单调：GPU 单位是**单个 MultiMesh 实例**，不再要求相邻角色错开一整个部件跨度（48）；
+	# 只需要"x 越小 z 越大"在不同分带时成立、植物整层在僵尸之下。
+	var ok_pair: bool = back.z_index <= front.z_index
+	var ok_plant: bool = pea.z_index < back.z_index
+	print("[A] 前后单调（GPU 单实例，不再要求 48 错开）：%s（僵尸间 %s / 植物→僵尸 %s）" % [
 		str(ok_pair and ok_plant), str(ok_pair), str(ok_plant)])
 
 	# —— 染色 + 截图（同行植物 vs 两只僵尸）——

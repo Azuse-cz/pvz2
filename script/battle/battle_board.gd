@@ -54,17 +54,6 @@ func clear_grid_item(cell: Vector2i) -> void:
 func has_grid_item(cell: Vector2i) -> bool:
 	return _grid_items.has(cell)
 
-
-func grid_item_at(cell: Vector2i) -> StringName:
-	if _grid_items.has(cell):
-		return _grid_items[cell]
-	return &""
-
-
 func clear() -> void:
 	_plants.clear()
 	_grid_items.clear()
-
-
-func plant_count() -> int:
-	return _plants.size()

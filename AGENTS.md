@@ -35,17 +35,32 @@
     行为语义、状态转换与事件时序；可研究集中调度、数组批处理、数据布局、减少脚本调用开销、
     GPU 表现迁移等，但必须测量与回归。**只有用户明确改变目标后**才重新讨论计算频率；
     不得把降频当默认建议。本条不硬编码 Hz，当前运行配置以 `project.godot` 实测为准。
+12. **性能结论必须用 release 构建验收**（`HARD`）：编辑器二进制跑项目必然是 debug
+    （`OS.is_debug_build() == true`，用 `tools/_perf_build_info.tscn` 确认）。
+    实测 debug 比 release 慢 1.2–1.33×，**方法调用慢 2.22×**——
+    所以"省方法调用"类优化在 debug 下看起来有收益、在 release 下等于零（已发生一次）。
+    debug 数字只能用于相对排序；报给人的性能数字、`docs/PROJECT_STATE.md` 的性能基线、
+    以及任何"优化有效/无效"的结论，一律以 `--export-release` 产物为准。
+    导出注意：改脚本后必须删 `.godot/exported/` 再导，否则打出来的是旧代码。
+13. **不破坏用户未提交的数据改动**：`data/levels/**/*.json`、`script/data/**/*_all.gd`
+    可能带着用户的实战测试值（如满格 `pre_plants`、临时改大的 `max_hp`）。
+    这些会让 `data_catalog_test` / `flow_test` 等基于固定数量的断言变红 ——
+    **先确认是不是用户改的，再判是不是回归**；不得为了让测试变绿而回退用户数据。
 
 ## 1. 项目定位（稳定事实；动态状态见 `docs/PROJECT_STATE.md`）
 
 - Godot **4.7 stable**（`D:\godot\本体\Godot_v4.7-stable_win64*.exe`），GDScript，Forward+ / d3d12。
 - 主场景 `scenes/boot.tscn` → 主菜单 → `scenes/battle.tscn`；战斗内只有一个相机
   （`battle.tscn` 的 `Stage/Camera2D`，取景数字来自 `script/data/stages/stages_all.gd`）。
-- 4 个 autoload（以 `project.godot` 为准）：`Services` / `GameData` / `GameProgress` / `AudioManager`。
+- 3 个 autoload（以 `project.godot` 为准）：`GameData` / `GameProgress` / `AudioManager`。
+  （曾有第 4 个 `Services` 服务定位器，全项目 0 调用且与本文件 §3 冲突，已删。）
 - **渲染有两条路径并存**：旧 `Sprite2D + AnimationPlayer`，与 GPU 逐帧动画
-  （MultiMesh + 顶点着色器查逐帧纹理）。哪些单位已切、哪些还依赖 AP 的方法轨/根运动，
-  一律以 `docs/GPU动画_总览_20261122.md` 的当前状态表 + `assets/gpu_anim/manifest.json` 为准，
-  **不要假定"已经全量 GPU"**。
+  （MultiMesh + 顶点着色器查逐帧纹理）。**2026-12-06 起全部植物 + 普通僵尸 + 巨人僵尸
+  都是 standalone（删主 AP，烘焙数据自驱）**；读报僵尸这类仍保留 AP 跑状态机。
+  哪些单位已切一律以 `docs/GPU动画_总览_20261122.md` 的状态说明 +
+  `assets/gpu_anim/manifest.json` 为准，**不要假定"已经全量 GPU"**。
+  新增/重烘单位时注意 `standalone` 是**手写进 `data.json` 的**（TD-025），
+  改完跑 `tests/plant_gpu_anim_test`。
 - **脚本目录约定**（旧文档里的 `game/`、`framework/` 都已并入 `script/`）：
   - 角色：植物 → `script/character/plant/`；僵尸 → `script/character/zombie/`；
     共用基类 → `script/character/` 根。
@@ -54,7 +69,12 @@
 
 **已知设计约束（执行前仍需核对代码是否已变）**
 
-- 业务层不写 `signal`，交互走 `ctx` 显式调用返回结果；UI 每帧 pull。
+- 业务层不写 `signal` 表达**状态变化**，交互走 `ctx` 显式调用返回结果；UI 每帧 pull。
+  例外：一次性动作的完成通知（当前只有 `ThrowComponent.thrown` 被巨人僵尸监听）。
+- **允许直连 autoload 的两类读取**（代码现状，且是对的，不要"改正"它）：
+  1. 读 `GameData` 里**战斗内不可变**的定义 / 调参（`get_tuning()` 等，无回写入口）；
+  2. 播 `AudioManager.play(语义 id)` —— 音效是叶子副作用，id 已在数据表里。
+  除此之外仍然只走 `ctx`：可写状态、生成/移除、伤害、查询目标，一律不许进 autoload。
 - 玩法数值只写在 `script/data/**/*_all.gd` 的 ROWS（跨单位共用 → `tuning_all.gd`）；
   关卡数值只在 `data/levels/**/*.json`。预制体 `@export` 只放结构 / 技术 / 表现参数。
   详见 §5。
@@ -62,7 +82,10 @@
 - **关卡可选系统走 `LevelModule`**：天降阳光 / 种子库 / 小推车由关卡 JSON 的 `modules`
   按 id 启用，定义在 `script/data/modules/modules_all.gd`，由 `LevelModuleRunner` 驱动。
   不要在 `battle.tscn` 里加"挂了才有"的玩法节点，也不要往 `battle.gd` 塞 `if level_id == ...`。
-- 发射由**动画 Call Method 轨道**触发，不用定时器补发射。唯一例外是叶绿素大招
+- 发射由**动画的"出膛帧"事件**触发，不用定时器补发射。standalone 单位的事件来自
+  烘焙数据 `methods`（`_sa_tick` 按帧号触发 `Fire.launch` / `Produce.emit_at`），
+  混合路径来自 AP 的 Call Method 轨道 —— 两者都必须是"帧事件"，不许改成逻辑计时。
+  唯一例外是叶绿素大招
   （按 PvZ2 官方"大招内联写、普攻有指令"，见 `plant_base.gd` 顶部例外标记）；
   `plantfood_on` / `plantfood_off` 是纯演出，不推进输出计时、不产生伤害/产出。
 - 暂停/倍速只走 `ctx.clock`，不用 `Engine.time_scale` / `get_tree().paused`
@@ -94,8 +117,10 @@ autoload 保持克制。
 反射/字符串查找/动态注册冒充"通用"；用大量 `if` 模拟没有边界的系统；复制粘贴后改名；
 用注释代替正确的接口设计。
 
-**本项目特有的边界**：`script/framework/` 必须能整体搬走，不得引用具体玩法类型；
-战斗内对象不进 `Services`；`BattleContext` 不放进服务定位器。
+**本项目特有的边界**：`script/framework/` 是**本项目自己的地基，不是可以整包搬走的通用库**。
+它固定认识 `ctx: BattleContext` 与 `PerfProbe` 两个项目类型 —— 要搬只能连它们一起改。
+真正的边界是**不认识具体玩法内容**：不出现植物 / 僵尸 / 阳光的分支，不引用 `scenes/`、UI、关卡数据。
+战斗内对象不进 autoload。
 
 ## 4. 数据驱动规则
 
@@ -146,6 +171,20 @@ autoload 保持克制。
 - **UI 结构也走场景/预制体**：HUD 的按钮、标签、字幕、进度条在 `battle_hud.tscn` 里摆好，
   脚本只持 `@onready` 引用；禁止 `Button.new()` / `Label.new()` 在代码里拼界面。
   唯一例外是"数量随数据变化的列表项"，也必须由**专门的场景实例**实例化，不是从零 new。
+- **改逻辑步长（`common/physics_ticks_per_second`）必须同时改四个量**（`HARD`）：
+  当前是 **60 Hz**（2026-11-29 晚由 30 Hz 改回；30 Hz 下位移采样太粗、手感怪），
+  下面这些都按"每 tick"或"每秒"与它绑定，漏一个就会静默出错：
+
+  | 位置 | 量 | 与步长的关系 | 漏改的后果 |
+  |---|---|---|---|
+  | `ZombieBase.ATTACK_SCAN_INTERVAL` | 索敌间隔 | **秒**（0.05），与 tick 率无关 | —（写成帧数就会随 tick 率漂） |
+  | `MoveComponent.ground_jump_threshold` | 每 tick 位移上限 | **每 tick 位移**，60 Hz 下 = 40 | 偏小 → 正常步幅被当"循环回跳"丢掉 → **只播动画不前进** |
+  | `BattleContext.BOX_WARMUP` | 物理盒热身 | **秒**，必须 ≥ 1 步长（60 Hz = 16.7 ms；0.04 仍满足） | 偏小 → 新子弹在第一步内放弃数学兜底 → 漏第一击 |
+  | `tools/_perf_*.gd` 的手动步长 | 压测步长 | 读 `Engine.physics_ticks_per_second` | 写死 `1.0/60.0` → 换步长后手动 tick 跑成半速/双速，位移与标定全量错 |
+  | `tests/zombie_walk_test` 的 tick 数 | 回归时长 | 按 `SECONDS × Engine.physics_ticks_per_second` 现算 | 写死 90 → 步长一变，"3 秒前进约 139 px"的判定悄悄变成别的时长 |
+
+  改完必须跑 `tests/zombie_walk_test.tscn`（"僵尸确实在前进"）与
+  `tools/_perf_m2_equiv.tscn`（逐位对拍）。
 
 ## 6. 美术与动画专项保护
 

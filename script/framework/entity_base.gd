@@ -99,11 +99,6 @@ var _collected: bool = false
 # - 被省略的只有"脚本没有覆写 tick"的组件（白名单见 `_component_ticks`，现场 grep 核对）；
 # - `enabled` 执行时实时读；
 # - `_on_tick` 不在记录里，仍在组件序列之后原位执行。
-const MODE_GENERIC := 0
-## 生产默认：紧凑执行记录。
-const MODE_COMPACT := 1
-static var dispatch_mode: int = MODE_COMPACT
-
 var _run_order: Array[ComponentBase] = []
 
 
@@ -155,7 +150,13 @@ func tick(delta: float) -> void:
 	if not alive or is_removed:
 		return
 	# 复制一份再遍历：允许组件在 tick 中给自己加组件（少见但要防）。
-	PerfProbe.begin(&"ent 组件")
+	#
+	# M6：**探针开关提到调用点**。`PerfProbe.begin/end` 内部虽然第一时间就
+	# `if not enabled: return`，但那仍是一次静态函数调用（1000 单位 × 2 段 × 2 调用
+	# = 每 tick 4000 次）。这里先读一次 static bool，关闭时只剩一次字段读。
+	var prof: bool = PerfProbe.enabled
+	if prof:
+		PerfProbe.begin(&"ent 组件")
 	# **组件级剖析分支（开发期，默认关闭）**：只给 T42 的探针打开，用来回答
 	# "`ent 组件` 这 32ms 具体分给哪个组件"。关闭时走下面那条与原来完全一致的热路径，
 	# 只多一次 `static bool` 读。打开时每个组件多两次 `Time.get_ticks_usec()`，
@@ -172,25 +173,24 @@ func tick(delta: float) -> void:
 			var t0: int = Time.get_ticks_usec()
 			c.tick(delta)
 			PerfProbe.comp_add(slot, Time.get_ticks_usec() - t0)
-	elif dispatch_mode == MODE_COMPACT:
+	else:
 		# 紧凑执行记录：与 `_tick_order` 的相对顺序一致，只是不调度空 tick 组件。
 		# 没有 match、没有类型转换，只省掉"没有覆写 tick 的组件"那次虚调用。
+		#
+		# **不每组件做 `is_instance_valid`**（2026-11-28，T15）：组件只经
+		# `_collect_scene_components()` / `add_component()` 登记，没有单独的移除 API；
+		# 它们是实体的子节点，随实体整棵出树，而实体销毁前一定先 `registry.remove()` +
+		# `mark_removed()`（后者让本函数在入口就 return），所以数组里不可能出现失效引用。
+		# 每单位 5 个组件 × 1000 单位 = 每 tick 5000 次有效性查询，实测约占 1%。
 		for c in _run_order:
 			if c.enabled:
 				c.tick(delta)
-	else:
-		for c in _tick_order:
-			# **不再每组件做 `is_instance_valid`**（2026-11-28，T15）：
-			# 组件只经 `_collect_scene_components()` / `add_component()` 登记，没有单独的移除 API；
-			# 它们是实体的子节点，随实体整棵出树，而实体销毁前一定先 `registry.remove()` +
-			# `mark_removed()`（后者让本函数在入口就 return），所以数组里不可能出现失效引用。
-			# 每单位 5 个组件 × 1000 单位 = 每 tick 5000 次有效性查询，实测约占 1%。
-			if c.enabled:
-				c.tick(delta)
-	PerfProbe.end()
-	PerfProbe.begin(&"ent _on_tick")
+	if prof:
+		PerfProbe.end()
+		PerfProbe.begin(&"ent _on_tick")
 	_on_tick(delta)
-	PerfProbe.end()
+	if prof:
+		PerfProbe.end()
 
 
 ## 立刻把视觉推一帧（delta 0，不推进时间）。
@@ -311,39 +311,12 @@ func get_component(p_id: StringName) -> ComponentBase:
 ##
 ## 给"集中调度"这类执行模型实验判断"能不能用缓存引用直调代替通用分发"用；
 ## 业务代码不应该拿它去逐个调 tick（那样就绕过了 `enabled` 与 `alive` 语义）。
-func run_order() -> Array[ComponentBase]:
-	return _run_order
-
 
 func has_component(p_id: StringName) -> bool:
 	return _components.has(p_id)
 
 
 ## 取带类型的组件。GDScript 不支持把类型当值传，这里用 id + 强转。
-func get_typed_component(p_id: StringName) -> ComponentBase:
-	var c: ComponentBase = _components.get(p_id)
-	assert(c != null, "实体 %s 缺少组件 %s（检查预制体里是否摆了该组件）" % [name, p_id])
-	return c
-
-
-func set_component_enabled(p_id: StringName, value: bool) -> void:
-	var c: ComponentBase = _components.get(p_id)
-	if c != null:
-		c.enabled = value
-
-
-func component_enabled(p_id: StringName) -> bool:
-	var c: ComponentBase = _components.get(p_id)
-	return c != null and c.enabled
-
-
-func all_components() -> Array[ComponentBase]:
-	var out: Array[ComponentBase] = []
-	for c in _tick_order:
-		if is_instance_valid(c):
-			out.append(c)
-	return out
-
 
 func disable_all_components() -> void:
 	for c in _tick_order:

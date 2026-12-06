@@ -231,7 +231,6 @@ func _collect_units() -> Array:
 
 func _setup(n: int) -> void:
 	_ctx.visual_batch.set_enabled(false)
-	_ctx.zombie_system.mode = ZombieSystem.MODE_COMPONENT
 	_set_variant(0)
 	var old_gpu: Node = _ctx.entity_root.get_node_or_null(GpuUnitAnim.LAYER_NAME)
 	if old_gpu != null:

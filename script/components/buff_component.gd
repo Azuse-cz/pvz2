@@ -153,10 +153,3 @@ func incoming_multiplier() -> float:
 	for b in _buffs.values():
 		m *= b.incoming_mult
 	return m
-
-
-func describe() -> String:
-	var out: PackedStringArray = []
-	for b in _buffs.values():
-		out.append("%s(%.1fs)" % [b.id, b.remaining])
-	return ", ".join(out)

@@ -71,9 +71,6 @@ func _recompute_blade() -> void:
 
 ## 当前基准角（弧度）= 铲尖朝 shovel_blade_deg 时的图标 rotation。
 ## 挥铲演出接着这个姿势开始，手持切演出不跳帧。
-func blade_rotation() -> float:
-	return _base_rot
-
 
 ## 当前铲尖朝向（度，0 = 朝上、顺时针为正），测试 / 调试用。
 func blade_deg() -> float:

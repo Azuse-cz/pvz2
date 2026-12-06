@@ -15,7 +15,7 @@
 | 语言 | GDScript（无 C#、无 GDExtension、无第三方插件） | `project.godot` 无 `[plugin]` |
 | 主场景 | `scenes/boot.tscn`（启动预热 → 主菜单） | `run/main_scene` |
 | 战斗场景 | `scenes/battle.tscn` | `script/ui/main_menu.gd` 切场景 |
-| autoload（4） | `Services`（服务定位）、`GameData`（静态数据唯一入口）、`GameProgress`（进度/存档）、`AudioManager`（音频） | `project.godot` |
+| autoload（3） | `GameData`（静态数据唯一入口）、`GameProgress`（进度/存档）、`AudioManager`（音频） | `project.godot` |
 | 控制台版 | `D:\godot\本体\Godot_v4.7-stable_win64_console.exe`（无头测试要它能拿到 stdout） | — |
 
 > 2D 物理：重力 0，位移由逻辑手算；3D 用 Jolt（项目内无 3D 内容）。
@@ -37,7 +37,7 @@ script/
   art/         GPU 动画运行时（gpu_unit_anim.gd）、动画轨修剪、PAM 图集动画
   audio/       音乐分层（music_director）
   autoload/    game_data / game_progress / audio_manager
-  battle/      战斗上下文、网格、棋盘、伤害、统计、钱包、关卡事件、投射物发射规格
+  battle/      战斗上下文、只读查询、网格、棋盘、伤害、统计、钱包、关卡事件、投射物发射规格
   character/   character_base + plant/（plant_base 与各植物）+ zombie/（zombie_base 与各僵尸）
   components/  health / visual / fire / attack / move / armor / buff / produce / emit / throw / punch / damage_stage
   core/        hit_box / hurt_box / perf_probe
@@ -70,7 +70,8 @@ docs/          规则、档案、状态、专题、报告
 
 | 边界 | 规则 |
 |---|---|
-| 唯一对外通道 | `BattleContext`（`ctx`）：伤害 `deal_damage`、生成 `spawn_*`、移除 `request_remove`、查询 `has_target_in_row` / `find_*`。业务层**不发 signal** |
+| 唯一对外通道 | `BattleContext`（`ctx`）：伤害 `deal_damage`、生成 `spawn_*`、移除 `request_remove`。业务层**不发 signal** |
+| 查询与动作分开 | “问”（索敌 / 挡路 / 命中 / 啃食）实现在 `BattleQueries`，**只读**；`ctx` 只保留一行转发，调用点仍写 `ctx.xxx(...)`。看懂哪些接口会改世界，看文件分区即可 |
 | tick | `BattleContext._physics_process` 驱动：`clock.tick` → 掉落场 → 植物 → 僵尸 → 投射物 → 场景物件 → 关卡模块 → 关卡事件 → `refresh_zombie_depth()` → `flush_removals()`。实体与组件**不自己 `_process`** |
 | 组件 | `EntityBase` 从子节点收集 `ComponentBase`，tick 顺序 = 节点顺序；`enabled` 控制开关 |
 | 状态机 | `StateChart` 是场景节点树（`StateNode`），宿主实现 `state_enter/update/exit/on_state_anim` 四个固定回调 |
@@ -101,7 +102,7 @@ GPU 路径的两个子模式：
 
 - `manifest.json`：`prefab 场景路径 -> data.json`；`VisualComponent` 首次 tick 时按
   `host.scene_file_path` 自动解析（不必逐个改预制体），也允许 prefab 显式填 `gpu_data` 覆盖。
-- 烘焙来源：`gpu/`（prefab 采样）与 `gpu_xml/`（XFL 直烘，当前只有向日葵在用）。
+- 烘焙来源：`gpu/`（prefab 采样）与 `gpu_xml/`（XFL 直烘，当前向日葵 + 菜问在用）。
 - 数据布局：`data.json` 是「逐帧部件表」，每部件每帧 15 个数（2×3 矩阵 / 平移 / 显隐 / UV / modulate），
   运行时压成 `RGBA32F` 纹理（宽 = 部件数×stride，高 = 帧数）。
 - 缓存：`GpuUnitAnim._shared`（**进程级**，键 = data.json 路径）+ `warm_up()` 在 `boot.gd` 预热；
@@ -121,4 +122,3 @@ GPU 路径的两个子模式：
 | 网格数字 | `stages_all.gd` 与草坪贴图像素强耦合（1476 = 9×164），换图必须重新量 |
 | 对象池状态 | 池回调漏重置 → "有概率打不中/碰到消失"这类偶发 bug |
 | GPU 数据契约 | 部件身份、`state_orders`、`vkey`、z、显隐、缓存是运行时契约，改烘焙必须同步 |
-| 提交守卫空转 | `.githooks/pre-commit` 依赖已删除的 `tools/restamp_scene_hash.py` |

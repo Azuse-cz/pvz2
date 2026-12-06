@@ -208,7 +208,8 @@ func create_zombie_preview(zombie_id: StringName) -> ZombieBase:
 	return z
 
 
-func create_zombie(zombie_id: StringName, line: int, start_x: float = NAN) -> ZombieBase:
+func create_zombie(zombie_id: StringName, line: int, start_x: float = NAN,
+		carries_plantfood: bool = false) -> ZombieBase:
 	var data := GameData.get_zombie(zombie_id)
 	if data == null:
 		return null
@@ -244,10 +245,8 @@ func create_zombie(zombie_id: StringName, line: int, start_x: float = NAN) -> Zo
 
 	# 出生点可能正好压着另一只僵尸 —— 不再错开：重叠由绘制层次（ctx.refresh_zombie_depth）
 	# 保证"前面那只整只盖住后面那只"，出生位置就按关卡/调用方给的来。
-	#
-	# 叶绿素携带者：出生时按全局概率判定（只影响表现，掉落等掉落物本体完成后再接）。
-	var tune := GameData.get_tuning()
-	if tune != null and ctx.rng.randf() < tune.plantfood_carrier_chance:
+	if carries_plantfood:
+		# 携带者只由关卡波次数据显式标记，不再按概率随机判定。
 		z.set_plantfood_carrier(true)
 	ctx.registry.add(z)
 	ctx.stats.zombies_spawned += 1

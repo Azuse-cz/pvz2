@@ -27,9 +27,6 @@ func setup_for(entity: Node, faction: int) -> void:
 
 ## 切"可被命中"状态。改 monitorable 不会立刻生效，需要翻转一次 monitoring
 ## 让物理服务器重新登记（参考 P02 的做法，必须 call_deferred）。
-func set_hittable(v: bool) -> void:
-	call_deferred("_apply_hittable", v)
-
 
 func _apply_hittable(v: bool) -> void:
 	monitorable = v

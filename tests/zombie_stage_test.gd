@@ -175,14 +175,14 @@ func _run() -> void:
 		_ctx.deal_damage(body, HitInfo.make(9999.0, GameEnums.DamageKind.NORMAL, null))
 
 
-## 9. 重叠僵尸的绘制顺序：前面那只（x 小）要**整只**盖住后面那只。
+## 9. 重叠僵尸的绘制顺序：**绝对 x 分带（空间）+ 同带按到达顺序（时间）**。
 ##
-## 这一组是"重叠穿模"的回归：旧实现按格位给 z，一格装不下第二只的部件跨度（64），
-## 同格两只必然同 z，谁盖谁只能由子节点顺序（出怪顺序）决定 —— 于是重叠就翻。
-## 现在按行内实际 x 排名，跟格位、跟出场顺序都无关。
+## 旧实现按行内相对排名给 z，并要求相邻两只错开一整个部件跨度（48）——那是因为
+## Sprite 部件树会互相穿插。GPU 单位是一个 MultiMesh 实例，两只同 z 也不可能穿插，
+## 所以改成：z 只由自己的 x 分带决定，同带内谁在前由槽的实例顺序（先来在前）决定。
 func _test_overlap_order() -> void:
-	var step := BattleGrid.Z_RANK_STEP
-	# 故意"先出后面的、再出前面的"：旧实现里后生成的排在子节点更后面 = 盖住前面那只
+	var step := BattleGrid.Z_ZOMBIE_STEP
+	# 故意"先出后面的、再出前面的"：z 只认 x 分带，跟出场顺序无关
 	var back: ZombieBase = _ctx.spawn_zombie(&"zombie_basic", 5, 300.0)
 	var front: ZombieBase = _ctx.spawn_zombie(&"zombie_basic", 5, 250.0)   # x 更小 = 走得更前
 	_check(back != null and front != null, "两只重叠僵尸都生成了")
@@ -190,31 +190,30 @@ func _test_overlap_order() -> void:
 		return
 	await get_tree().process_frame
 	var cell := _ctx.grid.cell_at(front.global_position)
-	_check(_ctx.grid.cell_at(back.global_position) == cell, "两只落在同一格（旧实现里 z 会完全相同）")
+	_check(_ctx.grid.cell_at(back.global_position) == cell, "两只落在同一格")
 	_check(front.z_index > back.z_index,
 		"前面那只 z 更大（%d > %d）" % [front.z_index, back.z_index])
 	_check(front.z_index - back.z_index >= step,
-		"两只 z 差 ≥ %d（整段错开，部件不会互相交错）" % step)
-	var fr := _part_z_range(front)
-	var br := _part_z_range(back)
-	_check(fr.x > br.y, "前面那只的**最低**部件（%d）也高于后面那只的最高部件（%d）" % [fr.x, br.y])
+		"跨一个带宽至少差 %d（实际 %d）" % [step, front.z_index - back.z_index])
 
-	# 完全重叠（同一 x）：也要分出上下，且**每帧稳定**（不能来回翻）
+	# 完全重叠（同一 x）→ 同一分带 → z 相同；谁在前由槽内实例顺序（先来在前）决定
 	var twin_a: ZombieBase = _ctx.spawn_zombie(&"zombie_basic", 4, 120.0)
 	var twin_b: ZombieBase = _ctx.spawn_zombie(&"zombie_basic", 4, 120.0)
 	_check(twin_a != null and twin_b != null and is_equal_approx(
-		twin_a.global_position.x, twin_b.global_position.x),
-		"同位置连续出怪：不再被强行错开（重叠交给绘制层次处理）")
+		twin_a.global_position.x, twin_b.global_position.x), "同位置连续出怪")
 	if twin_a != null and twin_b != null:
 		await get_tree().process_frame
-		_check(absi(twin_a.z_index - twin_b.z_index) >= step,
-			"完全重叠的两只也各占一段 z（%d / %d）" % [twin_a.z_index, twin_b.z_index])
-		var top_before: ZombieBase = twin_a if twin_a.z_index > twin_b.z_index else twin_b
+		_check(twin_a.z_index == twin_b.z_index,
+			"完全重叠的两只同档（%d / %d）" % [twin_a.z_index, twin_b.z_index])
+		var ra := twin_a.visual.gpu_ref as GpuUnitAnim.UnitRef
+		var rb := twin_b.visual.gpu_ref as GpuUnitAnim.UnitRef
+		_check(ra != null and rb != null and ra.idx > rb.idx,
+			"同带内先来的在下标更高处 = 画在前面（%s > %s）" % [
+				str(ra.idx) if ra != null else "?", str(rb.idx) if rb != null else "?"])
 		await _wait_frames(4)
-		var top_after: ZombieBase = twin_a if twin_a.z_index > twin_b.z_index else twin_b
-		_check(top_before == top_after, "完全重叠时谁在上面是稳定的（不会每帧翻）")
+		_check(twin_a.z_index == twin_b.z_index, "完全重叠时档位稳定（不会每帧翻）")
 
-	# 跨格不该改变层次：旧实现过格线会整只跳一个列窗口
+	# 跨格：z 随 x 连续分带（不再是"按格位一次跳一档"），但仍留在本行分带区间内
 	var solo: ZombieBase = _ctx.spawn_zombie(&"zombie_basic", 3, 200.0)
 	_check(solo != null, "跨格测试僵尸生成了")
 	if solo != null:
@@ -222,8 +221,11 @@ func _test_overlap_order() -> void:
 		var z_before := solo.z_index
 		solo.global_position.x -= _ctx.grid.cell_size.x * 1.15
 		await get_tree().process_frame
-		_check(solo.z_index == z_before,
-			"跨格移动不改变 z（%d → %d）" % [z_before, solo.z_index])
+		_check(solo.z_index > z_before,
+			"往前走（x 变小）z 单调变大（%d → %d）" % [z_before, solo.z_index])
+		_check(solo.z_index >= _ctx.grid.z_zombie(solo.line, 0) \
+			and solo.z_index <= _ctx.grid.z_zombie(solo.line, BattleGrid.Z_ZOMBIE_BANDS - 1),
+			"跨格后仍在同一行的分带区间内（z=%d）" % solo.z_index)
 
 	# 植物的层要整体压在僵尸之下（同一行僵尸永远盖住植物）
 	var plant_z: int = _ctx.grid.z_plant(cell.y)
@@ -261,8 +263,8 @@ func _test_mower_depth() -> void:
 		"小推车连最低可见部件都在本行顶层（%d ≥ %d）" % [span.x, _ctx.grid.z_row_top(line)])
 	_check(span.x > _ctx.grid.z_plant(line, 1) + BattleGrid.Z_PART_SPAN,
 		"小推车压过本行植物层（%d > %d）" % [span.x, _ctx.grid.z_plant(line, 1) + BattleGrid.Z_PART_SPAN])
-	# z_row_top 恰好 = 最高档僵尸 + 一整档 Z_PART_SPAN（整段错开的临界），所以用 >=
-	var zombie_top: int = _ctx.grid.z_zombie(line, BattleGrid.Z_MAX_RANK) + BattleGrid.Z_PART_SPAN
+	# 僵尸最高档现在只到 base+96+29×8（档距 8），远低于 z_row_top
+	var zombie_top: int = _ctx.grid.z_zombie(line, BattleGrid.Z_ZOMBIE_BANDS - 1)
 	_check(span.x >= zombie_top,
 		"小推车压过本行最高档僵尸（%d ≥ %d）" % [span.x, zombie_top])
 	_check(span.y < base + BattleGrid.Z_ROW_WINDOW,

@@ -125,7 +125,12 @@ func _spawn_drop(art: Node, st: BodyStage, dealt: float) -> void:
 	# 没填 drop_part 但有图时，退到身体中上部。
 	var anchor := Vector2.ZERO
 	var src: Sprite2D = null
-	if st.drop_part != &"":
+	# 独立 GPU 单位：主播放器与 `Point/anim` 下的部件精灵在第一个 tick 就被删了
+	# （见 `VisualComponent._try_standalone`），按名字查精灵**必然**查不到。
+	# 那是既定事实，不是缺资源 —— 不要在这里刷警告（2026-12-06：每只僵尸死亡
+	# 都会打两条 "掉落锚点找不到精灵"，把真正的警告埋掉了）。
+	var standalone: bool = host.visual != null and host.visual.is_standalone()
+	if st.drop_part != &"" and not standalone:
 		src = _find_named(art, st.drop_part) as Sprite2D
 		if src == null:
 			_warn_once(st.drop_part, "DamageStage: 掉落锚点找不到精灵 %s" % st.drop_part)
@@ -180,13 +185,29 @@ func _spawn_drop(art: Node, st: BodyStage, dealt: float) -> void:
 
 	# 没有粒子掉落件时，退到数据显式指定的组：
 	# `drop_group` 填**角色身上的容器名**（`part_head` / `part_arm_outer`）时抄身上那片。
-	if st.drop_group != &"" and not String(st.drop_group).begins_with("particles:"):
-		var group: Node2D = _find_named(art, st.drop_group)
-		if group != null and group.get_child_count() > 0:
-			DropPiece.spawn_group(host.ctx.entity_root, host.ctx.clock, group,
-				ground_y, hit_damage, band, z, dir, launch_mult, vertical_mult)
-			return
-		_warn_once(st.drop_group, "DamageStage: 掉落组容器找不到 %s" % st.drop_group)
+	if st.drop_group != &"":
+		if not String(st.drop_group).begins_with("particles:"):
+			var group: Node2D = _find_named(art, st.drop_group)
+			if group != null and group.get_child_count() > 0:
+				DropPiece.spawn_group(host.ctx.entity_root, host.ctx.clock, group,
+					ground_y, hit_damage, band, z, dir, launch_mult, vertical_mult)
+				return
+		# 独立 GPU：精灵树在第一次 tick 就被删了，上面那条基于 Sprite2D 的整组掉落拿不到图。
+		# 直接从**烘焙图集**按当前帧拼出同名的部件组（几何口径与 shader 一致），
+		# 再走同一条掉落物理（同一份 hit_damage / band / z / 崩飞方向）。
+		if host.visual != null and host.ctx != null:
+			var baked: Node2D = host.visual.bake_drop_group(st.drop_group)
+			if baked != null:
+				# 粒子副本没有跟着本体归一化，直接用会比本体大约 1.28 倍；
+				# `bake_drop_group` 已按同名部件的矩阵缩放比算好还原倍率。
+				var norm: float = float(baked.get_meta(&"drop_uniform_scale", 1.0))
+				var made: DropPiece = DropPiece.spawn_group(host.ctx.entity_root, host.ctx.clock,
+					baked, ground_y, hit_damage, band, z, dir, norm, launch_mult, vertical_mult)
+				baked.queue_free()
+				if made != null:
+					return
+		if not String(st.drop_group).begins_with("particles:"):
+			_warn_once(st.drop_group, "DamageStage: 掉落组容器找不到 %s" % st.drop_group)
 
 	if st.drop_texture != null:
 		DropPiece.spawn_texture(host.ctx.entity_root, host.ctx.clock, st.drop_texture,

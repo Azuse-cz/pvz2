@@ -42,6 +42,9 @@ const OBSERVE_SINK_MARGIN := 40.0
 ## 开战收面板：种子库往下钻的时长（比开场的摇镜 0.72s 短，两段同时进行）。
 const SINK_CLOSE_TIME := 0.4
 var _preview: Node2D = null
+## 战斗上下文（由 battle 在 `open()` 之前注入）：选卡展示台的植物预览需要它
+## 来解析烘焙数据 / 变体位，并挂在面板自己的本地 GPU 图层上。
+var battle_ctx: BattleContext = null
 ## 正在飞的卡（飞行中忽略重复点击）
 var _flying: Dictionary[StringName, bool] = {}
 ## 飞行 tween（取消时要能立刻打断，否则"飞入中取消"点不动）
@@ -202,11 +205,6 @@ func _ensure_rest_pos() -> void:
 func picked() -> Array[StringName]:
 	return _picked.duplicate()
 
-
-func can_start() -> bool:
-	return not _picked.is_empty()
-
-
 # ------------------------------------------------------------------
 # 预览
 # ------------------------------------------------------------------
@@ -225,15 +223,38 @@ func show_plant(plant_id: StringName) -> void:
 	_clear_preview()
 	if d.prefab == null:
 		return
-	var p := d.prefab.instantiate() as Node2D
+	var p := d.prefab.instantiate() as PlantBase
 	if p == null:
 		return
 	p.set_meta("is_preview", true)
-	p.scale = Vector2(preview_scale, preview_scale)
+	# 展示台在 **HUD 画布**里，不是草坪世界坐标。给预览注入战斗 ctx（变体 / 数据表要用）
+	# 并让它挂在本面板自己的本地 GPU 图层上（见 `_preview_layer()`）。
+	if battle_ctx != null:
+		p.ctx = battle_ctx
 	p.position = preview_offset
 	display.scale = Vector2.ONE
 	display.add_child(p)
 	_preview = p
+	# GPU 单位不读节点 scale（缩放写在 MultiMesh 实例上）：统一走 `visual_scale`。
+	# 这对还没切独立 GPU 的植物同样成立 —— `_apply_art_scale()` 会把 Point 缩到同一个倍率。
+	var v := p.get_component(&"visual") as VisualComponent
+	if v != null:
+		v.visual_scale = preview_scale
+		v.preview_layer = _preview_layer()
+		# bind_for_preview 会按数据决定独立模式并立刻画一帧；CPU 美术已删的植物
+		# （向日葵）就靠它显示，而且之后由图层的渲染帧推进，待机会一直动。
+		v.bind_for_preview()
+
+
+## 选卡面板的预览图层（HUD 画布坐标系，跟着面板一起移动 / 下沉）。
+func _preview_layer() -> GpuUnitAnim:
+	var layer := GpuUnitAnim.ensure_local(display, "SeedPanelGpuPreview")
+	if layer == null:
+		return null
+	# 展示台里的实例要压在面板底图之上、卡片之下：槽位 z 就是宿主 z，这里给 1。
+	if layer.z_index != 1:
+		layer.z_index = 1
+	return layer
 
 
 # ------------------------------------------------------------------

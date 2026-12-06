@@ -25,7 +25,7 @@ func _ready() -> void:
 
 
 func _on_start_pressed() -> void:
-	await SceneSwitch.change(get_tree(), "res://scenes/world_map.tscn")
+	await SceneSwitch.change(get_tree(), "res://scenes/ui/world_select/world_select.tscn")
 
 
 ## 原版的 "New Player" 是新建存档；本作存档还没接 UI，先给一句明确提示，

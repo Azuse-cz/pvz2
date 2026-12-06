@@ -31,7 +31,13 @@ var stat_reused: int = 0
 ## 注册一个可池化的场景。prewarm 会在注册时预先实例化若干个。
 func register(kind: StringName, scene: PackedScene, prewarm: int = 0, max_idle: int = 64) -> void:
 	assert(scene != null, "池 %s 的场景为空" % kind)
-	var free_list: Array[Node] = []
+	# **free 列表不定成 `Array[Node]`**：它会长期持有"摘树待复用"的节点，
+	# 节点被外部 `queue_free` 之后引用失效；TypedArray 在赋值时做继承校验，
+	# debug 构建只警告，**release 构建直接拒绝赋值**
+	# （`Attempted to set an object of type 'Object' into a TypedArray,
+	# which does not inherit from 'Node'`），池子会静默丢项。
+	# 无类型 `Array` 允许存失效引用，读取侧统一用 `is_instance_valid` 兜底（见 `spawn`）。
+	var free_list: Array = []
 	_buckets[kind] = {
 		"scene": scene,
 		"free": free_list,
@@ -134,10 +140,3 @@ func clear() -> void:
 			if is_instance_valid(n) and not n.is_queued_for_deletion():
 				n.queue_free()
 		free_list.clear()
-
-
-func debug_summary() -> String:
-	var parts: PackedStringArray = []
-	for kind in _buckets.keys():
-		parts.append("%s:%d" % [kind, (_buckets[kind]["free"] as Array).size()])
-	return "created=%d reused=%d free[%s]" % [stat_created, stat_reused, ", ".join(parts)]

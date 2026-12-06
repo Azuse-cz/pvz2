@@ -59,6 +59,10 @@ func _ready() -> void:
 	frame.texture = CardArt.slice_of(&"select")
 	if not click.pressed.is_connected(_pressed):
 		click.pressed.connect(_pressed)
+	# 按下/松开反馈作用在 Zoom（整卡），Click 只是热区、本身不可见。
+	if not click.button_down.is_connected(_on_click_down):
+		click.button_down.connect(_on_click_down)
+		click.button_up.connect(_on_click_up)
 	if plant_id != &"":
 		setup(plant_id, world_id)
 
@@ -111,10 +115,16 @@ const ZOOM_HELD_SCALE := 1.05
 const ZOOM_PICKED_SCALE := 0.96
 const ZOOM_HOVER_LIFT := -3.0
 const ANIM_TIME := 0.14
+## 按下反馈：整卡压到 0.94，松开回到当前状态（0.2s BACK，与 UiMotion 同节奏）。
+const ZOOM_PRESS_SCALE := 0.94
+const PRESS_TIME := 0.2
 
 var _held: bool = false
 var _hover: bool = false
 var _picked: bool = false
+## 卡片自身的 Zoom tween：悬停 / 按下 / 选中互相打断，避免两个动画抢 scale。
+var _zoom_tw: Tween = null
+var _pressing: bool = false
 
 
 ## 手持：绿色边框（优先级最高）。
@@ -156,8 +166,9 @@ func _refresh_frame() -> void:
 ##   悬停 → 放大 1.07 + 上浮 3px；手持 → 1.05；已选 → 0.96（按下感）。
 ## 缩放与位移都落在 `Zoom`（整卡），根节点的 scale 是飞行/布局在用，不能碰。
 ## 位置补偿 = 中心 × (1 - 缩放)，等价于绕卡片中心缩放。
+## 按住不放时先不打状态动画；松开再按当前状态收口（见 `_on_click_up`）。
 func _animate_card() -> void:
-	if zoom == null:
+	if zoom == null or _pressing:
 		return
 	var target_scale := 1.0
 	var target_lift := 0.0
@@ -169,12 +180,31 @@ func _animate_card() -> void:
 	elif _hover:
 		target_scale = ZOOM_HOVER_SCALE
 		target_lift = ZOOM_HOVER_LIFT
+	_tween_zoom(target_scale, target_lift, ANIM_TIME, Tween.TRANS_CUBIC)
+
+
+## 点击反馈：按下整卡压到 0.94，松开回到当前状态。
+func _on_click_down() -> void:
+	_pressing = true
+	_tween_zoom(ZOOM_PRESS_SCALE, 0.0, PRESS_TIME, Tween.TRANS_BACK)
+
+
+func _on_click_up() -> void:
+	_pressing = false
+	_animate_card()
+
+
+## 缩放 + 位置补偿的唯一写入点；新动画会先杀掉上一条，防止抢 transform。
+func _tween_zoom(target_scale: float, target_lift: float, time: float,
+		trans: Tween.TransitionType) -> void:
+	if _zoom_tw != null and _zoom_tw.is_valid():
+		_zoom_tw.kill()
 	var pivot: Vector2 = CARD_SIZE * 0.5
 	var target_pos: Vector2 = pivot * (1.0 - target_scale) + Vector2(0.0, target_lift)
-	var tw := create_tween().set_parallel()
-	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_property(zoom, "scale", Vector2(target_scale, target_scale), ANIM_TIME)
-	tw.tween_property(zoom, "position", target_pos, ANIM_TIME)
+	_zoom_tw = create_tween().set_parallel()
+	_zoom_tw.set_trans(trans).set_ease(Tween.EASE_OUT)
+	_zoom_tw.tween_property(zoom, "scale", Vector2(target_scale, target_scale), time)
+	_zoom_tw.tween_property(zoom, "position", target_pos, time)
 
 
 ## 冷却转好时闪一下（可用的正反馈，不改变任何状态）。

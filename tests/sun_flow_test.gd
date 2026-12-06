@@ -213,9 +213,13 @@ func _test_sunflower() -> void:
 		% [enters_before, plant.chart.enter_count, plant.chart.current,
 			plant.chart.previous, _field.count()])
 
+	# **先把冷却拉到很长再等回 idle**：interval=0.05 时 produce 状态一结束就立刻被
+	# 下一轮抢回去，idle 只存在**一个逻辑 tick**（实测 produce 2.00s → idle 0.02s →
+	# produce），按渲染帧轮询几乎必然采不到 —— 那是采样问题，不是"没回 idle"。
+	# 冷却现在改完不影响已经开始的这一轮（见 EmitComponent 契约），本轮仍会正常结束。
+	produce.interval = 99999.0
 	var back := await _wait_chart_state(plant, &"idle", 900, "produce_back_to_idle")
 	_check(back, "produce 播完自动回 idle")
-	produce.interval = 99999.0
 
 
 # 5. 双子向日葵：同一套组件 / 状态，**口是数组** —— 两个头两个口，各出一颗

@@ -256,10 +256,6 @@ func blocks_penetration() -> bool:
 
 
 ## 最外层的护甲数据（没有就是 null）。
-func top_layer_data() -> ArmorDefinition:
-	_drop_broken()
-	return layers[0].data if not layers.is_empty() else null
-
 
 # ------------------------------------------------------------------
 # 内部
@@ -391,8 +387,12 @@ func _spawn_drop(layer: Layer, dealt: float) -> void:
 			band, z, 1.0, mult, v_mult)
 
 
-## 灰烬类击杀：护甲没被逐层打碎（`pierce` 跳过了整条护甲链），但僵尸死了，
-## 当前阶段的防具也要飞出去。用 `_spawn_drop` 取 `parts[layer.stage]`，掉的正是那一只。
+## 死亡时把**还没被打碎**的护甲按当前阶段掉下来并隐藏。
+## 用 `_spawn_drop` 取 `parts[layer.stage]`，掉的正是那一只。
+##
+## 触发场景不只是灰烬击杀：穿透类伤害、以及"掉头阈值先到"的死亡都会留下完整护甲，
+## 不处理的话无头僵尸会顶着路障/铁桶演完整段 die（用户报的"掉头没隐藏防具"）。
+## 处理完把该层血量置 0，重复调用不会掉两份。
 func drop_layers_on_death(dmg: float) -> void:
 	for layer in layers:
 		if layer.hp <= 0.0 or layer.parts.is_empty():
@@ -405,6 +405,8 @@ func drop_layers_on_death(dmg: float) -> void:
 		if host != null and host.visual != null:
 			for part_name in layer.data.stage_parts:
 				host.visual.set_part_visible(part_name, false)
+		layer.hp = 0.0
+	_notify_variant()
 
 
 func _first_sprite(root: Node) -> Sprite2D:

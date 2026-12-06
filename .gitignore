@@ -27,3 +27,15 @@ preview_modes/
 
 .backup/
 .workbuddy/
+
+# 探针 / 截图 / 日志等临时证据（只在本机留存；文档按路径引用）
+ai_workspace/
+
+# 外部工具缓存
+.trae/
+
+# 手改关卡时的备份
+*.jsonbak
+
+# 一次性临时测试场景
+tests/_tmp_*

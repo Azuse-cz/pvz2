@@ -5,3 +5,5 @@ extends Resource
 
 @export var plant_id: StringName = &"sunflower"
 @export var cell: Vector2i = Vector2i(1, 3)
+## 开局直接开一次叶绿素大招（参考 Gardendless 的 PlantfoodOnGameStart）。
+@export var plantfood: bool = false

@@ -94,12 +94,12 @@ visible = false
 layout_mode = 0
 offset_left = 10.0
 offset_top = 676.0
-offset_right = 470.0
+offset_right = 1270.0
 offset_bottom = 704.0
 theme_override_colors/font_color = Color(0.85, 0.95, 0.8, 0.9)
 theme_override_fonts/font = SubResource("SystemFont_ui")
-theme_override_font_sizes/font_size = 14
-text = "帧率 60/60 · 单位 0（植物 0 / 僵尸 0） · draw_call 0"
+theme_override_font_sizes/font_size = 13
+text = "帧 —/60 · 16.7ms（最差 17.0ms）· tick 0.00ms · 单位 0（0/0）· draw 0"
 
 [node name="SeedPanel" parent="Root" unique_id=631140120 instance=ExtResource("8_picker")]
 layout_mode = 1

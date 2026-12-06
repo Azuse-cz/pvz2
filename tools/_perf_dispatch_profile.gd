@@ -28,6 +28,9 @@ const BARE_TICKS := 120
 const PROBE_TICKS := 60
 const TICKS_FOR_TYPES := [300]
 
+## 手动步长 = 引擎当前逻辑步长（project.godot，30 Hz）。
+var _dt: float = 1.0 / float(Engine.physics_ticks_per_second)
+
 var _battle: Node = null
 var _ctx: BattleContext = null
 
@@ -104,7 +107,7 @@ func _run_scale(n: int, reps: int) -> void:
 		# 1) bare（与 _perf_bench 完全一致）
 		var t0: int = Time.get_ticks_usec()
 		for i in BARE_TICKS:
-			_ctx._physics_process(1.0 / 60.0)
+			_ctx._physics_process(_dt)
 		bare_vals.append(float(Time.get_ticks_usec() - t0) / float(BARE_TICKS) / 1000.0)
 
 		# 2) profiled
@@ -114,7 +117,7 @@ func _run_scale(n: int, reps: int) -> void:
 		PerfProbe.comp_profiling = true
 		var t1: int = Time.get_ticks_usec()
 		for i in PROBE_TICKS:
-			_ctx._physics_process(1.0 / 60.0)
+			_ctx._physics_process(_dt)
 		var prof_ms: float = float(Time.get_ticks_usec() - t1) / float(PROBE_TICKS) / 1000.0
 		PerfProbe.comp_profiling = false
 		PerfProbe.enabled = false
@@ -156,7 +159,7 @@ func _run_type(type_id: StringName, n: int, reps: int) -> void:
 			_collect_inventory(inventory_count, inventory_ids)
 		var t0: int = Time.get_ticks_usec()
 		for i in BARE_TICKS:
-			_ctx._physics_process(1.0 / 60.0)
+			_ctx._physics_process(_dt)
 		bare_vals.append(float(Time.get_ticks_usec() - t0) / float(BARE_TICKS) / 1000.0)
 
 		PerfProbe.reset()
@@ -165,7 +168,7 @@ func _run_type(type_id: StringName, n: int, reps: int) -> void:
 		PerfProbe.comp_profiling = true
 		var t1: int = Time.get_ticks_usec()
 		for i in PROBE_TICKS:
-			_ctx._physics_process(1.0 / 60.0)
+			_ctx._physics_process(_dt)
 		var prof_ms: float = float(Time.get_ticks_usec() - t1) / float(PROBE_TICKS) / 1000.0
 		PerfProbe.comp_profiling = false
 		PerfProbe.enabled = false

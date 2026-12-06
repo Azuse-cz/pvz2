@@ -61,6 +61,24 @@ const ROWS := [
 		"zombie_spawn_pos": Vector2(1107, -206),
 		# --- 音频：地图默认 BGM（关卡 JSON 的 music 可覆盖）---
 		"music": &"modern_battle",
+		# --- 原版舞台层预留（暂无运行时消费方）---
+		"lawn_props": {
+			"music": &"modern_battle",
+			"is_at_night": false,
+			"default_zombie_pool": [
+				&"zombie_basic", &"zombie_cone", &"zombie_bucket", &"zombie_newspaper",
+			],
+			"gravestone_type": &"",
+			"mower_skin": &"modern",
+		},
+		# 0 = 可种，-1 = 阻挡（原版 BoardGridMapProps.Values）
+		"board_grid_maps": [
+			[0, 0, 0, 0, 0, 0, 0, 0, 0],
+			[0, 0, 0, 0, 0, 0, 0, 0, 0],
+			[0, 0, 0, 0, 0, 0, 0, 0, 0],
+			[0, 0, 0, 0, 0, 0, 0, 0, 0],
+			[0, 0, 0, 0, 0, 0, 0, 0, 0],
+		],
 	},
 	{
 		"id": &"egypt",
@@ -90,6 +108,24 @@ const ROWS := [
 		"zombie_spawn_pos": Vector2(1107, -206),
 		# --- 音频：地图默认 BGM（关卡 JSON 的 music 可覆盖）---
 		"music": &"egypt_battle",
+		# --- 原版舞台层预留（暂无运行时消费方）---
+		"lawn_props": {
+			"music": &"egypt_battle",
+			"is_at_night": false,
+			"default_zombie_pool": [
+				&"zombie_basic", &"zombie_flag", &"zombie_cone", &"zombie_bucket",
+			],
+			"gravestone_type": &"tombstone",
+			"mower_skin": &"egypt",
+		},
+		# 0 = 可种，-1 = 阻挡（原版 BoardGridMapProps.Values）
+		"board_grid_maps": [
+			[0, 0, 0, 0, 0, 0, 0, 0, 0],
+			[0, 0, 0, 0, 0, 0, 0, 0, 0],
+			[0, 0, 0, 0, 0, 0, 0, 0, 0],
+			[0, 0, 0, 0, 0, 0, 0, 0, 0],
+			[0, 0, 0, 0, 0, 0, 0, 0, 0],
+		],
 	},
 ]
 
@@ -107,6 +143,7 @@ static func create_entries() -> Array[StageDefinition]:
 	var out: Array[StageDefinition] = []
 	for row: Dictionary in ROWS:
 		var st: StageDefinition = StageDefinition.new()
+		st.check_row_keys("stages", row, PackedStringArray(["mower_skin"]))
 		st.id = row["id"]
 		st.display_name = row["name"]
 		st.background = row.get("background")
@@ -131,5 +168,8 @@ static func create_entries() -> Array[StageDefinition]:
 		st.mower_pos = row.get("mower_pos", Vector2.ZERO)
 		st.zombie_spawn_pos = row.get("zombie_spawn_pos", Vector2.ZERO)
 		st.music = row.get("music", st.music)
+		# 原版舞台层预留：原样保存，暂无运行时消费方。
+		st.lawn_props = (row.get("lawn_props", {}) as Dictionary).duplicate(true)
+		st.board_grid_maps = (row.get("board_grid_maps", []) as Array).duplicate(true)
 		out.append(st)
 	return out

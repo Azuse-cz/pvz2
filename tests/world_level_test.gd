@@ -33,6 +33,7 @@ func _ready() -> void:
 	var backup: Dictionary = gp.cleared.duplicate()
 
 	_test_data(gd)
+	_test_plantfood_sources()
 	_test_unlock(gd, gp)
 	_test_save_roundtrip(gp)
 
@@ -72,13 +73,84 @@ func _test_data(gd: Node) -> void:
 		if w.unlock_after != &"":
 			_check(gd.get_world(w.unlock_after) != null,
 				"世界 %s 的前置世界 %s 存在" % [w.id, w.unlock_after])
+		# 原版世界层预留字段：结构必须自洽（暂无运行时消费方）
+		_check(not w.starting_levels.is_empty() and w.level_ids.has(w.starting_levels[0]),
+			"世界 %s 的 STARTINGLEVELS 指向本世界关卡" % w.id)
+		_check(w.epic_target != &"" and w.level_ids.has(w.epic_target),
+			"世界 %s 的 EPIC_TARGET 指向本世界关卡" % w.id)
+		_check(not w.intro.is_empty() and not w.description.is_empty(),
+			"世界 %s 有展示简介与描述" % w.id)
+		_check(w.difficulty > 0, "世界 %s 的展示难度为正" % w.id)
 	_check(order_ok, "世界按 order 递增排列")
+
+	# 原版舞台层预留字段：LawnProps 有必备键，BoardGridMaps 与网格同形。
+	for st in gd.get_all_stages():
+		_check(st.lawn_props.has("default_zombie_pool") and st.lawn_props.has("is_at_night")
+			and st.lawn_props.has("gravestone_type"),
+			"舞台 %s 有预留 LawnProps" % st.id)
+		var grid_ok: bool = st.board_grid_maps.size() == st.rows
+		if grid_ok:
+			for raw_row: Variant in st.board_grid_maps:
+				if not (raw_row is Array) or (raw_row as Array).size() != st.columns:
+					grid_ok = false
+					break
+		_check(grid_ok, "舞台 %s 的预留 BoardGridMaps 是 %d×%d"
+			% [st.id, st.rows, st.columns])
 
 	# 反查：每个世界第一关都能反查回它的世界
 	for w in worlds:
 		if not w.level_ids.is_empty():
 			_check(gd.world_of_level(w.level_ids[0]) == w.id,
 				"world_of_level(%s) = %s（反查一致）" % [w.level_ids[0], w.id])
+
+
+## 叶绿素来源只由关卡数据精确声明：initial_plants 第 4 项 / 波次条目的 plantfood。
+func _test_plantfood_sources() -> void:
+	var path := "user://_plantfood_source_test.json"
+	var raw: Dictionary = {
+		"id": "plantfood_source_test",
+		"name": "叶绿素来源测试",
+		"stage_module": "modern",
+		"loot": "default",
+		"first_reward_type": "none",
+		"initial_plants": [["sunflower", 1, 1, true]],
+		"waves": {
+			"wave_count": 1,
+			"flag_wave_interval": 0,
+			"dynamic_zombies": [
+				{"point_increment_per_wave": 10, "starting_points": 50, "starting_wave": 1,
+					"zombie_pool": ["zombie_basic"]},
+			],
+			"wave_1": [
+				{"at": 1.0, "zombies": [{"type": "zombie_basic", "row": 1, "plantfood": true}]},
+				{"at": 2.0, "zombies": [{"type": "zombie_basic", "row": 2}]},
+			],
+		},
+	}
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	_check(file != null, "可写临时关卡 JSON")
+	if file == null:
+		return
+	file.store_string(JSON.stringify(raw))
+	file.close()
+
+	var errors: Array[String] = []
+	var levels := LevelLoader.load_files([path], errors)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	_check(errors.is_empty() and levels.size() == 1, "带叶绿素来源的关卡可解析")
+	if levels.is_empty():
+		return
+	var lv: LevelDefinition = levels[0]
+	_check(lv.pre_plants.size() == 1 and lv.pre_plants[0].plantfood,
+		"initial_plants 第 4 项 = 开局开大")
+	_check(lv.waves.size() == 2 and lv.waves[0].carries_plantfood
+		and not lv.waves[1].carries_plantfood,
+		"波次条目的 plantfood 精确标记携带者")
+	_check(lv.loot_key == &"default" and lv.first_reward_type == &"none",
+		"预留 Loot / FirstRewardType 放行")
+	_check(lv.dynamic_zombies.size() == 1
+		and int(lv.dynamic_zombies[0]["starting_points"]) == 50,
+		"预留 DynamicZombies 放行")
 
 
 # ------------------------------------------------------------------

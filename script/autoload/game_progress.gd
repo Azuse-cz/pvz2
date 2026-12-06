@@ -85,11 +85,6 @@ func mark_cleared(level_id: StringName) -> void:
 
 
 ## 清空进度（调试 / 新档）。
-func reset_progress() -> void:
-	cleared.clear()
-	selected_level = &""
-	save_progress()
-
 
 func save_progress() -> void:
 	var cfg := ConfigFile.new()

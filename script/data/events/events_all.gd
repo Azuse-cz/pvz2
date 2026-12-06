@@ -13,6 +13,7 @@ extends RefCounted
 ## 玩法数值只写在这里（与其它数据表同一规则），事件脚本里只留 0 / 空兜底。
 
 const SCENE_SANDSTORM := preload("res://scenes/events/sandstorm.tscn")
+const SCENE_FEED_PLANTFOOD := preload("res://scenes/events/plantfood_feed.tscn")
 
 const ROWS := [
 	{
@@ -36,6 +37,19 @@ const ROWS := [
 			"spawn_column_max": 9,
 		},
 	},
+	{
+		"id": &"feed_plantfood",
+		"name": "强制喂食叶绿素",
+		"scene": SCENE_FEED_PLANTFOOD,
+		"params": {
+			# 0 = 不限。指定格子时同时填 column / row。
+			"column": 0,
+			"row": 0,
+			# 空 = 任意植物；填 id 则只喂该种植物。
+			"plant_id": &"",
+			"max_feed": 1,
+		},
+	},
 ]
 
 
@@ -52,6 +66,7 @@ static func create_entries() -> Array[LevelEventDefinition]:
 	var out: Array[LevelEventDefinition] = []
 	for row: Dictionary in ROWS:
 		var e: LevelEventDefinition = LevelEventDefinition.new()
+		e.check_row_keys("events", row)
 		e.id = row["id"]
 		e.display_name = row["name"]
 		e.scene = row.get("scene") as PackedScene

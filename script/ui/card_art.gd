@@ -107,12 +107,6 @@ static func back_for(world_id: StringName) -> Texture2D:
 
 
 ## 卡背是否登记过（不做回退；校验 / 编辑器工具用）。
-static func has_back(world_id: StringName) -> bool:
-	var key: StringName = world_id
-	if ALIASES.has(key):
-		key = ALIASES[key]
-	return BACKS.has(key)
-
 
 ## 取某株植物的卡面图标。**未登记返回 null**（调用方负责隐藏图标）。
 static func icon_for(plant_id: StringName) -> Texture2D:
@@ -120,5 +114,3 @@ static func icon_for(plant_id: StringName) -> Texture2D:
 
 
 ## 图标是否登记过（校验 / 编辑器工具用）。
-static func has_icon(plant_id: StringName) -> bool:
-	return ICONS.has(plant_id)

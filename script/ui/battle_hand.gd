@@ -62,7 +62,8 @@ func tick() -> void:
 		preview.sync(want)
 		if want != &"":
 			var free_cell: bool = ctx.grid.is_inside(hover) and not ctx.board.has_plant(hover)
-			preview.follow(_battle.get_global_mouse_position(), hover, free_cell)
+			preview.follow(_battle.get_global_mouse_position(), hover, free_cell,
+				_battle.seed_card_world_rect(seed_id))
 
 
 # ------------------------------------------------------------------

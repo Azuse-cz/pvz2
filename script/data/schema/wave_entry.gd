@@ -13,3 +13,5 @@ extends Resource
 ## 属于第几波（0 起，对应关卡 JSON 外层 waves 的下标）。
 ## 运行时 waves 是摊平的，HUD / 旗帜靠它还原“总波次”。
 @export var wave_index: int = 0
+## 这只僵尸是否携带叶绿素（掉落来源由关卡数据精确指定，不按概率随机）。
+@export var carries_plantfood: bool = false

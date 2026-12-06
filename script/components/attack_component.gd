@@ -28,6 +28,28 @@ var target: CharacterBase = null
 
 var _swing_accum: float = 0.0
 
+## 索敌路径诊断（默认关；关闭时热路径只多一次 static bool 读）。
+##
+## 要回答的问题：`scan()` 先查物理盒（Area2D 重叠）再退回格子数学，
+## 而 1000 僵尸每 50 ms 扫一次 = 每 tick 约 660 次物理查询。物理盒到底命中了多少次？
+## 如果几乎从不命中，它就是纯开销，可以整条删掉换成纯格子索引
+## （参考实现 `PvzCellMap` 的车道索引就是这么做的，不查物理）。
+static var count_scan: bool = false
+
+## 开发期消融开关（默认 false）：`true` 时啃咬不结算伤害。
+## 只给压测脚本回答"1000 单位负载里伤害链占多少"，生产路径只多一次 static bool 读。
+static var probe_disable_strike: bool = false
+static var stat_scans: int = 0
+static var stat_phys_hit: int = 0
+static var stat_math_hit: int = 0
+static var stat_none: int = 0
+
+static func reset_scan_stats() -> void:
+	stat_scans = 0
+	stat_phys_hit = 0
+	stat_math_hit = 0
+	stat_none = 0
+
 
 func _init() -> void:
 	component_id = &"attack"
@@ -64,15 +86,37 @@ func apply_reach_shape() -> void:
 
 
 ## 扫描目标并缓存。返回是否找到目标。
-func scan() -> bool:
-	# 1) 物理盒：僵尸面前那条 HitBox（线段）重叠的植物 HurtBox
+##
+## **默认走格子索引，不查物理盒**。实测依据（`tools/_perf_scan_attr.tscn`，30 Hz）：
+##
+## | 负载 | scan 次数/ tick | 物理盒命中 | 格子数学命中 |
+## |---|---|---|---|
+## | 1000 僵尸排队走（草坪外） | 499 | **0（0.0%）** | 20（0.02%） |
+## | 200 僵尸贴上植物在啃 | 88 | 240（1.5%） | 0 |
+##
+## walk 稳态下每 tick 近 500 次 Area2D 重叠查询全部落空，是纯开销；
+## 而 eat 状态根本不调 `scan()`（`ZombieBase.state_update` 的 eat 分支只问 `has_target()`），
+## 所以物理盒唯一还有意义的地方是 `smash_cell()` 这类离散攻击的首次索敌。
+##
+## 格子索引就是 PvZ 的原始语义（当前格 + 左邻格 + reach），O(1) 字典查；
+## 参考实现的 `PvzCellMap` 车道索引也是这么做的，不查物理。
+## 需要物理盒的调用方显式传 `use_hitbox = true`。
+func scan(use_hitbox: bool = false) -> bool:
 	target = null
-	if host.hit_box != null and host.age > BattleContext.BOX_WARMUP:
+	if use_hitbox and host.hit_box != null and host.age > BattleContext.BOX_WARMUP:
 		target = host.ctx.find_plant_in_hitbox(host.hit_box, host.faction)
-	# 2) 数学兜底：盒子没配、刚生成（overlap 还没建立）、或目标根本没有 HurtBox 时，
-	#    按行 + reach 距离判定。物理盒只是粗筛，不应成为"啃不到"的单点依赖。
-	if target == null:
+	var phys := target != null
+	# 数学兜底 / 主路径：按行 + reach 距离判定。物理盒只是粗筛，不应成为"啃不到"的单点依赖。
+	if not phys:
 		target = host.ctx.find_blocking_target(host, reach)
+	if count_scan:
+		stat_scans += 1
+		if phys:
+			stat_phys_hit += 1
+		elif target != null:
+			stat_math_hit += 1
+		else:
+			stat_none += 1
 	return has_target()
 
 
@@ -84,13 +128,19 @@ func has_target() -> bool:
 ## 啃咬是"跟着动作走"的持续伤害：动作被减速（冰冻）时，单位时间咬到的伤害同比降低 ——
 ## 所以这里乘 `motion_rate()`（和动画同一个倍率）。不乘会让"冻住的僵尸照样满速啃"。
 func strike(delta: float) -> DamageReport:
+	if probe_disable_strike:
+		return null
 	if not has_target() or dps <= 0.0:
 		return null
 	var rate: float = host.motion_rate() if host != null else 1.0
 	if rate <= 0.0:
 		return null
-	var hit := HitInfo.make(dps * delta * rate, GameEnums.DamageKind.NORMAL, host)
-	return host.ctx.deal_damage(target, hit)
+	# 走聚合通道（见 `BattleContext.queue_melee_damage`）：同一 tick 里 N 只僵尸
+	# 啃同一株植物只结算一次，数值是各自 `dps × delta × rate` 的和。
+	# 返回值在这里没有消费者（`ZombieBase.state_update` 只关心"打没打"），
+	# 所以不再逐次构造 `DamageReport`。
+	host.ctx.queue_melee_damage(target, dps * delta * rate, host)
+	return null
 
 
 ## 立即造成一次完整伤害（用于“咬一口”这种离散攻击）。
@@ -108,9 +158,12 @@ func strike_once(amount: float) -> DamageReport:
 ## 与 `strike(delta)` 的区别：那是啃咬的持续伤害（乘 motion_rate）；
 ## 砸击是一次结算，不随动画速率缩放。目标沿用 `scan()` 的结果，
 ## 没扫过就先扫一次（砸击不应该因为"这帧还没 scan"而空掉）。
+##
+## **这里必须传 `use_hitbox = true`**：砸击是离散的一击，落点由动画帧决定，
+## 体型大的单位（巨人）身体会越过格子边界，格子索引看不到，只能靠 HitBox 重叠。
 func smash_cell() -> DamageReport:
 	if smash_damage <= 0.0:
 		return null
-	if not has_target() and not scan():
+	if not has_target() and not scan(true):
 		return null
 	return strike_once(smash_damage)

@@ -36,6 +36,22 @@ const UNITS := [
 		"offset": [-13.61, -23.52],
 		"states": ["idle", "walk", "eat", "die"],
 	},
+	# 2026-12-06 菜问转 XFL：产物与分段源同目录（布局对齐向日葵）。
+	# XFL 主轴 12 段标签与 animations.json 一一对应，所以只需段名与 offset。
+	{
+		"id": "bonkchoy",
+		"doc_xml": "D:/PVZ/资源图片/动画/植物/菜问/BONKCHOY.XFL/DOMDocument.xml",
+		"lib_dir": "D:/PVZ/资源图片/动画/植物/菜问/BONKCHOY.XFL/LIBRARY",
+		"pieces_dir": "D:/PVZ/资源图片/动画/植物/菜问/images/images/1536/initial/plant/bonkchoy",
+		"out": "D:/godot/工程/pvz2同人gpu动画版/assets/anim/plant/bonkchoy/bonkchoy/gpu_xml",
+		"prefab": "res://scenes/character/plant/bonkchoy.tscn",
+		# 标定结果：拿现 prefab 采样数据当基准，逐帧比较可见部件包围盒 ——
+		# 缩放比恒为 1.000，平移差恒为 (507, 507)（idle 帧 0/10/20/29 全部一致）。
+		# 所以这里只补平移，不改 ART_SCALE。
+		"offset": [507.0, 507.0],
+		"states": ["idle", "idle2", "idle3", "attack", "attack2", "attack3", "attack4",
+			"attack5", "plantfood_on", "plantfood", "plantfood_off", "water"],
+	},
 ]
 
 var _symbols: Dictionary = {}   # name -> {name, kind, length, cells: Array}

@@ -184,12 +184,16 @@ func activate_plantfood() -> bool:
 	if visual != null:
 		if _pf_has_on:
 			# 有 on 的植物：先播 on（纯起手表演，不出伤害），播完回调里接 plantfood 循环。
+			var on_rate := _pf_on_rate()
 			visual.play_action_once(&"plantfood_on", _on_pf_on_finished)
-			# 兜底出口：on 片段长度 + 0.5 秒。on 阶段不再推进 `_pf_left`，
+			visual.set_action_rate(on_rate)
+			# 兜底出口：on 片段长度（按倍率换算） + 0.5 秒。on 阶段不再推进 `_pf_left`，
 			# 回调若丢失就只能靠这个计时把大招推进到 FOOD。
-			_pf_on_guard_left = maxf(0.2, visual.action_length(&"plantfood_on")) + 0.5
+			_pf_on_guard_left = maxf(0.2, visual.action_length(&"plantfood_on")
+				/ maxf(on_rate, 0.01)) + 0.5
 		else:
-			# 只有 plantfood：动画本身循环到大招结束。
+			# 只有 plantfood：动画本身循环到大招结束（片段长度由烘焙数据给出，
+			# 只含真正有动作的帧，静态尾帧已在数据里裁掉）。
 			visual.play_action_loop(_pf_loop_anim())
 	_show_plantfood_fx()
 	# 正片立刻开打（官方 food() 不等一个间隔）；有 on 的植物等 on 播完（进 FOOD）再打。
@@ -349,6 +353,9 @@ func _begin_pf_off() -> void:
 	if _pf_has_off and visual != null:
 		var off_len := visual.action_length(&"plantfood_off")
 		visual.play_action_once(&"plantfood_off", _on_pf_off_finished)
+		visual.set_action_rate(_pf_transition_rate())
+		# 特效的 off 也按同一个倍率放慢，光和演出一起收，不会"动画还在、光没了"。
+		off_len /= maxf(_pf_transition_rate(), 0.01)
 		if _pf_fx != null:
 			_pf_fx.play_off(off_len)
 	else:
@@ -363,6 +370,43 @@ func _on_pf_off_finished() -> void:
 	if not _pf_active or _pf_phase != PfPhase.OFF:
 		return
 	_finish_plantfood()
+
+
+## on / off 演出片段的倍率（<1 放慢，让起手/收招有存在感）。
+func _pf_transition_rate() -> float:
+	var t := GameData.get_tuning()
+	return clampf(t.plantfood_transition_rate, 0.25, 1.0) if t != null else 0.7
+
+
+## `plantfood_on` 段**实际**用的倍率：把片段塞进 [min_time, max_time] 这个时长窗口。
+##
+## 为什么不能只乘一个固定倍率：烘焙出来的 on 片段长度因单位而异，而且两个极端都出过问题 ——
+##
+## - **太短**（菜问、双子 prefab 采样只有 7 帧 = 0.233 s）：0.7 倍速下只有 0.33 s，
+##   起手几乎看不见，玩家报"on 缺失、直接进正片"。→ `plantfood_on_min_time` 兜底放慢。
+## - **太长**（菜问 XFL 直烘是 30 帧 = 1.0 s）：0.7 倍速会演成 1.44 s，起手比正片还拖。
+##   → `plantfood_on_max_time` 封顶（此时倍率 >1，属于"按总时长控节奏"而不是"加速剪辑"）。
+##
+## 它不改变任何玩法语义：on 仍然不出伤害、不推进 `_pf_left`，出口仍然是"on 播完的回调"
+## （`_pf_on_guard_left` 用同一个倍率换算，不会错位）。
+func _pf_on_rate() -> float:
+	var rate := _pf_transition_rate()
+	var t := GameData.get_tuning()
+	if t == null or visual == null:
+		return rate
+	var clip: float = visual.action_length(&"plantfood_on")
+	if clip <= 0.0:
+		return rate
+	var min_time: float = maxf(0.0, t.plantfood_on_min_time)
+	var max_time: float = maxf(0.0, t.plantfood_on_max_time)
+	if min_time <= 0.0 and max_time <= 0.0:
+		return rate
+	var want: float = clip / maxf(rate, 0.01)
+	if min_time > 0.0:
+		want = maxf(want, min_time)
+	if max_time > 0.0:
+		want = minf(want, max_time)
+	return clip / maxf(want, 0.01)
 
 
 ## 大招**正片时长**（秒）= `plantfood`（循环片段）那一段的长度。默认取数据表的 `plantfood_time`。

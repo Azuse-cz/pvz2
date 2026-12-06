@@ -5,8 +5,8 @@ extends PlantBase
 ##
 ## 分工：
 ##   - 招式、判定、命中结算、击退全在 `PunchComponent`（形状读 HitBox）；
-##   - 这里只管"什么时候能打"（状态机 idle → attack → idle）和"待机怎么播"
-##     （idle 1-3 随机轮流，不连着同一个）。
+##   - 这里只管"什么时候能打"（状态机 idle → attack 连打）和"待机播什么"
+##     （idle 1-3 随机轮流，由 `VisualComponent.idle_playlist` 负责轮播）。
 ##
 ## 大招：25 拳 × 60 伤害，每拳打**范围**（本行 + 上下各一行，横向沿用 HitBox）。
 ## 发数 / 间隔复用 `PlantBase` 的内联计数循环（`plantfood_count / plantfood_time`），
@@ -14,26 +14,21 @@ extends PlantBase
 ## `plantfood_on` / `plantfood_off` 是纯演出，一拳都不打（见 `PlantBase` 顶部阶段说明）。
 
 var punch: PunchComponent = null
-## 上一轮播的是哪段（随机时避免连着同一个）。
-var _last_idle: StringName = &""
 
 
 func _on_character_spawn() -> void:
 	super()
 	punch = get_component(&"punch") as PunchComponent
+	_refresh_idle_playlist()
 
 
-## 状态机会把 `StateNode.anim` 交过来；idle 不是固定片段，交给本类挑。
+## 状态机会把 `StateNode.anim` 交过来。idle 不在这里特判：
+## `VisualComponent._play_art_anim(idle)` 会路由到待机轮播列表（见 `_refresh_idle_playlist`）。
 func on_state_anim(anim: StringName) -> void:
-	if anim == &"idle":
-		_play_idle_clip()
-		return
 	super(anim)
 
 
 func state_enter(state: StringName) -> void:
-	# PlantBase 在 attack 里会先播 "attack"；下面 punch.start() 会立刻换成真正的招式，
-	# 同一帧覆盖，不会闪。冷却在"这一轮开始"时重置，interval 才是真实的两拳间隔。
 	super(state)
 	if state == &"attack" and punch != null:
 		punch.begin_cycle()
@@ -51,8 +46,18 @@ func state_update(state: StringName, delta: float) -> void:
 			if punch != null and punch.can_punch() and punch.has_target():
 				chart.change(&"attack")
 		&"attack":
-			if punch == null or not punch.is_busy():
+			if punch == null:
 				chart.change(&"idle")
+				return
+			if punch.is_busy():
+				return
+			# **连击在这个状态里原地接下一拳**（2026-12-06）：
+			# 原来"一拳打完 → 回 idle → 立刻又进 attack"会在两拳之间插 1 个 tick 的
+			# idle 第 0 帧，肉眼看就是"打一下、闪一下、再打一下"。只要还有目标就直接续拳，
+			# 没有目标才回 idle（这时才轮到待机轮播）。
+			if punch.can_punch() and punch.has_target() and punch.start():
+				return
+			chart.change(&"idle")
 
 
 # ------------------------------------------------------------------
@@ -88,52 +93,13 @@ func _fire_plantfood_shot() -> void:
 # 待机
 # ------------------------------------------------------------------
 
-## 播下一段待机（idle 1-3 随机，不连着同一个）。
-##
-## **不用循环动画**：idle 状态下靠"一段播完接下一段"来重复（`play_action_once` 的
-## 回调），这样才轮换得起来 —— 引擎循环的片段永远不结束，也就永远换不到下一段。
-## 三段 idle 都是非循环片段（`loop_mode` 缺省 = 0），所以回调一定会来。
-func _play_idle_clip() -> void:
+## 待机轮播交给 `VisualComponent.idle_playlist`（2026-12-06）：
+## 组件按"播完接下一段"重复，随机不连着同一个，且**不依赖调用时机** ——
+## 原来在 `_on_character_spawn` 里手工 `force_no_loop + play_action_once`，
+## 那一刻组件可能还没完成绑定，第一次调用会静默失效，待机就退化成数据里循环的那一段
+## （表现：站着不动 / 偶尔闪一下，再也不轮播）。
+func _refresh_idle_playlist() -> void:
+	var pd: PlantDefinition = plant_data
 	if visual == null:
 		return
-	var clip: StringName = _pick_idle_clip()
-	if clip == &"":
-		return
-	# 美术里 idle 是循环片段（loop_mode=1）—— 循环片段永远不结束，轮换会卡在它身上，
-	# 所以先把这三段在内存里设成不循环，再靠"播完接下一段"来重复。
-	visual.force_no_loop(clip)
-	if not visual.play_action_once(clip, _on_idle_clip_finished):
-		# 片段名对不上（换美术/改名）时退回普通播放，至少不要站着不动。
-		visual.play_action(clip)
-
-
-## 一段待机播完：还在待机就接着播下一段（随机换一个）。
-func _on_idle_clip_finished() -> void:
-	if _pf_active or chart == null or not chart.is_in(&"idle"):
-		return
-	_play_idle_clip()
-
-
-## 大招结束：PlantBase 会 `play_action("idle")` 把待机停在一段上，
-## 这里重新接回"播完接下一段"的轮换。
-func _finish_plantfood(force: bool = false) -> void:
-	super(force)
-	if chart != null and chart.is_in(&"idle"):
-		_play_idle_clip()
-
-
-func _pick_idle_clip() -> StringName:
-	var pd: PlantDefinition = plant_data
-	if pd == null:
-		return &"idle"
-	var pool: Array[StringName] = pd.idle_anims
-	if pool.is_empty():
-		return &"idle"
-	if pool.size() == 1:
-		_last_idle = pool[0]
-		return _last_idle
-	var pick: StringName = pool[randi() % pool.size()]
-	if pick == _last_idle:
-		pick = pool[(pool.find(pick) + 1) % pool.size()]
-	_last_idle = pick
-	return pick
+	visual.set_idle_playlist(pd.idle_anims if pd != null else ([] as Array))

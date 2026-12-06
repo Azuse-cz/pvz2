@@ -71,8 +71,8 @@ func _ready() -> void:
 			modes.append(int(m))
 
 	print("\n=== 环境开关（本轮所有实验默认值）===")
-	print("   ZombieSystem.mode=%d  visual_batch.enabled=%s  slot_major=%s" % [
-		ZombieSystem.mode, str(_ctx.visual_batch.enabled), str(ZombieVisualBatch.slot_major)])
+	print("   visual_batch.enabled=%s  slot_major=%s" % [
+		str(_ctx.visual_batch.enabled), str(ZombieVisualBatch.slot_major)])
 	print("   push: typed_frames=%s direct_ref=%s  frame_hint=%s" % [
 		str(GpuUnitAnim.use_typed_frames), str(GpuUnitAnim.use_direct_ref),
 		str(GpuUnitAnim.use_frame_hint)])
@@ -180,15 +180,12 @@ func _real_loop(frames: int) -> void:
 # ------------------------------------------------------------------
 
 func _apply_mode(m: int) -> void:
-	var entity_major: bool = (m == 2 or m == 3)
 	var batch: bool = (m == 1 or m == 3)
-	_ctx.zombie_system.mode = ZombieSystem.MODE_ENTITY_MAJOR if entity_major else ZombieSystem.MODE_COMPONENT
 	_ctx.visual_batch.set_enabled(batch)
 
 
 func _setup(n: int, load: String) -> void:
 	_ctx.visual_batch.set_enabled(false)
-	_ctx.zombie_system.mode = ZombieSystem.MODE_COMPONENT
 	ZombieVisualBatch.slot_major = false
 	var old_gpu: Node = _ctx.entity_root.get_node_or_null(GpuUnitAnim.LAYER_NAME)
 	if old_gpu != null:

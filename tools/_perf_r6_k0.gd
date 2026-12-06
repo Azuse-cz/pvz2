@@ -3,7 +3,7 @@ extends Node
 ## R6 · T53 K0 核心基准 + T51 真实帧 A/B（开发期探针）。
 ##
 ## K0 规则（本文件严格遵循）：
-## - **载体 FX 固定 0 个**：不调用 `set_plantfood_carrier`，生产概率已是 0；
+## - **载体 FX 固定 0 个**：不调用 `set_plantfood_carrier`，生产出怪已无随机携带者；
 ## - 单位类型/数量/位置/植物布局/时长/预热/渲染设置固定；
 ## - 两组规模：**100 僵尸 + 45 植物（屏内真实战斗）**、**1000 僵尸（屏外压力）**。
 ##
@@ -18,6 +18,10 @@ extends Node
 const ZOMBIE_ID := &"zombie_basic"
 const SPACING := 44.0
 
+## 手动步长 = 引擎当前的逻辑步长（**不要写死 1/60**：`project.godot` 的逻辑步长
+## 已改成 30 Hz，写死会让手动 tick 跑成半速，量出来的位移/标定全不对）。
+var _dt: float = 1.0 / float(Engine.physics_ticks_per_second)
+
 var _battle: Node = null
 var _ctx: BattleContext = null
 
@@ -28,9 +32,8 @@ func _ready() -> void:
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, true)
 	DisplayServer.window_move_to_foreground()
 	print("== R6 K0 核心基准 %s ==" % Time.get_datetime_string_from_system())
-	print("   engine=%s gpu=%s  carrier_chance=%s" % [
-		Engine.get_version_info()["string"], RenderingServer.get_video_adapter_name(),
-		str(GameData.get_tuning().plantfood_carrier_chance if GameData.get_tuning() != null else -1.0)])
+	print("   engine=%s gpu=%s" % [
+		Engine.get_version_info()["string"], RenderingServer.get_video_adapter_name()])
 	_battle = load("res://scenes/battle.tscn").instantiate()
 	add_child(_battle)
 	_battle.set_process_unhandled_input(false)
@@ -67,7 +70,7 @@ func _run(load: String, n: int, visible: bool, reps: int) -> void:
 				await get_tree().process_frame
 			var t0 := Time.get_ticks_usec()
 			for i in 120:
-				_ctx._physics_process(1.0 / 60.0)
+				_ctx._physics_process(_dt)
 			var tick_ms := float(Time.get_ticks_usec() - t0) / 120.0 / 1000.0
 			(tick_acc[String(m)] as Array).append(tick_ms)
 			# --- 真实帧（只在屏内档做；1000 档 8 步/帧不可判读）---
@@ -103,7 +106,6 @@ func _run(load: String, n: int, visible: bool, reps: int) -> void:
 
 func _setup(n: int, visible: bool, mode: String) -> void:
 	_ctx.visual_batch.set_enabled(mode == "M4")
-	ZombieShadowBatch.enabled = false
 	var old := _ctx.entity_root.get_node_or_null(GpuUnitAnim.LAYER_NAME)
 	if old != null:
 		old.name = GpuUnitAnim.LAYER_NAME + "Old"

@@ -54,6 +54,22 @@ var _dying: bool = false
 ## 只描述"最后一击是什么"，不参与伤害结算；切换目标时由下一次命中覆盖。
 var last_hit: HitInfo = null
 
+# ------------------------------------------------------------------
+# 近战伤害聚合（`BattleContext.queue_melee_damage`）
+# ------------------------------------------------------------------
+#
+# 1000 只僵尸贴在 45 株植物上时，每 tick 会产生 1000 次 `deal_damage`，
+# 每次都要建 `HitInfo` + `DamageReport`、走一遍护甲链。而它们打的是**同一个目标**、
+# 同一种伤害类型（NORMAL），总和与"逐次结算"完全等价（无溢出时逐次结算本身
+# 就是线性的）。所以同一 tick 内按目标累加，tick 末统一结算一次。
+#
+# 聚合只在**近战啃咬**这条路径上开启（`AttackComponent.strike`）；
+# 投射物 / 灰烬 / 碾压仍然一次一结算，`last_hit` 的语义不受影响。
+var _melee_pending: float = 0.0
+var _melee_queued: bool = false
+## 本 tick 第一个打过来的近战来源（结算时作为 `HitInfo.source`）。
+var _melee_source: CharacterBase = null
+
 
 # ------------------------------------------------------------------
 # 生命周期

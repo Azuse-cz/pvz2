@@ -21,20 +21,17 @@ extends PlantBase
 
 ## 当前损伤档（0 = 完好，1..N = `damage_anims` 的下标 + 1）。
 var stage: int = 0
-## 上一轮播的是哪段（0 档随机时避免连着同一个）。
-var _last_idle: StringName = &""
 
 
 func _on_character_spawn() -> void:
 	super()
 	_refresh_stage()
+	_refresh_idle_playlist()
 
 
-## 状态机会在切状态时把 `StateNode.anim` 交过来：idle 不是固定片段，交给本类挑。
+## 状态机会在切状态时把 `StateNode.anim` 交过来。idle 不在这里特判：
+## `VisualComponent._play_art_anim(idle)` 会路由到待机轮播列表（损坏档由列表内容区分）。
 func on_state_anim(anim: StringName) -> void:
-	if anim == &"idle":
-		_play_idle_clip()
-		return
 	super(anim)
 
 
@@ -48,8 +45,9 @@ func state_update(state: StringName, delta: float) -> void:
 ## 本体真正掉血之后（装甲吃掉的伤害不会走到这里）：重算档位，变了立刻换动画。
 func on_damaged(amount: float) -> void:
 	super(amount)
-	if _refresh_stage() and chart != null and chart.is_in(&"idle"):
-		_play_idle_clip()
+	if _refresh_stage():
+		# 换档 → 换待机片段集合；正在待机时组件会立刻切到新列表的一段。
+		_refresh_idle_playlist()
 
 
 # ------------------------------------------------------------------
@@ -91,9 +89,9 @@ func _pf_loop_anim() -> StringName:
 ## 大招结束：装甲留着（直到被打碎），动画回到当前损伤档的待机。
 func _finish_plantfood(force: bool = false) -> void:
 	super(force)
-	if chart != null and chart.is_in(&"idle"):
-		_refresh_stage()
-		_play_idle_clip()
+	# 开大回满血 → 可能退回 0 档（`_refresh_stage` 只按血量比例算）。
+	_refresh_stage()
+	_refresh_idle_playlist()
 
 
 # ------------------------------------------------------------------
@@ -128,51 +126,19 @@ func armor_stage_now() -> int:
 	return armor.stage_of(&"wallnut_armor") if armor != null else -1
 
 
-## 播下一段待机（0 档在 idle / idle2 里随机，不连着同一个；1 档以后固定播损伤片段）。
+## 待机轮播交给 `VisualComponent.idle_playlist`（2026-12-06）。
 ##
-## **不用循环动画**：靠"一段播完接下一段"重复（`play_action_once` 的回调）。
-## 美术里 `idle2` 是循环片段（loop_mode=1），循环片段永远不发 `animation_finished`，
-## 所以先把它在内存里设成不循环 —— 和菜问同一条规则，见
-## `docs/部件阶段与容器显隐.md` §9。
-func _play_idle_clip() -> void:
-	if visual == null:
-		return
-	var clip: StringName = _pick_idle_clip()
-	if clip == &"":
-		return
-	visual.force_no_loop(clip)
-	if not visual.play_action_once(clip, _on_idle_clip_finished):
-		# 片段名对不上时退回普通播放，至少不要站着不动。
-		visual.play_action(clip)
-
-
-## 一段待机播完：还在待机就接着播下一段（0 档会随机换一个）。
-func _on_idle_clip_finished() -> void:
-	if _pf_active or chart == null or not chart.is_in(&"idle"):
-		return
-	_play_idle_clip()
-
-
-## 挑下一段待机动画：0 档在 idle_anims 里随机（**不连着同一个**），1 档以后固定。
-## 选完就记到 `_last_idle`，所以连续调用天然是"交替"。
-func _pick_idle_clip() -> StringName:
+## 0 档：`idle_anims`（idle / idle2）随机不连着同一个；1 档以后只播本档的损伤片段。
+## 列表里的片段由组件强制成**不循环**、播完自动接下一段 —— 不再需要在 `_on_character_spawn`
+## 里手工 `force_no_loop + play_action_once`（那时组件可能还没完成绑定，第一次调用会
+## 静默失效，待机就退化成数据里循环的 idle，看着像卡住）。
+func _refresh_idle_playlist() -> void:
 	var pd: PlantDefinition = plant_data
-	if pd == null:
-		return &"idle"
+	if visual == null or pd == null:
+		return
 	if stage > 0:
 		var idx: int = mini(stage - 1, pd.damage_anims.size() - 1)
 		if idx >= 0 and idx < pd.damage_anims.size():
-			_last_idle = pd.damage_anims[idx]
-			return _last_idle
-		return &"idle"
-	var pool: Array[StringName] = pd.idle_anims
-	if pool.is_empty():
-		return &"idle"
-	if pool.size() == 1:
-		_last_idle = pool[0]
-		return _last_idle
-	var pick: StringName = pool[randi() % pool.size()]
-	if pick == _last_idle:
-		pick = pool[(pool.find(pick) + 1) % pool.size()]
-	_last_idle = pick
-	return pick
+			visual.set_idle_playlist([pd.damage_anims[idx]] as Array)
+			return
+	visual.set_idle_playlist(pd.idle_anims as Array)

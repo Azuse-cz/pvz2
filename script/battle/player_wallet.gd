@@ -32,11 +32,6 @@ func spend_sun(cost: int) -> bool:
 	sun -= cost
 	return true
 
-
-func add_coins(n: int) -> void:
-	coins += maxi(0, n)
-
-
 ## 增加叶绿素，**夹到库存上限**（PvZ2 满库存时掉落物不可收集）。
 ## 返回实际增加的数量，满了返回 0，方便调用方给出"已满"反馈。
 func add_plantfood(n: int) -> int:

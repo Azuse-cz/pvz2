@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/gpu_preview_alpha_test.gd" id="1_preview_alpha"]
+
+[node name="GpuPreviewAlphaTest" type="Node"]
+script = ExtResource("1_preview_alpha")

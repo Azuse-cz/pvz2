@@ -29,6 +29,21 @@ const UNITS := [
 		# 走路/啃食在状态内循环；die 只播一次。
 		"loops": {"idle": true, "walk": true, "eat": true, "die": false},
 	},
+	# 2026-12-06 菜问转 XFL（与 prefab 采样相比：`plantfood_on` 从 7 帧恢复成 30 帧）。
+	{
+		"id": "bonkchoy",
+		"seg_dir": "D:/godot/工程/pvz2同人gpu动画版/assets/anim/plant/bonkchoy/bonkchoy/gpu_xml",
+		"pieces_dir": "D:/PVZ/资源图片/动画/植物/菜问/images/images/1536/initial/plant/bonkchoy",
+		"out": "D:/godot/工程/pvz2同人gpu动画版/assets/anim/plant/bonkchoy/bonkchoy/gpu_xml",
+		"states": ["idle", "idle2", "idle3", "attack", "attack2", "attack3", "attack4",
+			"attack5", "plantfood_on", "plantfood", "plantfood_off", "water"],
+		# 只有 idle 循环；其余（含待机轮播名单里的 idle2/idle3）由
+		# `VisualComponent.idle_playlist` 强制非循环，与 prefab 采样数据一致。
+		"loops": {"idle": true},
+		# 与现有 `gpu/data.json` 一样是独立 GPU（删 AP、不要美术树）。
+		"standalone": true,
+		"strip_tree": false,
+	},
 ]
 
 
@@ -165,20 +180,53 @@ func _merge_one(u: Dictionary) -> void:
 	# 丢了 ground 僵尸会"卡在原地"；丢了 methods 向日葵的大招/产出不会触发。
 	var ground: Dictionary = {}
 	var methods: Dictionary = {}
+	var default_vkey := ""
 	var old_path := out_dir.get_base_dir().path_join("gpu/data.json")
 	if FileAccess.file_exists(old_path):
 		var old_doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(old_path))
 		if old_doc != null:
 			ground = old_doc.get("ground", {}) as Dictionary
 			methods = old_doc.get("methods", {}) as Dictionary
+			default_vkey = String(old_doc.get("default_vkey", ""))
+	# 变体位契约：`groups` 由烘焙器产出（XFL 只能分辨 gate_skin_custom 这一类），
+	# `default_vkey` 必须与 groups 等长，否则运行时 `group_variant_key()` 会退回全 0。
+	# 沿用旧值时长度对不上就重置成全 0 —— 不猜哪一位该是 1。
+	var out_groups: Array = []
+	for part in parts_out:
+		for g in ((part as Dictionary).get("groups", []) as Array):
+			if not out_groups.has(String(g)):
+				out_groups.append(String(g))
+	if default_vkey.length() != out_groups.size():
+		default_vkey = "0".repeat(out_groups.size())
+	# 根运动沿用旧数据时**按新片段帧数重排**：XFL 的段帧数与 prefab 采样往往不同
+	# （菜问 plantfood 75→30、plantfood_on 7→30），直接照抄会让数组长度和 `states` 对不上。
+	# 长截短补（补最后一个样本；旧数据没有该段就补零），语义与原来逐帧取第 i 个样本一致。
+	var ground_fixed: Dictionary = {}
+	for st in (states as Dictionary).keys():
+		var cnt2 := int((states as Dictionary)[st][1])
+		var src2: Array = (ground.get(st, []) as Array)
+		var rows2: Array = []
+		rows2.resize(cnt2)
+		for i in cnt2:
+			if src2.is_empty():
+				rows2[i] = [0.0, 0.0]
+			elif i < src2.size():
+				rows2[i] = src2[i]
+			else:
+				rows2[i] = src2[src2.size() - 1]
+		ground_fixed[st] = rows2
+	ground = ground_fixed
 	var out := {
 		"id": String(u["id"]), "fps": 30.0, "frames": total, "states": states,
 		"atlas_size": [aw, ah], "stride": 4, "parts": parts_out,
 		"lengths": lengths, "loops": loops, "methods": methods, "ground": ground,
-		# standalone 必须 false：否则视觉组件会自己接管状态机，
-		# 绕过 StateChart 的 idle→produce→idle 流程（用户实测行为完全变了）。
-		# strip_tree 也关掉：美术树要留着给 AP 轨道当目标、给变体容器读 visible。
-		"state_orders": state_orders, "standalone": false, "strip_tree": false,
+		# `standalone`：独立 GPU（删主 AP、烘焙数据自驱）= true；仍要用 AP 跑方法轨 /
+		# 根运动的混合路径 = false（默认）。**不要无条件写 false**：植物早就走独立路径，
+		# 写 false 会把它退回混合路径（TD-025 的那类静默退化）。
+		# `strip_tree`：整棵美术树都不要才 true；要留容器给变体容器读 visible 就 false。
+		"state_orders": state_orders, "default_vkey": default_vkey,
+		"standalone": bool(u.get("standalone", false)),
+		"strip_tree": bool(u.get("strip_tree", false)),
 	}
 	var f := FileAccess.open(out_dir.path_join("data.json"), FileAccess.WRITE)
 	f.store_string(JSON.stringify(out))

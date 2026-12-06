@@ -57,6 +57,10 @@ const ROWS := [
 		"drop_vx_per_damage": 1.37,
 		"drop_vx_min": 90.0,
 		"drop_vx_jitter": 0.06,
+		# 落点距离上限（px）：WOC 的掉落飞行是**有界**的（预计算落点表），
+		# 我们的线性初速没有上限，1100 点爆炸能把碎片甩到屏幕外。这里按"最多崩这么远"
+		# 反解横向初速，正常伤害区间（豌豆 20 / 铁桶 1100 以下）手感不变。
+		"drop_dist_max_px": 700.0,
 		"drop_ash_mult": 1.5,
 		"drop_ash_vertical_mult": 1.5,
 		"drop_uppercut_head_mult": 2.2,
@@ -65,6 +69,16 @@ const ROWS := [
 		"drop_spin_min": 0.4,
 		"drop_spin_max": 3.0,
 		"drop_launch_offset": Vector2(18.0, -4.0),
+
+		# 叶绿素 on/off 两段演出片段的播放倍率（<1 = 放慢、更有存在感）。
+		# 正片 plantfood 的倍率按"片段长度 / plantfood_time"自动算，不在这里配。
+		"plantfood_transition_rate": 0.7,
+		# on 段最短可感知时长（逻辑秒）。0 = 只按倍率播。
+		# 只为"片段太短看不见"兜底（菜问/双子 on 只有 7 帧），不会改逻辑时长与出伤。
+		"plantfood_on_min_time": 0.45,
+		# on 段最长时长（逻辑秒）。0 = 不封顶。
+		# XFL 直烘后菜问 on 是 30 帧 / 1.0 s，按 0.7 倍速会拖到 1.44 s；这里封到 0.6 s。
+		"plantfood_on_max_time": 0.6,
 
 		# —— 临界（掉头） ——
 		# 每秒流掉**最大血量**的比例：0.25 = 25%/秒（和血量比例同量纲，巨人/普通僵尸一致）。
@@ -95,11 +109,6 @@ const ROWS := [
 		# 有 plantfood_on/off 的植物跟随自己的动画；没有的用这两个时间，待调试。
 		"plantfood_fx_on_time": 0.23,
 		"plantfood_fx_off_time": 0.27,
-
-		# —— 叶绿素携带者（僵尸侧）——
-		# 每只僵尸出生时按这个概率变成携带者：整体染绿 + 电弧特效。
-		# 掉落逻辑等叶绿素掉落物本体完成后接入，这里只决定"谁携带"。
-		"plantfood_carrier_chance": 0,
 
 		# —— 叶绿素掉落物：随机游走（Gardendless 没有这套，自己磨的）——
 		"plantfood_wander_speed": 150.0,

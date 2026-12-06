@@ -22,7 +22,7 @@ script = ExtResource("script_plant")
 
 [node name="Health" type="Node" parent="." unique_id=1312107]
 script = ExtResource("comp_health")
-max_hp = 300.0
+max_hp = 999999.0
 
 [node name="Visual" type="Node" parent="." unique_id=139128346]
 script = ExtResource("comp_visual")
@@ -36,10 +36,10 @@ script = ExtResource("comp_buff")
 [node name="Produce" type="Node" parent="." unique_id=497111584]
 script = ExtResource("comp_produce")
 amount = 50
-interval = 23.5
-interval_extra = 1.5
-first_delay = 5.0
-first_delay_extra = 5.0
+interval = 999999.0
+interval_extra = 0.0
+first_delay = 999999.0
+first_delay_extra = 0.0
 
 [node name="StateChart" type="Node" parent="." unique_id=530571246]
 script = ExtResource("comp_chart")

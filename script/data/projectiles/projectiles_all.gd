@@ -108,6 +108,7 @@ static func create_entries() -> Array[ProjectileDefinition]:
 	var out: Array[ProjectileDefinition] = []
 	for row: Dictionary in ROWS:
 		var d: ProjectileDefinition = ProjectileDefinition.new()
+		d.check_row_keys("projectiles", row)
 		d.id = row["id"]
 		d.display_name = row["name"]
 		# **必填**：缺字段直接报错（不静默退回 Definition 默认值）

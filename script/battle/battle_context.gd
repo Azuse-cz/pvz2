@@ -26,6 +26,10 @@ extends Node
 
 ## 物理盒“热身”时间（秒）：Area2D 的 overlap 至少一个物理帧才建立，
 ## 太新的实体先用数学判定兜底，避免子弹穿过第一个僵尸。
+##
+## **必须 ≥ 1 个逻辑步长**：逻辑 30 Hz（`project.godot`）时一步 = 33.3 ms，
+## 0.04 s 只比它多 6.7 ms 余量。改成更小的值会让新生成的子弹在第一步内就放弃
+## 数学兜底，直接漏掉第一击。
 const BOX_WARMUP := 0.04
 
 const LOG_MAX := 6
@@ -37,22 +41,24 @@ var clock: GameClock = null
 var defense_guard: Object = null
 var grid: BattleGrid = null
 var board: BattleBoard = null
+
+## 只读查询（"问"）。持有 grid / registry / board 的引用，不持有可写状态。
+var queries: BattleQueries = null
 var registry: EntityRegistry = null
 
 # ------------------------------------------------------------------
-# 僵尸运行时层（T21–T23 实验，默认不改变行为）
+# 僵尸运行时层（视觉批量，生产默认开启）
 # ------------------------------------------------------------------
 #
 # `zombie_roster`   : 注册表的紧凑镜像（不持有玩法状态，只回答"有哪些僵尸、在第几槽"）。
-# `zombie_system`   : 集中调度原型，`ZombieSystem.mode` 默认 0 = 走原组件分发。
-# `visual_batch`    : 视觉批量推进原型，默认关闭（`enabled = false`）。
+# `visual_batch`    : 视觉批量推进，`enabled` 默认 true；任何前提不满足就当帧退回逐单位路径。
 #
-# 三者都只"接管执行方式"，不复制玩法字段；关闭开关后战斗与改动前完全一致。
-## T49 实验：僵尸阴影共享批次（默认关闭，见 `ZombieShadowBatch.enabled`）。
-var shadow_batch: ZombieShadowBatch = null
+# 两者都只"接管执行方式"，不复制玩法字段。
 var zombie_roster: ZombieRoster = null
-var zombie_system: ZombieSystem = null
 var visual_batch: ZombieVisualBatch = null
+## GPU 动画层缓存（`entity_root/GpuUnitAnim`）。只在 `_process` 里做姿态插值用；
+## 节点由 `GpuUnitAnim.ensure()` 在首个单位 attach 时创建，被回收后下一次自动重建。
+var _gpu_layer_cache: GpuUnitAnim = null
 
 var pool: ObjectPool = null
 var wallet: PlayerWallet = null
@@ -102,19 +108,27 @@ var sun_drop_chance: float = 0.4
 var event_log: Array[String] = []
 
 var _remove_queue: Array[EntityBase] = []
+## 本 tick 有待结算近战伤害的目标（见 `queue_melee_damage`）。
+var _melee_queue: Array[CharacterBase] = []
 var _delayed_remove: Array[Dictionary] = []
-
-## Z 排序的跨帧状态（见 `refresh_zombie_depth`）：按行索引的数组，避免每帧 Dictionary
-## 查找/分配。索引 = line（0 不用），元素 = 该行按 x 降序的僵尸数组。
-var _depth_rows: Array = []
-var _depth_counts: PackedInt32Array = PackedInt32Array()
-var _depth_ranks: PackedInt32Array = PackedInt32Array()
-var _depth_cmp_callable: Callable = Callable()
 
 ## T25 实验开关：`true` = 用注册表内部桶直接遍历（不复制数组）；
 ## `false` = 旧的 `of_kind()`（每 tick 复制一份 1000 元素数组）。
 ## 两者遍历到的元素与顺序完全一致，只有分配差别。
 static var depth_use_bucket: bool = true
+
+## 若 `entity_root` 整条父链变换恒等（`tools/_perf_m1_check.tscn` 现场断言 5/5 PASS），
+## 深度排序就能用局部坐标 `position` 而不是 `global_position`（少一次父链换算）。
+## 每 tick 只判一次，不逐单位判；不成立就整段退回 `global_position`。
+var _depth_local: bool = false
+
+## 上一次真正跑排序时的僵尸数（配合 `visual_batch.moved_last` 做整段短路）。
+var _depth_last_n: int = -1
+## 深度排序的节拍计数（有人在走时限到 30 Hz，见 `refresh_zombie_depth`）。
+var _depth_tick: int = 0
+## "有僵尸被**非批次路径**搬动过"（`MoveComponent` 自己走 / 击退）。
+## `moved_last` 只统计被行走接管的那批；没有这一位，未接管单位的移动会被短路漏掉。
+var _depth_moved: bool = false
 
 
 # ------------------------------------------------------------------
@@ -126,21 +140,22 @@ func setup(p_entity_root: Node2D, p_level: LevelDefinition = null, p_columns: in
 	entity_root = p_entity_root
 	level = p_level
 	clock = GameClock.new()
+	# 插值相位的分母：一个逻辑步有多少微秒（当前 60 Hz = 16666.7）。
+	# 从 `Engine.physics_ticks_per_second` 现读，换步长不用改这里。
+	_step_usec = 1000000.0 / maxf(1.0, float(Engine.physics_ticks_per_second))
+	_last_step_usec = 0
 	grid = BattleGrid.new(p_columns, p_rows, p_cell_size, p_origin)
 	board = BattleBoard.new(grid)
 	registry = EntityRegistry.new()
+	queries = BattleQueries.new()
+	queries.setup(grid, registry, board)
 	# 影子名单 / 集中调度 / 视觉批量：都挂在注册表的增删钩子上，
 	# 所以"出生后立刻同步、移除后完全一致"是结构性的，不靠每帧轮询。
 	zombie_roster = ZombieRoster.new()
-	zombie_system = ZombieSystem.new()
-	zombie_system.setup(self, zombie_roster)
 	visual_batch = ZombieVisualBatch.new()
 	visual_batch.setup(self, zombie_roster)
 	registry.on_add = _on_registry_add
 	registry.on_remove = _on_registry_remove
-	shadow_batch = ZombieShadowBatch.new()
-	shadow_batch.name = "ZombieShadowBatch"
-	add_child(shadow_batch)
 	wallet = PlayerWallet.new()
 	if level != null:
 		wallet.sun = level.initial_sun
@@ -183,16 +198,72 @@ static func reset_step_stats() -> void:
 	stat_usec = 0
 
 
+## 渲染帧插值相位：**上次物理 tick 到现在**过去了多少个 tick（0..1，单调）。
+##
+## 为什么不用 `Engine.get_physics_interpolation_fraction()`（实测依据，2026-12-04）：
+## 引擎那个值在本项目的帧率组合下（渲染 60–70 fps / 逻辑 60 Hz）**不是**
+## "本 tick 已过去多少"，而是 `MainTimerSync` 的 `time_accum / physics_step`（累加器
+## 余量）。实测它会在 0.92 → 0 之间**倒着走**（每帧 −0.083）再跳回 0.92，
+## 约 12 帧一个循环，与物理 tick 完全不同步。拿它当插值权重，画面上就是：
+##   - 位置每帧倒退 0.4 px（`prev + (cur−prev)*α` 的 α 反向走）；
+##   - 周期性"两帧不动、一帧突然走两步"的抖动。
+## 这就是"接入补间后僵尸开始抖"的直接原因。
+##
+## 自己按墙钟算就没有这个问题：`(now − 上一次 tick 的时刻) / tick 周期`，
+## 一个 tick 内严格 0→1，任何时候都不会倒退。
+var _step_usec: float = 16666.6667
+var _last_step_usec: int = 0
+## 上一个物理 tick 的实际耗时（微秒，含组件 / 批次 / 深度排序 / 帧末移除）。
+## 给 debug 帧率显示用：帧率受 vsync 与渲染影响，tick 成本才是这个项目的真实瓶颈。
+var last_step_usec: int = 0
+
+
+## 上一次物理 tick 结束的墙钟时刻（微秒）。`_interp_alpha()` 的唯一数据来源。
+func _interp_alpha() -> float:
+	if _last_step_usec <= 0:
+		# 还没跑过物理 tick（测试 / 场景刚建）：退回引擎值，行为与改动前一致。
+		return clampf(Engine.get_physics_interpolation_fraction(), 0.0, 1.0)
+	var a := float(Time.get_ticks_usec() - _last_step_usec) / _step_usec
+	return clampf(a, 0.0, 1.0)
+
+
+## 渲染帧：把僵尸的 GPU 实例位置按物理插值相位补间。
+##
+## 逻辑跑 60 Hz、渲染跑 60–144 fps，位置每 16.7 ms 才变一次 —— 中间那些帧如果照搬，
+## 僵尸就是"每 2–5 帧跳一格"，这是"卡"的主因之一（不是掉帧）。
+##
+## Godot 内置的 `physics_interpolation` 只插值 `Node2D.transform`，而 GPU 动画层
+## 直写 `MultiMesh` 实例变换，绕过 Node2D，所以必须在这里手动补。
+## 相位来源见 `_interp_alpha()`（**不要**换回引擎的 fraction，理由写在那里）。
+##
+## 开销：每渲染帧每单位一次 `set_instance_transform_2d`（≈71 ns），500 单位 ≈ 0.036 ms。
+func _process(_delta: float) -> void:
+	var alpha := _interp_alpha()
+	if visual_batch != null and visual_batch.enabled:
+		visual_batch.write_interpolated(alpha)
+	# 不进僵尸批的单位（植物 / 巨人僵尸）由 GPU 层自己的名单补间姿态（M9 扩展）。
+	# 层是首个单位 attach 时建的，这里缓存一次引用；节点被回收时下一次重建。
+	if _gpu_layer_cache == null or not is_instance_valid(_gpu_layer_cache):
+		_gpu_layer_cache = null
+		if entity_root != null:
+			_gpu_layer_cache = entity_root.get_node_or_null(GpuUnitAnim.LAYER_NAME) as GpuUnitAnim
+	if _gpu_layer_cache != null:
+		_gpu_layer_cache.write_pose_interpolated(alpha)
+
+
 func _physics_process(delta: float) -> void:
 	if clock == null:
 		return  # 还没 setup（例如作为场景节点时的第一帧）
+	var t_step := Time.get_ticks_usec()
 	if step_probe:
 		var t0 := Time.get_ticks_usec()
 		_physics_step(delta)
 		stat_steps += 1
 		stat_usec += Time.get_ticks_usec() - t0
+		last_step_usec = Time.get_ticks_usec() - t_step
 		return
 	_physics_step(delta)
+	last_step_usec = Time.get_ticks_usec() - t_step
 
 
 ## 一个逻辑步。与改动前 `_physics_process` 的函数体逐行相同。
@@ -217,11 +288,6 @@ func _physics_step(delta: float) -> void:
 		level_events.tick(dt)
 		PerfProbe.end()
 	# 位置是本帧最终值，排完再画：僵尸之间的前后关系只看实际 x，不看格位。
-	# T49 实验（默认关闭）：阴影只跟位置，必须在僵尸写完位置之后、深度排序之前同步。
-	if shadow_batch != null and ZombieShadowBatch.enabled:
-		PerfProbe.begin(&"ctx 阴影批同步")
-		shadow_batch.sync()
-		PerfProbe.end()
 	PerfProbe.begin(&"ctx 僵尸深度排序")
 	refresh_zombie_depth()
 	PerfProbe.end()
@@ -229,6 +295,10 @@ func _physics_step(delta: float) -> void:
 	flush_removals()
 	PerfProbe.end()
 	PerfProbe.end()
+	# 本 tick 的状态到这里已经算完 → 记下时刻，渲染帧从它开始算插值相位。
+	# 放在最末尾（而不是开头）：位置/帧号是这几步算出来的，用"算完的时刻"当相位零点
+	# 才不会把本 tick 的计算耗时算成"已经过去的时间"。
+	_last_step_usec = Time.get_ticks_usec()
 
 
 ## 固定更新顺序：植物（开火）-> 僵尸（移动/啃食）-> 投射物（飞行/命中）。
@@ -241,11 +311,10 @@ func _tick_entities(dt: float) -> void:
 	# 关闭时 `enabled == false`，这里只多一次 bool 读，热路径与改动前一致。
 	if visual_batch != null and visual_batch.enabled:
 		visual_batch.tick(dt)
-	# T22 实验：默认 `mode == MODE_COMPONENT` → 走原桶遍历；集中调度只在显式开启时接管。
-	if zombie_system != null and zombie_system.active():
-		zombie_system.tick(dt)
-	else:
-		_tick_kind(GameEnums.KIND_ZOMBIE, dt)
+	_tick_kind(GameEnums.KIND_ZOMBIE, dt)
+	# 近战伤害在本 tick 的僵尸全部走完后统一结算（等价于逐只结算的总和，
+	# 但把 N 次 "HitInfo + DamageReport + 护甲链" 压成每目标一次）。
+	flush_melee_damage()
 	_tick_kind(GameEnums.KIND_PROJECTILE, dt)
 	# 场景物件（小推车这类）：碾压判定走物理信号，位移走统一 tick（可暂停/倍速）。
 	_tick_kind(GameEnums.KIND_ITEM, dt)
@@ -266,36 +335,12 @@ func _on_registry_add(e: EntityBase) -> void:
 	if z == null:
 		return
 	zombie_roster.add(z)
-	z.em_fast = _em_plan_simple(z)
 
 
 func _on_registry_remove(e: EntityBase) -> void:
 	if e == null or e.kind_tag != GameEnums.KIND_ZOMBIE:
 		return
 	zombie_roster.remove(e as ZombieBase)
-
-
-## 执行记录是否只含 `visual / buff / move`，且顺序就是这一序。
-##
-## 判定用 `run_order()`（已排除空 tick 组件的有序子序列），所以"多挂了一个
-## 会 tick 的组件"这种情况天然落到 false → 走完整通用路径。
-func _em_plan_simple(z: ZombieBase) -> bool:
-	var order := z.run_order()
-	var last_rank := 0
-	for c in order:
-		var rank := 0
-		if c == z.visual:
-			rank = 1
-		elif c == z.buffs:
-			rank = 2
-		elif c == z.move:
-			rank = 3
-		else:
-			return false
-		if rank < last_rank:
-			return false
-		last_rank = rank
-	return true
 
 
 ## 按注册表内部桶直接遍历（不复制数组）。先取 size：本帧 tick 中新生成的实体
@@ -309,6 +354,40 @@ func _tick_kind(kind: StringName, dt: float) -> void:
 		if e != null:
 			e.tick(dt)
 	PerfProbe.end()
+
+
+## 近战伤害聚合：同一 tick 内对同一目标的啃咬按数值累加，tick 末结算一次。
+##
+## **等价性**：啃咬伤害是 `dps × delta × rate`，对同一目标、同一伤害类型求和后
+## 一次性结算，与逐次结算的最终血量、死亡时机完全相同（护甲无溢出时结算线性；
+## 本项目默认 `overflow_damage = false`）。差别只有 `last_hit` 记录的是本 tick
+## 第一个来源、`on_hit` 每目标每 tick 调用一次（而不是每个啃食者各一次）。
+func queue_melee_damage(target: CharacterBase, amount: float, source: CharacterBase) -> void:
+	if target == null or amount <= 0.0:
+		return
+	target._melee_pending += amount
+	if not target._melee_queued:
+		target._melee_queued = true
+		target._melee_source = source
+		_melee_queue.append(target)
+
+
+## 结算本 tick 聚合的近战伤害（`_tick_entities` 在僵尸 tick 之后调用）。
+func flush_melee_damage() -> void:
+	var n: int = _melee_queue.size()
+	if n == 0:
+		return
+	for i in n:
+		var t: CharacterBase = _melee_queue[i]
+		if t == null or not is_instance_valid(t):
+			continue
+		var amount: float = t._melee_pending
+		t._melee_pending = 0.0
+		t._melee_queued = false
+		if amount > 0.0 and t.alive and not t.is_removed:
+			deal_damage(t, HitInfo.make(amount, GameEnums.DamageKind.NORMAL, t._melee_source))
+		t._melee_source = null
+	_melee_queue.clear()
 
 
 ## 掉落物：规则全在各自的 Field（继承 DropFieldBase 共用收集链），
@@ -406,10 +485,11 @@ func shovel_plant(cell: Vector2i) -> bool:
 
 
 ## start_x 用 NAN 表示"不指定"（不能用负数：草坪世界坐标本来就是负的，-499 是合法位置）。
-func spawn_zombie(zombie_id: StringName, line: int, start_x: float = NAN) -> ZombieBase:
+func spawn_zombie(zombie_id: StringName, line: int, start_x: float = NAN,
+		carries_plantfood: bool = false) -> ZombieBase:
 	if result != GameEnums.MatchResult.ONGOING:
 		return null
-	return factory.create_zombie(zombie_id, line, start_x)
+	return factory.create_zombie(zombie_id, line, start_x, carries_plantfood)
 
 
 ## 画面右缘的世界坐标（含相机 transform）。
@@ -428,146 +508,52 @@ func _visible_world_right() -> float:
 	return maxf(lawn_right, view_right)
 
 
-## 每帧重排僵尸的绘制层次：**按行内实际 x 排名**，与格位无关。
+## 每帧重排僵尸的绘制层次：**绝对 x 分带（空间） + 同带按到达顺序（时间）**。
 ##
-## 为什么不能按格位算：一格只有 164px 宽，而一只僵尸的部件本身就占 64 个 z 单位，
-## 一格里塞不下第二只的整段 z → 同格两只必然同 z → 谁盖谁退化成子节点顺序
-## （也就是出怪顺序），重叠时就会互相穿模。
+## 为什么不再用"行内相对排名"：
+##   1. 排名是相对的 —— 相邻两只 0.1 px 的相对位移就会互换 rank → 换 z → 换 GPU 槽，
+##      千尸档实测过整批抖动（旧实现溢出分支的注释里记着每 tick drop 162 / append 254）。
+##   2. 排名要错开 48 z 是为了防 **Sprite 部件树**互相穿插（一个角色的部件跨 41 个 z）。
+##      GPU 单位是**一个 MultiMesh 实例**（部件已烘进同一份顶点数据），两只同 z 也不可能
+##      穿插，所以那套"整段错开"对 GPU 单位不成立，已经删掉。
 ##
-## 排名规则：同一行里 x 从大到小，rank 0 是最靠后的 → z 最小；
-## x 越小（越靠前）rank 越大 → z 越大 → **整只**盖住后面那只，中途不会交错。
+## 规则：
+##   - **空间**：z 只由自己的 x 决定 —— 草坪按 `Z_ZOMBIE_BANDS` 条等宽分带，
+##     走过一个带宽（modern ≈ 49 px）才换一次 z；邻居怎么动都不影响自己。
+##   - **时间**：同一带内 z 相同，谁盖谁由 GPU 槽的**实例顺序**决定；槽内按
+##     "先来在前"排（`GpuUnitAnim._attach_slot` 把新单位插在最底），
+##     所以同一位置永远是先到的那只盖住后来的，且不会每帧翻。
 ##
-## 只在排名真的变了时写 z_index：改一次会往下传播到几十个部件精灵。
-##
-## **行内顺序跨帧复用**：同行的 x 相对次序极少变（只有超车才变），所以每帧只做一次
-## O(n) 的有序性校验；顺序没变就不排序、不分配数组。1000 只实测从 5.1ms 降到亚毫秒。
+## 短路（保持原样）：这一 tick 一只都没挪 + 名单长度没变 → 整段跳过；
+## 有人在走时限到 30 Hz（z 只管"谁盖谁"，晚一 tick 看不出来）。
 func refresh_zombie_depth() -> void:
 	if grid == null or registry == null:
 		return
+	if visual_batch != null and visual_batch.enabled \
+			and registry.count_kind(GameEnums.KIND_ZOMBIE) == _depth_last_n:
+		if visual_batch.moved_last == 0 and not _depth_moved:
+			return
+		if (_depth_tick & 1) == 0:
+			_depth_tick += 1
+			return
+	_depth_tick += 1
+	_depth_moved = false
+	_depth_last_n = registry.count_kind(GameEnums.KIND_ZOMBIE)
+	_depth_local = entity_root != null \
+		and entity_root.global_transform.is_equal_approx(Transform2D.IDENTITY)
 	var zombies: Array = registry.bucket_of(GameEnums.KIND_ZOMBIE) \
 		if depth_use_bucket else registry.of_kind(GameEnums.KIND_ZOMBIE)
-	# 按行索引的计数/数组：行数固定，跨帧复用，不再每帧建 Dictionary。
-	var rows_n: int = grid.rows + 1
-	if _depth_rows.size() != rows_n:
-		_depth_rows.resize(rows_n)
-	if _depth_counts.size() != rows_n:
-		_depth_counts.resize(rows_n)
-	_depth_counts.fill(0)
+	# 带内 6–7 只共档是有意的：槽位数量由"离散档数"决定，不由单位数决定。
+	var band_px: float = maxf(8.0,
+		float(grid.columns) * grid.cell_size.x / float(BattleGrid.Z_ZOMBIE_BANDS))
+	var lawn_right: float = grid.lawn_right()
 	for e in zombies:
 		var z := e as ZombieBase
 		if z == null or not is_instance_valid(z):
 			continue
-		var line: int = z.line
-		if line <= 0 or line >= rows_n:
-			continue
-		_depth_counts[line] = _depth_counts[line] + 1
-
-	# —— 只让「**真正看得见**的僵尸」参与排名 ——
-	# 注意不能拿草坪边界当可视边界：僵尸从草坪右侧外面（`lawn_right + 40`）出生，
-	# 还没踩上草坪的那一段**在屏幕里是可见的**。只排除「完全在画面外」的那批，
-	# 它们不占档位（否则一条百只长队会把档位顶到上限、最前面几只全挤一档）；
-	# 一旦走进画面就重新参与排名。
-	var window_right: float = _visible_world_right() + grid.Z_SORT_GAP
-
-	for line in range(1, rows_n):
-		var want: int = int(_depth_counts[line])
-		if want <= 0:
-			continue
-		var raw: Variant = _depth_rows[line]
-		var arr: Array = raw if raw != null else []
-		if arr.is_empty() or arr.size() != want or not _depth_row_ordered(arr, line):
-			arr = _rebuild_depth_row(line, zombies)
-			_depth_rows[line] = arr
-		if arr.is_empty():
-			continue
-
-		# 档位（C28 贪心复用）：从最靠后的往前扫，与前一只间距 ≥ Z_SORT_GAP 时
-		# 「不可能互相遮挡」，直接复用最低档；只有真正挤在一起的链内才递增。
-		_depth_ranks.resize(arr.size())
-		_depth_ranks.fill(-1)
-		var rank := 0
-		var prev_x := INF
-		for i in arr.size():
-			var z0: ZombieBase = arr[i]
-			var x0: float = z0.global_position.x
-			if x0 > window_right:
-				continue  # 屏幕外右侧排队：本次不占档
-			if prev_x - x0 >= grid.Z_SORT_GAP:
-				rank = 0
-			else:
-				rank += 1
-			prev_x = x0
-			_depth_ranks[i] = rank
-
-		var max_rank: int = 0
-		for r in _depth_ranks:
-			max_rank = maxi(max_rank, int(r))
-
-		if max_rank <= grid.Z_MAX_RANK:
-			# 正常情形：每只独占一档，相邻两只整段错开（部件绝不交错）。
-			for i in arr.size():
-				var zz: int = grid.z_zombie(line, 0 if _depth_ranks[i] < 0 else int(_depth_ranks[i]))
-				(arr[i] as ZombieBase).set_depth_z(zz)
-		else:
-			# 溢出：可视区里真的挤了超过 30 只重叠。
-			# 旧写法 clampi(rank, 0, Z_MAX_RANK) 会把最前面那批**全压成一档**，
-			# 同档僵尸的部件互相穿插；这里把 [0, max_rank] 等比压进本行 30 档，
-			# 顺序仍单调、每只仍有独立 z。档距变小后相邻两只的部件区间会重叠，
-			# 那是 Z 空间的容量上限（见 battle_grid 文件头预算），不会再退化成同档。
-			var band: int = BattleGrid.Z_RANK_STEP * (BattleGrid.Z_MAX_RANK + 1)
-			var top: int = grid.z_row_top(line)
-			var base: int = grid.z_row_base(line) + 2 * BattleGrid.Z_RANK_STEP
-			for i in arr.size():
-				var zz2: int = base
-				if _depth_ranks[i] >= 0:
-					zz2 = base + roundi(float(_depth_ranks[i]) * float(band) / float(max_rank + 1))
-				(arr[i] as ZombieBase).set_depth_z(mini(zz2, top - 1))
-
-
-## 行内数组是否仍满足「按 x 降序，且全是本行活僵尸」。
-## 只做 O(n) 校验，不排序、不分配；任何一项不满足就整行重建（罕见）。
-func _depth_row_ordered(arr: Array, line: int) -> bool:
-	var prev_x := INF
-	for i in arr.size():
-		# 先做有效性检查再强转：跨帧缓存里可能还留着上一帧刚释放的僵尸，
-		# 直接 `as ZombieBase` 会报 "Trying to cast a freed object"。
-		var raw: Variant = arr[i]
-		if raw == null or not is_instance_valid(raw):
-			return false
-		var z := raw as ZombieBase
-		if z.line != line:
-			return false
-		var x: float = z.global_position.x
-		if x > prev_x + 0.001:
-			return false
-		prev_x = x
-	return true
-
-
-## 重建一行的顺序（只在出怪 / 死亡 / 超车那一帧发生）。
-func _rebuild_depth_row(line: int, zombies: Array) -> Array:
-	var raw: Variant = _depth_rows[line] if line < _depth_rows.size() else null
-	var arr: Array = raw if raw != null else []
-	arr.clear()
-	for e in zombies:
-		var z := e as ZombieBase
-		if z == null or not is_instance_valid(z) or z.line != line:
-			continue
-		arr.append(z)
-	if arr.size() > 1:
-		if not _depth_cmp_callable.is_valid():
-			_depth_cmp_callable = Callable(self, "_depth_cmp")
-		arr.sort_custom(_depth_cmp_callable)
-	return arr
-
-
-## x 降序；x 相同时用实例 id 定死先后（sort_custom 不保证稳定，
-## 不给兜底的话完全重叠的两只可能每帧换个上下，看着闪）。
-func _depth_cmp(a: ZombieBase, b: ZombieBase) -> bool:
-	var dx: float = a.global_position.x - b.global_position.x
-	if is_zero_approx(dx):
-		return a.get_instance_id() < b.get_instance_id()
-	return dx > 0.0
+		var zx: float = z.position.x if _depth_local else z.global_position.x
+		var band: int = clampi(int((lawn_right - zx) / band_px), 0, BattleGrid.Z_ZOMBIE_BANDS - 1)
+		z.set_depth_z(grid.z_zombie(z.line, band))
 
 
 ## 场景里配了出生点没有。
@@ -688,106 +674,28 @@ func _handle_kill(target: CharacterBase) -> void:
 # 查询（替代 get_nodes_in_group + filter）
 # ------------------------------------------------------------------
 
-## 同一行前方是否有敌对目标（植物判断该不该开火）。
+# ------------------------------------------------------------------
+# 只读查询（"问"）
+# ------------------------------------------------------------------
+#
+# 实现在 `BattleQueries`（不创建、不销毁、不写实体字段），这里只做转发 ——
+# 调用点仍然写 `ctx.has_target_in_row(...)`，一行都不用改。
+# 这样"哪些接口会改世界"看文件分区就知道：本段以下才是"做"。
+
 func has_target_in_row(shooter: CharacterBase, range_cells: int) -> bool:
-	# 1) 物理盒：植物的索敌 HitBox（形状由 FireComponent 按射程配置）
-	if shooter.hit_box != null and shooter.age > BOX_WARMUP:
-		for hb in shooter.hit_box.query_hurt_boxes():
-			var c := hb.owner_entity as CharacterBase
-			if c == null or not is_instance_valid(c) or not c.is_targetable():
-				continue
-			if not GameEnums.is_hostile(c.faction, shooter.faction):
-				continue
-			if c.line != shooter.line:
-				continue
-			return true
-		# 盒子形状只覆盖草坪内 —— 查不到**不能**直接判"没有目标"，
-		# 僵尸还没进场（草坪外）时投手也得能瞄准，继续走数学兜底。
-
-	# 2) 兜底：按行 + x 距离（盒子没配/刚生成/目标在草坪外）
-	# range_cells = 0 表示整行（含草坪外），不再被草坪右缘截断；
-	# 以前 max_x 被 lawn_right 卡住 → 僵尸在草坪外时投手永远"没有目标"。
-	var max_x := INF
-	if range_cells > 0:
-		max_x = shooter.global_position.x + range_cells * grid.cell_size.x
-	for e in registry.on_line(shooter.line):
-		if e == null or not is_instance_valid(e):
-			continue
-		if not (e is CharacterBase):
-			continue
-		var c := e as CharacterBase
-		if not c.is_targetable():
-			continue
-		if not GameEnums.is_hostile(c.faction, shooter.faction):
-			continue
-		var x := c.global_position.x
-		if x > shooter.global_position.x and x <= max_x:
-			return true
-	return false
+	return queries.has_target_in_row(shooter, range_cells)
 
 
-## 挡在前面的目标（僵尸判断该不该啃）。只看当前格与左邻格 —— 这是 PvZ 的格子语义，
-## 比“扫一遍全世界再 filter”便宜几个数量级。
 func find_blocking_target(actor: CharacterBase, reach: float) -> CharacterBase:
-	var cell := grid.cell_at(actor.global_position)
-	for dx in [0, -1]:
-		var p := board.plant_at(Vector2i(cell.x + dx, actor.line))
-		if p == null or not is_instance_valid(p) or not p.is_targetable() or not p.melee_selectable:
-			continue
-		if not GameEnums.is_hostile(p.faction, actor.faction):
-			continue
-		if absf(actor.global_position.x - p.global_position.x) <= reach:
-			return p
-	return null
+	return queries.find_blocking_target(actor, reach)
 
 
-## 投射物命中检测：**完全交给引擎物理** —— 查询子弹 HitBox 当前 overlap 的
-## 敌方 HurtBox（参考 PVZ-Godot dream：命中是物理的事，不自研数学距离判定）。
-## 物理盒 overlap 至少一帧才建立：子弹连续飞行逼近目标时早已建立，
-## 出生第一帧查不到就下一帧再查（直线弹），落地弹到达终点前已在目标身体内。
 func projectile_hit_test(p: ProjectileBase) -> ZombieBase:
-	if p.data == null or p.hit_box == null:
-		return null
-	# 大招锁定弹：目标还活着时只认它；目标死亡/失效后自动解除锁（对应 targetLocked）。
-	var locked: CharacterBase = null
-	if p.lock_target and p.track_target != null and is_instance_valid(p.track_target) \
-			and p.track_target.is_targetable():
-		locked = p.track_target
-	var best: ZombieBase = null
-	for hb in p.hit_box.query_hurt_boxes():
-		var c := hb.owner_entity as ZombieBase
-		if c == null or not is_instance_valid(c) or not c.is_targetable():
-			continue
-		if not GameEnums.is_hostile(c.faction, p.source_faction):
-			continue
-		if p.same_lane_only and c.line != p.line:
-			continue
-		if locked != null and c != locked:
-			continue
-		if best == null or c.global_position.x < best.global_position.x:
-			best = c
-	return best
+	return queries.projectile_hit_test(p)
 
 
-## 僵尸啃食：从 HitBox 重叠的 HurtBox 里挑"最靠右的"植物
-## （僵尸从右往左走，最靠右的才是先啃到的那一株）。
 func find_plant_in_hitbox(hit_box: HitBox, faction: int) -> PlantBase:
-	if hit_box == null:
-		return null
-	var owner := hit_box.owner_entity as CharacterBase
-	var line := owner.line if owner != null else -1
-	var best: PlantBase = null
-	for hb in hit_box.query_hurt_boxes():
-		var c := hb.owner_entity as PlantBase
-		if c == null or not is_instance_valid(c) or not c.is_targetable() or not c.melee_selectable:
-			continue
-		if not GameEnums.is_hostile(c.faction, faction):
-			continue
-		if line > 0 and c.line != line:
-			continue
-		if best == null or c.global_position.x > best.global_position.x:
-			best = c
-	return best
+	return queries.find_plant_in_hitbox(hit_box, faction)
 
 
 # ------------------------------------------------------------------
@@ -932,12 +840,15 @@ func reset() -> void:
 	registry.clear()
 	# 影子名单 / 视觉批量：清场后必须为空（`registry.clear()` 不走 remove 钩子）。
 	if visual_batch != null:
-		# 清场后恢复**生产默认值**（不是硬编码 false），否则重开一局会静默关掉批次。
+		# **必须先 release_all()**：SoA 数组里还攥着刚被销毁的组件的引用，
+		# 不先清空的话下一场要逐个判失效再丢掉（1000 单位实测每 tick 多 6ms）。
+		# 然后再恢复**生产默认值**（不是硬编码 false），否则重开一局会静默关掉批次。
+		visual_batch.release_all()
 		visual_batch.set_enabled(ZombieVisualBatch.DEFAULT_ENABLED)
 	if zombie_roster != null:
 		zombie_roster.clear()
-	if shadow_batch != null:
-		shadow_batch.clear_all()
+	# GPU 层缓存：单位全销毁后层节点可能已失效，下一帧由 `_process` 重新解析。
+	_gpu_layer_cache = null
 	board.clear()
 	# 阳光不在注册表里，重开时必须单独清，否则旧阳光会飘在新一局里。
 	clear_sun_drops()
@@ -951,9 +862,6 @@ func reset() -> void:
 		level_events.reset()
 	_remove_queue.clear()
 	_delayed_remove.clear()
-	_depth_rows.clear()
-	_depth_counts.clear()
-	_depth_ranks.clear()
 	event_log.clear()
 	wallet.sun = level.initial_sun if level != null else 50
 	wallet.coins = 0

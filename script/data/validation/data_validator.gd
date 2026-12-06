@@ -67,7 +67,10 @@ static func _validate_plants(entries: Array[PlantDefinition], r: Report) -> void
 		if d.faction != GameEnums.Faction.PLANT:
 			r.warnings.append("植物 %s 的 faction=%d，不是 PLANT" % [d.id, d.faction])
 		if d.prefab_path.is_empty():
-			r.warnings.append("植物 %s 没有 prefab（等待美术接入，工厂会跳过）" % d.id)
+			# `art_pending` = 数据表已声明"美术未接入"的已知状态：不报警告。
+			# 没声明就是真漏了美术，照旧警告（两件事不能混成一个静默）。
+			if not d.art_pending:
+				r.warnings.append("植物 %s 没有 prefab（等待美术接入，工厂会跳过）" % d.id)
 		else:
 			_check_prefab_path("植物 %s 的 prefab" % d.id, d.prefab_path, r)
 		# 数值是"唯一来源"，就必须是有效值：0 会让植物一出场就死
@@ -137,7 +140,8 @@ static func _validate_zombies(entries: Array[ZombieDefinition], r: Report) -> vo
 		if d.faction != GameEnums.Faction.ZOMBIE:
 			r.warnings.append("僵尸 %s 的 faction=%d，不是 ZOMBIE" % [d.id, d.faction])
 		if d.prefab_path.is_empty():
-			r.warnings.append("僵尸 %s 没有 prefab（等待美术接入，工厂会跳过）" % d.id)
+			if not d.art_pending:
+				r.warnings.append("僵尸 %s 没有 prefab（等待美术接入，工厂会跳过）" % d.id)
 		else:
 			_check_prefab_path("僵尸 %s 的 prefab" % d.id, d.prefab_path, r)
 		if d.spawn_delay < 0.0:
@@ -314,9 +318,6 @@ static func _validate_tuning(entries: Array[TuningDefinition], r: Report) -> voi
 	# 场外
 	if t.off_lawn_speed_boost < 1.0:
 		r.warnings.append("调参 off_lawn_speed_boost=%s < 1（场外反而更慢）" % t.off_lawn_speed_boost)
-	# 叶绿素携带者
-	if t.plantfood_carrier_chance < 0.0 or t.plantfood_carrier_chance > 1.0:
-		r.warnings.append("调参 plantfood_carrier_chance=%s 不在 0~1" % t.plantfood_carrier_chance)
 	if t.plantfood_collect_radius <= 0.0:
 		r.errors.append("调参 plantfood_collect_radius 必须大于 0")
 	if t.plantfood_lifetime <= 0.0 or t.plantfood_fade_time <= 0.0:

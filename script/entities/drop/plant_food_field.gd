@@ -127,5 +127,3 @@ func collect_at(pos: Vector2) -> bool:
 
 
 ## 点选查询（调试 / 测试用）。
-func food_at(pos: Vector2) -> PlantFoodWander:
-	return drop_at(pos) as PlantFoodWander

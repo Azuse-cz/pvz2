@@ -1,5 +1,5 @@
 {
-  "res://scenes/character/plant/bonkchoy.tscn": "res://assets/anim/plant/bonkchoy/bonkchoy/gpu/data.json",
+  "res://scenes/character/plant/bonkchoy.tscn": "res://assets/anim/plant/bonkchoy/bonkchoy/gpu_xml/data.json",
   "res://scenes/character/plant/cabbagepult.tscn": "res://assets/anim/plant/cabbagepult/cabbagepult/gpu/data.json",
   "res://scenes/character/plant/ice_cabbagepult.tscn": "res://assets/anim/plant/ice_cabbagepult/ice_cabbagepult/gpu/data.json",
   "res://scenes/character/plant/peashooter.tscn": "res://assets/anim/plant/peashooter/peashooter/animations/gpu/data.json",

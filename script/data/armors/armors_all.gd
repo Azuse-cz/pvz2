@@ -96,6 +96,7 @@ static func create_entries() -> Array[ArmorDefinition]:
 	var out: Array[ArmorDefinition] = []
 	for row: Dictionary in ROWS:
 		var d: ArmorDefinition = ArmorDefinition.new()
+		d.check_row_keys("armors", row)
 		d.id = row["id"]
 		d.display_name = row["name"]
 		d.max_hp = row["max_hp"]

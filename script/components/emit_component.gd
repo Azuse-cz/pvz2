@@ -99,9 +99,6 @@ func reset_cooldown() -> void:
 
 
 ## 冷却剩余秒数（调试 / 测试用）。
-func cooldown_left() -> float:
-	return _cooldown
-
 
 ## 由调用者（状态机的 state_enter）声明"这一轮开始了"，重置冷却。
 ## 幂等：重复调用只是把冷却重新推满，不会产生副作用。
