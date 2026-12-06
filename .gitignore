@@ -26,7 +26,8 @@ preview_modes/
 .agent-reports/
 
 .backup/
-.workbuddy/
+
+# `.workbuddy/memory/`（每日事件日志）随仓库一起提交，不忽略。
 
 # 探针 / 截图 / 日志等临时证据（只在本机留存；文档按路径引用）
 ai_workspace/
